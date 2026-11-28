@@ -5,6 +5,11 @@ the [study](../../../docs/studies/decade-scale-architecture-follow-through-2026-
 not adoption of a new product contract or implementation qualification.
 The owner explicitly authorized immediate publication to `main` without PRs.
 
+Later [follow-up verification](follow-up.md) records additional native checks,
+the remaining Runtime qualification failure, central-base refresh and fresh
+publication-rule readbacks. The observations below retain their original scope
+and date.
+
 ## Actual published state
 
 The research study, indexes and agent reading route are on Engineering Research

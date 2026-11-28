@@ -34,6 +34,9 @@ The [central evolution guide][central-evolution] owns common authoring guidance.
 The [delivery checkpoint](../../evidence/reviews/decade-scale-architecture-2026-11-28/delivery.md)
 distinguishes the published research from reviewed product/central branches
 whose direct-main delivery was refused by native protection.
+The [follow-up verification](../../evidence/reviews/decade-scale-architecture-2026-11-28/follow-up.md)
+records additional native checks, the remaining qualification failure and the
+refreshed publication boundary without relabeling earlier evidence.
 Product decisions remain in [Orchestrator evolution attributes][orchestrator-route],
 [Platform research integration][platform-route] and the
 [Runtime greenfield plan][runtime-route]. Offline-first, local LLM and
