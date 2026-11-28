@@ -31,6 +31,9 @@ not a claim that the products already implement or qualify the scenarios below.
    the conclusion. Keep past source identities rather than redating old evidence.
 
 The [central evolution guide][central-evolution] owns common authoring guidance.
+The [delivery checkpoint](../../evidence/reviews/decade-scale-architecture-2026-11-28/delivery.md)
+distinguishes the published research from reviewed product/central branches
+whose direct-main delivery was refused by native protection.
 Product decisions remain in [Orchestrator evolution attributes][orchestrator-route],
 [Platform research integration][platform-route] and the
 [Runtime greenfield plan][runtime-route]. Offline-first, local LLM and
