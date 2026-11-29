@@ -187,3 +187,10 @@ EF and LMU own the shared artifact and update contracts; GM supplies composition
 facts and resource mechanisms. Products retain state, authorization and physical
 custody. Their owner-local plans decide mechanisms and qualification, without a
 second plugin engine or a fleet-capacity promise from this comparison.
+
+
+## Headless UI, multi-framework plugins and large-scale extension architecture — 2026-11-30
+
+The new [30-pass headless/plugin architecture study](../studies/headless-plugin-and-module-architecture-2026-11-30.md) extends this category with current source-pinned TanStack, Zag, Ark UI, Radix, React Aria, Backstage, OpenClaw, Paperclip, MCP Apps, Wasmtime, Deno, Module Federation, Nx/Bazel, SLSA/TUF and team-topology evidence. It separates business headlessness, optional interaction controllers, Host-rendered semantic UI, trusted native UI and isolated arbitrary custom UI. It records 30 research lenses, trade-offs, anti-patterns, source identities, evidence limits and small falsifying experiments.
+
+**Current recommendation:** keep behavior contracts framework-neutral; use thin renderer adapters; keep UI controllers optional; compose through typed Host-owned extension points; allow arbitrary custom UI as a separately qualified isolated profile; keep artifact trust, grants, runtime enforcement, update lifecycle and product state with their existing owners. Do not add a universal UI DSL, mandatory framework, second graph compiler or one plugin runtime for all trust tiers. The study is research, not an adopted product ADR or proof of competitive superiority.
