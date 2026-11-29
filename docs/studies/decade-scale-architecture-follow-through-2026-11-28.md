@@ -57,9 +57,18 @@ single implementation and acceptance records. The table below is navigation to
 their next activation point, not another normative backlog or a claim that those
 scenarios ran. Refresh the linked owner state before assigning the next slice.
 
+**Planning scope clarified on 2026-11-29:** this follow-through completes plans
+and documentation. Its acceptance is coherent selected/proposed status, one
+semantic owner per concern, explicit dependencies and activation points, and
+positive/rejecting acceptance at the existing owner. Product implementation is
+not assigned by this task. An explicitly owned future implementation or
+qualification gate does not keep this planning delivery open; it still applies
+before its dependent product slice. Unresolved choices remain open and must be
+resolved through their owner before dependent contracts or code are fixed.
+
 | Finding | Existing owner and acceptance record | Next activation point |
 | --- | --- | --- |
-| DS-01 | Central [incident #477](https://github.com/agent-teams-ai/.github/issues/477), with Orchestrator's [managed migration #111](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/111) | Continue the qualified reader/policy/registry transition under its existing owner; close only with actual affected-consumer authorization and semantic results |
+| DS-01 | Central [incident #477](https://github.com/agent-teams-ai/.github/issues/477), Orchestrator's [managed migration #111](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/111), and [Platform's owned admission follow-through][current-platform-admission] | Continue the qualified reader/policy/registry transition under its existing owner; close only with actual affected-consumer authorization and semantic results, including Platform |
 | DS-02 | Orchestrator [OD-029 archive questions][current-archive] and Platform [Project Management portable records][current-project-records] | Resolve the promised archive/import meaning before exposing that contract; implement its independent-read and rejecting cases with the selected product slice |
 | DS-03 | Orchestrator [OD-027 settings][current-settings], Platform [Deployment Management][current-deployment-settings] and Runtime [S3–S5][current-runtime-explanation] | At the first relevant settings surface, qualify its value/revision/apply/reset meaning; keep observed engine files distinct from verified application |
 | DS-04 | Orchestrator [OD-016 recovery][current-recovery] and Platform [Project Management outcomes][current-project-outcomes] | Before the first public SDK/wire outcome, qualify stable reasons, safe fallback and authorized recovery through the owning adapter |
@@ -77,14 +86,19 @@ Runtime's [current implementation boundary][current-runtime-instructions]
 specifically treats existing code as historical behavioral evidence, not the
 greenfield v3 baseline; ordinary S1–S5 and capacity C0–C3 stay separate.
 
-DS-01 is still a real open incident. At this checkpoint Central
-[#486](https://github.com/agent-teams-ai/.github/pull/486) is a draft finite
-Runtime/Token transition with an unbound production target; it does not repair
-Orchestrator or Platform by being published. Issue #477 requires verification
-of other consumers still using the old controller. Do not replace that route
-with an unqualified pin change or a copied success receipt. A policy-only
-rollback leaves the old registry-reader incompatibility described in the
-publication record; it is not a qualified repair of this incident.
+DS-01 remains an open execution incident. At the **2026-11-29 11:30 UTC**
+checkpoint, Central [#486](https://github.com/agent-teams-ai/.github/pull/486)
+is Ready and unmerged at `9fe56c877016fa797c1979173d89c21ff4895fad`.
+Its [finite subject set][current-transition-subjects] is Runtime, Token,
+Extension Foundation and Orchestrator; its [operational authorization slots][current-transition-authority]
+remain null. Source preparation and successful native checks do not activate
+the transition or establish consumer admission. **Platform is outside that
+finite set** and follows its [own existing plan][current-platform-admission]
+under issue #477; merging #486 alone cannot close Platform's failure.
+Refresh the current source and owner before executing either route. Do not
+substitute an unqualified pin change, policy rollback or copied success receipt
+for a qualified consumer transition. The earlier unbound/draft observation and
+its actual failures remain in the [historical closeout](../../evidence/reviews/decade-scale-architecture-2026-11-28/closeout.md).
 
 Offline-first remains the separately assigned workstream in the
 [central delivery plan][central-plan] and
@@ -94,6 +108,9 @@ behavior. Follow its owner before dependent offline implementation.
 
 The [closeout record](../../evidence/reviews/decade-scale-architecture-2026-11-28/closeout.md)
 retains the owner audits, exact reviews and subsequent delivery observations.
+The [planning completion record](../../evidence/reviews/decade-scale-architecture-2026-11-28/plan-completion.md)
+records the later scope clarification, bounded corrections and their own
+review/publication evidence without redating those earlier observations.
 
 ### Inspected source identities
 
@@ -184,9 +201,13 @@ grants, secrets or old effect receipts cannot confer execution authority.
 Continuation creates an authorized successor operation and never replays old
 external effects merely because import succeeded.
 
-**Ownership and cost:** product owners define meaning and permitted disclosure;
-Runtime exposes only qualified native capabilities. The smallest useful route
-is existing owner exports plus a readable manifest, not a universal state graph,
+**Ownership and cost:** product owners define meaning and permitted disclosure.
+For a selected archive slice, [Runtime's owner boundary][current-runtime-archive]
+contributes selected safe operation facts, provenance and supported references
+through owner-public contracts, with explicit gaps. Native/provider history and
+continuation retain their separate qualified owner contracts. A readable archive
+does not promise native-history portability. The smallest useful
+route is existing owner exports plus a readable manifest, not a universal state graph,
 all-provider migrator or an extra runtime service. Long-term access in the
 original local-first paper motivates this distinction without selecting CRDTs
 for financial, grant or execution state. [S6]
@@ -419,3 +440,7 @@ unknown with its exact scope and result, not with confidence alone.
 [current-deployment-settings]: https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/domain/contexts/deployment-management/README.md#proposed-effective-setting-contract
 [current-runtime-explanation]: https://github.com/agent-teams-ai/agent-runtime/blob/main/docs/architecture/agent-runtime-architecture-program-s3-s5-features-host.md#s5-caller-explanation-acceptance
 [current-runtime-instructions]: https://github.com/agent-teams-ai/agent-runtime/blob/main/AGENTS.md
+[current-platform-admission]: https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/architecture/shared-research-integration-plan.md#platform-managed-documentation-admission
+[current-transition-subjects]: https://github.com/agent-teams-ai/.github/blob/9fe56c877016fa797c1979173d89c21ff4895fad/scripts/docs-b304-policy-types.ts
+[current-transition-authority]: https://github.com/agent-teams-ai/.github/blob/9fe56c877016fa797c1979173d89c21ff4895fad/governance/docs-b304-policy-transition.json
+[current-runtime-archive]: https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/architecture/agent-runtime-greenfield-foundation-plan.md#product-archive-boundary
