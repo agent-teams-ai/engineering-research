@@ -49,6 +49,52 @@ cross-instance synchronization already have a separate assigned workstream in
 the [central delivery plan][central-plan]; this study does not select their
 merge algorithm or create a second workstream.
 
+### Execution handoff — 2026-11-29
+
+The four documentation deliveries above are complete. The existing owner plans
+already contain the promised observations and rejecting cases; they remain the
+single implementation and acceptance records. The table below is navigation to
+their next activation point, not another normative backlog or a claim that those
+scenarios ran. Refresh the linked owner state before assigning the next slice.
+
+| Finding | Existing owner and acceptance record | Next activation point |
+| --- | --- | --- |
+| DS-01 | Central [incident #477](https://github.com/agent-teams-ai/.github/issues/477), with Orchestrator's [managed migration #111](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/111) | Continue the qualified reader/policy/registry transition under its existing owner; close only with actual affected-consumer authorization and semantic results |
+| DS-02 | Orchestrator [OD-029 archive questions][current-archive] and Platform [Project Management portable records][current-project-records] | Resolve the promised archive/import meaning before exposing that contract; implement its independent-read and rejecting cases with the selected product slice |
+| DS-03 | Orchestrator [OD-027 settings][current-settings], Platform [Deployment Management][current-deployment-settings] and Runtime [S3–S5][current-runtime-explanation] | At the first relevant settings surface, qualify its value/revision/apply/reset meaning; keep observed engine files distinct from verified application |
+| DS-04 | Orchestrator [OD-016 recovery][current-recovery] and Platform [Project Management outcomes][current-project-outcomes] | Before the first public SDK/wire outcome, qualify stable reasons, safe fallback and authorized recovery through the owning adapter |
+| DS-05 | Orchestrator [repository tooling][current-feedback] and the [Runtime greenfield plan][runtime-route] | Capture the first real private-leaf/public-contract feedback baseline at the existing consumer milestone, before accepting affected-selection/cache optimizations |
+| DS-06 | Orchestrator [protected-payload security owner][current-crypto] | Preserve the existing algorithm/key/context identities in the first storage format; qualify mixed readers and interrupted migration when a second algorithm profile is selected |
+
+DS-02–05 have pending product acceptance in this study; DS-06 transition
+qualification is conditional.
+They do not hold up independent slices. For the assigned slice, the existing
+owner record should link the accepted scope, implementation revision and exact
+executed command/environment, with both the promised observation and rejecting
+result. Preserve an explicit unsupported or still-unqualified result instead of
+closing the item from a merged plan, compilation or an unrelated successful suite.
+Runtime's [current implementation boundary][current-runtime-instructions]
+specifically treats existing code as historical behavioral evidence, not the
+greenfield v3 baseline; ordinary S1–S5 and capacity C0–C3 stay separate.
+
+DS-01 is still a real open incident. At this checkpoint Central
+[#486](https://github.com/agent-teams-ai/.github/pull/486) is a draft finite
+Runtime/Token transition with an unbound production target; it does not repair
+Orchestrator or Platform by being published. Issue #477 requires verification
+of other consumers still using the old controller. Do not replace that route
+with an unqualified pin change or a copied success receipt. A policy-only
+rollback leaves the old registry-reader incompatibility described in the
+publication record; it is not a qualified repair of this incident.
+
+Offline-first remains the separately assigned workstream in the
+[central delivery plan][central-plan] and
+[proposal #475](https://github.com/agent-teams-ai/.github/pull/475). Its draft
+status does not select a synchronization engine or qualify conflict/deletion
+behavior. Follow its owner before dependent offline implementation.
+
+The [closeout record](../../evidence/reviews/decade-scale-architecture-2026-11-28/closeout.md)
+retains the owner audits, exact reviews and subsequent delivery observations.
+
 ### Inspected source identities
 
 | Subject | Exact baseline | Evidence class and limits |
@@ -363,3 +409,13 @@ unknown with its exact scope and result, not with confidence alone.
 [runtime-s3-s5]: https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/architecture/agent-runtime-architecture-program-s3-s5-features-host.md
 [runtime-review]: https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/architecture/agent-runtime-foundation-decisions-and-review.md
 [platform-contract]: https://github.com/agent-teams-ai/agent-teams-platform/blob/9e3526faf18a9a0ca9dab0e666c86d3107ebec4f/packages/contexts/project-management/src/features/managed-project-scope-admission/application/contracts.ts
+[current-archive]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-029-data-retention-and-erasure-policy.md#project-archive-and-transfer-questions
+[current-settings]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-027-configurable-work-lifecycle.md#effective-settings-and-upgrade-behavior
+[current-recovery]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-016-public-error-model.md#first-recovery-contract-evidence
+[current-feedback]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/architecture/repository-tooling.md#change-feedback-and-dependency-locality
+[current-crypto]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/architecture/security-architecture.md#protected-payload-algorithm-evolution
+[current-project-records]: https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/domain/contexts/project-management/README.md#proposed-portable-record-boundary
+[current-project-outcomes]: https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/domain/contexts/project-management/README.md#proposed-client-facing-outcome-contract
+[current-deployment-settings]: https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/domain/contexts/deployment-management/README.md#proposed-effective-setting-contract
+[current-runtime-explanation]: https://github.com/agent-teams-ai/agent-runtime/blob/main/docs/architecture/agent-runtime-architecture-program-s3-s5-features-host.md#s5-caller-explanation-acceptance
+[current-runtime-instructions]: https://github.com/agent-teams-ai/agent-runtime/blob/main/AGENTS.md
