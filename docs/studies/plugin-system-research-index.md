@@ -138,3 +138,10 @@ lost acknowledgements, old-work affinity, cleanup debt and recovery across
 the relevant supported environment. No source package, API, runtime pin,
 ADR, FMS rule or production dependency is selected by this research update.
 
+
+
+## 2026-11-30 follow-up: headless modules, custom UI and large-scale plugin ecosystems
+
+The new [Headless Modules, Plugin Systems and Extension Architecture — 30 Research Passes](headless-plugin-and-module-architecture-2026-11-30.md) adds a source-led cross-industry synthesis. It does not import or relabel the historical EF PR55 corpus. It adds pinned 2026 source snapshots for OpenClaw, Paperclip, TanStack, Ark UI, Zag, Radix, React Spectrum, Backstage, Module Federation, MCP Apps, Shopify Remote DOM, Wasmtime, Deno, Nx, Bazel, TUF, Cosign, SLSA and Pact, plus official specifications and large-scale literature. Thirty distinct lenses cover module boundaries, headless UI, renderer adapters, trust, lifecycle, supply chain, data, team ownership, build topology and conformance. The accompanying [source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json) preserves observation dates, revisions, evidence classes and round mappings.
+
+The existing [composition and scale study](composition-and-scale-evidence.md) remains the source for its prior executed models, plugin-custody probes and historical evidence; the new report links rather than duplicates those claims. No product ADR, implementation, package pin or security profile is adopted by this shared research.
