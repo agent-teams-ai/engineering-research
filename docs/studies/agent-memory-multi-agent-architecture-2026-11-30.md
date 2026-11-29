@@ -237,7 +237,7 @@ Measure, do not infer from source code:
 - LLM calls, input/output tokens and cost per accepted fact and per query.
 - Queue age, retry count, database CPU/storage and operational components.
 
-Use LongMemEval and LoCoMo for conversational recall, GateMem for shared-memory governance/forgetting, AMA-Bench for agent trajectories, and DolphinBench for action usefulness as supplementary benchmarks. The engineering-specific corpus is the primary decision benchmark; no single public benchmark covers our source authority, Git freshness and multi-project permission model.
+Use MemoryArena for interdependent multi-session memory-agent-environment tasks, AMA-Bench for long-horizon agent trajectories, GateMem for shared-memory governance/authorization/forgetting, and LongMemEval plus LoCoMo for conversational recall. MemoryArena is particularly important: it reports that strong results on conversational recall benchmarks do not necessarily transfer to multi-session tasks where agents must use learned information to take later actions. Treat DolphinBench as an optional secondary action-usefulness comparison, not the primary benchmark. The engineering-specific corpus is the primary decision benchmark; no public benchmark covers our source authority, Git freshness and multi-project permission model.
 
 ### Hard correctness gates
 
@@ -289,8 +289,8 @@ The eventual independent TypeScript SDK should own portable contracts and host c
 
 ### Supplementary benchmarks and literature
 
-- [LongMemEval](https://github.com/xiaowu0162/LongMemEval) and [LoCoMo](https://github.com/snap-research/locomo).
-- [GateMem](https://arxiv.org/abs/2606.18829) — shared-memory governance, authorization and forgetting.
-- [AMA-Bench](https://proceedings.mlr.press/v306/zhao26bs.html) — agent memory over action trajectories.
-- [DolphinBench](https://dolphinbench.ai/) — memory usefulness for completing actions.
-- [MINJA](https://openreview.net/forum?id=UId9r5D6O9) — memory poisoning risk; use as a security-test inspiration, not as a direct ranking benchmark.
+- [MemoryArena](https://proceedings.mlr.press/v306/he26am.html), [official project/code](https://memoryarena.github.io/) — interdependent multi-session memory-agent-environment tasks; tests whether learned knowledge improves later actions.
+- [AMA-Bench](https://proceedings.mlr.press/v306/zhao26bs.html) — long-horizon agent trajectories, tool outputs and memory use.
+- [GateMem](https://arxiv.org/abs/2606.18829), [code](https://github.com/rzhub/GateMem) — multi-principal shared-memory utility, access control and active forgetting.
+- [LongMemEval](https://github.com/xiaowu0162/LongMemEval) and [LoCoMo](https://github.com/snap-research/LoCoMo) — long-term conversational recall and temporal reasoning.
+- [DolphinBench](https://dolphinbench.ai/) — optional secondary comparison for memory usefulness in action completion; verify reproducibility and scoring protocol before using any leaderboard result.
