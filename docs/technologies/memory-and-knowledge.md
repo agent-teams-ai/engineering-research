@@ -8,6 +8,26 @@ summary: Memory engines, client libraries and portable contracts, separated by a
 
 # Memory and Knowledge
 
+## Current Agent Teams assessment — 2026-11-30
+
+The current scenario-specific assessment is the [Agent Memory for Multi-Agent Systems study](../studies/agent-memory-multi-agent-architecture-2026-11-30.md). It is based on pinned upstream source, release notes, tests and open issue/PR state; no candidate load test was executed.
+
+**Current recommendation:** prototype Hindsight v1.3.0 first, compare it against a TypeScript/PostgreSQL deterministic baseline derived from the existing Review Router authority/outbox patterns, and use Honcho v3.6.2 as the learning-oriented challenger. Keep Graphiti conditional until its open invalidation issue and multi-host state-store/backend transaction gaps are resolved and tested. Treat OpenViking as context/session memory, not canonical fact authority.
+
+| Candidate | Fit /10 | Confidence /10 | Current role |
+|---|---:|---:|---|
+| Hindsight v1.3.0 | 9 | 8 | First full-engine prototype |
+| TypeScript + PostgreSQL | 9 | 8 | Mandatory governance/fact-store baseline, not a complete engine |
+| Honcho v3.6.2 | 8 | 7 | Continuous-learning challenger |
+| Graphiti | 7 | 8 | Conditional temporal-graph challenger |
+| OpenViking | 7 | 7 | Separate context-efficiency experiment |
+| Cognee | 6 | 6 | Revisit only for demonstrated graph/provenance need |
+| Mem0 TS OSS | 5 | 8 | Simple comparison baseline, not shared-memory authority |
+
+These are fit judgments for one named scenario, not benchmark results or a universal ranking. Hard correctness gates (zero cross-scope leakage, no silent loss of accepted revisions, no Forget resurrection and explicit unknown outcomes) are not traded against a weighted score. See the linked study for source identities, counterevidence, candidate boundaries and the first benchmark plan.
+
+## Historical catalogue baseline — 2026-11-06
+
 Reviewed **2026-11-06**. These entries distinguish an engine, its clients, its deployment and the product policy around it. Fit/confidence scores are judgments about the stated scenario, not benchmark results, adoption decisions or probabilities of successful delivery. Upstream rolling documentation describes available capabilities; it does not qualify a particular Agent Teams deployment.
 
 ## Existing baseline: ReviewRouter's narrow `context-memory` library
