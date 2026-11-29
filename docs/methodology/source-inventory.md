@@ -61,3 +61,8 @@ records independent criticism and bounded verification. No engine, public SDK, p
 The [migration workflow](research-migration.md) defines completion and reciprocal links. The [maintenance workflow](research-maintenance.md) defines freshness and source corrections. A new source scan does not silently change a historical hash, a version pin or a qualified result. Use ordinary links for cross-repository evidence; `related` metadata names only IDs in this local catalog.
 
 The five unchanged original Markdown files live outside `docs/`, under `evidence/imports/agent-runtime/`. Their former frontmatter is deliberately retained as historical bytes and is not a second active catalog. Use maintained `docs/studies/` records for navigation and updates; use raw snapshots to verify provenance.
+
+
+## Headless plugin and module architecture research, 2026-11-30
+
+A new independent source set supports [the 30-pass study](../studies/headless-plugin-and-module-architecture-2026-11-30.md). Its [machine-readable manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json) records **31 references**: 19 pinned upstream repository revisions, two internal research/owner-document identities, and ten official specifications, documentation sets or primary-literature references. Pinned commits identify reviewed source; rolling documentation is marked as observed on 2026-11-30. This is a new research set and does not change the historical 73-document migration inventory above. Source inspection is not execution, adoption or qualification; the report labels those evidence classes separately.
