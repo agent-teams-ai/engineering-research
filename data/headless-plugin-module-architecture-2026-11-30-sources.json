@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-11-30",
+  "study": "research.studies.headless-plugin-module-architecture-2026-11-30",
+  "basis": "Thirty source-led research lenses. Pinned repository commits are source identity, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study.",
+  "sources": [
+    {
+      "subject": "openclaw/openclaw",
+      "revision": "f3d7932f1eb18a64e1614d66d556ab4f7ad73d67",
+      "url": "https://github.com/openclaw/openclaw/blob/f3d7932f1eb18a64e1614d66d556ab4f7ad73d67/docs/plugins/architecture.md",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R01",
+        "R11",
+        "R12",
+        "R21",
+        "R23",
+        "R29"
+      ]
+    },
+    {
+      "subject": "paperclipai/paperclip",
+      "revision": "629281b1e8a4bae014d682a99aa6cd790508414d",
+      "url": "https://github.com/paperclipai/paperclip/blob/629281b1e8a4bae014d682a99aa6cd790508414d/doc/plugins/PLUGIN_SPEC.md",
+      "evidenceClass": "pinned-spec-and-authoring-source",
+      "usedBy": [
+        "R06",
+        "R08",
+        "R13",
+        "R14",
+        "R20",
+        "R29"
+      ]
+    },
+    {
+      "subject": "TanStack/table",
+      "revision": "6d48b56fa6391526b9e38214e13b46e90d5e9501",
+      "url": "https://github.com/TanStack/table/blob/6d48b56fa6391526b9e38214e13b46e90d5e9501/docs/overview.md",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R02",
+        "R05",
+        "R30"
+      ]
+    },
+    {
+      "subject": "chakra-ui/ark",
+      "revision": "d34bb07b764f1af2c86a8cd1963c664058838012",
+      "url": "https://github.com/chakra-ui/ark/tree/d34bb07b764f1af2c86a8cd1963c664058838012",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R03",
+        "R05"
+      ]
+    },
+    {
+      "subject": "chakra-ui/zag",
+      "revision": "cb967cd6678242c7455d3a35d4e2b6209306eb03",
+      "url": "https://github.com/chakra-ui/zag/tree/cb967cd6678242c7455d3a35d4e2b6209306eb03",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R03"
+      ]
+    },
+    {
+      "subject": "radix-ui/primitives",
+      "revision": "eb3a2b7091293e27df8f9ba906632d8daa3d81a3",
+      "url": "https://github.com/radix-ui/primitives/tree/eb3a2b7091293e27df8f9ba906632d8daa3d81a3",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R04"
+      ]
+    },
+    {
+      "subject": "adobe/react-spectrum",
+      "revision": "aadf9e27c03df966bc8caa4ae1d8f06d894b2aa2",
+      "url": "https://github.com/adobe/react-spectrum/tree/aadf9e27c03df966bc8caa4ae1d8f06d894b2aa2",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "subject": "backstage/backstage",
+      "revision": "3e7b88dd5439be33672b146831f49c8d5a98b3da",
+      "url": "https://github.com/backstage/backstage/tree/3e7b88dd5439be33672b146831f49c8d5a98b3da",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R06",
+        "R30"
+      ]
+    },
+    {
+      "subject": "module-federation/core",
+      "revision": "7ed1f3fd51518727575700ccac8addca0f8e7630",
+      "url": "https://github.com/module-federation/core/tree/7ed1f3fd51518727575700ccac8addca0f8e7630",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R10",
+        "R17"
+      ]
+    },
+    {
+      "subject": "modelcontextprotocol/ext-apps",
+      "revision": "87bcdc8cb626d214917f7485595169d1540db61d",
+      "url": "https://github.com/modelcontextprotocol/ext-apps/tree/87bcdc8cb626d214917f7485595169d1540db61d",
+      "evidenceClass": "pinned-spec-source",
+      "usedBy": [
+        "R07",
+        "R08"
+      ]
+    },
+    {
+      "subject": "Shopify/remote-dom",
+      "revision": "8d6504993e60433e1366624852cd5b62d20d8bfd",
+      "url": "https://github.com/Shopify/remote-dom/tree/8d6504993e60433e1366624852cd5b62d20d8bfd",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R07",
+        "R08",
+        "R09"
+      ]
+    },
+    {
+      "subject": "bytecodealliance/wasmtime",
+      "revision": "88b8d15bf0b2ff02fe31848da1376fa3d0c927fe",
+      "url": "https://github.com/bytecodealliance/wasmtime/tree/88b8d15bf0b2ff02fe31848da1376fa3d0c927fe",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R14",
+        "R15"
+      ]
+    },
+    {
+      "subject": "denoland/deno",
+      "revision": "7d6595b7160af4a673723b3f960cfc3ac1600b51",
+      "url": "https://github.com/denoland/deno/tree/7d6595b7160af4a673723b3f960cfc3ac1600b51",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R13",
+        "R14"
+      ]
+    },
+    {
+      "subject": "nrwl/nx",
+      "revision": "5daf3110aa17d5e0b9ae74b57adcbc4d7429bcbe",
+      "url": "https://github.com/nrwl/nx/tree/5daf3110aa17d5e0b9ae74b57adcbc4d7429bcbe",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R27",
+        "R28"
+      ]
+    },
+    {
+      "subject": "bazelbuild/bazel",
+      "revision": "24c5dcfbbad098703e26dfb75085ed852e007b7d",
+      "url": "https://github.com/bazelbuild/bazel/tree/24c5dcfbbad098703e26dfb75085ed852e007b7d",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R27",
+        "R28"
+      ]
+    },
+    {
+      "subject": "theupdateframework/specification",
+      "revision": "e2bc7d83d0740aaae8dd7133dd4f237ce3d86b16",
+      "url": "https://github.com/theupdateframework/specification/tree/e2bc7d83d0740aaae8dd7133dd4f237ce3d86b16",
+      "evidenceClass": "pinned-spec-source",
+      "usedBy": [
+        "R16",
+        "R23"
+      ]
+    },
+    {
+      "subject": "sigstore/cosign",
+      "revision": "fd42a8ca2855fe1fa50034133ecb10bdb88efdfd",
+      "url": "https://github.com/sigstore/cosign/tree/fd42a8ca2855fe1fa50034133ecb10bdb88efdfd",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R16",
+        "R29"
+      ]
+    },
+    {
+      "subject": "slsa-framework/slsa",
+      "revision": "b2d82a4ee232f7a85d7311bcfe54cfa3ccdd500c",
+      "url": "https://github.com/slsa-framework/slsa/tree/b2d82a4ee232f7a85d7311bcfe54cfa3ccdd500c",
+      "evidenceClass": "pinned-spec-source",
+      "usedBy": [
+        "R16",
+        "R29"
+      ]
+    },
+    {
+      "subject": "pact-foundation/pact-specification",
+      "revision": "2746817263962c3c470e2f16157153eb78c299bd",
+      "url": "https://github.com/pact-foundation/pact-specification/tree/2746817263962c3c470e2f16157153eb78c299bd",
+      "evidenceClass": "pinned-spec-source",
+      "usedBy": [
+        "R18",
+        "R20"
+      ]
+    },
+    {
+      "subject": "agent-teams-ai/engineering-research",
+      "revision": "a3eee3a3e588e83224d72a68e3e09a3e3ec19d8c",
+      "url": "https://github.com/agent-teams-ai/engineering-research/tree/a3eee3a3e588e83224d72a68e3e09a3e3ec19d8c/docs/studies/composition-and-scale-evidence.md",
+      "evidenceClass": "internal-existing-study",
+      "usedBy": [
+        "R01",
+        "R11",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R27"
+      ]
+    },
+    {
+      "subject": "agent-teams-ai/live-module-updates",
+      "revision": "cb69b32c26e8fe50b0cd9ac7696cb9e51fe8488c",
+      "url": "https://github.com/agent-teams-ai/live-module-updates/blob/cb69b32c26e8fe50b0cd9ac7696cb9e51fe8488c/docs/architecture/headless-plugins-and-ui.md",
+      "evidenceClass": "internal-draft-owner-architecture",
+      "usedBy": [
+        "R02",
+        "R03",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09"
+      ]
+    },
+    {
+      "subject": "Team Topologies",
+      "revision": "rolling official key concepts",
+      "url": "https://teamtopologies.com/key-concepts",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R26"
+      ]
+    },
+    {
+      "subject": "Microsoft DDD",
+      "revision": "rolling official domain analysis",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R19",
+        "R26"
+      ]
+    },
+    {
+      "subject": "Google Research monorepo paper",
+      "revision": "2015 publication",
+      "url": "https://research.google/pubs/why-google-stores-billions-of-lines-of-code-in-a-single-repository/",
+      "evidenceClass": "primary-literature",
+      "usedBy": [
+        "R27"
+      ]
+    },
+    {
+      "subject": "Google monorepo case study",
+      "revision": "2018 publication",
+      "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/4479.pdf",
+      "evidenceClass": "primary-literature",
+      "usedBy": [
+        "R27"
+      ]
+    },
+    {
+      "subject": "MCP Apps specification",
+      "revision": "2026-01-26 stable specification",
+      "url": "https://github.com/modelcontextprotocol/ext-apps/blob/87bcdc8cb626d214917f7485595169d1540db61d/specification/2026-01-26/apps.mdx",
+      "evidenceClass": "versioned-specification",
+      "usedBy": [
+        "R07",
+        "R08"
+      ]
+    },
+    {
+      "subject": "JetBrains dynamic plugins",
+      "revision": "rolling SDK documentation",
+      "url": "https://plugins.jetbrains.com/docs/intellij/dynamic-plugins.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R12"
+      ]
+    },
+    {
+      "subject": "VS Code Extension Host",
+      "revision": "rolling API documentation",
+      "url": "https://code.visualstudio.com/api/advanced-topics/extension-host",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R12"
+      ]
+    },
+    {
+      "subject": "OSGi Core R8",
+      "revision": "8.0 specification",
+      "url": "https://docs.osgi.org/specification/osgi.core/8.0.0/framework.wiring.html",
+      "evidenceClass": "versioned-specification",
+      "usedBy": [
+        "R21"
+      ]
+    },
+    {
+      "subject": "Buf breaking",
+      "revision": "rolling official documentation",
+      "url": "https://buf.build/docs/breaking/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R18"
+      ]
+    },
+    {
+      "subject": "OpenTelemetry traces",
+      "revision": "rolling official documentation",
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R25"
+      ]
+    }
+  ]
+}
