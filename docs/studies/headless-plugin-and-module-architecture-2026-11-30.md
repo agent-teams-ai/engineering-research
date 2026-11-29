@@ -368,7 +368,7 @@ Sources: [SLSA v1.2](https://slsa.dev/spec/v1.2/); [SLSA provenance](https://sls
 
 **Confidence:** 8/10. **Next evidence:** inspect actual packed bundles and runtime dependency graphs for the chosen Host, not just package.json.
 
-Sources: [Module Federation shared dependencies](https://module-federation.io/configure/shared); [TanStack framework adapters](https://tanstack.com/table/latest/docs/framework).
+Sources: [Module Federation shared dependencies](https://module-federation.io/configure/shared); [TanStack framework adapters](https://tanstack.com/table/latest/docs/overview).
 
 ### Round 18 — API version alone is not enough; combine semantic versioning and capability negotiation
 
@@ -448,7 +448,7 @@ Sources: [OSGi Core R8 Wiring](https://docs.osgi.org/specification/osgi.core/8.0
 
 **Confidence:** 9/10. Existing internal studies carry the deeper executed evidence; this pass does not claim new execution.
 
-Sources: [LMU composition and scale evidence](composition-and-scale-evidence.md); [Wasmtime async embedding](https://docs.wasmtime.dev/api/wasmtime/trait.Linker.html); [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/).
+Sources: [LMU composition and scale evidence](composition-and-scale-evidence.md); [Wasmtime embedding and security](https://docs.wasmtime.dev/security.html); [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/).
 
 ### Round 23 — Update publication needs a visibility barrier and honest recovery
 
