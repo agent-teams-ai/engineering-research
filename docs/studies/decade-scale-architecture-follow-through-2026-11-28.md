@@ -31,6 +31,11 @@ not a claim that the products already implement or qualify the scenarios below.
    the conclusion. Keep past source identities rather than redating old evidence.
 
 The [central evolution guide][central-evolution] owns common authoring guidance.
+The [publication and verification record](../../evidence/reviews/decade-scale-architecture-2026-11-28/publication.md)
+records the four completed product/central merges and actual main checks on
+2026-11-29. It distinguishes successful native validation from the remaining
+shared managed-Docs authorization failure; it does not qualify the new planned
+product behaviors or decade-scale capacity.
 The [delivery checkpoint](../../evidence/reviews/decade-scale-architecture-2026-11-28/delivery.md)
 distinguishes the published research from reviewed product/central branches
 whose direct-main delivery was refused by native protection.

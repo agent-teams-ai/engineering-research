@@ -1,5 +1,10 @@
 # Follow-up verification — 2026-11-29
 
+Later delivery status is recorded in [publication and final verification](publication.md).
+The owner authorized one PR per repository, and all four reviewed documentation
+changes reached main. This checkpoint preserves the earlier failed attempts
+and then-current route decision; the later evidence does not rewrite them.
+
 This record continues the [initial delivery checkpoint](delivery.md) and the
 [architecture study](../../../docs/studies/decade-scale-architecture-follow-through-2026-11-28.md).
 The date above uses Europe/Kyiv. Machine timestamps and linked GitHub logs retain
