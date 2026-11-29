@@ -74,7 +74,7 @@ The optional rule-suite decision-detail read returned `403 Resource not accessib
 by integration`; this record establishes the installed grant and observed merge,
 not a new independent practical-bypass qualification.
 
-Both already-started V4 runs reached terminal failure after merge:
+Both already-created V4 runs reached terminal failure after merge:
 
 - [46210426631](https://github.com/agent-teams-ai/.github/actions/runs/46210426631):
   qualifier and source jobs passed; publisher failed at `01:26:43Z` with
