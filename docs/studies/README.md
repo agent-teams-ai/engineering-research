@@ -14,11 +14,15 @@ Imported studies retain original dates, versions and limitations. Historical pro
 
 Grouped by research topic.
 
+### Agent Memory & Knowledge
+
+- [Agent Memory for Multi-Agent Systems — 2026-11-30](agent-memory-multi-agent-architecture-2026-11-30.md) — Source-pinned comparison and bounded recommendation for shared real-time memory, authority, freshness, provenance, deletion and concurrent agents; no final architecture selected.
+- [Review Router Memory SDK Extraction](review-router-memory-sdk-extraction.md) — Existing portable provider contracts, product-owned authority mechanisms, generalization gaps and reuse boundaries.
+
 ### Task verification, review and feedback
 
 - [Task Verification: working handoff](task-verification-handoff-2026-11-22.md) — D3 closeout, prospective team-task pilot proposal, evidence and historical research links. Start here for work with Hassan.
 - [Evidence-Based Feedback and Rework 2026-11-09](evidence-based-feedback-and-rework-2026-11-09.md) — Dated source audit of reviewer reuse, evidence freshness, controlled rework and existing Orchestrator authority; future gateway choice remains open.
-- [Review Router Memory SDK Extraction](review-router-memory-sdk-extraction.md) — Existing portable memory mechanisms, generalization gaps and scoped extraction alternatives.
 
 ### Agent Runtime: architecture, execution and durability
 
