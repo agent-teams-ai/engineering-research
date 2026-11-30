@@ -1312,6 +1312,41 @@ not claim product implementation, complete managed admission, or a merged
 owner-plan delivery. The selected strategic direction does not resolve the
 proposed exact contract, freshness, migration and retention choices.
 
+### Current delivery handoff — 2026-11-30
+
+This checkpoint supersedes the earlier delivery-status snapshot only, not
+the owner decisions or the evidence pinned above. The five published Python
+blocks were independently re-executed in Python 3.13.5, including the
+version-aware replay (4/6/0 mismatches) and delayed-delivery/restore
+(21/18/0 duplicate admissions) comparisons. The retained Research commit
+[`6f7669f0`](https://github.com/agent-teams-ai/engineering-research/commit/6f7669f070011e4751550b343471fb11e99ab31d)
+passed all six checks, including the two [documentation](https://github.com/agent-teams-ai/engineering-research/actions/runs/46515372688)
+and [diagnostics](https://github.com/agent-teams-ai/engineering-research/actions/runs/46515372761)
+runs. This does not qualify an actual product contract.
+
+| Owner delivery | Exact reviewed head | Remaining acceptance |
+| --- | --- | --- |
+| [Platform #70](https://github.com/agent-teams-ai/agent-teams-platform/pull/70) | `16f3b0626e00869d3b1da543e4e92c32a338e56c` | Native architecture and Node26 passed; trusted Docs failed before consumer validation; independent review requested. |
+| [Orchestrator #117](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/117) | `eef503bfc4736c4f2044d54688cf32ee0d74c5d3` | Documentation, dependency review, architecture, Windows and Node24 passed; macOS attempt 2 was cancelled, targeted attempt 3 requested; trusted Docs failed; independent review requested. |
+| [Runtime #269](https://github.com/agent-teams-ai/agent-runtime/pull/269) | `739c39b4a9dad7e9b7d2c9bdb2037a4a1a39ca9b` | Native CI and compatibility passed; trusted Docs failed before consumer validation; independent review requested. |
+
+All three remain open, with no independent approval recorded. Their combined
+diff is still documentation-only. The existing [Central incident #477](https://github.com/agent-teams-ai/.github/issues/477)
+owns the immutable workflow/policy incompatibility. The separate [Platform
+cohort draft #500](https://github.com/agent-teams-ai/.github/pull/500) has
+successful trusted and native checks but is not a selected or merged cohort;
+[Platform test preparation #72](https://github.com/agent-teams-ai/agent-teams-platform/pull/72)
+has 29/29 adoption tests passing in each native lane. It does not qualify
+the installed generation-3 consumer. Keep the finite protected transition
+under Central #498/#486 and the existing Orchestrator #111 owner; do not
+alter those frozen inputs or merge a competing registry append ahead of
+the coordinated sequence. The Runtime host-specific preflight is recorded
+in [Central #486](https://github.com/agent-teams-ai/.github/pull/486#issuecomment-7292116352).
+No new research question or product implementation is required merely to
+complete this documentation delivery. After actual authorized recovery,
+obtain independent review, merge only through ordinary gates and verify
+the resulting main revisions; do not treat this handoff as acceptance.
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
