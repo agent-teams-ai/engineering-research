@@ -759,6 +759,69 @@
       "usedBy": [
         "R87"
       ]
+    },
+    {
+      "subject": "Azure Circuit Breaker Pattern",
+      "revision": "rolling official Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R87"
+      ]
+    },
+    {
+      "subject": "Azure Bulkhead Pattern",
+      "revision": "rolling official Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R87"
+      ]
+    },
+    {
+      "subject": "Azure Transient Fault Handling",
+      "revision": "rolling official Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/transient-faults",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R87"
+      ]
+    },
+    {
+      "subject": "Chrome Extension Message Passing Security",
+      "revision": "rolling official developer documentation",
+      "url": "https://developer.chrome.com/docs/extensions/develop/concepts/messaging",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R68"
+      ]
+    },
+    {
+      "subject": "OpenTelemetry Semantic Conventions",
+      "revision": "rolling official documentation",
+      "url": "https://opentelemetry.io/docs/specs/semconv/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R80"
+      ]
+    },
+    {
+      "subject": "fast-check Model-Based Testing",
+      "revision": "fast-check 5.x preview documentation observed 2026-11-30",
+      "url": "https://fast-check.dev/docs/advanced/model-based-testing/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R89"
+      ]
+    },
+    {
+      "subject": "fast-check Race Condition Testing",
+      "revision": "fast-check documentation updated 2026-10-18",
+      "url": "https://fast-check.dev/docs/advanced/race-conditions/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R89"
+      ]
     }
   ]
 }
