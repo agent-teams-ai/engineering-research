@@ -1285,7 +1285,7 @@ This campaign deliberately looks for failure modes that remain after the first 6
 
 ### Round 61 — Threat-model the plugin system as a set of assets and trust transitions
 
-**Evidence:** OWASP ASVS 5.0 explicitly calls for documenting how plugin/extension/script subsystems are isolated, what APIs and permissions they receive, and how update trust, rollback and partial failure are handled. OWASP threat-modeling guidance starts from assets, actors, trust boundaries and abuse cases rather than a list of controls.
+**Evidence:** OWASP Thick Client Application Security Verification Standard (TCASVS) 5.0 explicitly calls for documenting how plugin/extension/script subsystems are isolated, what APIs and permissions they receive, and how update trust, rollback and partial failure are handled. OWASP threat-modeling guidance starts from assets, actors, trust boundaries and abuse cases rather than a list of controls.
 
 **Useful pattern:** map assets (credentials, user data, tenant data, process, UI, build, catalog, grants, effect receipts), actors (publisher, plugin, user, model, Host, worker, dependency, operator) and transitions. For each boundary record the attacker capability, authority, expected invariant, enforcing owner and evidence.
 
@@ -1295,7 +1295,7 @@ This campaign deliberately looks for failure modes that remain after the first 6
 
 **Falsifier:** trace one real operation from model-produced arguments through UI, Host, worker, network and data store; any privileged edge without an authenticated principal, receiver enforcement or audit identity is an uncovered boundary.
 
-**Confidence:** 9/10. Sources: [OWASP ASVS 5.0 V1](https://github.com/OWASP/TCASVS/blob/main/5.0/en/0x10-V1-Architecture-and-Threat-Modeling.md); [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html).
+**Confidence:** 9/10. Sources: [OWASP TCASVS 5.0 V1](https://github.com/OWASP/TCASVS/blob/main/5.0/en/0x10-V1-Architecture-and-Threat-Modeling.md); [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html).
 
 ### Round 62 — Model-generated tool input is untrusted input, not user intent
 
@@ -1659,7 +1659,7 @@ This campaign deliberately looks for failure modes that remain after the first 6
 
 **Falsifier:** one plugin's backend fails slowly while another plugin and cancellation path remain healthy; circuit recovers through a bounded probe and no effect is duplicated.
 
-**Confidence:** 8/10. Sources: [Azure Saga and resilience patterns](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga); [AWS reliability guidance](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html).
+**Confidence:** 8/10. Sources: [Azure Circuit Breaker](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker); [Azure Bulkhead](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead); [Azure transient-fault guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/transient-faults).
 
 ### Round 88 — Compatibility verification should inspect binaries against a declared Host matrix
 
@@ -1687,7 +1687,7 @@ This campaign deliberately looks for failure modes that remain after the first 6
 
 **Falsifier:** generated interleavings find a counterexample; shrink it to a reproducible scenario, fix it at the owner and retain the regression.
 
-**Confidence:** 9/10. Sources: [IntelliJ Dynamic Plugin leak diagnostics](https://plugins.jetbrains.com/docs/intellij/dynamic-plugins.html); [OWASP ASVS](https://github.com/OWASP/TCASVS).
+**Confidence:** 9/10. Sources: [IntelliJ Dynamic Plugin leak diagnostics](https://plugins.jetbrains.com/docs/intellij/dynamic-plugins.html); [fast-check model-based testing](https://fast-check.dev/docs/advanced/model-based-testing/); [fast-check race-condition testing](https://fast-check.dev/docs/advanced/race-conditions/).
 
 ### Round 90 — End-user trust UX is part of the security boundary
 
