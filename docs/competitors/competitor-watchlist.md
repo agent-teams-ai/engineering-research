@@ -1730,3 +1730,75 @@ provider effects remain separately qualified only by future
 successful experiments. No production change is admitted.
 
 [af12-handoff]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_resume_interrupted.go
+
+### AF-L13 — shared PostgreSQL and per-controller admission
+
+[L] The released binary was executed on a GitHub-hosted
+Ubuntu runner in a disposable, branch-only experiment.
+[Exact source][af13-source], [successful job][af13-job],
+PostgreSQL 16.16 and pgvector package 0.6.0-1 are retained.
+The binary digest matched the published v0.1.147 digest.
+Two independent control-plane processes used distinct HTTP
+ports and private homes, and one shared, temporary PostgreSQL
+database. Each controller was configured with a per-agent
+limit of one and two asynchronous workers. Both serve the
+same registered synthetic loopback worker and instance ID.
+No production credential, customer data or real provider
+was used. This is a two-process, same-host experiment, not
+multi-host deployment or network-partition qualification.
+
+| Actual observation | Result |
+| --- | --- |
+| Controller A admits first held invocation | HTTP 202 |
+| B reads A's persisted running execution | running |
+| A attempts another invocation while its slot is held | HTTP 429 |
+| B admits a second invocation to the same agent | HTTP 202 |
+| A reads B's persisted running execution | running |
+| Simultaneous calls at the shared worker | 2 |
+| B attempts another invocation while its slot is held | HTTP 429 |
+| Both complete; opposite controllers read terminal state | succeeded |
+| A admits another invocation after its slot is released | succeeded |
+
+The [limiter implementation][af13-limit] uses a process
+singleton and in-memory counters. The positive local limit
+and slot release controls work, but the shared database
+does not coordinate those reservations. Two configured
+limits of one therefore permit two concurrent invocations.
+This confirms the source-level concurrency observation
+under actual PostgreSQL rather than only an isolated
+algorithm probe. The local capacity knob must not be
+treated as a fleet-wide budget. The experiment does not
+measure throughput or demonstrate every multi-controller
+behavior, and the two controllers may intentionally have
+independent limits.
+
+For our owners, preserve shared, fenced admission at the
+authoritative capacity owner, including descendant budgets,
+fairness, expiration and recovery. Separate local throttles
+from globally reserved capacity; never multiply a global
+limit by replica count. Use existing Orchestrator and Runtime
+contracts rather than adding a parallel scheduler or
+coordination service. Cross-controller restart claims,
+network partitions and provider-side effects still require
+separately discriminating qualification.
+
+The retained [probe](../../evidence/experiments/agentfield-2026-11-30/pg/probe_pg.py),
+[inactive workflow source](../../evidence/experiments/agentfield-2026-11-30/pg/workflow.yml.txt),
+[original result lines](../../evidence/experiments/agentfield-2026-11-30/pg/results.txt)
+and [failed setup diagnostics](../../evidence/experiments/agentfield-2026-11-30/pg/setup-attempts.txt)
+preserve the exact source and observed results.
+The first three hosted attempts failed before the experiment
+could complete: PostgreSQL startup, absent vector extension,
+and SQL-ASCII rather than UTF-8 initialization. They were
+corrected only in the disposable research workflow and are
+not relabelled as successful. The fourth hosted run passed
+every job step. The [manifest](../../evidence/experiments/agentfield-2026-11-30/manifest.json)
+binds the new files by exact Git blob. The workflow is
+retained as inert text on main, not an active CI change.
+The shared dossier now has 53 isolated cases and 13 released
+server scenario groups. No product qualification, adopted
+decision, production dependency or release gate follows.
+
+[af13-source]: https://github.com/agent-teams-ai/engineering-research/tree/fe5a250ffc2216921c7e93eaa60b84297ed103d6
+[af13-job]: https://github.com/agent-teams-ai/engineering-research/actions/runs/46506149540/job/142156805577
+[af13-limit]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/agent_concurrency.go

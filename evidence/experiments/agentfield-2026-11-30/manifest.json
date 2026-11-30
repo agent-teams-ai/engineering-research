@@ -55,7 +55,11 @@
     "live-server/live-memory-evidence.zip": "3bea0da7be0c3be4e22fa7411cb5302b47a7d5ea",
     "live-server/live-did-evidence.zip": "054f7683671de6db2057dfb9ee04f2ee7b4f9f56",
     "live-server/live-recovery-evidence.zip": "02610a671c6558dc37aad01dfac9dd42554f3995",
-    "live-server/live-handoff-evidence.zip": "0b4bd7fc7f4e8fc0ecebfbbf7d77438c1cf16a0e"
+    "live-server/live-handoff-evidence.zip": "0b4bd7fc7f4e8fc0ecebfbbf7d77438c1cf16a0e",
+    "pg/probe_pg.py": "17c989bbf3c0ae9fd509ba45e9b4a69042b1e678",
+    "pg/workflow.yml.txt": "4659b8d0b27e66e6ba9786783a78563de370ad10",
+    "pg/results.txt": "879078bf1c889cef40e184426ccf0e8f7a5bebb3",
+    "pg/setup-attempts.txt": "e0f039fe9f0ab16eb62c1c5b737262b8f632c846"
   },
   "sha256": {
     "baseline/main_test.go": "d8a5911068493a4b4b343a51d38d33656c62187f0ea3cd07d8d57567110696d0",
@@ -92,7 +96,7 @@
     "binaryBytes": 43094480,
     "binarySha256": "7ae0613ec6ce30ee7b350952863da3d78c544e0db9157cff3d8cd764b7b4583f",
     "binaryVersion": "0.1.147 / 1d83dbb9 / Go 1.26.11 / linux-amd64",
-    "executedScripts": 8,
+    "executedScripts": 9,
     "scenarioGroups": [
       "AF-L01 actual routing and distinct admission",
       "AF-L02 premature completion notification",
@@ -105,9 +109,10 @@
       "AF-L09 actual live-worker replacement and late terminal-state divergence",
       "AF-L10 actual controller crash during deferred orphan reap",
       "AF-L11 actual accepted asynchronous queue after hard controller crash",
-      "AF-L12 actual automatic handoff before old worker completion"
+      "AF-L12 actual automatic handoff before old worker completion",
+      "AF-L13 actual two-controller PostgreSQL capacity admission"
     ],
-    "scope": "Single actual control plane with SQLite and synthetic loopback HTTP worker/receiver; not full product, provider, multi-tenant, or multi-host qualification",
+    "scope": "Actual released control plane, synthetic loopback HTTP workers/receivers, local SQLite profiles and a separately identified two-controller shared PostgreSQL profile on one hosted runner; not full product, provider, multi-tenant, or multi-host qualification",
     "archive": "live-server/live-evidence.zip",
     "archiveBytes": 12051,
     "archiveSha256": "69b7ebbe68695cc71d1f16e97d5a2168995a9ba65781128e3051c132418f1ddc",
@@ -167,6 +172,30 @@
         "late completion",
         "early completion control"
       ]
+    },
+    "postgresEvidence": {
+      "sourceCommit": "fe5a250ffc2216921c7e93eaa60b84297ed103d6",
+      "run": 46506149540,
+      "job": 142156805577,
+      "conclusion": "success",
+      "postgres": "16.16",
+      "pgvectorPackage": "0.6.0-1",
+      "controllers": 2,
+      "sameHost": true,
+      "configuredPerControllerLimit": 1,
+      "observedSimultaneousWorkerCalls": 2,
+      "failedSetupRuns": [
+        46505441007,
+        46505643398,
+        46505943551
+      ],
+      "files": [
+        "pg/probe_pg.py",
+        "pg/workflow.yml.txt",
+        "pg/results.txt",
+        "pg/setup-attempts.txt"
+      ],
+      "integrity": "Exact Git blobs; original published binary SHA-256 verified in hosted job"
     }
   }
 }
