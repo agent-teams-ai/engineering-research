@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "observedOn": "2026-11-30",
   "study": "research.studies.headless-plugin-module-architecture-2026-11-30",
-  "basis": "Ninety-five source-led research lenses across four campaigns. Pinned repository commits are source identity, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study.",
+  "basis": "One hundred fifteen source-led research lenses across five campaigns. Pinned repository commits are source identity, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study.",
   "sources": [
     {
       "subject": "openclaw/openclaw",
@@ -937,6 +937,177 @@
       "usedBy": [
         "R92",
         "R94"
+      ]
+    },
+    {
+      "subject": "OCI Distribution Specification",
+      "revision": "OCI Distribution Spec 1.0.0",
+      "url": "https://github.com/opencontainers/distribution-spec",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R97",
+        "R98"
+      ]
+    },
+    {
+      "subject": "ORAS Artifact Manifest Specification",
+      "revision": "rolling specification observed 2026-11-30",
+      "url": "https://github.com/oras-project/artifacts-spec/blob/main/artifact-manifest.md",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R99"
+      ]
+    },
+    {
+      "subject": "ORAS Manifest Referrers API",
+      "revision": "rolling specification observed 2026-11-30",
+      "url": "https://github.com/oras-project/artifacts-spec/blob/main/manifest-referrers-api.md",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R99",
+        "R114"
+      ]
+    },
+    {
+      "subject": "Sigstore Cosign Verification",
+      "revision": "rolling official documentation",
+      "url": "https://docs.sigstore.dev/cosign/verifying/verify/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R97",
+        "R100",
+        "R114"
+      ]
+    },
+    {
+      "subject": "npm Arborist",
+      "revision": "10.0.4 source/package observed 2026-11-30",
+      "url": "https://github.com/npm/arborist",
+      "evidenceClass": "upstream-source-observed-2026-11-30",
+      "usedBy": [
+        "R97",
+        "R101"
+      ]
+    },
+    {
+      "subject": "pnpm Lockfile Format",
+      "revision": "lockfile v9 documentation observed 2026-11-30",
+      "url": "https://pnpm.io/lockfile-format",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R102",
+        "R113"
+      ]
+    },
+    {
+      "subject": "node-semver",
+      "revision": "rolling upstream library documentation",
+      "url": "https://github.com/npm/node-semver",
+      "evidenceClass": "upstream-source-observed-2026-11-30",
+      "usedBy": [
+        "R103"
+      ]
+    },
+    {
+      "subject": "Cargo Dependency Resolution",
+      "revision": "rolling official documentation",
+      "url": "https://doc.rust-lang.org/cargo/reference/resolver.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R104"
+      ]
+    },
+    {
+      "subject": "Bazel Bzlmod User Guide",
+      "revision": "Bazel main docs observed 2026-11-30",
+      "url": "https://bazel.build/external/overview",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R105"
+      ]
+    },
+    {
+      "subject": "OSGi Resolver Service Specification",
+      "revision": "OSGi Core 8",
+      "url": "https://osgi.github.io/osgi/core/service.resolver.html",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R106"
+      ]
+    },
+    {
+      "subject": "Eclipse p2 Installable Units",
+      "revision": "rolling official project documentation",
+      "url": "https://github.com/eclipse-equinox/p2/blob/master/docs/Installable_Units.md",
+      "evidenceClass": "upstream-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R106",
+        "R107"
+      ]
+    },
+    {
+      "subject": "Eclipse p2 Director",
+      "revision": "rolling official platform documentation",
+      "url": "https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.isv/guide/p2_director.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R107",
+        "R115"
+      ]
+    },
+    {
+      "subject": "OpenFeature Hook Ordering",
+      "revision": "OpenFeature specification",
+      "url": "https://openfeature.dev/specification/sections/hooks/",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R110"
+      ]
+    },
+    {
+      "subject": "Webpack Module Federation",
+      "revision": "rolling official documentation",
+      "url": "https://webpack.js.org/concepts/module-federation",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R112"
+      ]
+    },
+    {
+      "subject": "CycloneDX Specification Overview",
+      "revision": "CycloneDX 1.7 documentation observed 2026-11-30",
+      "url": "https://cyclonedx.org/specification/overview/",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R114"
+      ]
+    },
+    {
+      "subject": "SLSA Build Provenance",
+      "revision": "SLSA v1.2",
+      "url": "https://slsa.dev/spec/v1.2/build-provenance",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R100",
+        "R114"
+      ]
+    },
+    {
+      "subject": "OpenSSF Scorecard",
+      "revision": "rolling official project documentation",
+      "url": "https://scorecard.dev/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R114"
+      ]
+    },
+    {
+      "subject": "GitHub Dependency Review",
+      "revision": "rolling official documentation",
+      "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R114"
       ]
     }
   ]
