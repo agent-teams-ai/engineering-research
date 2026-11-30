@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "observedOn": "2026-11-30",
   "study": "research.studies.headless-plugin-module-architecture-2026-11-30",
-  "basis": "Thirty source-led research lenses. Pinned repository commits are source identity, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study.",
+  "basis": "Sixty source-led research lenses across two campaigns. Pinned repository commits are source identity, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study.",
   "sources": [
     {
       "subject": "openclaw/openclaw",
@@ -322,6 +322,237 @@
       "evidenceClass": "official-documentation-observed-2026-11-30",
       "usedBy": [
         "R25"
+      ]
+    },
+    {
+      "subject": "OpenAI Plugins",
+      "revision": "rolling official developer documentation",
+      "url": "https://developers.openai.com/plugins/plugin-guidelines",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R43",
+        "R44",
+        "R60"
+      ]
+    },
+    {
+      "subject": "OpenAI MCP UI resources",
+      "revision": "rolling official developer documentation",
+      "url": "https://developers.openai.com/plugins/build/chatgpt-ui",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R32",
+        "R44"
+      ]
+    },
+    {
+      "subject": "Google A2UI + MCP Apps integration",
+      "revision": "2026-06-17 publication",
+      "url": "https://developers.googleblog.com/a2ui-and-mcp-apps/",
+      "evidenceClass": "official-source-article-observed-2026-11-30",
+      "usedBy": [
+        "R07",
+        "R08",
+        "R32"
+      ]
+    },
+    {
+      "subject": "Visual Studio Code extension runtime security",
+      "revision": "rolling official documentation",
+      "url": "https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R31",
+        "R32",
+        "R43",
+        "R44",
+        "R47",
+        "R60"
+      ]
+    },
+    {
+      "subject": "Visual Studio Code Web Extensions",
+      "revision": "rolling official documentation",
+      "url": "https://code.visualstudio.com/api/extension-guides/web-extensions",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R57"
+      ]
+    },
+    {
+      "subject": "Visual Studio Code Marketplace",
+      "revision": "rolling official documentation",
+      "url": "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R33",
+        "R44"
+      ]
+    },
+    {
+      "subject": "Backstage release and versioning policy",
+      "revision": "rolling official documentation",
+      "url": "https://backstage.io/docs/overview/versioning-policy/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R34",
+        "R35",
+        "R56",
+        "R57",
+        "R60"
+      ]
+    },
+    {
+      "subject": "NATS JetStream",
+      "revision": "rolling official documentation",
+      "url": "https://docs.nats.io/concepts/jetstream",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R52",
+        "R53"
+      ]
+    },
+    {
+      "subject": "NATS JetStream pull consumers",
+      "revision": "rolling official documentation",
+      "url": "https://docs.nats.io/learn/jetstream/pull-consumers",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R53",
+        "R54"
+      ]
+    },
+    {
+      "subject": "NATS JetStream acknowledgements",
+      "revision": "rolling official documentation",
+      "url": "https://docs.nats.io/learn/jetstream/acknowledgment",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R52"
+      ]
+    },
+    {
+      "subject": "Temporal worker deployment best practices",
+      "revision": "rolling official documentation",
+      "url": "https://docs.temporal.io/best-practices/worker",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R54",
+        "R55"
+      ]
+    },
+    {
+      "subject": "Temporal Worker Versioning",
+      "revision": "rolling official documentation",
+      "url": "https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R55",
+        "R56"
+      ]
+    },
+    {
+      "subject": "Kubernetes API concepts",
+      "revision": "Kubernetes v1.37 documentation",
+      "url": "https://kubernetes.io/docs/reference/using-api/api-concepts/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R50",
+        "R51"
+      ]
+    },
+    {
+      "subject": "Kubernetes garbage collection",
+      "revision": "rolling official documentation",
+      "url": "https://kubernetes.io/docs/concepts/architecture/garbage-collection/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R50"
+      ]
+    },
+    {
+      "subject": "SPIFFE concepts",
+      "revision": "rolling official documentation",
+      "url": "https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R39",
+        "R40",
+        "R42"
+      ]
+    },
+    {
+      "subject": "SPIFFE Workload API",
+      "revision": "stable specification",
+      "url": "https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE_Workload_API.md",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R40",
+        "R42"
+      ]
+    },
+    {
+      "subject": "Open Policy Agent deployment",
+      "revision": "rolling official documentation",
+      "url": "https://www.openpolicyagent.org/docs/deploy",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R37",
+        "R41"
+      ]
+    },
+    {
+      "subject": "AWS multi-tenant architecture guidance",
+      "revision": "rolling official documentation",
+      "url": "https://docs.aws.amazon.com/solutions/multi-tenant-architectures-on-aws/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R37",
+        "R38",
+        "R39",
+        "R48",
+        "R54"
+      ]
+    },
+    {
+      "subject": "Deno Sandbox security",
+      "revision": "rolling official documentation",
+      "url": "https://docs.deno.com/sandbox/security/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R14",
+        "R40",
+        "R42"
+      ]
+    },
+    {
+      "subject": "TUF specification",
+      "revision": "v1.0.37 source observed 2026-11-30",
+      "url": "https://github.com/theupdateframework/specification/blob/master/tuf-spec.md",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R16",
+        "R46"
+      ]
+    },
+    {
+      "subject": "OpenTelemetry semantic conventions",
+      "revision": "rolling official specification",
+      "url": "https://opentelemetry.io/docs/specs/semconv/how-to-write-conventions/",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R25",
+        "R58"
+      ]
+    },
+    {
+      "subject": "Pact Broker",
+      "revision": "rolling official documentation",
+      "url": "https://docs.pact.io/pact_broker",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R18",
+        "R59"
       ]
     }
   ]
