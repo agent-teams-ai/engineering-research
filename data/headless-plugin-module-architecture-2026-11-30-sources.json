@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "observedOn": "2026-11-30",
   "study": "research.studies.headless-plugin-module-architecture-2026-11-30",
-  "basis": "One hundred forty-five source-led research lenses across six campaigns. Pinned repository commits identify source, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study. A targeted package-boundary supplement adds four official references to existing rounds; the offline package spike is separate, bounded execution evidence recorded in the study.",
+  "basis": "One hundred forty-five source-led research lenses across six campaigns. Pinned repository commits identify source, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study. A targeted package-boundary supplement adds four official references to existing rounds; the offline package spike is separate, bounded execution evidence recorded in the study. A focused PF-03 comparison adds two source references for reusable resolver candidates without increasing the number of research rounds.",
   "sources": [
     {
       "subject": "openclaw/openclaw",
@@ -1362,6 +1362,28 @@
       "usedBy": [
         "R108",
         "R120"
+      ]
+    },
+    {
+      "subject": "PubGrub dependency provider and error semantics",
+      "revision": "rolling official Rust API documentation; no engine selected",
+      "url": "https://pubgrub-rs.github.io/pubgrub/pubgrub/solver/trait.DependencyProvider.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R104",
+        "R133",
+        "R134"
+      ]
+    },
+    {
+      "subject": "libsolv dependency solver",
+      "revision": "rolling upstream README; implementation and native binding not qualified",
+      "url": "https://github.com/openSUSE/libsolv/blob/master/README",
+      "evidenceClass": "official-project-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R106",
+        "R133",
+        "R134"
       ]
     }
   ]
