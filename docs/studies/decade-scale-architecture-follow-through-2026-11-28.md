@@ -112,6 +112,59 @@ The [planning completion record](../../evidence/reviews/decade-scale-architectur
 records the later scope clarification, bounded corrections and their own
 review/publication evidence without redating those earlier observations.
 
+### Refresh of open decision routes — 2026-11-30
+
+The previous three product planning heads are unchanged at this inspection:
+[Platform `3a5316bf`](https://github.com/agent-teams-ai/agent-teams-platform/commit/3a5316bfa2949ab87b00406b08e4738d9f175568),
+[Orchestrator `88e3d608`](https://github.com/agent-teams-ai/agent-teams-orchestrator/commit/88e3d6081055b3d16b0369197729adab2fa2867d)
+and [AR `be8a55df`](https://github.com/agent-teams-ai/agent-runtime/commit/be8a55df3f5cf177a08fe7e2c5492c957872cbaf).
+The six findings above remain applicable at their existing activation points.
+Their implementation evidence has not been refreshed by this source comparison.
+
+- Central [`1784dbe5`](https://github.com/agent-teams-ai/.github/commit/1784dbe5fcf41e1f3329e8aa0c563fc4346f7f4b)
+  includes the qualified Orchestrator-v6 cohort. The newer finite transition
+  [#498](https://github.com/agent-teams-ai/.github/pull/498) and independent
+  rollout proposal [#496](https://github.com/agent-teams-ai/.github/pull/496)
+  are still Draft at inspection. DS-01 remains owner work under #477;
+  qualification of a cohort is not consumer activation, and Platform requires
+  its own admission evidence.
+- [Orchestrator #111](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/111)
+  at `1516c9e89aee737fe80e3debf4a532c37df004ac` adds a substantive IAM
+  first-capability candidate under OD-012. Reuse and reconcile that candidate
+  rather than starting a parallel identity design. Exact principal/provider
+  topology, proof freshness, accepted ADR and actual managed/standalone
+  conformance remain unresolved.
+- [Offline proposal #475](https://github.com/agent-teams-ai/.github/pull/475)
+  remains Draft. AR [#245](https://github.com/agent-teams-ai/agent-runtime/issues/245)
+  and [#246](https://github.com/agent-teams-ai/agent-runtime/issues/246) remain
+  open; PostgreSQL selection for Fully Local is not an open engine choice.
+- [Central #499](https://github.com/agent-teams-ai/.github/pull/499)
+  is a new Draft contract-first authoring proposal, not automatic consumer
+  adoption. Its independently packaged contract/implementation direction
+  complements, rather than replaces, producer-owned semantic languages and
+  consumer-owned ports. The
+  [new memory study](agent-memory-multi-agent-architecture-2026-11-30.md)
+  reinforces owner-controlled grant, fact provenance and revision semantics;
+  it does not establish a selected Memory engine or transfer identity,
+  runtime custody or orchestration authority to a memory library.
+
+The joint [Platform-Orchestrator review](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/architecture/platform-orchestrator-review/README.md)
+already owns the eight boundary matrices and failure traces. Its strategic
+ownership need not be redesigned. The remaining exact boundary decisions
+concern principal/scope identity, composite scope request/recovery, revocation
+at the receiver, independent restore/retention, commercial/deployment
+authority and supported producer/consumer versions. Capture their closure in
+the existing owner records before dependent implementation, not by adding a
+second backlog or treating a proposed contract as accepted.
+
+Prepared owner-document deliveries at this checkpoint:
+[Platform #70](https://github.com/agent-teams-ai/agent-teams-platform/pull/70),
+[Orchestrator #117](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/117)
+and [AR #269](https://github.com/agent-teams-ai/agent-runtime/pull/269).
+They add navigation and review ordering only; their own PR/merge and check
+status must be read from GitHub, not inferred from this checkpoint.
+No production implementation or new product E2E is assigned or claimed.
+
 ### Inspected source identities
 
 | Subject | Exact baseline | Evidence class and limits |
