@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "observedOn": "2026-11-30",
   "study": "research.studies.headless-plugin-module-architecture-2026-11-30",
-  "basis": "Sixty source-led research lenses across two campaigns. Pinned repository commits are source identity, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study.",
+  "basis": "Ninety source-led research lenses across three campaigns. Pinned repository commits are source identity, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study.",
   "sources": [
     {
       "subject": "openclaw/openclaw",
@@ -553,6 +553,211 @@
       "usedBy": [
         "R18",
         "R59"
+      ]
+    },
+    {
+      "subject": "OWASP ASVS 5.0 V1",
+      "revision": "5.0",
+      "url": "https://github.com/OWASP/TCASVS/blob/main/5.0/en/0x10-V1-Architecture-and-Threat-Modeling.md",
+      "evidenceClass": "official-standard-observed-2026-11-30",
+      "usedBy": [
+        "R61",
+        "R86",
+        "R89"
+      ]
+    },
+    {
+      "subject": "OWASP Threat Modeling Cheat Sheet",
+      "revision": "rolling official documentation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R61"
+      ]
+    },
+    {
+      "subject": "OWASP LLM07 Insecure Plugin Design",
+      "revision": "2023-24 OWASP LLM Top 10 entry; page observed 2026-11-30",
+      "url": "https://genai.owasp.org/llmrisk2023-24/llm07-insecure-plugin-design/",
+      "evidenceClass": "official-risk-guidance-observed-2026-11-30",
+      "usedBy": [
+        "R62",
+        "R69",
+        "R80"
+      ]
+    },
+    {
+      "subject": "OWASP SSRF Prevention Cheat Sheet",
+      "revision": "rolling official documentation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R63"
+      ]
+    },
+    {
+      "subject": "Node.js Permission Model",
+      "revision": "Node v26.13.1 docs",
+      "url": "https://nodejs.org/api/permissions.html",
+      "evidenceClass": "versioned-official-documentation",
+      "usedBy": [
+        "R64",
+        "R66",
+        "R85"
+      ]
+    },
+    {
+      "subject": "Kubernetes Multi-tenancy",
+      "revision": "Kubernetes v1.37 docs",
+      "url": "https://kubernetes.io/docs/concepts/security/multi-tenancy/",
+      "evidenceClass": "versioned-official-documentation",
+      "usedBy": [
+        "R65",
+        "R85",
+        "R86"
+      ]
+    },
+    {
+      "subject": "Cloudflare Sandbox Security",
+      "revision": "Sandbox SDK 0.x docs, updated 2026-09-30",
+      "url": "https://developers.cloudflare.com/sandbox/sdk/concepts/security/",
+      "evidenceClass": "versioned-official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R65",
+        "R85"
+      ]
+    },
+    {
+      "subject": "Grafana Plugin Signatures",
+      "revision": "rolling official documentation",
+      "url": "https://grafana.com/docs/grafana/latest/administration/plugin-management/plugin-sign/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R82",
+        "R90"
+      ]
+    },
+    {
+      "subject": "Grafana Backend Plugin System",
+      "revision": "rolling official developer documentation",
+      "url": "https://grafana.com/developers/plugin-tools/key-concepts/backend-plugins",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R68",
+        "R78",
+        "R86"
+      ]
+    },
+    {
+      "subject": "Grafana UI Extensions",
+      "revision": "rolling official developer documentation",
+      "url": "https://grafana.com/developers/plugin-tools/key-concepts/ui-extensions",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R71"
+      ]
+    },
+    {
+      "subject": "IntelliJ Plugin Verifier",
+      "revision": "rolling official repository",
+      "url": "https://github.com/JetBrains/intellij-plugin-verifier",
+      "evidenceClass": "upstream-source-observed-2026-11-30",
+      "usedBy": [
+        "R78",
+        "R88"
+      ]
+    },
+    {
+      "subject": "Gradle Plugin Best Practices",
+      "revision": "Gradle current docs",
+      "url": "https://docs.gradle.org/current/userguide/best_practices_general.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R70",
+        "R72"
+      ]
+    },
+    {
+      "subject": "Gradle Dependency Graph Resolution",
+      "revision": "Gradle current docs",
+      "url": "https://docs.gradle.org/current/userguide/dependency_graph_resolution.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R70"
+      ]
+    },
+    {
+      "subject": "Azure Saga Pattern",
+      "revision": "rolling official Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R73"
+      ]
+    },
+    {
+      "subject": "Transactional Outbox Pattern",
+      "revision": "microservices.io pattern page",
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "evidenceClass": "primary-pattern-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R74"
+      ]
+    },
+    {
+      "subject": "Chrome Extension Security",
+      "revision": "rolling official developer documentation",
+      "url": "https://developer.chrome.com/docs/extensions/develop/security-privacy/stay-secure",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R68"
+      ]
+    },
+    {
+      "subject": "Netlify Database Migrations",
+      "revision": "rolling official documentation",
+      "url": "https://docs.netlify.com/build/data-and-storage/netlify-database/migrations/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R75",
+        "R84"
+      ]
+    },
+    {
+      "subject": "Google Building Secure and Reliable Systems — Deploying Code",
+      "revision": "published book chapter",
+      "url": "https://google.github.io/building-secure-and-reliable-systems/raw/ch14.html",
+      "evidenceClass": "primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R81",
+        "R83"
+      ]
+    },
+    {
+      "subject": "OWASP Logging Cheat Sheet",
+      "revision": "rolling official documentation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R80"
+      ]
+    },
+    {
+      "subject": "Firecracker Production Host Setup",
+      "revision": "rolling official repository documentation",
+      "url": "https://github.com/firecracker-microvm/firecracker/blob/main/docs/prod-host-setup.md",
+      "evidenceClass": "official-upstream-source-observed-2026-11-30",
+      "usedBy": [
+        "R86"
+      ]
+    },
+    {
+      "subject": "AWS Well-Architected Reliability Pillar",
+      "revision": "rolling official documentation",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R87"
       ]
     }
   ]
