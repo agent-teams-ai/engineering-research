@@ -31,7 +31,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends "$pkg=$candidate"
           dpkg-query -W "$pkg"
           trap '"$pg_bin/pg_ctl" -D "$temp/pg" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$temp"' EXIT
-          "$pg_bin/initdb" -D "$temp/pg" --auth-local=trust --auth-host=trust --no-locale >/dev/null
+          "$pg_bin/initdb" -D "$temp/pg" --auth-local=trust --auth-host=trust --locale=C --encoding=UTF8 >/dev/null
           "$pg_bin/pg_ctl" -D "$temp/pg" -o "-h 127.0.0.1 -p 15432 -k $temp" -l "$temp/postgres.log" -w start || { cat "$temp/postgres.log"; exit 1; }
           "$pg_bin/postgres" --version
           export AF_PG_URL="postgresql://$(id -un)@127.0.0.1:15432/postgres?sslmode=disable"
