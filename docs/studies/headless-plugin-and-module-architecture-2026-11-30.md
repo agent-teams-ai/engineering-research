@@ -6,7 +6,7 @@ owner: research/maintainers
 summary: Thirty source-led research passes on headless modules, multi-framework UI, plugin contracts, trust, lifecycle, supply chain, and team-scale architecture; preserves trade-offs and owner boundaries.
 ---
 
-# Headless Modules, Plugin Systems and Extension Architecture — 60 Research Passes (2026-11-30)
+# Headless Modules, Plugin Systems and Extension Architecture — 90 Research Passes (2026-11-30)
 
 ## Scope, status and evidence discipline
 
@@ -30,7 +30,7 @@ summary: Thirty source-led research passes on headless modules, multi-framework 
 - **Inference:** our architectural interpretation, explicitly not an upstream claim.
 - **Not established:** behavior requiring a native test, product adoption or matched comparison.
 
-The 60 rounds across two campaigns are distinct research lenses. They do not mean 60 independent product experiments or 60 completed competitor benchmarks. No competitor was installed or run as part of this study. No new product code, dependency pin, public API, sandbox or release was changed.
+The 90 rounds across three campaigns are distinct research lenses. They do not mean 90 independent product experiments or 90 completed competitor benchmarks. No competitor was installed or run as part of this study. No new product code, dependency pin, public API, sandbox or release was changed.
 
 ## Executive synthesis
 
@@ -1276,7 +1276,499 @@ Do not add a universal 10 × runtime × framework × OS × trust × tenant matri
 
 This second campaign is source-led and documentation-based. It adds no product implementation, no marketplace, no identity provider, no policy engine, no TUF client, no universal plugin runtime and no new product release gate. Existing product owners decide whether a finding changes their ADR or accepted plan.
 
-The first 30 rounds and this second 30 rounds together form a 60-lens research corpus. They are distinct research questions, not 60 executed product experiments. Previously executed internal probes remain in [Composition and Scale Evidence](composition-and-scale-evidence.md) with their original evidence class. New claims from official docs remain documented capabilities until tested in our actual product profiles.
+The first 60 rounds and this third 30 rounds together form a 90-lens research corpus. They are distinct research questions, not 90 executed product experiments. Previously executed internal probes remain in [Composition and Scale Evidence](composition-and-scale-evidence.md) with their original evidence class. New claims from official docs remain documented capabilities until tested in our actual product profiles.
+
+
+## Third research campaign — adversarial boundaries, composition semantics and operational truth (Rounds 61–90)
+
+This campaign deliberately looks for failure modes that remain after the first 60 rounds: not only whether a plugin is signed or isolated, but whether the complete path from model/user intent to effect, resource, data, event, UI and recovery preserves the right owner. It focuses on adversarial inputs, plugin-to-plugin composition, graph determinism, platform differences, operational recovery and end-user trust.
+
+### Round 61 — Threat-model the plugin system as a set of assets and trust transitions
+
+**Evidence:** OWASP ASVS 5.0 explicitly calls for documenting how plugin/extension/script subsystems are isolated, what APIs and permissions they receive, and how update trust, rollback and partial failure are handled. OWASP threat-modeling guidance starts from assets, actors, trust boundaries and abuse cases rather than a list of controls.
+
+**Useful pattern:** map assets (credentials, user data, tenant data, process, UI, build, catalog, grants, effect receipts), actors (publisher, plugin, user, model, Host, worker, dependency, operator) and transitions. For each boundary record the attacker capability, authority, expected invariant, enforcing owner and evidence.
+
+**Anti-pattern:** a generic checklist called “plugin security” without a data-flow/authority model; security review based only on manifest fields.
+
+**Transfer:** keep a compact threat model beside EF/Host profile decisions. Every new capability, execution profile or UI bridge gets an incremental abuse-case delta, not a mandatory giant review for every documentation change.
+
+**Falsifier:** trace one real operation from model-produced arguments through UI, Host, worker, network and data store; any privileged edge without an authenticated principal, receiver enforcement or audit identity is an uncovered boundary.
+
+**Confidence:** 9/10. Sources: [OWASP ASVS 5.0 V1](https://github.com/OWASP/TCASVS/blob/main/5.0/en/0x10-V1-Architecture-and-Threat-Modeling.md); [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html).
+
+### Round 62 — Model-generated tool input is untrusted input, not user intent
+
+**Evidence:** OWASP LLM07 describes insecure plugin design where model-driven calls use free text, weak validation and confused authorization; its examples include raw SQL/code/configuration strings and assuming LLM content was entirely user-created. Tool chaining can carry attacker-controlled content from one plugin to another.
+
+**Useful pattern:** typed bounded input schemas, strict parsing, domain validation, authenticated actor and explicit authorization at the effect receiver. Separate user intent, model proposal, plugin computation and user-confirmed high-impact action. Use confirmation or policy where the risk warrants it, not for every harmless read.
+
+**Anti-pattern:** execute arbitrary shell/SQL/URL because the model returned it; treat a tool call as proof the user authorized the effect; trust outputs from another plugin.
+
+**Transfer:** existing Runtime/Identity/product effect contracts own execution and authorization. EF can validate contribution schemas but cannot certify that a model-selected action is authorized.
+
+**Falsifier:** malicious document content instructs the model to call a privileged plugin; the action is denied unless current user/policy authority independently permits it.
+
+**Confidence:** 10/10. Source: [OWASP LLM07 Insecure Plugin Design](https://genai.owasp.org/llmrisk2023-24/llm07-insecure-plugin-design/).
+
+### Round 63 — Network access is an explicit capability and SSRF boundary
+
+**Evidence:** OWASP SSRF guidance shows that domain allowlisting alone does not stop DNS rebinding: validate resolved IPs and ensure the actual connection uses the validated destination; apply the same policy to redirects, retries and fallback connections.
+
+**Useful pattern:** default-deny egress for untrusted plugins. Grant named destinations/protocols where possible; block loopback, link-local, private, metadata and control-plane ranges; resolve and pin validated addresses at connect time; disable or revalidate redirects; protect DNS rebinding and IPv4/IPv6 edge cases. Broker outbound requests through a Host-owned proxy when a strong network boundary is unavailable.
+
+**Anti-pattern:** “network=true” as a blanket permission; validate URL once and let an HTTP client re-resolve; trust plugin-provided webhook URLs.
+
+**Transfer:** Runtime/native sandbox owns enforcement; product Host owns user/business policy. Manifest declarations are requests, never network ACLs by themselves.
+
+**Falsifier:** plugin attempts localhost, cloud metadata, IPv6 mapped private IP, DNS rebinding, redirect to private IP and retry to an alternate host; all denied at connection time.
+
+**Confidence:** 10/10. Source: [OWASP SSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).
+
+### Round 64 — Node permissions are a safety belt for trusted code, not a hostile-code sandbox
+
+**Evidence:** Node.js v26 permission documentation explicitly says the permission model does not provide security guarantees against malicious code and can be bypassed by code Node is asked to run. It also documents special worker-thread inheritance behavior and APIs such as child processes, native addons, network and FFI.
+
+**Useful pattern:** use Node permissions to reduce accidental authority for trusted extensions and as one defense layer. For malicious third-party code, enforce isolation outside the process with OS/VM/container/WASI boundaries, separate credentials, filesystem mounts and network policy. Test the actual launch command and child-worker behavior.
+
+**Anti-pattern:** call a Node worker thread or \`--permission\` flag a complete sandbox; grant child process/FFI and still claim restricted execution.
+
+**Transfer:** E1 trusted in-process, E2 trusted process and E3 untrusted isolation remain distinct execution profiles. Do not promote a profile based on a Node flag alone.
+
+**Falsifier:** run an intentionally hostile plugin with child process, worker, native addon and network attempts; verify OS-level denial independent of the plugin's cooperation.
+
+**Confidence:** 10/10. Source: [Node.js v26 Permission Model](https://nodejs.org/api/permissions.html).
+
+### Round 65 — Choose isolation granularity from the threat, not the plugin count
+
+**Evidence:** Kubernetes multi-tenancy guidance distinguishes namespace, network, storage, node, container and stronger sandbox boundaries. It notes containers share a kernel and that stronger VM/userspace-kernel sandboxes are desirable for assumed-malicious workloads. Cloudflare Sandbox similarly warns that sessions sharing one sandbox share files, processes and localhost network.
+
+**Useful pattern:** decide whether the security principal is a tenant, plugin installation, invocation or task. A trusted plugin may share a tenant worker; mutually untrusted tenants must not share credentials or writable state; high-risk invocation may need an ephemeral VM. Bound resource use and cleanup at the same scope as isolation.
+
+**Anti-pattern:** one shared sandbox per application for all tenants; assume a namespace or PID alone prevents lateral movement; one VM per trivial helper without cost evidence.
+
+**Transfer:** define profile-specific isolation envelopes and qualify them natively. Use per-tenant/per-trust-domain boundaries as the default for hostile multi-tenant code; narrower isolation only with a documented threat justification.
+
+**Falsifier:** two tenants run the same plugin with colliding IDs, cache keys and files; one compromised worker must not access the other's data or credentials.
+
+**Confidence:** 9/10. Sources: [Kubernetes Multi-tenancy](https://kubernetes.io/docs/concepts/security/multi-tenancy/); [Cloudflare Sandbox Security](https://developers.cloudflare.com/sandbox/sdk/concepts/security/).
+
+### Round 66 — Secrets should be brokered, scoped and short-lived
+
+**Evidence:** OWASP CI/CD security recommends least privilege, identity lifecycle management and secrets management for third-party integrations. Node's permission docs illustrate that environment and process access are distinct capabilities, not harmless configuration.
+
+**Useful pattern:** plugin requests a named secret/capability; Host resolves it through an owner-controlled broker and gives the worker a short-lived, audience/resource-scoped credential or mediated operation. Avoid handing the whole environment or user session to a plugin. Redact secret-bearing errors, traces and UI values; rotate/revoke independently of plugin release.
+
+**Anti-pattern:** put API keys in plugin manifest, UI config, command-line args or inherited environment; let the plugin enumerate all Host credentials; persist raw secrets in logs or crash dumps.
+
+**Transfer:** reuse Identity and existing product secret owners. For local-only profiles, use OS keychain/secure storage through the Host. No new universal vault is implied.
+
+**Falsifier:** a plugin crashes and emits diagnostics, spawns a child, or is transferred to another tenant; credentials do not leak or survive beyond their grant.
+
+**Confidence:** 9/10. Sources: [OWASP CI/CD Security](https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html); [Node.js permissions](https://nodejs.org/api/permissions.html).
+
+### Round 67 — Filesystem access needs path and archive safety, not just a directory grant
+
+**Evidence:** secure build and sandbox systems treat filesystem mounts and input archives as hostile. A plugin can exploit traversal, symlinks, hardlinks, case-folding differences or time-of-check/time-of-use races even when nominally confined to a plugin directory.
+
+**Useful pattern:** expose capability-scoped file APIs or per-plugin mount roots. Resolve paths against a canonical root; reject traversal, unexpected symlinks/hardlinks and device files; use safe extraction with entry-count, byte-size and compression-ratio limits; use atomic temp-file publication and ownership checks.
+
+**Anti-pattern:** concatenate a plugin-supplied path; recursively extract archives with no quotas; validate a path then reopen it by a different path after a race; mount the Host home directory read-write.
+
+**Transfer:** Runtime/native sandbox owns filesystem enforcement; EF validates artifact archive structure; product Host owns user-selected files and permissions.
+
+**Falsifier:** archive includes \`../\`, absolute paths, symlink chains, duplicate case-insensitive names, huge sparse files and decompression bombs; no Host file is overwritten and resource limits hold.
+
+**Confidence:** 8/10. Sources: [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html); [Kubernetes sandboxing](https://kubernetes.io/docs/concepts/security/multi-tenancy/).
+
+### Round 68 — A worker RPC protocol is a security and reliability contract
+
+**Evidence:** Grafana's backend plugins run as subprocesses and communicate over gRPC; the process boundary protects the Grafana server address space and gives the plugin only defined interfaces/arguments. This improves fault containment but still requires protocol-level controls.
+
+**Useful pattern:** authenticate the peer, bind it to plugin identity and generation, version the protocol, validate every message, cap frame/message size and concurrency, apply deadlines and backpressure, reject unknown required fields, and make shutdown/health explicit. Treat the channel as untrusted even after local process launch.
+
+**Anti-pattern:** raw unauthenticated localhost TCP, unbounded JSON messages, arbitrary method names, or assume only the intended process can connect to a local socket.
+
+**Transfer:** reuse existing Runtime/native RPC contracts; don't create a second transport framework inside EF. For local IPC, use OS-authenticated pipes/socket permissions and a nonce/handshake tied to the spawned child.
+
+**Falsifier:** rogue local process, stale generation, oversized frame, duplicate request ID, malformed payload and child restart cannot impersonate or confuse the worker.
+
+**Confidence:** 9/10. Source: [Grafana Plugin Backend System](https://grafana.com/developers/plugin-tools/key-concepts/backend-plugins).
+
+### Round 69 — Plugin-to-plugin calls must be delegated capabilities, not ambient discovery
+
+**Evidence:** OWASP LLM07 warns that plugins may blindly trust other plugins and lose the original user's authorization context. Capability-security and workload-identity patterns require the receiver to know which principal is acting and on whose authority.
+
+**Useful pattern:** a plugin can call another plugin only through a declared, typed capability granted by the Host. Propagate actor, tenant, purpose, resource, delegation chain and correlation identity. Attenuate authority; do not let plugin A forward a broad Host token to plugin B. Detect cycles and cap call depth, fan-out and total budget.
+
+**Anti-pattern:** global plugin registry exposes every method; plugin-to-plugin trust based on being installed in the same process; trust transitive calls because the first plugin was authorized.
+
+**Transfer:** GM resolves declared capability bindings; product Host grants them; receiver owner authorizes the actual effect. No implicit peer-to-peer authority.
+
+**Falsifier:** plugin A invokes B using a resource ID from another tenant or a privilege A itself does not possess; B rejects the delegated call.
+
+**Confidence:** 9/10. Sources: [OWASP LLM07](https://genai.owasp.org/llmrisk2023-24/llm07-insecure-plugin-design/); [SPIFFE Workload API](https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE_Workload_API.md).
+
+### Round 70 — Dependency cycles and version conflicts are first-class composition errors
+
+**Evidence:** Gradle builds a transitive dependency graph and exposes resolution rules, but warns that broad force/substitution rules can mask underlying dependency problems. JavaScript module graphs can contain cycles with evaluation-order hazards; build/plugin application order may be opaque.
+
+**Useful pattern:** detect cycles in the semantic plugin/capability graph before activation; report the exact cycle path and owners. Resolve dependency versions deterministically from declared constraints, capabilities and host profile; fail early on incompatible required dependencies. Optional edges must remain truly optional and cannot be required at runtime without a declared degraded path.
+
+**Anti-pattern:** arbitrary "latest wins", hidden global overrides, cyclic plugin startup callbacks, or force a dependency version to make CI green without understanding binary compatibility.
+
+**Transfer:** GM owns deterministic composition facts and diagnostics. EF owns package compatibility facts. The Host chooses an approved version set; do not duplicate dependency solvers.
+
+**Falsifier:** two plugins require incompatible major versions of a capability, one optional edge disappears, and a dependency cycle is introduced; composition fails before any plugin side effect.
+
+**Confidence:** 9/10. Sources: [Gradle dependency graph](https://docs.gradle.org/current/userguide/dependency_graph_resolution.html); [Gradle resolution rules](https://docs.gradle.org/current/userguide/dependency_management.html); [MDN module graph](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules/Module_graph).
+
+### Round 71 — Extension-point collisions need deterministic resolution and owner semantics
+
+**Evidence:** Backstage extension points model inputs/outputs and constraints; Grafana offers distinct plugin types and UI extension slots. Real ecosystems must handle two plugins contributing the same navigation item, command, route, dashboard slot or data source.
+
+**Useful pattern:** every contribution has a stable qualified identity, owner, slot contract, cardinality, priority policy, availability and compatibility. Define deterministic collision behavior: reject ambiguous singleton providers, namespace multi-provider contributions, and never silently let install order decide. User-visible aliases can be localized; machine identity cannot.
+
+**Anti-pattern:** global string IDs without ownership; last plugin loaded wins; plugin can overwrite another plugin's route/command; ordering by filesystem enumeration.
+
+**Transfer:** product UI owner defines slot semantics; EF validates contribution metadata; Host resolves placement. Reuse typed contracts in the existing headless UI architecture.
+
+**Falsifier:** two independent plugins register the same singleton contribution in different install orders; Host gives the same explicit conflict outcome.
+
+**Confidence:** 8/10. Sources: [Backstage extension points](https://backstage.io/docs/frontend-system/architecture/extension-points/); [Grafana UI extensions](https://grafana.com/developers/plugin-tools/key-concepts/ui-extensions).
+
+### Round 72 — Do not rely on plugin initialization order unless the contract declares a dependency
+
+**Evidence:** Gradle explicitly warns plugin authors not to assume another plugin has been applied first, because project/include structure can make order difficult to reason about. It recommends reacting to plugin presence through explicit APIs rather than hidden order assumptions.
+
+**Useful pattern:** make initialization idempotent and order-independent by default. If a plugin truly requires another capability, declare it and bind it through the composition graph. Optional integration subscribes to capability availability; startup readiness reports required versus optional dependencies.
+
+**Anti-pattern:** plugin A mutates a global registry and assumes plugin B already registered; rely on alphabetical load order; add sleeps/retries to mask startup races.
+
+**Transfer:** GM composes declared dependencies; Host controls activation; optional integrations use explicit capability availability events.
+
+**Falsifier:** shuffle plugin discovery order across repeated runs; resulting composition and behavior are identical, or a declared missing dependency yields the same actionable refusal.
+
+**Confidence:** 9/10. Source: [Gradle Plugin Best Practices](https://docs.gradle.org/current/userguide/best_practices_general.html).
+
+### Round 73 — Cross-plugin workflows are sagas, not pretend distributed transactions
+
+**Evidence:** Azure Architecture Center explains that a saga consists of local transactions coordinated across services, with compensating actions on failure. It warns compensation can fail, and choreography can create cyclic dependencies; orchestration centralizes flow but introduces a coordinator dependency.
+
+**Useful pattern:** keep atomic invariants inside one owner/database transaction. For a genuinely cross-owner workflow, record durable step identity, state, deadline, compensation capability and unknown outcomes. Use orchestration for complex workflows; use simple events for low-coupling facts. Compensation is a new business action, not time travel.
+
+**Anti-pattern:** two-phase commit across arbitrary plugins; assume all effects are reversible; distributed plugin event choreography that forms hidden cycles.
+
+**Transfer:** product Orchestrator/Runtime own durable workflow semantics; plugin contracts expose local commands and receipts, not a universal saga engine.
+
+**Falsifier:** plugin B commits an irreversible external action then times out; the workflow records unknown/compensation state without repeating or falsely rolling back the effect.
+
+**Confidence:** 9/10. Source: [Azure Saga Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga).
+
+### Round 74 — Transactional outbox and event order matter when plugins publish facts
+
+**Evidence:** the transactional outbox pattern addresses the dual-write failure between committing local data and publishing an event. AWS saga guidance notes participants can form cyclic dependencies and that event order must be retained for audit/replay.
+
+**Useful pattern:** an owner commits its aggregate and outbox record atomically, publishes at least once, and consumers deduplicate by stable event identity. Declare ordering scope (aggregate/partition), schema revision, retention and replay semantics. Do not promise global total order across independent plugins.
+
+**Anti-pattern:** write DB then publish directly; event is lost after commit; publish before commit; use broker order as business truth; replay triggers irreversible effects without receipts.
+
+**Transfer:** reuse existing NATS/outbox owners. Plugins publish through their owner contract; no plugin-specific broker credentials by default.
+
+**Falsifier:** crash between commit and publish, duplicate delivery, out-of-order event from a different partition and replay; state converges without duplicate effect.
+
+**Confidence:** 10/10. Sources: [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html); [AWS Saga Choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html).
+
+### Round 75 — Plugin schema migration needs old/new code coexistence and a clear migration owner
+
+**Evidence:** Netlify and Prisma document expand/contract migration: add compatible structure, dual-read/write or backfill, move consumers, then remove old structure only after old code is gone. This is necessary when rolling versions coexist.
+
+**Useful pattern:** a plugin declares schema ownership and supported read/write revisions. Host orchestrates migration through the data owner; old and new plugin generations coexist only when both can safely use the transitional schema. Migrations are idempotent, resumable and observable; destructive contract is a later operation.
+
+**Anti-pattern:** migration runs during plugin import; new plugin drops a column while old generation is still active; one plugin executes unrestricted SQL against another owner's tables.
+
+**Transfer:** Host/database owner owns data and migration admission; EF verifies migration metadata; LMU coordinates generation overlap. Do not create a generic migration engine unless multiple actual consumers need it.
+
+**Falsifier:** migration crashes after half the backfill while old and new plugin versions are active; retry resumes and both versions preserve invariants.
+
+**Confidence:** 9/10. Sources: [Netlify migrations](https://docs.netlify.com/build/data-and-storage/netlify-database/migrations/); [Prisma expand/contract](https://www.prisma.io/docs/guides/database/data-migration).
+
+### Round 76 — Concurrency and reentrancy must be part of the plugin contract
+
+**Evidence:** plugin code often runs under concurrent requests, streams and event callbacks. Shared singleton state can leak between tenants; async reentrancy can interleave calls even in a single-threaded JS runtime.
+
+**Useful pattern:** declare instance scope (process, tenant, installation, invocation); make shared services immutable or explicitly synchronized; pass request context as an argument, not mutable global "current tenant"; define concurrency limits and whether callbacks may reenter. Test overlapping calls and cancellation.
+
+**Anti-pattern:** process-global mutable tenant context; assume JS single-threading prevents races; use one mutable plugin singleton for all tenants without an explicit concurrency contract.
+
+**Transfer:** Runtime and Host own instance/custody scope; GM composes factories; plugins declare concurrency profile, not their own quota authority.
+
+**Falsifier:** interleave two tenants, nested callbacks, cancellation and reentrant tool call; no state or authority crosses invocation boundaries.
+
+**Confidence:** 8/10. Sources: [Node AsyncLocalStorage](https://nodejs.org/api/async_context.html); [Kubernetes multi-tenancy](https://kubernetes.io/docs/concepts/security/multi-tenancy/).
+
+### Round 77 — Dynamic unload must be qualified per API surface; restart is a valid fallback
+
+**Evidence:** IntelliJ documents restrictions for dynamic plugins, detects retained classloader references and asks for restart when unloading fails. It provides heap-snapshot diagnostics for classloader leaks. This demonstrates that safe hot unload is conditional, not universal.
+
+**Useful pattern:** classify resources by unloadability: callbacks, listeners, timers, threads, native libraries, UI objects, classloader/module cache, worker process and external service. Every acquired resource has an owner and disposer. If a native/Host object cannot be unloaded safely, declare restart-required before installation.
+
+**Anti-pattern:** promise universal hot reload; remove registry entry and claim code was unloaded; force clear runtime caches without proving no active references.
+
+**Transfer:** LMU qualifies lifetime/release; Runtime proves physical resource disposition; UI adapters release view-owned subscriptions. Preserve controlled restart when required.
+
+**Falsifier:** repeated install/update/uninstall cycle with held references and native resource; heap/FD/process count returns to baseline or reports an explicit restart blocker.
+
+**Confidence:** 10/10. Sources: [IntelliJ Dynamic Plugins](https://plugins.jetbrains.com/docs/intellij/dynamic-plugins.html); [IntelliJ Plugin Verifier](https://github.com/JetBrains/intellij-plugin-verifier).
+
+### Round 78 — Cross-platform compatibility is a capability matrix, not a single "supports web" flag
+
+**Evidence:** VS Code distinguishes local, web and remote extension hosts; IntelliJ plugin dependencies vary by product modules; Grafana plugins split frontend and backend. A shared manifest does not mean every API exists in every host.
+
+**Useful pattern:** each plugin profile declares runtime requirements and capabilities (DOM, filesystem, process, network, native, storage, background execution). Host advertises support; admission checks the exact target. UI and backend components may be installed on different sides and have distinct versions.
+
+**Anti-pattern:** assume Electron APIs exist in browser; ship Node backend dependency to web; one boolean "compatible" hides different capabilities.
+
+**Transfer:** product Host owns target profile; EF checks artifact/runtime compatibility; framework adapters stay optional. Maintain only the host matrix that real products support.
+
+**Falsifier:** install one plugin on Browser, Desktop and Server with missing capabilities; unsupported profiles fail before activation and supported profile uses the correct adapter.
+
+**Confidence:** 9/10. Sources: [VS Code Extension Hosts](https://code.visualstudio.com/api/advanced-topics/extension-host); [IntelliJ plugin compatibility](https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html); [Grafana backend plugins](https://grafana.com/developers/plugin-tools/key-concepts/backend-plugins).
+
+### Round 79 — Offline mode requires explicit revocation and freshness semantics
+
+**Evidence:** signed update metadata systems such as TUF use expiry and monotonic versions to detect stale/frozen metadata. Local-first applications must still work without a network, but a disconnected client cannot learn a new revocation instantly.
+
+**Useful pattern:** distinguish local artifact integrity, cached publisher policy, last-seen revocation state and current online grants. Define profile-specific freshness windows and actions when disconnected: continue low-risk local work, refuse new high-risk grants or remote effects, surface stale trust state. Provide emergency local disable/quarantine.
+
+**Anti-pattern:** claim immediate remote revocation while offline; or disable all local functionality because the marketplace is unreachable; accept old metadata forever.
+
+**Transfer:** Fully Local behavior and product authority remain Host-owned; EF verifies cached artifact facts; online control plane updates policy when connected.
+
+**Falsifier:** client remains offline through publisher revocation and later reconnects; it never silently upgrades trust and applies the new policy before new privileged effects.
+
+**Confidence:** 8/10. Sources: [TUF Security](https://theupdateframework.io/docs/security/); [Kubernetes multi-tenancy](https://kubernetes.io/docs/concepts/security/multi-tenancy/).
+
+### Round 80 — Privacy and data minimization must cover plugin telemetry and AI context
+
+**Evidence:** OWASP CI/CD guidance includes secrets and third-party code management; plugin tools can see prompts, documents, user data and resource identifiers. OpenTelemetry's semantic conventions and privacy guidance caution about attribute design and sensitive values.
+
+**Useful pattern:** classify data before exposing it to plugin APIs, minimize tool input, scope data access to task purpose, redact secrets/PII from logs, set retention and deletion policy, and make telemetry export opt-in/configurable where required. Keep audit evidence separate from full content capture.
+
+**Anti-pattern:** pass the entire conversation/context to every plugin; store raw prompts, credentials or user documents in telemetry; use tenant/user IDs as high-cardinality metrics labels.
+
+**Transfer:** product data owners define disclosure; Host grants field/resource-level access; telemetry owner defines safe conventions. Plugin publisher must disclose data processing and external destinations.
+
+**Falsifier:** plugin requests broad context for a narrow task and emits sensitive content to logs/network; only minimum authorized data is available and telemetry is redacted.
+
+**Confidence:** 8/10. Sources: [OWASP LLM07](https://genai.owasp.org/llmrisk2023-24/llm07-insecure-plugin-design/); [OpenTelemetry semantic conventions](https://opentelemetry.io/docs/specs/semconv/); [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).
+
+### Round 81 — License and IP compatibility are part of artifact admission
+
+**Evidence:** Google Secure and Reliable Systems describes hermetic builds enabling license policy analysis; CNCF supply-chain work includes SBOM formats and license compliance; Eclipse CBI recommends SBOM and license tooling for releases.
+
+**Useful pattern:** attach SPDX/CycloneDX inventory and license identifiers to the immutable artifact digest. Evaluate transitive licenses, bundled fonts/assets/models, native binaries and generated code. Define policy for permissive, notice, weak/strong copyleft and commercial restrictions; preserve attribution and source-offer obligations where applicable.
+
+**Anti-pattern:** scan only direct package.json; treat "open source" as one license; ignore plugin-bundled models/assets; let a plugin's license silently impose obligations on the Host distribution.
+
+**Transfer:** EF records package composition; organization legal/product policy decides allowed licenses; product release process includes notices and source obligations. Do not build a bespoke license engine if existing scanners suffice.
+
+**Falsifier:** plugin contains transitive copyleft dependency, font and model asset; the final packed artifact's license report catches all and maps obligations before distribution.
+
+**Confidence:** 8/10. Sources: [Google Secure and Reliable Systems, Deploying Code](https://google.github.io/building-secure-and-reliable-systems/raw/ch14.html); [CNCF Software Supply Chain Security](https://contribute.cncf.io/community/tcgs/software-supply-chain-security/); [Eclipse CBI Supply Chain](https://www.eclipse.org/cbi/best-practices/software-supply-chain/osssc-best-practices/index.html).
+
+### Round 82 — Emergency response must reach installed plugins, not just the marketplace
+
+**Evidence:** Grafana verifies signatures at startup and distinguishes signed, modified, unsigned and invalid plugins; Marketplace policies can block distribution, but installed artifacts still need local status and response. VS Code describes blocklisting and vulnerability response.
+
+**Useful pattern:** maintain a revocation/quarantine state keyed by publisher, plugin identity and artifact digest. Provide a kill switch for new activation and a separate policy for in-flight work: stop, drain, isolate or allow safe completion based on effect risk. Preserve diagnostics and user data; emergency disable must not run untrusted cleanup code with Host authority.
+
+**Anti-pattern:** remove catalog listing but leave vulnerable installations active; delete plugin files while its process is still running; use one blanket kill policy for read-only and irreversible work.
+
+**Transfer:** EF publishes verified revocation facts; Host owns installed-state enforcement; Runtime stops/quarantines actual execution; LMU handles safe draining.
+
+**Falsifier:** compromised publisher release is revoked while multiple installations are online/offline and work is in-flight; new activation stops, existing work follows declared policy, audit remains intact.
+
+**Confidence:** 9/10. Sources: [Grafana Plugin Signatures](https://grafana.com/docs/grafana/latest/administration/plugin-management/plugin-sign/); [VS Code Extension Security](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security).
+
+### Round 83 — Disaster recovery must restore code, data and authority as separate things
+
+**Evidence:** durable workflow/versioning systems retain code versions for long-running work; supply-chain provenance ties restored artifacts to their source; data export does not grant old permissions. Restoring a database snapshot alone cannot restore external provider state or current grants.
+
+**Useful pattern:** backup plugin-owned data and Host-owned installation metadata with schema versions and artifact digests. On restore, verify artifact availability/integrity, migrate data only under current owner policy, re-evaluate current grants and re-establish external effects through receipts. Old grants, tokens and effect IDs do not become current authority by restoration.
+
+**Anti-pattern:** restore plugin DB and auto-enable old code with historical credentials; assume backup contains provider side effects; garbage-collect artifacts still needed by retained workflows.
+
+**Transfer:** product data owner owns backup/export; EF retains immutable artifacts/provenance; Runtime/Orchestrator reconcile provider/workflow state; Host reauthorizes.
+
+**Falsifier:** restore a snapshot from before a plugin compromise and after a completed external action; restore does not re-enable compromised artifact or duplicate the external action.
+
+**Confidence:** 9/10. Sources: [SLSA Provenance](https://slsa.dev/spec/v1.2/build-provenance); [Temporal Worker Versioning](https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning); [TUF Security](https://theupdateframework.io/docs/security/).
+
+### Round 84 — Configuration changes should publish as validated immutable snapshots
+
+**Evidence:** large platforms expose layered configuration and dynamic plugin settings; Netlify's migration guidance illustrates the need for old/new code to tolerate overlapping configuration/schema versions.
+
+**Useful pattern:** compute effective configuration from explicit precedence, validate the full candidate, redact secrets, then atomically publish a new immutable snapshot with revision and provenance. Active invocation pins its snapshot; new invocations use the new revision. Invalid config must not partially mutate live plugin state.
+
+**Anti-pattern:** mutate global config objects in place; hot-reload some fields but not dependent resources; let plugin config override organization policy; display secret values in diagnostics.
+
+**Transfer:** Host owns effective configuration and policy; plugin supplies schema/defaults and a prepare/validate hook if needed. Reuse existing config owners rather than adding a global configuration service.
+
+**Falsifier:** concurrent calls straddle a config update; each sees one complete revision, invalid candidate leaves prior snapshot active, secrets never appear in logs.
+
+**Confidence:** 8/10. Sources: [VS Code configuration contributions](https://code.visualstudio.com/api/references/contribution-points#contributes.configuration); [Netlify migrations](https://docs.netlify.com/build/data-and-storage/netlify-database/migrations/).
+
+### Round 85 — Resource limits must cover the whole process tree and control plane
+
+**Evidence:** Kubernetes multi-tenancy separates resource quotas, network policy and stronger isolation; Cloudflare Sandbox enforces CPU, memory and disk quotas per VM. Node worker threads and child processes can change which permissions/resources are inherited.
+
+**Useful pattern:** meter CPU, RSS, heap, file descriptors, child processes, disk bytes/inodes, network egress, open sockets, queue bytes, concurrent calls and provider spend. Apply limits to the whole process tree/cgroup or VM, not only the parent process. Reserve control-plane capacity for stop, revoke, cleanup and health.
+
+**Anti-pattern:** limit only heap or task count; let child processes escape accounting; put cleanup on the same saturated queue as ordinary plugin calls; rely on cooperative plugin self-reporting.
+
+**Transfer:** Runtime/native owner enforces physical limits; product budget owner enforces commercial limits; LMU includes old-generation overlap in admission. No second scheduler inside plugin framework.
+
+**Falsifier:** plugin forks workers, allocates disk and floods output; its own budget is enforced and unrelated stop/revoke operations still meet a measured bound.
+
+**Confidence:** 9/10. Sources: [Kubernetes Multi-tenancy](https://kubernetes.io/docs/concepts/security/multi-tenancy/); [Cloudflare Sandbox Security](https://developers.cloudflare.com/sandbox/sdk/concepts/security/).
+
+### Round 86 — Fault isolation, security isolation and performance isolation are different guarantees
+
+**Evidence:** Grafana says subprocess backends cannot crash the server process and only receive exposed interfaces/arguments; Kubernetes cautions that containers share a kernel and may need stronger sandboxing for malicious workloads. Firecracker recommends jailer, seccomp, resource limits and patching for production.
+
+**Useful pattern:** state separately what each profile guarantees: crash containment, memory/address-space separation, OS privilege separation, filesystem/network isolation, tenant isolation and side-channel resistance. A worker process may offer the first two without the rest.
+
+**Anti-pattern:** call process separation "secure sandbox"; claim VM isolation means dedicated CPU reservation; ignore shared broker, filesystem, DNS or host credentials.
+
+**Transfer:** publish an honest isolation matrix for E1/E2/E3; qualify each platform's native mechanism. Use microVMs only where threat and cost justify them.
+
+**Falsifier:** plugin crashes, attempts host filesystem/network access and saturates CPU; each claimed guarantee is tested independently and not inferred from process count.
+
+**Confidence:** 9/10. Sources: [Grafana Backend Plugins](https://grafana.com/developers/plugin-tools/key-concepts/backend-plugins); [Kubernetes Multi-tenancy](https://kubernetes.io/docs/concepts/security/multi-tenancy/); [Firecracker production host setup](https://github.com/firecracker-microvm/firecracker/blob/main/docs/prod-host-setup.md).
+
+### Round 87 — Circuit breakers and bulkheads should isolate failures without hiding them
+
+**Evidence:** distributed systems guidance describes circuit breakers for repeated transient failures and bulkheads for limiting failure propagation. Plugin ecosystems need a failure boundary per plugin/tenant/resource class.
+
+**Useful pattern:** bound concurrent calls per plugin and dependency; open a circuit on defined failure signals; expose degraded/disabled state and retry-after; retain original operation identity; reserve a recovery probe budget. Do not trip a global circuit because one plugin is unhealthy.
+
+**Anti-pattern:** unbounded retry storms, global semaphore, silent fallback to a different provider with different semantics, or treating circuit-open as successful work.
+
+**Transfer:** Runtime/transport owns retry and circuit-breaker semantics; product Host decides fallback UX; plugin API exposes typed transient/permanent/unknown outcomes.
+
+**Falsifier:** one plugin's backend fails slowly while another plugin and cancellation path remain healthy; circuit recovers through a bounded probe and no effect is duplicated.
+
+**Confidence:** 8/10. Sources: [Azure Saga and resilience patterns](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga); [AWS reliability guidance](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html).
+
+### Round 88 — Compatibility verification should inspect binaries against a declared Host matrix
+
+**Evidence:** IntelliJ Plugin Verifier checks binary compatibility against multiple IDE builds and catches missing classes/methods that a source build against one SDK can miss. Backstage also defines package skew policy.
+
+**Useful pattern:** compile against the minimum supported contract, inspect packed artifacts, verify API/linkage against supported Host versions and run consumer conformance at representative oldest/newest versions. Publish the exact tested matrix. Reject undeclared internal API usage.
+
+**Anti-pattern:** use a broad \`since/until\` range based on one local build; only run typecheck; rely on semantic version numbers without actual binary/consumer evidence.
+
+**Transfer:** EF owns portable package conformance; each product Host contributes compatibility fixtures; do not test every Cartesian combination when pairwise/risk-based coverage suffices.
+
+**Falsifier:** plugin declares support for several Host versions but references an API missing in one; verifier catches it before marketplace/install.
+
+**Confidence:** 9/10. Sources: [IntelliJ Plugin Verifier](https://github.com/JetBrains/intellij-plugin-verifier); [IntelliJ compatibility](https://plugins.jetbrains.com/docs/intellij/verifying-plugin-compatibility.html).
+
+### Round 89 — Use property-based, model-based and adversarial tests for lifecycle invariants
+
+**Evidence:** plugin systems have combinatorial interleavings: activate, invoke, stream, revoke, update, crash, restart, uninstall and cleanup. IntelliJ's unload diagnostics show that leaks require inspecting retained references; OWASP threat modeling demands negative abuse cases, not just happy paths.
+
+**Useful pattern:** model lifecycle as state transitions and generate event sequences; assert invariants such as no stale generation effects, no cross-tenant data, no duplicate effect, no unbounded resource count and no false physical-release claim. Combine property tests with a few real process/browser/DB E2E scenarios and independent oracle.
+
+**Anti-pattern:** only happy-path unit tests; test SDK against itself; use mock worker instead of actual IPC; treat repeated green CI as a proof of sandbox security.
+
+**Transfer:** reuse existing owner harnesses. Add only a minimal model or property suite for an invariant not already covered; preserve actual artifact, process and receiver evidence.
+
+**Falsifier:** generated interleavings find a counterexample; shrink it to a reproducible scenario, fix it at the owner and retain the regression.
+
+**Confidence:** 9/10. Sources: [IntelliJ Dynamic Plugin leak diagnostics](https://plugins.jetbrains.com/docs/intellij/dynamic-plugins.html); [OWASP ASVS](https://github.com/OWASP/TCASVS).
+
+### Round 90 — End-user trust UX is part of the security boundary
+
+**Evidence:** Grafana distinguishes private/community/commercial signing levels and shows modified/invalid/unsigned states; VS Code documents publisher verification, runtime security and blocklisting. These are more useful than one undifferentiated “trusted” badge.
+
+**Useful pattern:** show publisher identity, artifact version/digest, requested versus granted capabilities, execution/UI isolation profile, data destinations, support status, last security scan and update changes. Make install/upgrade consent proportional to new capabilities. Provide disable, quarantine, rollback, report and data-export/delete choices with honest in-flight-operation status.
+
+**Anti-pattern:** one green trust badge; bury new network/filesystem/credential requests in changelog; imply uninstall deletes data or cancels external operations; silently increase permissions during update.
+
+**Transfer:** product Host owns user consent and effective grants; EF supplies verifiable artifact facts; publisher owns disclosures and support. Keep the simple path simple for low-risk trusted plugins.
+
+**Falsifier:** update changes from UI-only to filesystem/network capability; user sees the delta and the update cannot use the new permission before approval.
+
+**Confidence:** 9/10. Sources: [Grafana Plugin Signatures](https://grafana.com/docs/grafana/latest/administration/plugin-management/plugin-sign/); [VS Code Extension Security](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security).
+
+## Third-campaign synthesis — additional blind spots now covered
+
+The first two campaigns already covered broad headless architecture, supply chain, identity, version skew, tenant isolation, lifecycle and governance. The third adds the precise implementation seams most likely to be missed when these ideas meet hostile code and real product behavior:
+
+- model output and inter-plugin calls are not user authorization;
+- network, filesystem, secrets and IPC each need their own enforcement boundary;
+- Node permission flags and worker threads are not equivalent to an OS sandbox;
+- composition needs deterministic conflict, cycle and activation-order semantics;
+- cross-plugin workflows need local transaction owners, durable events and compensations—not fake global ACID;
+- dynamic unload must be allowed to refuse and must be measured for retained references;
+- configuration and schema updates must publish atomically while old/new generations coexist;
+- offline revocation, backup restore and incident response must not resurrect stale trust or replay effects;
+- fault containment, resource budgets and end-user trust UX are separate explicit guarantees;
+- compatibility must be checked against packed binaries and actual Host versions.
+
+These findings do not imply 30 new mandatory subsystems. They identify where an existing owner contract should be tested or made explicit.
+
+## Additional anti-patterns from the third campaign
+
+| Anti-pattern | Why it fails | Safer design |
+|---|---|---|
+| Model tool call treated as user authorization | Prompt injection and confused deputy | Typed inputs + authenticated principal + receiver authorization |
+| Plugin has unrestricted outbound network | SSRF, exfiltration, metadata access | Default-deny egress and connection-time destination enforcement |
+| Node permission flag called a sandbox | Malicious code may bypass the model | External OS/VM boundary for untrusted code |
+| One sandbox shared by mutually hostile tenants | Shared files/processes/localhost | Isolation at the actual tenant/trust boundary |
+| Plugin receives full environment/session secrets | Credential theft and lateral movement | Brokered, scoped, short-lived capabilities |
+| Archive extraction into Host paths | Zip slip, symlink and resource attacks | Canonical roots, safe extraction and quotas |
+| Unauthenticated local RPC | Local impersonation and stale-worker confusion | Peer identity, generation binding, bounded versioned protocol |
+| Plugin A forwards Host token to plugin B | Authority amplification | Attenuated delegated capability and receiver check |
+| Latest dependency wins | Nondeterministic composition and supply-chain confusion | Declared constraints and deterministic resolver |
+| Load order defines conflict outcome | Install-order-dependent product behavior | Stable IDs, explicit cardinality and collision diagnostics |
+| Plugin assumes another loaded first | Fragile startup races | Declared dependency or order-independent activation |
+| Distributed transaction across plugins | Locking and partial failure complexity | Owner-local transactions + saga/outbox when necessary |
+| Plugin import runs schema migration | Partial side effects before admission | Owner-controlled resumable migration protocol |
+| Process-global mutable tenant context | Cross-tenant race/leak | Explicit immutable invocation context |
+| Unload means remove registry entry | Classloader/process/native resources remain | Drain, dispose, inspect and report physical release |
+| One compatibility boolean for all hosts | Browser/Desktop/Server APIs differ | Capability profile and exact Host matrix |
+| Offline client trusts cached grants forever | Revocation cannot propagate | Explicit freshness policy and local emergency disable |
+| Full prompt/document telemetry | Privacy breach and data exfiltration | Minimized context, redaction and retention policy |
+| License check only on direct dependencies | Transitive license obligations missed | Artifact-bound SBOM and license policy |
+| Marketplace removal equals incident response | Installed vulnerable code continues running | Revocation, quarantine and in-flight policy |
+| Backup restores old grants and tokens | Historical authority resurrected | Restore data, then reauthorize current execution |
+| Hot reload mutates config in place | Mixed revisions within one invocation | Validated immutable snapshots |
+| Quota covers only parent process | Child process escapes resource accounting | Whole process tree/cgroup/VM budgets |
+| Worker isolation equals tenant security | Shared kernel, broker and credentials remain | Separate guarantees and threat-qualified boundary |
+| Plugin failure retries forever | Cascading failure and noisy-neighbor impact | Circuit breaker, retry budget and bulkhead |
+| Source typecheck proves binary compatibility | Missing exports/classes/peers at runtime | Packed artifact and Host-version verifier |
+| Happy-path tests prove lifecycle | Interleavings hide stale effects and leaks | Model/property tests plus real native E2E |
+| One green trust badge | Users cannot see actual risk | Separate publisher, artifact, permissions and isolation facts |
+
+## Third-campaign experiments — highest-value omissions to falsify
+
+These tests extend, rather than replace, the ten discriminators from campaign two:
+
+1. **Prompt-injection chain:** untrusted content causes plugin A to request plugin B's privileged operation; receiver must reject missing user authority.
+2. **Network boundary:** DNS rebinding, redirect, IPv6 and metadata endpoint attacks from an untrusted worker.
+3. **Worker boundary:** hostile Node child/worker/FFI attempt, local IPC impersonation and resource exhaustion.
+4. **Composition determinism:** randomized discovery order, conflicting slot contributions, optional dependency absence and a dependency cycle.
+5. **Cross-plugin workflow:** crash between local commit and outbox publish, duplicate event and failed compensation.
+6. **Migration overlap:** old/new plugin generations operate during expand/backfill/contract with crash and retry.
+7. **Unload proof:** repeated update/uninstall with retained callbacks, timers, open sockets, UI listeners and native handles; compare heap/FD/process baselines.
+8. **Offline trust:** cached metadata while publisher is revoked, then reconnect; no stale privilege or silent install.
+9. **Restore and incident response:** restore a pre-compromise backup while an external effect has already happened; no re-enable or duplicate.
+10. **User-consent delta:** plugin update requests a new high-risk capability; Host shows the difference and denies use until approved.
+
+Do not run a Cartesian product of every platform, plugin, tenant and failure. Each test is tied to a named claim, enforcing owner and smallest independent oracle. Use pairwise/risk-based platform coverage and full adversarial tests for security-critical boundaries.
 
 
 ## Source register and pinned observations
@@ -1335,7 +1827,7 @@ Additional official references inspected on 2026-11-30:
 
 ## Maintenance and next research waves
 
-Keep this as the canonical 30-pass synthesis. New owner messages should add new source-led findings to the appropriate round or a dated follow-up, not create one document per chat message. For each new pass record:
+Keep this as the canonical 90-pass synthesis. New owner messages should add new source-led findings to the appropriate round or a dated follow-up, not create one document per chat message. For each new pass record:
 1. question and scope;
 2. exact source/version/commit and access date;
 3. useful mechanism and its intended context;
