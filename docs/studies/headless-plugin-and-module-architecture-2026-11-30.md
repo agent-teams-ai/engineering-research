@@ -2759,6 +2759,58 @@ cycle and bounded search with exact immutable snapshot/digests. General
 solver integration still depends on concrete requirements and measured
 resource constraints. No second static GM resolver follows from this spike.
 
+### PF-03 follow-up — choose the constraint profile before the solver engine
+
+The finite counterexample closes the question of whether newest-first
+alone is sufficient. It does not select an implementation. The
+[PubGrub provider API](https://pubgrub-rs.github.io/pubgrub/pubgrub/solver/trait.DependencyProvider.html)
+distinguishes package/version choice, dependency metadata, custom
+unavailability reasons and errors; its priority policy affects solution
+selection and performance. The
+[libsolv project](https://github.com/openSUSE/libsolv/blob/master/README)
+separates metadata storage from a SAT dependency solver, but primarily
+serves distribution package/repository formats. The
+[pnpm lock format](https://pnpm.io/lockfile-format) represents resolved
+peer-context snapshots and Node installation links. These are source
+observations; no candidate engine is benchmarked or admitted here.
+
+| Candidate | Usefulness and cost | Decision / trigger |
+| --- | --- | --- |
+| Exact selections and bounded finite constraints over an immutable metadata snapshot | Minimal native deployment cost, simple audit and deterministic lock; cannot claim complete arbitrary ranges if it refuses branching | Initial explicitly limited profile is acceptable only if supported constraints are declared and unsupported inputs refuse before code evaluation |
+| Reuse a generic PubGrub engine | Generic version sets, provider input and conflict derivations fit plugin metadata; Rust/native or other binding integration, deployment and version-set equivalence need evidence | Leading general-solving candidate to spike before promising arbitrary branching ranges; no new runtime dependency selected |
+| Reuse libsolv | Mature satisfiability and package-conflict mechanisms; native deployment plus distribution-format/version semantics adaptation | Secondary candidate if the constraint model grows to explicit alternatives/conflicts and generic PubGrub is insufficient; no adoption |
+| pnpm/npm resolution | Excellent existing build/package dependency and lock tooling, but Node peer/link/install semantics are not the OCI plugin runtime model | Keep for build packages; do not treat a pnpm lock or npm resolver as the authoritative plugin plan |
+
+**Critical timing correction:** general solving cannot be postponed merely
+until a large catalog if the first public profile already promises
+transitive arbitrary SemVer ranges. Either explicitly limit that profile
+and reject unsupported constraints, or qualify a complete solver for the
+declared constraint subset before publication. A small three-plugin
+diamond is enough to expose a wrong solver. Large-catalog indexing,
+incremental solving and side-by-side versions remain contingent on actual
+requirements and measurements.
+
+EF/Host owns immutable metadata snapshot, target and policy eligibility,
+root intent, exact artifact digest and compatibility lock, impact plan and
+error presentation. Candidate solver owns only bounded computation over
+already admitted metadata; it never fetches executable bytes, grants
+authority, starts code or changes installed state. Validate its returned
+assignment independently against every required constraint, eligibility,
+variant and exact digest; never label an unsupported profile, unavailable
+metadata, or exhausted budget as proof of no solution. Stable candidate
+tie-breaking and a previous-lock preference need an explicit owner policy
+and deterministic tests, not a default inherited from an external solver.
+
+The next discriminator is a common tiny oracle corpus (flexible and
+impossible diamond, cycle, missing/stale metadata, cancellation, budget
+exhaustion, order permutation), then representative sparse, branching and
+hub graphs at measured sizes. Compare correctness and reproducibility
+first, then candidate visits, memory, elapsed time and bounded diagnostic
+size with the same input snapshot. Avoid selecting an engine based on
+documentation throughput claims or implementing a second package manager.
+No real EF planner, solver or full product profile was executed by this
+follow-up.
+
 ### Register maintenance and stopping rule
 
 Use PF identifiers as stable research navigation, not new public API
@@ -2790,8 +2842,8 @@ The fourth campaign's additional official references are:
 - [IntelliJ Plugin Configuration and Optional Dependencies](https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html)
 
 The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json)
-records **93 references** with revision/observation date, evidence class and
-research-round mappings.
+had 93 references at the end of the fourth campaign; the current manifest
+includes later evidence and retains the original research-round mappings.
 
 The fifth campaign's additional standards and primary documentation are:
 
@@ -2808,7 +2860,7 @@ The fifth campaign's additional standards and primary documentation are:
 - [OpenSSF Scorecard](https://scorecard.dev/) and [GitHub Dependency Review](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review)
 
 The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json)
-records **136 references** with observation/revision, evidence class and
+records **138 references** with observation/revision, evidence class and
 research-round mapping.
 
 Pinned repository sources were inspected at the following commits on 2026-11-30. Official documentation URLs are rolling unless the document itself is versioned. A pinned repository revision identifies the reviewed source; it does not mean every claim was executed.
@@ -2884,7 +2936,7 @@ Additional official references inspected on 2026-11-30:
 - [fast-check Model-Based Testing](https://fast-check.dev/docs/advanced/model-based-testing/) and [Race-Condition Testing](https://fast-check.dev/docs/advanced/race-conditions/)
 - [OpenTelemetry Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/)
 
-The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json) records all **136 references**, including pinned repository revisions, internal evidence identities, official specifications and rolling documentation, with observation/evidence class and research-round mapping.
+The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json) records all **138 references**, including pinned repository revisions, internal evidence identities, official specifications and rolling documentation, with observation/evidence class and research-round mapping.
 - [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)
 
 ## Maintenance and next research waves
