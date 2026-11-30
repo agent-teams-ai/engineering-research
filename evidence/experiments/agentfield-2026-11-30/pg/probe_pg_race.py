@@ -61,9 +61,9 @@ def run():
             while time.monotonic() < deadline:
                 rows = json.loads(sql(
                     "SELECT COALESCE(json_agg(json_build_object('execution_id',e.execution_id,"
-                    "'run_id',e.run_id,'status',e.status,'lineage',w.metadata::jsonb->'lineage')), '[]'::json) "
+                    "'run_id',e.run_id,'status',e.status,'lineage',convert_from(w.metadata, 'UTF8')::jsonb->'lineage')), '[]'::json) "
                     "FROM executions e JOIN workflow_runs w ON w.run_id=e.run_id "
-                    "WHERE w.metadata::jsonb->'lineage'->>'source_execution_id'='" + source + "'"))
+                    "WHERE convert_from(w.metadata, 'UTF8')::jsonb->'lineage'->>'source_execution_id'='" + source + "'"))
                 if len(rows) == 2 and all(r["status"] == "succeeded" for r in rows):
                     break
                 time.sleep(.2)
