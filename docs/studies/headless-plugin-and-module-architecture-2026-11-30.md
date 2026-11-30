@@ -2554,7 +2554,7 @@ not supersede accepted ADRs.
 | --- | --- | --- | --- | --- |
 | PF-01 / P0 | Contract vs implementation packaging (R108, R116–125) | Agreed separation at independent consumption; D + S below; same-release private subpaths viable | Packed consumer, actual bundle/lock/SBOM, pinned TS7 declarations and public import closure; old consumer vs alternate provider | Before first public or independently replaceable boundary; Central authoring, feature owner, GM CMS |
 | PF-02 / P0 | Capability identity, public compatibility, state/wire version (R18, R31, R34–36, R122–129) | D; GM exact revisions already accepted, not a general compatible range | Current vs older packed contract, additive vs breaking behavior, unknown security fields, persisted state read/write | Resolve before dependent public/durable code; feature owner and GM/EF at their seams |
-| PF-03 / P0 | Artifact dependency planner, exact lock, provider selection (R91–107, R113, R130–137) | D; bounded first profile recommended, solver engine open | Satisfiable, unsatisfiable and greedy-failure diamonds; metadata unavailable vs budget exhausted; no evaluation | Before first interdependent installed artifacts; EF/Host, reuse existing GM static composition |
+| PF-03 / P0 | Artifact dependency planner, exact lock, provider selection (R91–107, R113, R130–137) | D + S: finite counterexample below; bounded first profile recommended, solver engine open | Actual EF satisfiable, unsatisfiable and greedy-failure diamonds; metadata unavailable vs budget exhausted; no evaluation | Before first interdependent installed artifacts; EF/Host, reuse existing GM static composition |
 | PF-04 / P0 | Authority, trust, manifest admission and provenance (R13–17, R38–47, R61–69, R79–82) | D; EF accepted trust/admission; no general hostile runtime proof | Signed malicious payload, denied effect at receiver, revoked grant, wrong scope and actual byte identity | Before executing admitted artifact or privileged effect; EF, Host/security owner, Runtime |
 | PF-05 / P0 | State ownership, generation and durable recovery (R20–23, R48–56, R73–76, R83–84, R142) | D; LMU Q for bounded cooperative Node/Chromium operation at cited owner receipt; broader state/continuity open | Old/new state compatibility, interrupted migration, unknown effect, exclusive-resource disposition | Before affected live/durable operation; feature/state owner, LMU/Runtime |
 | PF-06 / P0 | Deterministic extension slots, Add vs mutation (R06, R70–72, R93, R109–111, R139–141) | D; Configure + Add recommended first, exact owner semantics not published | Independent A/B/C/D contributions, exclusive collision, optional absence and unrelated D; no ambient mutation | Before exposing extension point; Host and contract owner, EF/GM integration |
@@ -2674,6 +2674,47 @@ incorrect sideEffects annotation is a rejecting control, not a workaround.
 This local environment has no installed bundler or pinned TS7; do not
 substitute an older compiler or claim that follow-up passed.
 
+### PF-03 evidence update — newest-first is not a complete resolver
+
+Executed on 2026-11-30 with Node v22.16.0 and the local npm installation's
+semver 7.6.3 library. This is a finite independent test oracle, not an EF
+resolver, registry integration, performance benchmark or dependency
+selection. No older TypeScript compiler, product source or external
+service was used. Model one version per ID, all three IDs required by the
+root or transitively.
+
+| Candidate | Dependency |
+| --- | --- |
+| A 2.0.0 | C ^2.0.0 |
+| A 1.0.0 | C ^1.0.0 |
+| B 1.0.0 | C ^1.0.0 |
+| C 2.0.0 / 1.0.0 | None |
+
+The root requests A >=1.0.0 and <3.0.0, and B ^1.0.0. A greedy selection
+of A 2.0.0 and B 1.0.0 demands incompatible C versions. Enumerate all
+2 × 1 × 2 assignments and apply semver.satisfies to every root and
+selected dependency constraint. A valid exact assignment exists:
+A 1.0.0, B 1.0.0, C 1.0.0. When the root instead requires A ^2.0.0
+the exhaustive oracle finds no assignment.
+
+Three assertions passed: greedy choice invalid; precisely one valid
+assignment for the flexible root; no valid assignment for the restricted
+root. **3/3 PASS** at the stated environment. The result falsifies a
+greedy-no-backtracking policy that reports unsatisfiability when it merely
+selects an incompatible newest version. It does not establish any
+implementation's correctness beyond this tiny case.
+
+Keep this as an independent oracle example in EF's eventual qualification.
+Do not generalize exhaustive enumeration to the actual catalog. Compare
+existing suitable resolver components and bounded planning; either support
+the declared version constraints correctly or explicitly refuse unsupported
+branching before evaluation. Distinguish no solution from unsupported
+profile, stale/missing metadata and bounded search exhaustion. Next test:
+run the actual planner against this example plus a diamond, a forbidden
+cycle and bounded search with exact immutable snapshot/digests. General
+solver integration still depends on concrete requirements and measured
+resource constraints. No second static GM resolver follows from this spike.
+
 ### Register maintenance and stopping rule
 
 Use PF identifiers as stable research navigation, not new public API
@@ -2685,7 +2726,7 @@ owner-approved plan as implementation. A follow-up spike may resolve a
 specific unknown without increasing the 145-round counter. If a new
 question is already covered, link the original round and owner evidence.
 The highest-priority executable gaps are PF-01 (actual pinned build
-closure), PF-03 (constraint model), PF-07 (independent author task), and
+closure), PF-03 (actual constraint planner against the independent oracle), PF-07 (independent author task), and
 the applicable existing PF-09/PF-10 owner lanes. No additional runtime,
 service, universal gate or product feature is assigned by this register.
 
