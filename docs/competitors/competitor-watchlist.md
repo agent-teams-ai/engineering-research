@@ -1480,3 +1480,64 @@ is implied.
 [af9-identity]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/middleware/memory_permission.go
 [af9-scope]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/middleware/memory_authorizer.go
 [af9-history]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/memory_events.go
+
+### AF-L08 — actual signed DID request and Memory scope boundaries
+
+[L] AF-L07's signed-request gap was investigated using the same
+digest-verified v0.1.147 Linux release. A disposable loopback
+SQLite control plane had DID request authentication and default
+deny enabled; startup logs verified middleware installation.
+Two synthetic nodes were registered and their separate Ed25519
+did:key identities issued through the normal local fixture API.
+All requests used the shared synthetic API key. Execution VC
+generation was disabled, not DID request verification.
+
+| Signed request or control | Actual HTTP result |
+| --- | --- |
+| Registered A writes and reads its actor scope | 200, original value |
+| Exact signed request repeated in the same process | 401, replay_detected |
+| Signed B asserts A's identity and actor selector | 403, scope_ownership_denied |
+| Signed B reads its own absent actor value | 404 |
+| Body modified after signing | 401, invalid_signature |
+| Expired signature timestamp | 401, timestamp_expired |
+| Claimed DID without signature | 401, did_auth_required |
+| Signed A writes session; separately signed B reads it | 200, original session value |
+
+All 14 HTTP assertions (including four registration and issuance
+checks) passed, with response-content and startup-log controls.
+The verified-DID precedence and signature rejection are positive
+security controls. Shared session semantics persist even with
+separately signed agent identities; identity authenticity alone
+does not prove resource authorization. This is not a separately
+credentialed tenant-isolation test or a claimed signature bypass.
+
+The pinned [DID middleware][af10-auth] and [identity resolver][af9-identity]
+explain these boundaries. The signature payload covers timestamp,
+nonce and body hash; binding the method, path and resource selectors
+is not established by that payload alone. The replay check was
+verified within one running process only. The [DID service][af10-did]
+distinguishes did:key verification from did:web resolution.
+Method/path/selector substitution, replay across process restarts,
+did:web revocation and provider/native execution receipt
+interoperability were not tested. Treat these as open qualification
+questions, not proven vulnerabilities.
+
+For owner contracts, preserve verified principal precedence and
+positive signature controls while independently requiring explicit
+tenant/resource/operation authorization, including shared scopes.
+Bind signed request authority to its intended action and resource;
+use the existing Authority Provider and owner-local authorization
+contracts, not a parallel IAM or signing subsystem.
+
+The [signed-DID evidence archive](../../evidence/experiments/agentfield-2026-11-30/live-server/live-did-evidence.zip)
+contains the exact sixth executed script, its original JSONL
+and manifest. No issued private keys or credentials from a real
+deployment are retained. Git blob `054f7683671de6db2057dfb9ee04f2ee7b4f9f56`, SHA-256
+`1bbfde7d70c1158f1d469be490ce2e48b205c1b68eff4e67e1c96213f24dbab6`, 4,882 bytes.
+The manifest now identifies 53 isolated cases and eight distinct
+released-server scenario groups. Production, multi-host,
+PostgreSQL, separately credentialed tenants, vector/SSE and
+provider-native continuation remain unqualified.
+
+[af10-auth]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/middleware/did_auth.go
+[af10-did]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/did_web_service.go
