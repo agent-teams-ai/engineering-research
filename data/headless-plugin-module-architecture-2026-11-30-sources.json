@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "observedOn": "2026-11-30",
   "study": "research.studies.headless-plugin-module-architecture-2026-11-30",
-  "basis": "Ninety source-led research lenses across three campaigns. Pinned repository commits are source identity, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study.",
+  "basis": "Ninety-five source-led research lenses across four campaigns. Pinned repository commits are source identity, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study.",
   "sources": [
     {
       "subject": "openclaw/openclaw",
@@ -857,6 +857,86 @@
       "evidenceClass": "official-documentation-observed-2026-11-30",
       "usedBy": [
         "R84"
+      ]
+    },
+    {
+      "subject": "npm package.json dependency semantics",
+      "revision": "rolling official documentation",
+      "url": "https://docs.npmjs.com/cli/configuring-npm/package-json/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R92",
+        "R94"
+      ]
+    },
+    {
+      "subject": "Visual Studio Code Extension Manifest",
+      "revision": "rolling official API documentation",
+      "url": "https://code.visualstudio.com/api/references/extension-manifest",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R92",
+        "R95"
+      ]
+    },
+    {
+      "subject": "Backstage Frontend Plugins and Overrides",
+      "revision": "rolling official documentation",
+      "url": "https://backstage.io/docs/frontend-system/architecture/plugins/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R91",
+        "R93"
+      ]
+    },
+    {
+      "subject": "Backstage Backend Plugin Modules",
+      "revision": "rolling official documentation",
+      "url": "https://backstage.io/docs/backend-system/architecture/modules/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R91",
+        "R93",
+        "R95"
+      ]
+    },
+    {
+      "subject": "Backstage Backend Extension Points",
+      "revision": "rolling official documentation",
+      "url": "https://backstage.io/docs/next/backend-system/architecture/extension-points/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R93"
+      ]
+    },
+    {
+      "subject": "Jenkins Optional Plugin Dependencies",
+      "revision": "rolling official documentation",
+      "url": "https://www.jenkins.io/doc/developer/plugin-development/optional-dependencies/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R92",
+        "R95"
+      ]
+    },
+    {
+      "subject": "IntelliJ Plugin Configuration and Optional Dependencies",
+      "revision": "rolling official documentation",
+      "url": "https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R92",
+        "R94"
+      ]
+    },
+    {
+      "subject": "Jenkins Plugin Dependency Management",
+      "revision": "rolling official documentation",
+      "url": "https://www.jenkins.io/doc/developer/plugin-development/dependency-management/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R92",
+        "R94"
       ]
     }
   ]
