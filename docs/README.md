@@ -28,7 +28,7 @@ This map routes readers and agents by task. The repository separates shared sour
 | Architecture or competitor investigation | [Dossiers](competitors/README.md) and [topic-grouped studies](studies/README.md). |
 | A concrete product change | [Owner-linked preimplementation priorities](lessons/preimplementation-decisions.md); the owning repository retains implementation authority. |
 | Long-lived architecture and omissions | [Decade-scale follow-through](studies/decade-scale-architecture-follow-through-2026-11-28.md#agent-start-here) — inspected baselines, already-covered principles, specific missing acceptance evidence and current owner routes. |
-| Headless modules and advanced plugins | [30-pass research](studies/headless-plugin-and-module-architecture-2026-11-30.md) — framework-neutral cores, multi-framework UI, custom UI isolation, lifecycle, trust, supply chain, multi-team governance and anti-patterns. |
+| Headless modules and advanced plugins | [60-pass research](studies/headless-plugin-and-module-architecture-2026-11-30.md) — framework-neutral cores, multi-framework UI, custom UI isolation, lifecycle, trust, supply chain, tenant isolation, version skew, rollout, reconciliation, marketplace governance and anti-patterns. |
 
 ## Research selection and decision follow-through
 
