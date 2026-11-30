@@ -2248,6 +2248,24 @@ The [machine-readable source manifest](../../data/headless-plugin-module-archite
 records **93 references** with revision/observation date, evidence class and
 research-round mappings.
 
+The fifth campaign's additional standards and primary documentation are:
+
+- [OCI Distribution Specification](https://github.com/opencontainers/distribution-spec)
+- [ORAS Artifact Manifest](https://github.com/oras-project/artifacts-spec/blob/main/artifact-manifest.md) and [Manifest Referrers API](https://github.com/oras-project/artifacts-spec/blob/main/manifest-referrers-api.md)
+- [Sigstore Cosign Verification](https://docs.sigstore.dev/cosign/verifying/verify/)
+- [npm Arborist](https://github.com/npm/arborist), [pnpm Lockfile Format](https://pnpm.io/lockfile-format) and [node-semver](https://github.com/npm/node-semver)
+- [Cargo Dependency Resolution](https://doc.rust-lang.org/cargo/reference/resolver.html) and [Bazel Bzlmod](https://bazel.build/external/overview)
+- [OSGi Resolver Service](https://osgi.github.io/osgi/core/service.resolver.html)
+- [Eclipse p2 Installable Units](https://github.com/eclipse-equinox/p2/blob/master/docs/Installable_Units.md) and [p2 Director](https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.isv/guide/p2_director.html)
+- [OpenFeature Hook Ordering](https://openfeature.dev/specification/sections/hooks/)
+- [Webpack Module Federation](https://webpack.js.org/concepts/module-federation)
+- [CycloneDX Specification](https://cyclonedx.org/specification/overview/) and [SLSA Build Provenance v1.2](https://slsa.dev/spec/v1.2/build-provenance)
+- [OpenSSF Scorecard](https://scorecard.dev/) and [GitHub Dependency Review](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review)
+
+The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json)
+records **111 references** with observation/revision, evidence class and
+research-round mapping.
+
 Pinned repository sources were inspected at the following commits on 2026-11-30. Official documentation URLs are rolling unless the document itself is versioned. A pinned repository revision identifies the reviewed source; it does not mean every claim was executed.
 
 | Subject | Pinned source / official specification | Research use |
