@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "node": "v24.22.1",
+  "pnpm": "11.25.0",
+  "compiler": {
+    "version": "7.0.2",
+    "sha256": "4f2de678286401759b3fb4475bafe35b8f32b4b3a07d92642bbf37eadc9b34a4"
+  },
+  "bundler": {
+    "version": "0.28.1",
+    "sha256": "0c6588b092a2c291a72bab90659f3c9e0e25e0fe59c9ac12b4dae4d945e5548c"
+  },
+  "input": {
+    "harness": "f4338aeb338672613b7c19835f6e4affa0dd9a2f814721516d68b0a71d6c2439",
+    "lock": "39d83148a2ac086eff687b2d3eedc3905e3751092a76fd9993957d0492174584"
+  },
+  "observations": [
+    {
+      "name": "pure root pruned but implementation dependency installed",
+      "bytes": 31,
+      "output": "review",
+      "installedDependency": true
+    },
+    {
+      "name": "correct side effect retained from root",
+      "bytes": 71,
+      "output": "IMPLEMENTATION_EVALUATED\nreview",
+      "installedDependency": true
+    },
+    {
+      "name": "externalized Node bundle retains runtime evaluation",
+      "bytes": 59,
+      "output": "IMPLEMENTATION_EVALUATED\nreview",
+      "installedDependency": true
+    },
+    {
+      "name": "contract subpath excludes implementation from declaration and bundle graph",
+      "bytes": 31,
+      "output": "review",
+      "installedDependency": true
+    },
+    {
+      "name": "separate contracts exclude implementation dependency from install",
+      "bytes": 31,
+      "output": "review",
+      "installedDependency": false
+    },
+    {
+      "name": "negative control: dishonest sideEffects loses observable registration",
+      "bytes": 31,
+      "output": "review",
+      "installedDependency": true
+    },
+    {
+      "name": "browser rejects Node-only root graph",
+      "output": "✘ [ERROR] Could not resolve \"node:fs\"\n\n    node_modules/.pnpm/spike-combined-native@file+..+spike-combined-native+spike-combined-native-1.0.0.tgz/node_modules/spike-combined-native/implementation.js:1:27:\n      1 │ import { existsSync } from \"node:fs\";\n        ╵                            ~~~~~~~~~\n\n  The package \"node:fs\" wasn't found on the file system but is built into node. Are you trying to bundle for node? You can use \"--platform=node\" to do that, which will remove this error.\n\n1 error",
+      "installedDependency": true
+    },
+    {
+      "name": "native implementation excluded by explicit contract subpath",
+      "bytes": 31,
+      "output": "review",
+      "installedDependency": true
+    },
+    {
+      "name": "type-only contract import erased",
+      "bytes": 47,
+      "output": "42",
+      "installedDependency": false
+    },
+    {
+      "name": "independent concrete implementation consumer",
+      "bytes": 41,
+      "output": "42",
+      "installedDependency": true
+    }
+  ],
+  "scope": "Linux x64, local tarballs, synthetic ESM, browser-target bundle evaluated on Node; no product UI, benchmark or security isolation qualification",
+  "provenance": {
+    "sourceHead": "8b7e54281fc593d42262010fc6d4a07602a1768f",
+    "base": "a3eee3a3e588e83224d72a68e3e09a3e3ec19d8c",
+    "checkout": "HEAD is now at 3d140b1 Merge 8b7e54281fc593d42262010fc6d4a07602a1768f into a3eee3a3e588e83224d72a68e3e09a3e3ec19d8c",
+    "runId": 46464634539,
+    "jobId": 142009844950,
+    "conclusion": "success",
+    "runUrl": "https://github.com/agent-teams-ai/engineering-research/actions/runs/46464634539/job/142009844950",
+    "observed": "2026-11-30"
+  }
+}
