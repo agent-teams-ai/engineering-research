@@ -1,0 +1,26 @@
+=== RUN   TestCanonicalIntegerCollision
+    main_test.go:96: distinct integers collapse to {"input":{"n":9007199254740992}}
+--- PASS: TestCanonicalIntegerCollision (0.00s)
+=== RUN   TestCanonicalOrdering
+    main_test.go:99: key order correctly canonicalized
+--- PASS: TestCanonicalOrdering (0.00s)
+=== RUN   TestCanonicalDuplicateKey
+    main_test.go:102: duplicate field is silently collapsed: {"a":2}
+--- PASS: TestCanonicalDuplicateKey (0.00s)
+=== RUN   TestZeroWeight
+    main_test.go:105: map[candidate:100 stable:100]
+--- PASS: TestZeroWeight (0.00s)
+=== RUN   TestNoAffinity
+    main_test.go:108: v1 v2 selector has no Run identity input
+--- PASS: TestNoAffinity (0.00s)
+=== RUN   TestUnhealthyFallback
+    main_test.go:111: selector fallback chooses inactive ready row; later dispatch guard not exercised
+--- PASS: TestUnhealthyFallback (0.00s)
+=== RUN   TestIndependentReplayCaches
+    main_test.go:114: same-process duplicate rejected; independent instance accepts same cache key
+--- PASS: TestIndependentReplayCaches (0.00s)
+=== RUN   TestIndependentAdmission
+    main_test.go:117: one allowed per instance, two aggregate grants
+--- PASS: TestIndependentAdmission (0.00s)
+PASS
+ok  	_/mnt/data/agentfield-probe	0.003s

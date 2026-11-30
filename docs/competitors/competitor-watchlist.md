@@ -507,3 +507,169 @@ authorized by this research.
 [af2-memory-auth]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/middleware/memory_authorizer.go
 [af2-memory-tests]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/memory_authorization_regression_test.go
 [af2-memory-route-tests]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/routes_memory_authorization_test.go
+
+## AgentField evidence reconciliation and owner gap review (2026-11-30)
+
+This is a third bounded follow-up, not a new whole-product evaluation.
+Upstream main remains at [the exact reviewed source](https://github.com/Agent-Field/agentfield/tree/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea).
+We now retain the original eight executed probes and eight additional cases
+with their original bytes in
+[the evidence packet](../../evidence/experiments/agentfield-2026-11-30/manifest.json).
+The prior statement that the original fixture was not centrally retained
+is historical; this publication closes that evidence-custody gap.
+All sixteen cases passed their specified observation or control assertions.
+No upstream server, actual provider, real secret, network attack or
+whole-deployment E2E was executed; the isolated outcomes are not safety
+passes. The environment cannot resolve GitHub for an upstream checkout.
+
+### AF-R02 refinement: the real storage path can bypass weighted routing
+
+[S] The authenticated, capability-gated connector [route][af3-connector]
+exposes [a weight mutation][af3-weight] accepting integer values from
+0 through 10000 and returning the new value. The storage [update][af3-update]
+writes the value as provided. The selector examined earlier converts
+non-positive weights to 100. More importantly, [GetAgent][af3-get]
+orders by preference for the empty version and then lexical version,
+rather than requiring the empty version. [Execution preparation][af3-prepare]
+enters weighted selection only on an error from GetAgent. Thus with
+normal versioned rows in the inspected storage path, successful lookup
+can bypass weighting altogether. The [registration upsert][af3-reg]
+also defaults a zero input to 100 and replaces the stored weight.
+Do not generalize a selector's 50/50 distribution to the actual endpoint.
+
+[X] Four cases executed with Python 3.13.5 / SQLite 3.46.1 using the
+actual selection and update SQL against a disposable in-memory table:
+the first version was selected despite lower weight and inactive health;
+zero persisted but did not change selection; the projected registration
+upsert replaced zero with 100; empty-version preference and missing-node
+controls behaved as expected. [Fixture](../../evidence/experiments/agentfield-2026-11-30/routing/probe_sqlite.py)
+and [log](../../evidence/experiments/agentfield-2026-11-30/routing/sqlite-results.txt). The projected upsert
+isolates relevant fields; full handler, final dispatch guard and live
+multi-controller behavior are not exercised.
+
+Decision: retain explicit eligibility plus positive weights only for
+new-Run version admission; separate operator-owned desired revision from
+worker registration and liveness. Verify actual routing and final
+dispatch, not just setter acknowledgement or a helper test. Before a
+canary implementation add exact-revision, zero/disabled, unhealthy
+first candidate, re-registration and rollback cases. Existing Platform
+rollout and Orchestrator Run owners retain authority; no flag server.
+
+### AF-R04 refinement: stale explicit approval round must not fall back
+
+[S] The [Go callback and PauseManager][af3-go-pause] first attempt lookup
+by approval request ID, but on any unsuccessful resolution fall back to
+execution ID even when an explicit different request ID was supplied.
+The [TypeScript handler][af3-ts-pause] and
+[Python handler][af3-python-pause] have the same fallback shape.
+Go polling, by contrast, rejects a response with a different nonempty
+request ID. A useful legacy fallback for a genuinely missing ID must not
+reinterpret a known stale ID. [X] Four local source-extract probes use
+minimal stand-ins for the Go manager types and callback branch:
+a prior round delivery resolves the current waiter; an explicit request
+ID matches despite a differing execution ID; correct round plus duplicate
+without a successor is handled correctly; missing-ID legacy fallback
+works. See [fixture](../../evidence/experiments/agentfield-2026-11-30/approval/approval_test.go)
+and [log](../../evidence/experiments/agentfield-2026-11-30/approval/approval-results.txt).
+This is not an authenticated webhook or a live deployment exploit.
+
+Decision: exact question/round, Run, execution generation, target operation,
+effect digest, responder and revision must all agree before continuation.
+Use one consume-once transition, preserve closed-round receipts, never
+fallback from an explicitly conflicting identity, and do not make
+transport acknowledgement proof of an applied decision. A missing-ID
+legacy adapter, if retained at all, needs proof that the response can only
+identify the single original live request. The owner is the existing
+OD-026 contract and the technical provider reply/permission boundary.
+
+### Further source confirmations and counterevidence
+
+- AF-R05: the [upstream revocation tests][af3-vc-tests] explicitly expect
+  no revocation error for missing storage or lookup failure. This is a
+  deliberate verified-source behavior, not an inference that every VC
+  or tag authorization is bypassed. Fresh authority must distinguish
+  unknown from valid; historical signature verification is separate.
+- AF-P07/A09: [TypeScript schema validation][af3-ts-schema] returns data
+  unchanged without a parse method, and [its runner][af3-ts-runner]
+  reports schema-output success independently of the raw error when parsing
+  succeeds. Positive: per-run temporary directory and cleanup are present;
+  the [Go runner][af3-go-runner] separately enforces schemas when applicable.
+  Do not generalize the TS path to other languages. Require exact output
+  validation, provider terminal status, effect reconciliation and artifact
+  provenance as separate facts. The new [Go CodeAF probe][af3-codeaf]
+  detects live flags with a bounded help query and logs a downgrade;
+  reuse the capability-probe idea, not silent fallback. A provider version
+  that lacks a required live capability must fail or explicitly negotiate
+  a weaker contract. No provider executable was run.
+- AF-R06/R07/R08: the existing source observations about remote identity,
+  bounded external data, and memory policy remain scoped; no new deployed
+  findings are claimed. Prefer existing protocol/authority owners.
+
+### Existing owner evidence versus actual residual gaps
+
+Reconciled current product main source identities, not just the earlier
+comparison snapshots. The table differentiates accepted design, inspected
+test source and retained scoped experiments. No owner test was executed
+in this isolated container.
+
+| Finding | Already present | Residual owner evidence, not new implementation scope |
+| --- | --- | --- |
+| AF-R01/R03: command/effect identity and unknown outcome | Orchestrator [Temporal ADR][af3-temporal-owner] records scoped native replay and persisted-timer evidence; AR [fresh-process test][af3-fresh-process] asserts no redispatch or debt upgrade after committed PostgreSQL authority. Platform [admission tests][af3-platform-tests] exercise canonical digests, duplicate/conflict and atomic rollback. | First real Run and cross-Run pure-artifact reuse remain separate; test exact numeric domain, occurrence, dependency and scope, not a redundant receipt framework. |
+| AF-R03: shared capacity | AR [capacity plan][af3-capacity] already requires atomic queue, quota, policy and receipt, bounded control work, restart-safe accounting and unknown commit handling. [Stage K][af3-stage-k] is retained scoped PostgreSQL/model evidence; no real worker fleet. | Multi-controller/multi-host allocator, parked-parent/descendant resource conservation and measured real active fleet remain C0-C3 scope; do not restart the design. |
+| AF-R04: question/approval | Orchestrator [OD-026][af3-approval-owner] already distinguishes unknown application, optional fallback, durable waits and current authority. [Run authority model][af3-model-owner] covers generation transitions only. | Explicit stale-round callback and mismatched execution ID negative controls, concurrent answers, worker death and correct independent-branch progress in existing owning slice. The model is not full approval execution. |
+| AF-R02/R05: version and authority | Platform [installation contract][af3-platform-rollout] already separates accepted/active revisions and writer leases; [freshness matrix][af3-platform-fresh] preserves authority checks; [lifecycle tests][af3-platform-lifecycle] reject stale/cross-tenant controls. | Verify actual new-Run routing under revision race and re-registration. Portable signed audit receipts only with named consumer; internal receipt replay does not grant a new action. |
+| AF-R06/R07/R08: remote link and egress | Orchestrator [OD-038][af3-enroll-owner] already names enrollment/revoke and reconnect/fencing proof; AR [egress adversarial tests][af3-egress] include mixed/private DNS, peer/credential drift and zero upstream bytes. | Real connector enrollment and external-agent contract remain unqualified/deferred; preserve scoped native evidence, verify memory namespace and subscription revocation with the existing Memory study. No duplicate broker, identity stack or transport. |
+
+The [Runtime readiness register][af3-readiness] distinguishes exact scoped
+qualification from target intent. Keep its open gates. Confidence in the
+source-level findings is high (9/10 for the reproduced matching and SQL
+behavior); confidence in full upstream deployment outcomes remains low
+(4/10 without the actual server). Complexity of additional owner-local
+acceptance cases is 3-5/10, expected reliability 8-9/10 conditional on
+passing the real owner boundary tests. Incremental production TypeScript
+estimate: 0 lines if existing implementations already satisfy them,
+otherwise size the specific uncovered slice through the existing owner
+process; no speculative new package. Tests roughly 120-400 lines per
+uncovered owner scenario, excluding infrastructure and actual fleet setup.
+These are planning judgments, not measured costs. No accepted ADR,
+qualification, implementation instruction or release gate is added.
+
+### Reproduction and evidence identities
+
+The [manifest](../../evidence/experiments/agentfield-2026-11-30/manifest.json) records exact Git blob and
+SHA-256 identities, commands, upstream license and limitations. Source
+extracts are original retained experiment bytes, not production code or
+new organization language selection. Run the two Go test directories
+separately with the local compiler and network disabled; run the Python
+SQLite fixture with the standard library. All 16 cases have retained logs.
+Reconcile remaining full-system experiments when the appropriate owner
+has an actual implementation or a separately authorized disposable
+external execution environment.
+
+[af3-weight]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/connector/handlers.go#L447-L490
+[af3-connector]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/routes_connector.go
+[af3-get]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/local.go#L4424-L4463
+[af3-reg]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/local.go#L4350-L4418
+[af3-update]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/local.go#L5028-L5045
+[af3-prepare]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_prepare.go#L89-L108
+[af3-go-pause]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/go/agent/pause.go
+[af3-ts-pause]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/typescript/src/agent/pause.ts#L230-L272
+[af3-python-pause]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/python/agentfield/agent_server.py
+[af3-vc-tests]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/vc_service_test.go#L832-L913
+[af3-ts-runner]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/typescript/src/harness/runner.ts#L191-L228
+[af3-ts-schema]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/typescript/src/harness/schema.ts#L73-L78
+[af3-go-runner]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/go/harness/runner.go#L399-L444
+[af3-codeaf]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/go/harness/codeaf_probe.go
+[af3-approval-owner]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/open-decisions/OD-026-communication-notification-and-attention.md
+[af3-enroll-owner]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/open-decisions/OD-038-runtime-worker-connectivity-and-enrollment.md
+[af3-temporal-owner]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/decisions/0116-native-temporal-for-fully-local-durable-workflows.md
+[af3-model-owner]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/architecture/executable-specs/run-authority-state.json
+[af3-platform-tests]: https://github.com/agent-teams-ai/agent-teams-platform/blob/3a5316bfa2949ab87b00406b08e4738d9f175568/packages/contexts/project-management/tests/features/managed-project-scope-admission/managed-project-scope-admission.test.ts
+[af3-platform-lifecycle]: https://github.com/agent-teams-ai/agent-teams-platform/blob/3a5316bfa2949ab87b00406b08e4738d9f175568/packages/contexts/project-management/tests/features/managed-project-scope-admission/project-preparation-lifecycle.test.ts
+[af3-platform-rollout]: https://github.com/agent-teams-ai/agent-teams-platform/blob/3a5316bfa2949ab87b00406b08e4738d9f175568/docs/architecture/managed-installation-control.md
+[af3-platform-fresh]: https://github.com/agent-teams-ai/agent-teams-platform/blob/3a5316bfa2949ab87b00406b08e4738d9f175568/docs/architecture/platform-orchestrator-review/05-decision-freshness-failure-matrix.md
+[af3-capacity]: https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/architecture/capacity-admission-delivery-plan.md
+[af3-stage-k]: https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/experiments/runtime-profile-behavior/fixtures/stage-k-capacity-fairness-summary.json
+[af3-fresh-process]: https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/packages/contexts/agent-execution/tests/features/contained-agent-turn/postgres-fresh-process-recovery.test.ts
+[af3-egress]: https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/packages/contexts/agent-execution/tests/features/contained-agent-turn/http-egress-authority-adversarial.test.ts
+[af3-readiness]: https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/architecture/readiness.md
