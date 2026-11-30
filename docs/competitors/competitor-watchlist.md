@@ -801,3 +801,126 @@ whole-deployment, independent reviewer, or cross-host result is claimed.
 [af4-py-repair]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/python/agentfield/harness/_runner.py#L99-L190
 [af4-go-runner]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/go/harness/runner.go#L399-L444
 [af4-go-guard]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/go/harness/runner.go#L650-L661
+
+## AgentField signed receipt proof-boundary verification (2026-11-30)
+
+This fifth, bounded follow-up refines AF-P10, AF-R05 and AF-E10. The
+[upstream revision](https://github.com/Agent-Field/agentfield/tree/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea)
+is unchanged. Eight more isolated standard-library Go tests passed on
+Linux amd64 / Go 1.23.2, using only synthetic keys and data. The retained
+total is now 38 cases, not 38 server or product E2E tests. The signature
+methods use the upstream document shape and algorithm with local service
+and already-resolved identity stand-ins. No live DID resolution, external
+verifier, tag authorization, provider, production key, or customer
+artifact was involved.
+
+### AF-R10 — Authentic signature does not imply standard interoperability
+
+[S/X] The [document structure][af5-type], [signing method][af5-sign]
+and [signature verifier][af5-verify] use genuine Ed25519. They
+zero the entire Proof struct, serialize the typed Go document using
+json.Marshal, and sign/verify those bytes. ProofValue uses unpadded
+base64url. The [issuance path][af5-issue] names the proof
+Ed25519Signature2020.
+
+The pinned [W3C EdDSA Cryptosuites recommendation][af5-w3c] of
+15 May 2025 defines that legacy suite differently: RDF dataset
+canonicalization of the document and proof configuration, a signature
+over the combined SHA-256 digests, and base58-btc multibase proofValue.
+See Appendix A.1.2.1 and A.2.1.3 through A.2.1.7. It recommends newer
+DataIntegrityProof formats for new deployments. The inspected AgentField
+execution-VC methods therefore do not implement the named proof suite's
+specified serialization and signing pipeline. This is a source-level
+standard mismatch, not a report of broken Ed25519 or an executed
+interoperability test against every VC edition. The
+[comprehensive compliance helper][af5-compliance] checks the presence of
+a required context string, which is not a W3C conformance test.
+
+[X] The eight retained local assertions establish:
+the original signature verifies, a modified signed subject and an
+incorrect resolved key do not; changing proof creation time, method
+identifier or type does not invalidate this signature primitive;
+an unrecognized outer claim disappears during typed JSON decoding and
+is not protected by the typed signature. The last probe verifies that
+a changed purpose still satisfies the primitive, and records the
+separate purpose comparison; it does not execute the complete API.
+
+[S] The [generic VerifyVC path][af5-api] resolves the issuer key,
+checks the signature, requires assertionMethod, validates issuance and
+validity dates, and checks revocation. These real additional defenses
+must not be omitted from the assessment. The inspected generic path
+does not separately establish the advertised proof type, method
+identity or proof creation time; a typed verification result must not
+be interpreted as authenticating unknown raw claims. The earlier
+revocation lookup caveat remains scoped to this generic execution-VC
+path. Do not extrapolate to every tag VC or trust configuration.
+
+### Owner decision and bounded alternatives
+
+Keep owner-local immutable receipts, Identity and receiver-side
+authorization as the current default. Do not adopt AgentField's
+proof format, copy a custom signing pipeline under a standard label,
+or add a new credential service because a signed audit record is
+attractive. A receipt can document who attested to what observed
+bytes, version, authority basis and outcome. It is not an execution
+effect receipt replacement, a fresh permission, or Task Verification.
+
+Only after identifying a portable evidence consumer, compare:
+
+| Option | Usefulness / reliability / complexity / confidence | Disposition |
+| --- | --- | --- |
+| Existing owner receipt and digest, no external signature | 9/9/2/9 | Default for internal operations |
+| Established signed envelope (for example a scoped JWS under [RFC 7515](https://www.rfc-editor.org/rfc/rfc7515.html)) over a versioned owner receipt | 8/8/4/7 | Candidate only for an actual portable audit consumer |
+| W3C VC plus supported DataIntegrityProof suite and existing conformant implementation | 7/8/7/6 | Candidate only if VC ecosystem interoperability is required |
+| Custom typed serialization advertised as Ed25519Signature2020 | 3/4/6/9 | Reject for portability and misleading proof semantics |
+
+Scores are conditional judgments, not measured implementation quality.
+Incremental production LOC remain zero until a consumer and existing
+owner seams are identified. For a small signed-envelope adapter, an
+initial estimate is 200-800 TypeScript LOC plus 300-900 LOC of tests
+conditional on reusing current receipts, key custody and a maintained
+library. Full VC interoperability needs separate sizing. Do not add
+this estimate to existing implementation plans or make it a release gate.
+
+For an admitted portable receipt use the chosen format's standard
+implementation, pin the format, algorithm, audience and exact key
+identity, and validate protected metadata and schema. Reject unknown or
+duplicate security-relevant claims; do not return a general valid flag
+for unsigned raw extensions. Distinguish a historically valid signature
+from current revocation freshness and live operation authority.
+Minimize private data, bind derivations to retained provenance, and
+prove correct key rotation, historical verification and deletion
+behavior. Test independently generated official vectors and a second
+implementation before claiming interoperability. Reject wrong key,
+type, purpose, method, time, audience, tenant or altered data and
+unavailable current-authority evidence. Preserve explicit historical
+and offline verification semantics without treating unknown revocation
+as a new grant. No new IAM, custom cryptographic protocol, or ledger.
+
+### Evidence and stop condition
+
+[Source extract](../../evidence/experiments/agentfield-2026-11-30/vc/vc_test.go) and
+[original execution log](../../evidence/experiments/agentfield-2026-11-30/vc/vc-results.txt) are retained with
+Git blob and SHA-256 identities in the
+[manifest](../../evidence/experiments/agentfield-2026-11-30/manifest.json). Eight of eight observations/controls passed.
+The method bodies are adapted only for local package/identity stand-ins;
+the requireSigningKey error text is shortened. The purpose test is a
+separate condition check, not a deployed VerifyVC call. No actual W3C
+library or distributed deployment was exercised.
+
+The primary research questions now have scoped source findings,
+counterexamples, and owner-local acceptance routes. Stop adding
+speculative features or redundant source extracts unless new evidence
+changes an owner decision. Full upstream and distributed product
+qualification, exact external consumer protocol selection, and portable
+credential interoperability remain explicit future experiments, not
+claimed completion. The central research is not authority to implement
+an unrelated product or governance change.
+
+[af5-type]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/pkg/types/did_types.go#L181-L269
+[af5-sign]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/vc_issuance.go#L253-L293
+[af5-issue]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/vc_issuance.go#L67-L93
+[af5-verify]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/vc_validation.go#L274-L315
+[af5-api]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/vc_validation.go#L17-L169
+[af5-compliance]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/vc_validation.go#L759-L775
+[af5-w3c]: https://www.w3.org/TR/2025/REC-vc-di-eddsa-20250515/
