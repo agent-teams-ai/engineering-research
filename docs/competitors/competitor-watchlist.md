@@ -1188,3 +1188,184 @@ end-to-end experiment.
 [af7-webhook-test]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/execution_webhooks_test.go#L231-L360
 [af7-classifier-test]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/webhook_dispatcher_test.go#L640-L659
 [af7-memory]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/middleware/memory_authorizer.go#L153-L305
+
+## AgentField released-server verification (2026-11-30)
+
+This follow-up changes the earlier binary acquisition limitation:
+the exact upstream release is now available and has been executed.
+The 53 earlier isolated cases remain separate from three new
+successful local HTTP experiment scripts covering five scenario
+groups. This is real released control-plane execution, not merely
+a source extract, but is not whole-product or multi-host E2E.
+
+### Exact binary and environment
+
+The [original Release workflow](https://github.com/Agent-Field/agentfield/actions/runs/46052907826)
+on November 27 completed successfully. The retained dist-linux
+artifact 15225780660 (30,903,195 bytes) was downloaded from GitHub
+Actions. Its SHA-256 was verified as
+`57696ba39481be2934758665598fee7642baaa331d8c850002ded7026564e9c7`.
+The extracted Linux amd64 binary (43,094,480 bytes) has SHA-256
+`7ae0613ec6ce30ee7b350952863da3d78c544e0db9157cff3d8cd764b7b4583f`,
+matching the [published v0.1.147 release](https://github.com/Agent-Field/agentfield/releases/tag/v0.1.147)
+metadata. The original build metadata records tag v0.1.147 and commit
+`1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea`; the binary's version command and HTTP version route report
+0.1.147, commit 1d83dbb9, build time 2026-11-27T18:56:25Z, and
+the executable reports Go 1.26.11, linux/amd64. The workflow dispatch
+head is the parent of the release-preparation commit, not the
+artifact's source identity. The ZIP, its internal metadata, annotated
+tag resolution and published binary digest were reconciled; this
+does not assert independently signed release provenance.
+
+Three Python 3.13.5 standard-library scripts start the verified
+executable as an unprivileged user with a clean environment, private
+temporary home, loopback listener and disposable file-backed SQLite.
+The fixture supplies synthetic API/connector/approval credentials,
+synthetic HTTP workers and a local receiver. Telemetry, DID execution
+credentials, UI and background execution cleanup are disabled;
+loopback webhook destinations are explicitly allowed for the fixture.
+No real provider, production credential, third-party endpoint, or
+customer data is used. Network namespace creation was unavailable,
+so do not claim a kernel-isolated network or a production-security
+qualification. Both intentional crash tests kill only the disposable
+control plane; all child processes are cleaned up.
+
+### AF-L01 — actual version routing and distinct admission (AF-R01/R02)
+
+[L] Both versioned rows are registered through the node HTTP API.
+The [weight API][af8-version-write] returns 200 for setting v1=0,
+and a SQLite read confirms v1=0, v2=100. Four synchronous calls
+with identical input through the [execute route][af8-execute-contract]
+all reach the v1 synthetic worker; v2 receives zero calls.
+All four calls return succeeded with distinct execution IDs;
+none exposes the weighted-route response header. Re-registering v1
+with a zero weight returns 201 and restores its stored weight to 100.
+This directly confirms the inspected [lookup][af8-version-read] and
+[dispatch selection][af8-routing] behavior for this release/profile.
+It is not a general benchmark or a claim about every API variant.
+Repeated execution is consistent with the documented lack of an
+execute idempotency key, rather than a new undocumented defect.
+
+Keep explicit eligibility distinct from weight, operator revision
+distinct from worker registration, and immutable selected version
+per Run. Verify actual routing and external acceptance, not merely
+a successful setter response.
+
+### AF-L02 — actual completion notification before completion (AF-R13)
+
+[L] An asynchronous synthetic worker blocks on a fixture-controlled
+gate. The execute API returns 202 with webhook_registered=true.
+Before releasing the worker gate, the receiver obtains an event
+with event=execution.failed and status=running. The status API
+independently confirms the execution is running; the registration
+becomes delivered. Releasing the worker produces succeeded, while
+the receiver has only the earlier failure event. This is a real
+observed false terminal notification in the tested local profile,
+not just a projection of the [worker][af8-webhook] or
+[SQL][af8-webhook-state] predicates.
+
+Keep immutable terminal-event eligibility and delivery state separate.
+Notification retries must not derive a terminal event from an
+arbitrary current execution status.
+
+### AF-L03 — actual controller death after delivery claim (AF-R13)
+
+[L] A second synchronous execution succeeds. Its completion callback
+reaches the local receiver, which deliberately holds the HTTP
+response. SQLite confirms delivering with attempt_count=0. The
+test kills the real control-plane process (exit -9) and releases
+the synthetic receiver. A new process opens the same database,
+passes readiness and reports the same release version. After startup
+and a 6.5-second observation (one complete default five-second
+poll interval), the execution is still succeeded, the registration
+remains delivering with attempt_count=0, and the receiver count
+remains one. No automatic recovery was observed in this window;
+the test does not claim that no administrative recovery exists.
+The remote receiver did observe the request, so its effect is not
+proved absent by controller death.
+
+Keep durable claim identity, expiry and matching finalization,
+bounded retry, and receiver-side idempotency or explicit unknown
+acceptance reconciliation. Do not blindly redeliver a possibly
+accepted external effect.
+
+### AF-L04 — actual two-round approval API (AF-R04/R11)
+
+[L] The real asynchronous execution remains running behind a
+synthetic worker gate. Request and resolve round 1; an immediate
+repeat of the same direct answer returns already_processed.
+Request round 2. A correctly signed fixture webhook naming round 1
+returns HTTP 404. This is positive evidence of explicit webhook
+round lookup. A retry of the direct answer by execution ID, carrying
+the extra old request-ID field, returns processed and resolves
+round 2. The current round status confirms approved. The direct
+[request contract][af8-approval] does not declare an expected round
+field, so this is execution-level semantics, not a demonstrated
+authentication bypass. Before that second direct answer, the pending
+round's status also includes the earlier answer feedback and response.
+The worker completes normally when its gate is released.
+
+Require the exact immutable question/round/Run/effect/authority
+basis, atomic decision receipt and continuation intent, and
+separate historical response from current pending response.
+The earlier concurrent storage-projection findings still require
+real concurrent handler/driver qualification; this sequential
+HTTP test does not prove their timing or full provider continuation.
+
+### AF-L05 — actual durable relay and receiver deduplication (AF-R12)
+
+[L] The real control plane accepts two transcript entries for an
+owned synthetic Run. Resending sequence 2 with different data
+returns stored=0 and preserves the original data. A read scoped to
+a different named owner returns 403. Acknowledging sequence 1
+deletes one row; a resend in the same process returns stored=0.
+After an intentional process kill and real restart against the same
+database, the original owner can read retained sequence 2.
+Resending the deleted sequence 1 now returns stored=1; reading
+after zero yields 1 and 2. This confirms both actual retention and
+named-owner separation, and the documented dependence on durable
+subscriber deduplication after the in-memory watermark is lost.
+See [relay implementation][af8-relay] and
+[HTTP fallback][af8-relay-http]. It does not prove strong tenant
+isolation, worker identity or multi-replica fencing.
+
+Preserve owner-local observation feed, sequence/payload identity,
+gap/retention semantics and receiver checkpoint. Reject conflicting
+duplicates for authoritative events; a transcript retention policy
+is not a terminal effect or custody receipt policy.
+
+### Retained reproducible evidence and remaining boundaries
+
+The [live evidence archive](../../evidence/experiments/agentfield-2026-11-30/live-server/live-evidence.zip) contains the
+exact three executed Python scripts, their original structured
+JSONL outputs, the inner file manifest, and original release
+metadata/artifact descriptors. Its Git blob is
+`d604b093ff0f83b1a8852f30aee8363a0c2b6169`, SHA-256 `69b7ebbe68695cc71d1f16e97d5a2168995a9ba65781128e3051c132418f1ddc`,
+12,051 bytes. The release executable itself is not vendored.
+Full verbose server logs were captured locally but are not included
+in the compact evidence archive. The central
+[manifest](../../evidence/experiments/agentfield-2026-11-30/manifest.json) distinguishes the historical 53 isolated
+cases from these five real-server scenario groups.
+
+All three scripts exited successfully and all specified observations
+and controls were satisfied. This is not a declaration that the
+observed negative behavior is correct. Previously unresolved actual
+routing, direct approval round identity, webhook eligibility and
+single-controller delivery/relay crash behavior now have executable
+release evidence. True multi-controller PostgreSQL/cross-host behavior,
+provider-native approval continuation, signed-receipt interoperability,
+and live shared-tenant access remain unqualified; no external provider
+run or customer system is required by this research. Existing owner
+contracts and qualification plans are the route for future product
+work. No product dependency, new ADR, deployment gate, or production
+implementation is admitted by this record.
+
+[af8-version-read]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/local.go#L4424-L4463
+[af8-version-write]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/connector/handlers.go#L447-L490
+[af8-routing]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_prepare.go#L89-L108
+[af8-execute-contract]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/docs/api/EXECUTE.md
+[af8-approval]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execution_approval_response.go
+[af8-webhook]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/webhook_dispatcher.go
+[af8-webhook-state]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/execution_webhooks.go
+[af8-relay]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/nodelink/pipe.go
+[af8-relay-http]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/relay.go

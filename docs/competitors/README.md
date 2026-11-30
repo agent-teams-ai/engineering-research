@@ -30,6 +30,7 @@ Grouped by research purpose.
 - [AgentField deeper verification — 2026-11-30](competitor-watchlist.md#agentfield-deeper-verification-2026-11-30) — Eight executed isolated probes, exact replay/routing/security/approval findings, further owner-local acceptance research.
 - [AgentField evidence reconciliation and owner gap review](competitor-watchlist.md#agentfield-evidence-reconciliation-and-owner-gap-review-2026-11-30) — Current owner evidence and residual experiments.
 - [AgentField further verification and final research scope](competitor-watchlist.md#agentfield-durable-relay-and-webhook-delivery-verification-2026-11-30) — Durable relay and webhook results, exact release identity, retained 53 isolated cases, and limits on further adoption claims.
+- [AgentField released-server verification](competitor-watchlist.md#agentfield-released-server-verification-2026-11-30) — Verified upstream release binary, five actual local HTTP and crash-recovery scenario groups; exact evidence archive and residual qualification.
 
 ### Specialist review mechanisms
 
