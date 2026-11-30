@@ -556,7 +556,7 @@
       ]
     },
     {
-      "subject": "OWASP ASVS 5.0 V1",
+      "subject": "OWASP Thick Client Application Security Verification Standard (TCASVS) 5.0 V1",
       "revision": "5.0",
       "url": "https://github.com/OWASP/TCASVS/blob/main/5.0/en/0x10-V1-Architecture-and-Threat-Modeling.md",
       "evidenceClass": "official-standard-observed-2026-11-30",
