@@ -1411,3 +1411,72 @@ and uses the launcher in the preceding archive. Git blob
 The updated manifest retains 53 isolated cases plus six distinct
 real released-server scenario groups. No provider, multi-host or
 production qualification is implied.
+
+### AF-L07 — actual Memory scope and caller identity boundaries
+
+[L] The verified v0.1.147 Linux binary was independently retrieved
+from the original Release workflow artifact and its published binary
+digest matched. A new standard-library Python fixture ran two
+disposable control planes sequentially, on loopback with private
+local storage and synthetic credentials. Both profiles explicitly
+enable DID services, Memory authorization and the default-deny
+configuration. DID request authentication is disabled in the first
+profile and enabled in the second. Both use unsigned API-key
+requests, not independently authenticated DID principals. Startup
+log assertions verify that the actual Memory middleware is installed;
+a configuration value alone is not evidence of enforcement.
+
+| Observation (both profiles) | Actual HTTP result |
+| --- | --- |
+| Missing API key | 401 |
+| Scoped request without caller identity | 403 |
+| Agent B reads A's known session/workflow selector | 200, original fixture value |
+| Agent B reads explicit scoped event history | 200, original fixture event |
+| Different selector | 404 |
+| Agent B requests wildcard event history without participation | 200, empty |
+| Registered actor A reads/writes its own scope | 200 |
+| Registered actor B reads A's actor scope using B's asserted identity | 403 |
+| Shared-key caller asserts matching actor identity | 200 |
+
+These are 32 successful HTTP status assertions across the two
+profiles, with additional response-content and middleware controls.
+The fixture uses two synthetic agent identities, not two tenants
+with separately issued credentials. An enabled DID authentication
+option does not mean that every request must be DID-signed:
+[route installation][af9-routes] explicitly reports unsigned
+fallback, and [identity resolution][af9-identity] distinguishes
+verified DID from client assertions. [Scope authorization][af9-scope]
+checks foreign registered actor identifiers, but session/workflow
+selectors use shared semantics. [History handling][af9-history]
+distinguishes explicit selectors from wildcard participation.
+This is evidence of the intended shared trust model's boundary,
+not a claim of an authentication bypass against a strict
+verified-DID deployment or of access to real tenant data.
+
+For our Platform, Orchestrator and Runtime owners, the important
+distinction is authenticated principal versus asserted resource
+selector. Treat a session or Run ID as a locator, not an access
+grant. Bind tenant, principal, resource and operation to the
+current verified authority at read/write/history/vector/stream
+boundaries. Preserve useful wildcard filtering, but do not treat
+it as proof that direct reads are isolated. Revalidate access
+on revocation and stream continuation. Use existing Identity,
+Authority Provider and owner-local Memory/Agent Context
+contracts; no second IAM, shared database or new global cache.
+
+The [Memory evidence archive](../../evidence/experiments/agentfield-2026-11-30/live-server/live-memory-evidence.zip)
+retains the exact fifth executed script, original JSONL output
+and manifest. Git blob `3bea0da7be0c3be4e22fa7411cb5302b47a7d5ea`, SHA-256
+`24805c18a5bad0336593cd724c602f15f6feae0eb867de16428a31daeb446b72`, 4,831 bytes.
+The script exited zero and all 32 status assertions passed.
+The 53 isolated cases remain separate from seven released-server
+scenario groups. Still unqualified: signed DID request and
+revocation behavior, live vector/SSE authorization, separately
+credentialed tenants, multi-controller PostgreSQL and provider-native
+continuation. No production qualification or new product gate
+is implied.
+
+[af9-routes]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/routes_memory.go
+[af9-identity]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/middleware/memory_permission.go
+[af9-scope]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/middleware/memory_authorizer.go
+[af9-history]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/memory_events.go
