@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "observedOn": "2026-11-30",
   "study": "research.studies.headless-plugin-module-architecture-2026-11-30",
-  "basis": "One hundred forty-five source-led research lenses across six campaigns. Pinned repository commits identify source, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study.",
+  "basis": "One hundred forty-five source-led research lenses across six campaigns. Pinned repository commits identify source, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study. A targeted package-boundary supplement adds four official references to existing rounds; the offline package spike is separate, bounded execution evidence recorded in the study.",
   "sources": [
     {
       "subject": "openclaw/openclaw",
@@ -1306,6 +1306,47 @@
       "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
       "usedBy": [
         "R145"
+      ]
+    },
+    {
+      "subject": "webpack tree shaking",
+      "revision": "rolling official documentation",
+      "url": "https://webpack.js.org/guides/tree-shaking/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R108",
+        "R120"
+      ]
+    },
+    {
+      "subject": "esbuild tree shaking",
+      "revision": "rolling official API documentation",
+      "url": "https://esbuild.github.io/api/#tree-shaking",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R108",
+        "R120"
+      ]
+    },
+    {
+      "subject": "TypeScript verbatimModuleSyntax",
+      "revision": "rolling official TSConfig reference; pinned TS7 behavior not executed",
+      "url": "https://www.typescriptlang.org/tsconfig/verbatimModuleSyntax.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R108",
+        "R120",
+        "R138"
+      ]
+    },
+    {
+      "subject": "npm pack",
+      "revision": "npm CLI v11 documentation; experiment uses npm 10.9.2",
+      "url": "https://docs.npmjs.com/cli/v11/commands/npm-pack/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R108",
+        "R120"
       ]
     }
   ]
