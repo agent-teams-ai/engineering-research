@@ -3,10 +3,10 @@ id: research.studies.headless-plugin-module-architecture-2026-11-30
 type: study
 status: active
 owner: research/maintainers
-summary: Ninety-five source-led research passes on headless modules, plugin dependency graphs, multi-framework UI, extension composition, adversarial security, lifecycle, supply chain and enterprise-scale operations; preserves trade-offs and owner boundaries.
+summary: One hundred fifteen source-led research passes on headless modules, plugin dependency graphs, package-management reuse, multi-framework UI, extension composition, adversarial security, lifecycle, supply chain and enterprise-scale operations; preserves trade-offs and owner boundaries.
 ---
 
-# Headless Modules, Plugin Systems and Extension Architecture — 95 Research Passes (2026-11-30)
+# Headless Modules, Plugin Systems and Extension Architecture — 115 Research Passes (2026-11-30)
 
 ## Scope, status and evidence discipline
 
@@ -30,7 +30,7 @@ summary: Ninety-five source-led research passes on headless modules, plugin depe
 - **Inference:** our architectural interpretation, explicitly not an upstream claim.
 - **Not established:** behavior requiring a native test, product adoption or matched comparison.
 
-The 95 rounds across four campaigns are distinct research lenses. They do not mean 95 independent product experiments or 95 completed competitor benchmarks. No competitor was installed or run as part of this study. No new product code, dependency pin, public API, sandbox or release was changed.
+The 115 rounds across five campaigns are distinct research lenses. They do not mean 115 independent product experiments or 115 completed competitor benchmarks. No competitor was installed or run as part of this study. No new product code, dependency pin, public API, sandbox or release was changed.
 
 ## Executive synthesis
 
@@ -1899,6 +1899,338 @@ artifact resolver, public SPI or decorator/override API is already implemented
 or accepted. The smallest A/B/C fixture should decide the remaining details.
 
 
+## Fifth research campaign — reuse package-management infrastructure, keep plugin composition open but governed (Rounds 96–115)
+
+This campaign answers two owner decisions: whether Backstage is a general module
+system, and how to deliver npm-like plugin dependencies without building a
+bespoke package manager. It also revisits customization freedom for a very large
+ecosystem with independent first- and third-party authors.
+
+### Round 96 — Backstage is a developer-portal platform with its own plugin architecture, not a neutral module kernel
+
+**Evidence:** Backstage describes itself as a developer portal platform. Its app composes frontend plugins; its backend instance is a deployment unit; backend plugins are independent and communicate over the wire; backend modules extend a target plugin through extension points. A backend module is constrained to one target plugin and the same backend instance. Frontend extensions use a separate extension tree/override model.
+
+**Pros:** concrete production precedent for plugin/module relationships, extension points, package boundaries and host composition. **Cons:** Backstage's deployment model and React/Node ecosystem are specific; its backend module restrictions are not universal module semantics.
+
+**Anti-pattern:** call Backstage a general-purpose plugin runtime or copy its module model wholesale into GM.
+
+**Transfer:** treat Backstage as a strong design reference for Host-owned extension points and separate contract packages. Keep Get Modular as the neutral composition library and EF as artifact/trust foundation.
+
+**Falsifier:** attempt to use a Backstage backend module as a standalone cross-host module resolver or as an untrusted remote plugin; its same-backend/one-target constraints show why that is not its purpose.
+
+**Confidence:** 10/10. Sources: [Backstage Architecture Overview](https://backstage.io/docs/overview/architecture-overview/); [Backend System](https://backstage.io/docs/backend-system/); [Backend Modules](https://backstage.io/docs/backend-system/architecture/modules/).
+
+### Round 97 — A package manager is several separable capabilities, not one thing we must recreate
+
+**Evidence:** mature ecosystems separate package metadata/resolution, artifact transport/storage, integrity/provenance, installation planning, filesystem materialization, runtime loading and product authorization. OCI/ORAS, Cosign, TUF, npm/pnpm, and Eclipse p2 each own different parts.
+
+**Pros:** reuse mature commodity components while keeping product-specific policy flexible. **Cons:** integration adapters and clear ownership are still required; a user-facing command may look like a package manager even when it is a thin facade.
+
+**Anti-pattern:** create a custom registry, archive protocol, signature format, semver implementation, dependency solver, installer, updater and CLI as one new subsystem.
+
+**Transfer:** build a thin plugin-management workflow over existing standards and owner mechanisms. Name each reused component and its contract; implement only the missing plugin-specific policy and orchestration.
+
+**Falsifier:** inventory the first install journey and find every network, digest, trust, graph, state, authorization and lifecycle operation; any duplicated commodity mechanism is an avoidable custom subsystem.
+
+**Confidence:** 10/10. Sources: [OCI Distribution](https://github.com/opencontainers/distribution-spec); [ORAS](https://oras.land/docs/); [Cosign](https://docs.sigstore.dev/); [TUF](https://theupdateframework.github.io/specification/latest/); [Eclipse p2](https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.isv/guide/p2_overview.htm).
+
+### Round 98 — Keep OCI as the immutable plugin artifact transport; do not build a registry
+
+**Evidence:** EF ADR-0002 already accepts OCI Distribution, ORAS, Cosign, GHCR and Harbor, and requires installation/activation/rollback to pin immutable OCI digests. OCI Distribution is content-type agnostic and supports artifacts beyond container images.
+
+**Pros:** standard transport, digest-addressed bytes, public/private/self-hosted registry options, mature tooling and replication. **Cons:** OCI does not define our plugin dependency semantics, install state, grants, compatibility or lifecycle; some registries differ in extension support.
+
+**Anti-pattern:** create a bespoke blob store or treat a mutable tag as the installed identity.
+
+**Transfer:** preserve ADR-0002. Add only a narrow artifact metadata profile and registry conformance where OCI/ORAS variants differ. GHCR and Harbor remain implementations of the same artifact contract.
+
+**Falsifier:** push, copy/replicate, pull and verify the same artifact through two conformant registries; the resolved digest and executable bytes remain identical.
+
+**Confidence:** 10/10. Sources: [OCI Distribution Specification](https://github.com/opencontainers/distribution-spec); [OCI Image Specification](https://github.com/opencontainers/image-spec); [EF ADR-0002](https://github.com/agent-teams-ai/extension-foundation/blob/main/docs/decisions/0002-oci-oras-and-cosign-distribution-baseline.md).
+
+### Round 99 — OCI referrers are for related evidence, not the plugin dependency graph
+
+**Evidence:** ORAS Artifact Manifest adds a \`subject\` relation for artifacts that refer to another artifact; the Referrers API discovers signatures, SBOMs and other attached artifacts by subject digest. It is designed for evidence that enhances a subject artifact.
+
+**Pros:** attach signature, SBOM, provenance and scan evidence to the exact plugin digest without mutating the plugin artifact. **Cons:** registry support for the referrers API must be qualified; a referrer is not a dependency solver or a runtime module edge.
+
+**Anti-pattern:** encode plugin A → plugin B dependency edges as OCI subject/referrer links. That reverses the intended semantics and makes dependency resolution incomplete.
+
+**Transfer:** use OCI referrers for attestations/evidence. Put plugin dependency declarations in a versioned inert plugin manifest and the resolved closure in a Host-owned lock snapshot.
+
+**Falsifier:** a registry copy preserves artifact bytes and attached evidence discoverability, while the dependency resolver still derives the same dependency closure from the manifest/lock without treating referrers as dependency edges.
+
+**Confidence:** 9/10. Sources: [ORAS Artifact Manifest](https://github.com/oras-project/artifacts-spec/blob/main/artifact-manifest.md); [ORAS Manifest Referrers API](https://github.com/oras-project/artifacts-spec/blob/main/manifest-referrers-api.md).
+
+### Round 100 — Cosign and TUF solve complementary trust problems
+
+**Evidence:** Cosign verifies signatures and identity claims bound to artifact digests. TUF protects update metadata against rollback, freeze and mix-and-match attacks through versioned, expiring metadata, threshold keys and delegated roles.
+
+**Pros:** artifact authenticity and update freshness are both covered by mature standards. **Cons:** signing one artifact does not establish that repository metadata is fresh; TUF does not itself decide plugin API compatibility or product authorization.
+
+**Anti-pattern:** treat a valid Cosign signature as proof that the latest catalog metadata was seen, or add a custom signature format to solve TUF metadata problems.
+
+**Transfer:** preserve Cosign for artifact identity/provenance. Evaluate TUF only at the repository/snapshot update boundary where stale or malicious metadata is in scope; reuse the existing signed catalog snapshot design and avoid duplicating trust roles without a concrete threat-model gap.
+
+**Falsifier:** replay an older but correctly signed catalog snapshot; the client detects stale/rollback metadata while still accepting a valid immutable artifact whose digest and publisher policy match.
+
+**Confidence:** 9/10. Sources: [Cosign verification](https://docs.sigstore.dev/cosign/verifying/verify/); [TUF Specification 1.0.37](https://theupdateframework.github.io/specification/latest/); [EF ADR-0003](https://github.com/agent-teams-ai/extension-foundation/blob/main/docs/decisions/0003-postgresql-canonical-catalog-state-and-signed-snapshots.md).
+
+### Round 101 — npm Arborist is useful for npm trees, not a drop-in plugin runtime resolver
+
+**Evidence:** Arborist explicitly models a logical dependency graph overlaid on a physical \`node_modules\` tree, with Node, Link and Edge objects and npm-specific prod/peer/dev/optional edges. Its operations manage npm's installation tree and registry conventions.
+
+**Pros:** excellent reusable tool for npm workspace/build dependency operations. **Cons:** plugin artifacts are OCI digests with publisher trust, Host profiles, grants, contributions and independent lifecycle; npm tree materialization and lifecycle scripts are not our runtime model.
+
+**Anti-pattern:** import Arborist and call it the Agent Teams plugin manager; allow its \`node_modules\` reification or lifecycle script semantics to become runtime admission.
+
+**Transfer:** continue using pnpm/npm for building plugin source and contract SDKs. Do not use Arborist as the authoritative EF plugin resolver. If a future trusted in-process npm plugin profile is proven, evaluate it as a scoped adapter, not the core model.
+
+**Falsifier:** a plugin graph contains OCI-only artifacts, platform profiles and publisher/permission constraints that cannot be represented by Arborist's npm tree without a parallel policy engine; that demonstrates the boundary.
+
+**Confidence:** 10/10. Sources: [npm Arborist README](https://github.com/npm/arborist); [npm Arborist package](https://www.npmjs.com/package/%40npmcli/arborist).
+
+### Round 102 — pnpm lockfiles teach useful reproducibility lessons, but are not a plugin lock format
+
+**Evidence:** pnpm lockfile v9 records importers, packages and snapshots; peer contexts can produce multiple snapshots of the same package version, and each resolved snapshot points to integrity-pinned packages. The format explicitly warns that tools must read all documents and correctly follow peer suffixes.
+
+**Pros:** precise lock representation, peer context and content integrity. **Cons:** it is an implementation format for pnpm's node_modules/package graph, not an extension artifact graph or Host activation profile.
+
+**Anti-pattern:** make EF parse pnpm-lock.yaml as the runtime plugin manifest or copy the full format into a public plugin API.
+
+**Transfer:** adopt concepts only: separate requested range from selected version, preserve exact artifact digest, record dependency edges and contract/peer context. Keep the plugin lock small, versioned and owned by EF/Host.
+
+**Falsifier:** the same plugin artifact can be used by a Browser Host and Desktop Host with different capabilities while its build lock remains identical; the runtime selection must therefore be a separate Host lock/profile.
+
+**Confidence:** 9/10. Source: [pnpm Lockfile Format](https://pnpm.io/lockfile-format).
+
+### Round 103 — Reuse SemVer parsing and comparison; do not write version arithmetic
+
+**Evidence:** the npm semver ecosystem provides established parsers, range matching, comparators, prerelease handling and intersection semantics. Version comparison is easy to underestimate around prereleases, build metadata, ranges and edge cases.
+
+**Pros:** low-cost reuse and broad ecosystem familiarity. **Cons:** SemVer compatibility is only as honest as the plugin author's declarations; a range does not prove semantic compatibility.
+
+**Anti-pattern:** compare version strings lexicographically or assume a major/minor range is a permission to execute.
+
+**Transfer:** use a maintained SemVer implementation behind a tiny neutral adapter. EF/Host owns plugin-specific compatibility rules and lock resolution; the actual contract revision must also be checked.
+
+**Falsifier:** property tests cover prereleases, zero-major versions, range intersections, comparator boundaries and malformed inputs; the resolver produces the same result independent of input ordering.
+
+**Confidence:** 10/10. Source: [node-semver](https://github.com/npm/node-semver).
+
+### Round 104 — Cargo demonstrates the value and limits of lockfile-based dependency resolution
+
+**Evidence:** Cargo resolves version requirements and stores exact selected dependencies in Cargo.lock. It uses existing lock entries when still compatible and supports explicit updates. Its resolver also has feature unification and target-specific semantics.
+
+**Pros:** reproducible selected graph with deliberate refreshes. **Cons:** Cargo's version-selection and feature-unification assumptions are Rust/build-specific; a plugin host may need explicit refusal instead of automatically choosing the highest version.
+
+**Anti-pattern:** copy Cargo's resolver wholesale or silently update the installed plugin closure on every launch.
+
+**Transfer:** authors declare tested compatibility ranges; the Host resolves once into a reviewed lock of exact artifact digests. Refresh is an explicit install/update plan. Use a small deterministic solver for the first bounded profile.
+
+**Falsifier:** repeated installation from the same lock and registry state yields byte-identical selected artifacts even when newer versions appear.
+
+**Confidence:** 9/10. Source: [Cargo Dependency Resolution](https://doc.rust-lang.org/cargo/reference/resolver.html).
+
+### Round 105 — Bazel Bzlmod offers a useful minimal-version-selection lesson, not a universal policy
+
+**Evidence:** Bzlmod resolves transitive modules from direct declarations and registry metadata, writes a lockfile, and uses Minimal Version Selection. It chooses the minimum version satisfying the highest declared lower bound rather than simply selecting the newest available release.
+
+**Pros:** deterministic, avoids opportunistic latest upgrades and simplifies graph reproducibility. **Cons:** MVS assumes a degree of backward compatibility and does not solve arbitrary plugin API or capability conflicts.
+
+**Anti-pattern:** assume a version-selection algorithm guarantees runtime compatibility or that latest-wins is the only familiar package manager policy.
+
+**Transfer:** evaluate MVS as a future resolver strategy only if the plugin ecosystem's compatibility contract makes its assumptions valid. For the first profile, use explicit constraints and fail on conflicts rather than silently choosing.
+
+**Falsifier:** two transitive requirements with incompatible ranges must produce a deterministic diagnostic; a selected version must satisfy every declared edge and Host contract.
+
+**Confidence:** 8/10. Source: [Bazel Bzlmod User Guide](https://bazel.build/external/overview).
+
+### Round 106 — OSGi's requirement-capability model is a powerful precedent, but a full OSGi resolver is likely overkill
+
+**Evidence:** OSGi models resources as providers of versioned capabilities and consumers as requirements; the resolver computes a complete wiring satisfying mandatory requirements and constraints. It supports generic namespaces, filters, optionality, multiplicity and environment-specific resolution. OSGi documentation notes the general resolver problem is NP-complete.
+
+**Pros:** richer than simple package-name dependencies; models "requires a capability" without depending on one implementation. **Cons:** generic filters, namespaces, singleton rules and solver complexity create a large semantic surface.
+
+**Anti-pattern:** build a universal OSGi-like capability query language before real consumers demonstrate the need.
+
+**Transfer:** borrow the vocabulary of required capability, provider, version and explicit wiring. Keep the first resolver bounded: named artifact requirements plus typed Host capabilities, one selected version per plugin identity and no arbitrary filter expressions.
+
+**Falsifier:** one real plugin needs a capability that can be supplied by more than one independently versioned provider; only then test whether current explicit bindings are insufficient.
+
+**Confidence:** 9/10. Sources: [OSGi Resolver Service](https://osgi.github.io/osgi/core/service.resolver.html); [OSGi Resource API](https://osgi.github.io/osgi/core/framework.resource.html).
+
+### Round 107 — Eclipse p2 is a mature provisioning system; reuse its plan/apply lessons, not necessarily its implementation
+
+**Evidence:** Eclipse p2 separates metadata, artifacts, profiles, a planner and an engine. Its Director computes the set of changes needed to install, update or uninstall software; the engine performs phases, and the profile records installed state. p2 supports reverting installation profiles.
+
+**Pros:** makes dependency resolution and installation execution distinct; plans can be inspected before mutation. **Cons:** Java/Equinox-specific provisioning and touchpoints do not fit our TypeScript/OCI/Host architecture directly.
+
+**Anti-pattern:** mutate installed plugins while still discovering dependencies or download/evaluate code before the full plan is validated.
+
+**Transfer:** use a Plan → Verify → Stage → Apply → Verify/Commit workflow. Reuse LMU for live replacement and existing EF/Host custody; do not build another provisioning engine.
+
+**Falsifier:** inject a failure at every install phase; the old active installation remains usable or the operation returns an explicit recoverable/unknown state without a partially trusted plugin.
+
+**Confidence:** 9/10. Sources: [Eclipse p2 Overview](https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.isv/guide/p2_overview.htm); [p2 Director](https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.isv/guide/p2_director.html).
+
+### Round 108 — Publish extension contracts separately from plugin implementation packages
+
+**Evidence:** Backstage backend modules depend on the target plugin's public node/library package that exports extension points, not on the backend plugin implementation package. This avoids direct coupling to implementation and supports independent evolution.
+
+**Pros:** allows plugin B to extend A without importing A's private runtime or bundling its implementation; a contract can be reused by multiple Hosts. **Cons:** contract packages become compatibility surfaces and must remain small, stable and owner-governed.
+
+**Anti-pattern:** expose private classes, database models, container tokens or internal service locators as extension APIs.
+
+**Transfer:** create an owner-controlled contract/SDK package only when a real external consumer exists. It may contain TypeScript types, schemas, constants and conformance fixtures; the runtime artifact still uses EF's OCI identity and Host contract negotiation.
+
+**Falsifier:** A changes its private implementation and package layout while B continues to compile and pass the same contract conformance suite, or receives a clear incompatible-revision refusal.
+
+**Confidence:** 10/10. Sources: [Backstage Extension Point Design](https://backstage.io/docs/backend-system/architecture/extension-points/); [Backstage Backend Modules](https://backstage.io/docs/backend-system/architecture/modules/).
+
+### Round 109 — Make additive extension the default and omit arbitrary removal from contribution APIs
+
+**Evidence:** Backstage recommends small extension-point interfaces and notes that extension points can be additions-only because the user can uninstall the module that added a contribution. Singleton extension points can reject duplicate setters rather than selecting one silently.
+
+**Pros:** composable contributions with simple ownership and removal semantics; uninstall remains Host-owned. **Cons:** a product may need explicit disable or filtering, which should be a Host policy rather than a plugin deleting another plugin's contribution.
+
+**Anti-pattern:** expose \`removeContribution(id)\` to arbitrary third parties or let a contribution remove another publisher's item.
+
+**Transfer:** first public contract supports Add to an owner-defined multi-provider slot and explicit singleton registration where needed. The Host owns disable/uninstall. Each contribution has stable identity and publisher lineage.
+
+**Falsifier:** B adds an action to A; uninstalling B removes only B's contribution, while B cannot delete C's action or alter A's canonical data.
+
+**Confidence:** 10/10. Source: [Backstage Backend Extension Points](https://backstage.io/docs/backend-system/architecture/extension-points/).
+
+### Round 110 — Decoration is a separate contract, not a more powerful form of Add
+
+**Evidence:** Backstage extension points use narrowly defined methods; OpenFeature specifies hook lifecycle and deterministic ordering. Around/interceptor behavior has materially different error, ordering and short-circuit semantics from additive providers.
+
+**Pros:** supports metrics, policy, transformation and workflow customization without forks. **Cons:** ordering, cancellation, error propagation, recursion, side effects and trust become part of the public API.
+
+**Anti-pattern:** global monkey-patching, arbitrary before/after callbacks, implicit priority based on installation order, or allowing a decorator to silently swallow an authorization failure.
+
+**Transfer:** keep Decorate opt-in and contract-specific. Define a typed pipeline with explicit phase, order constraints, error behavior, cancellation and authority. Start with non-mutating observers where possible; only expose transforming/short-circuit decorators when a concrete consumer needs them.
+
+**Falsifier:** two decorators with conflicting ordering or one that attempts to suppress a denied effect must produce deterministic diagnostics and cannot bypass the receiver's authorization.
+
+**Confidence:** 9/10. Sources: [Backstage Extension Points](https://backstage.io/docs/backend-system/architecture/extension-points/); [OpenFeature Hook Ordering](https://openfeature.dev/specification/sections/hooks/).
+
+### Round 111 — Replacement must be an explicit singleton-slot selection, not a winner algorithm
+
+**Evidence:** Backstage frontend overrides support high-priority replacement in an app-owned extension tree; its backend extension-point design also illustrates singleton setters that reject multiple implementations. Different layers have different override policies.
+
+**Pros:** users can replace a deliberately replaceable strategy or renderer without a fork. **Cons:** replacement is potentially behavior-breaking and may affect data, permissions and in-flight work.
+
+**Anti-pattern:** last-installed-wins, hidden priority, replace every public method, or treat a package version update as permission to replace a selected provider.
+
+**Transfer:** allow Replace only for an extension point explicitly declared replaceable by its owner. Host selects exactly one provider in an immutable composition profile; duplicate/ambiguous selection fails before activation. Preserve a clear fallback and migration path.
+
+**Falsifier:** install two candidate replacements in opposite orders; effective provider remains the explicit Host selection or composition fails with the same diagnostic.
+
+**Confidence:** 9/10. Sources: [Backstage Frontend Overrides](https://backstage.io/docs/frontend-system/architecture/plugins/); [Backstage Extension Point Design](https://backstage.io/docs/backend-system/architecture/extension-points/).
+
+### Round 112 — Module Federation is a code-sharing/deployment mechanism, not a trust boundary or plugin package manager
+
+**Evidence:** Webpack Module Federation allows independently built containers to expose and consume remote modules. Shared scopes negotiate versions and can let sibling remotes share code. It is primarily a frontend runtime composition mechanism.
+
+**Pros:** useful for separately deployed trusted frontend builds and microfrontend composition. **Cons:** remote code is evaluated in the consuming page's realm; shared dependency scopes and version selection do not provide hostile-code isolation, artifact admission or product authorization.
+
+**Anti-pattern:** use Module Federation remote URLs as a secure third-party plugin system or let runtime shared-scope selection decide business authority.
+
+**Transfer:** keep Headless UI and Host extension contracts portable. Evaluate Module Federation only as one trusted frontend deployment adapter after browser security, CSP, origin and asset integrity are qualified. Isolated arbitrary plugin UI remains a separate sandboxed profile.
+
+**Falsifier:** a malicious remote attempts to read Host page state or invoke privileged bridges; Module Federation alone does not stop it, demonstrating the need for an external trust boundary.
+
+**Confidence:** 10/10. Source: [Webpack Module Federation](https://webpack.js.org/concepts/module-federation/).
+
+### Round 113 — Required, optional, peer and bundle semantics need explicit plugin-specific meanings
+
+**Evidence:** npm distinguishes dependencies, peerDependencies and optionalDependencies; VS Code distinguishes extensionDependencies from extensionPack; Jenkins documents required/optional plugin dependencies. These labels are similar but their installation and failure semantics differ.
+
+**Pros:** familiar authoring concepts. **Cons:** copying one ecosystem's field names can accidentally copy its install, auto-peer or degraded-mode assumptions.
+
+**Anti-pattern:** treat a bundle as a dependency, treat optional install failure as proof optional code can safely be imported, or bundle a duplicate Host SDK.
+
+**Transfer:** keep five distinct relationships: required artifact dependency, Host/peer capability requirement, optional capability integration, co-install bundle and extension-point contribution. Each has a different owner and failure behavior. Optional means explicit degraded behavior, not swallowed failure.
+
+**Falsifier:** remove each relation type independently; required dependency blocks activation, optional capability degrades, peer mismatch rejects, bundle membership does not create runtime coupling, extension contribution disappears without affecting unrelated plugins.
+
+**Confidence:** 10/10. Sources: [npm package.json](https://docs.npmjs.com/cli/configuring-npm/package-json/); [VS Code Extension Manifest](https://code.visualstudio.com/api/references/extension-manifest); [Jenkins Optional Dependencies](https://www.jenkins.io/doc/developer/plugin-development/optional-dependencies/).
+
+### Round 114 — SBOM, provenance, vulnerability review and repository scorecards are complementary evidence
+
+**Evidence:** CycloneDX models components, services, direct/transitive dependencies, vulnerabilities and composition completeness. SLSA provenance records where/how an artifact was built. GitHub Dependency Review surfaces vulnerable/license dependency changes in pull requests; OpenSSF Scorecard evaluates project supply-chain practices.
+
+**Pros:** reuse standard machine-readable evidence and continuous review. **Cons:** SBOM does not prove a trusted build; provenance does not provide a complete vulnerability assessment; Scorecard is a signal, not a certification.
+
+**Anti-pattern:** treat one green badge or one SBOM as proof that a plugin is safe, compatible or authorized.
+
+**Transfer:** attach SBOM and SLSA provenance to the immutable OCI digest through OCI referrers where supported. Reuse scanners and dependency-review tooling. EF verifies required evidence policy; Host still decides grants and execution. Record evidence age and revocation status.
+
+**Falsifier:** tamper with source-to-artifact provenance, omit a transitive component, or introduce a known vulnerable/license-incompatible dependency; the corresponding evidence gate catches the correct issue without claiming other guarantees.
+
+**Confidence:** 9/10. Sources: [CycloneDX](https://cyclonedx.org/specification/overview/); [SLSA Provenance](https://slsa.dev/spec/v1.2/build-provenance); [GitHub Dependency Review](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review); [OpenSSF Scorecard](https://scorecard.dev/).
+
+### Round 115 — The user-facing plugin manager should be a thin product workflow over standard tools
+
+**Evidence:** Eclipse p2's Director shows that users need a coherent install/update/uninstall workflow even though transport, metadata, planning and execution are separate. EF already owns artifact identity/distribution contracts; catalog governance and product Hosts own other state.
+
+**Pros:** simple user experience without recreating commodity infrastructure. **Cons:** the thin facade still needs good diagnostics, plan review, offline behavior and recoverable operations.
+
+**Anti-pattern:** expose raw ORAS/Cosign/registry commands to ordinary users, or create a new general-purpose package-manager daemon just to provide a nice CLI.
+
+**Transfer:** provide a small \`agent plugin\` CLI/API facade: search, inspect, add, update, remove, list, why, lock diff, verify and doctor. Commands delegate to EF/OCI/signature tools, Host-owned dependency planning and LMU operations. Keep the CLI replaceable and do not make it the canonical state owner.
+
+**Falsifier:** a user can install a plugin, inspect its transitive plan, understand a blocked dependency, update safely and remove it without learning ORAS, while the CLI can be replaced without changing artifact or composition contracts.
+
+**Confidence:** 9/10. Sources: [Eclipse p2 Director](https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.isv/guide/p2_director.html); [ORAS](https://oras.land/docs/); [EF Plugin Delivery Plan](https://github.com/agent-teams-ai/extension-foundation/blob/main/docs/architecture/plugin-delivery-plan.md).
+
+## Fifth-campaign decision synthesis
+
+### Do not build our own package manager
+
+Keep the accepted OCI/ORAS/Cosign distribution baseline. Reuse:
+- OCI registry protocol and GHCR/Harbor-compatible registries for bytes;
+- ORAS libraries/CLI for artifact operations and OCI referrers for evidence;
+- Cosign for artifact signatures/identity and SLSA attestations;
+- TUF only where freshness, rollback/freeze resistance and delegated repository trust are required;
+- a maintained SemVer implementation for range parsing and comparison;
+- CycloneDX/SPDX, vulnerability scanners, GitHub Dependency Review and Scorecard for supply-chain evidence;
+- pnpm/npm for plugin source builds and SDK packages.
+
+Do **not** adopt npm Arborist, pnpm lockfiles or Module Federation as the authoritative runtime plugin manager. They solve different package-tree or frontend-loading problems.
+
+A thin EF/Host resolver remains necessary because the plugin graph has product-specific rules. It should resolve a bounded metadata graph to an immutable lock of exact artifact digests, not reimplement a registry, package transport or general-purpose package manager. Start with one selected version per plugin identity per Host scope; reject incompatible ranges and cycles before evaluation. Do not silently select latest or execute package lifecycle scripts during resolution.
+
+### Customization: tiered, owner-governed openness
+
+The recommended model is not "only trusted plugins can override" and not "everyone can patch everything". It is a graduated set of explicit contracts available to any publisher who satisfies the same artifact admission, compatibility and capability policies:
+
+1. **Configure:** declarative settings and policies; no code interception.
+2. **Add:** default public extension operation; typed multi-provider or explicit singleton contribution.
+3. **Observe:** read-only lifecycle/telemetry hooks with declared ordering and no authority to suppress effects.
+4. **Decorate:** opt-in transformation pipeline with explicit order, error, cancellation and short-circuit semantics; the receiver still authorizes effects.
+5. **Replace:** opt-in single-provider slot with explicit Host selection and no install-order winner.
+6. **Arbitrary custom UI:** separate renderer/sandbox profile, never equivalent to business-code replacement.
+
+Trust level controls the execution boundary and install policy; it does not grant extra business permissions or silently widen extension-point semantics. First-party/private extension points may be more specialized, but remain explicit and owner-controlled. Do not expose arbitrary monkey-patching, private implementation imports or a universal mutable service bag.
+
+### Keep the graphs and identities separate
+
+At least four graphs have different owners:
+- build dependency graph (pnpm/npm; source and SDK dependencies);
+- artifact dependency graph (EF/Host; installable OCI artifacts and immutable lock);
+- module/capability graph (GM; selected providers and deterministic composition);
+- extension contribution graph (product Host; add/observe/decorate/replace slots).
+
+Permissions are orthogonal policy checks, not inherited graph edges. An artifact dependency, peer dependency, extension relation or shared bundle never grants access to secrets or effects.
+
+### First proof, not a platform rewrite
+
+Use one base plugin A, extension B, optional integration C and unrelated plugin D. Verify the dependency closure, lock, public contract package, add-only extension, denied authority, conflicting version, cycle, update impact, required-dependent removal and unrelated-plugin survival. Add one decorator or replacement only if that same useful scenario needs it. Reuse current GM/EF/LMU fixtures and owners; do not introduce a second solver, registry, installer or updater.
+
+
 ## Source register and pinned observations
 
 The fourth campaign's additional official references are:
@@ -1994,7 +2326,7 @@ The [machine-readable source manifest](../../data/headless-plugin-module-archite
 
 ## Maintenance and next research waves
 
-Keep this as the canonical 95-pass synthesis. New owner messages should add new source-led findings to the appropriate round or a dated follow-up, not create one document per chat message. For each new pass record:
+Keep this as the canonical 115-pass synthesis. New owner messages should add new source-led findings to the appropriate round or a dated follow-up, not create one document per chat message. For each new pass record:
 1. question and scope;
 2. exact source/version/commit and access date;
 3. useful mechanism and its intended context;
