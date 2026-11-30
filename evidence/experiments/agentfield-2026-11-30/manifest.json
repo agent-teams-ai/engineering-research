@@ -53,7 +53,8 @@
     "live-server/live-evidence.zip": "d604b093ff0f83b1a8852f30aee8363a0c2b6169",
     "live-server/live-replay-evidence.zip": "5bf506e51fffea37f33c43106fb50c80de25aeba",
     "live-server/live-memory-evidence.zip": "3bea0da7be0c3be4e22fa7411cb5302b47a7d5ea",
-    "live-server/live-did-evidence.zip": "054f7683671de6db2057dfb9ee04f2ee7b4f9f56"
+    "live-server/live-did-evidence.zip": "054f7683671de6db2057dfb9ee04f2ee7b4f9f56",
+    "live-server/live-recovery-evidence.zip": "02610a671c6558dc37aad01dfac9dd42554f3995"
   },
   "sha256": {
     "baseline/main_test.go": "d8a5911068493a4b4b343a51d38d33656c62187f0ea3cd07d8d57567110696d0",
@@ -75,7 +76,8 @@
     "live-server/live-evidence.zip": "69b7ebbe68695cc71d1f16e97d5a2168995a9ba65781128e3051c132418f1ddc",
     "live-server/live-replay-evidence.zip": "29db63aac8e1bdd721232c6974e9bddd78e7cf76dde21550fd926528c79f294d",
     "live-server/live-memory-evidence.zip": "24805c18a5bad0336593cd724c602f15f6feae0eb867de16428a31daeb446b72",
-    "live-server/live-did-evidence.zip": "1bbfde7d70c1158f1d469be490ce2e48b205c1b68eff4e67e1c96213f24dbab6"
+    "live-server/live-did-evidence.zip": "1bbfde7d70c1158f1d469be490ce2e48b205c1b68eff4e67e1c96213f24dbab6",
+    "live-server/live-recovery-evidence.zip": "4ecd38fee425d4a61560abc25bbc3aa1f37d8178e27c8bba734740c22f6d688b"
   },
   "attribution": "AgentField upstream algorithms and SQL were extracted with local stand-ins and reformatted; see source pins in the research record and upstream license retained unmodified.",
   "liveServer": {
@@ -88,7 +90,7 @@
     "binaryBytes": 43094480,
     "binarySha256": "7ae0613ec6ce30ee7b350952863da3d78c544e0db9157cff3d8cd764b7b4583f",
     "binaryVersion": "0.1.147 / 1d83dbb9 / Go 1.26.11 / linux-amd64",
-    "executedScripts": 6,
+    "executedScripts": 7,
     "scenarioGroups": [
       "AF-L01 actual routing and distinct admission",
       "AF-L02 premature completion notification",
@@ -97,7 +99,10 @@
       "AF-L05 relay retention/replay and owner-scoped access",
       "AF-L06 actual nested workflow restart and replay occurrence identity",
       "AF-L07 actual Memory scope and caller identity boundaries",
-      "AF-L08 actual signed DID request and Memory scope boundaries"
+      "AF-L08 actual signed DID request and Memory scope boundaries",
+      "AF-L09 actual live-worker replacement and late terminal-state divergence",
+      "AF-L10 actual controller crash during deferred orphan reap",
+      "AF-L11 actual accepted asynchronous queue after hard controller crash"
     ],
     "scope": "Single actual control plane with SQLite and synthetic loopback HTTP worker/receiver; not full product, provider, multi-tenant, or multi-host qualification",
     "archive": "live-server/live-evidence.zip",
@@ -131,6 +136,19 @@
       "httpAssertions": 14,
       "exitCode": 0,
       "cryptography": "46.0.4"
+    },
+    "recoveryEvidence": {
+      "archive": "live-server/live-recovery-evidence.zip",
+      "archiveBytes": 8981,
+      "archiveSha256": "4ecd38fee425d4a61560abc25bbc3aa1f37d8178e27c8bba734740c22f6d688b",
+      "archiveGitBlob": "02610a671c6558dc37aad01dfac9dd42554f3995",
+      "innerManifest": "manifest.json",
+      "scenarioExitCodes": [
+        0,
+        0,
+        0
+      ],
+      "retainedFailedSafetyAssertion": true
     }
   }
 }

@@ -1541,3 +1541,125 @@ provider-native continuation remain unqualified.
 
 [af10-auth]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/middleware/did_auth.go
 [af10-did]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/did_web_service.go
+
+### AF-L09 — live-worker replacement and terminal-state divergence
+
+[L] A new local fixture executes the same verified v0.1.147 binary
+against disposable SQLite with one asynchronous worker. Two
+synthetic loopback HTTP workers use the same node ID and version,
+but distinct instance IDs. The old worker holds its response.
+The controller accepts the first execution (202), and the status
+endpoint confirms it is running against the old instance. The
+replacement registers while the old worker is still alive.
+With a two-second drain grace and orphan reaping enabled,
+the original execution becomes failed with the orphan reason.
+
+Releasing the old worker's response then changes the original
+execution status to succeeded while retaining the orphan status
+reason. The workflow-state transition is explicitly rejected by
+the server's own validator. A read-only SQLite query against the
+same database verifies the discrepancy:
+
+| Persisted record for the same execution ID | Status |
+| --- | --- |
+| executions | succeeded |
+| workflow_executions | failed |
+
+The first attempted safety assertion (terminal failure remains
+terminal) failed; its counterexample and diagnostic are retained.
+The subsequent observation was reproduced, including actual
+persisted row readback. A new execution reached the replacement
+worker and succeeded against its own instance ID. Neither worker
+was killed in this scenario. This is a confirmed terminal-state
+consistency defect in the tested release/profile, not merely the
+documented one-replica deployment tradeoff.
+
+The [late completion path][af11-completion] updates the execution
+record separately from the [workflow final-state path][af11-final].
+Its guard covers cancellation and waiting but not the observed
+orphan failure. The workflow transition error is logged rather
+than propagated. The [replacement code][af11-replace] uses a
+different instance ID as a trigger for deferred orphan reaping.
+Physical process death cannot be inferred from a new registration.
+
+For our owners, use boot-specific identity, custody, generation
+and operation/effect fencing at the receiving state transition.
+Keep authoritative terminal transitions monotonic and make
+projections reconstructible from the committed decision. Record
+late or uncertain observations without rewriting terminal authority.
+Test delayed completion after replacement or timeout, including
+the resulting projection, receipt and notification. Reuse the
+existing Runtime and Orchestrator ownership model rather than
+introducing a new scheduler or global state owner.
+
+### AF-L10 — controller crash during deferred orphan reap
+
+[L] In a fresh profile, old work is held by the synthetic worker,
+and the replacement registers with a different instance ID.
+The four-second deferred orphan-reap timer is armed, then the
+controller is killed (exit -9) before the grace expires. A new
+controller starts on the same SQLite database. After readiness
+and another 4.6 seconds, the original execution is still running;
+a fresh execution on the replacement succeeds. Both worker
+endpoints remain available. Automatic handoff and execution
+cleanup are disabled to isolate the documented timer behavior.
+The experiment therefore confirms that the deferred transition
+does not survive process death in this profile; it does not
+measure later stale cleanup or enabled automatic handoff.
+
+The upstream [deployment guide][af11-k8s] explicitly describes
+the in-memory timer and the later stale sweep. This is a
+documented durability limitation, not an undisclosed guarantee.
+Persist recovery intent, deadline and fenced generation; a
+worker boot or controller process is not the authority for
+accepted work. Preserve existing durable workflow and custody
+owners.
+
+### AF-L11 — accepted queue after hard controller crash
+
+[L] A fresh profile with one asynchronous worker holds the
+first dispatched request. A second execute request is accepted
+(202); its status is queued and the synthetic worker has received
+only one call. The controller is killed (exit -9) and restarted
+on the same database. The worker gate is released. After two
+seconds the first execution remains running, the second remains
+queued, and the worker call count is unchanged. A third, fresh
+execution succeeds and increments the call count, while the
+previous accepted queue entry remains queued. This is an actual
+loss of dispatch progress despite persisted admission/status,
+not a missing execution row. It is bounded observation with
+automatic handoff and stale cleanup disabled, not proof that
+all administrative or eventual recovery paths are absent.
+
+The [worker pool][af11-pool] is process-local. Graceful shutdown
+and bounded admission are useful controls, but hard process
+death is a different boundary. The [restart contract][af11-restart]
+documents best-effort handoff, not a durable queue. Preserve
+transactional admission and durable dispatch/reconciliation,
+distinguish accepted-but-not-dispatched from possibly accepted
+external effects, and test process death at each boundary.
+Reuse PostgreSQL, NATS JetStream, Temporal and Runtime
+reconciliation at their existing ownership boundaries.
+
+The [recovery evidence archive](../../evidence/experiments/agentfield-2026-11-30/live-server/live-recovery-evidence.zip)
+contains the exact executed fixture, three original successful
+observation logs, the initial failed safety assertion and its
+diagnostic, and a per-file hash manifest. Git blob
+`02610a671c6558dc37aad01dfac9dd42554f3995`, SHA-256
+`4ecd38fee425d4a61560abc25bbc3aa1f37d8178e27c8bba734740c22f6d688b`, 8,981 bytes. All three
+final scenario commands exited zero; a passed counterexample
+assertion is not a passed product-safety qualification. The
+shared dossier now has 53 isolated cases and 11 released-server
+scenario groups. All experiments used synthetic loopback
+workers, unprivileged controllers and private temporary
+databases. Multi-controller PostgreSQL, enabled automatic
+handoff after an interrupted root, real provider effects and
+native approval continuation remain unqualified. No production
+dependency, ADR change or new release gate is admitted.
+
+[af11-completion]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_lifecycle.go#L297-L374
+[af11-final]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_helpers.go#L491-L525
+[af11-replace]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/nodes_register.go#L576-L668
+[af11-k8s]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/docs/deploying-on-kubernetes.md#L64-L75
+[af11-pool]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_helpers.go#L1048-L1084
+[af11-restart]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/docs/api/EXECUTION_RESTART.md#limitations
