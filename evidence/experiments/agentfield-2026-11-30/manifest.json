@@ -59,7 +59,11 @@
     "pg/probe_pg.py": "17c989bbf3c0ae9fd509ba45e9b4a69042b1e678",
     "pg/workflow.yml.txt": "4659b8d0b27e66e6ba9786783a78563de370ad10",
     "pg/results.txt": "879078bf1c889cef40e184426ccf0e8f7a5bebb3",
-    "pg/setup-attempts.txt": "e0f039fe9f0ab16eb62c1c5b737262b8f632c846"
+    "pg/setup-attempts.txt": "e0f039fe9f0ab16eb62c1c5b737262b8f632c846",
+    "pg/probe_pg_race.py": "06a1fa9e1dfe62e58c5aca9fd624008ebc2215e6",
+    "pg/race-workflow.yml.txt": "35527e5ed71a34a1675018653a56e1bce68eeef6",
+    "pg/race-results.txt": "32134bbe0e2cec9a900fae830697d3d1d130b1b7",
+    "pg/race-initial-attempt.txt": "d6119e8577cef201940ea5c02637b51eed6a22b8"
   },
   "sha256": {
     "baseline/main_test.go": "d8a5911068493a4b4b343a51d38d33656c62187f0ea3cd07d8d57567110696d0",
@@ -96,7 +100,7 @@
     "binaryBytes": 43094480,
     "binarySha256": "7ae0613ec6ce30ee7b350952863da3d78c544e0db9157cff3d8cd764b7b4583f",
     "binaryVersion": "0.1.147 / 1d83dbb9 / Go 1.26.11 / linux-amd64",
-    "executedScripts": 9,
+    "executedScripts": 10,
     "scenarioGroups": [
       "AF-L01 actual routing and distinct admission",
       "AF-L02 premature completion notification",
@@ -110,7 +114,8 @@
       "AF-L10 actual controller crash during deferred orphan reap",
       "AF-L11 actual accepted asynchronous queue after hard controller crash",
       "AF-L12 actual automatic handoff before old worker completion",
-      "AF-L13 actual two-controller PostgreSQL capacity admission"
+      "AF-L13 actual two-controller PostgreSQL capacity admission",
+      "AF-L14 actual two-controller automatic-handoff race with SQL timing barrier"
     ],
     "scope": "Actual released control plane, synthetic loopback HTTP workers/receivers, local SQLite profiles and a separately identified two-controller shared PostgreSQL profile on one hosted runner; not full product, provider, multi-tenant, or multi-host qualification",
     "archive": "live-server/live-evidence.zip",
@@ -194,6 +199,27 @@
         "pg/workflow.yml.txt",
         "pg/results.txt",
         "pg/setup-attempts.txt"
+      ],
+      "integrity": "Exact Git blobs; original published binary SHA-256 verified in hosted job"
+    },
+    "postgresRaceEvidence": {
+      "sourceCommit": "654792f6a78632c1b94335cfbe552fc36098529c",
+      "run": 46507514799,
+      "job": 142161651423,
+      "conclusion": "success",
+      "initialFailedRun": 46507286366,
+      "initialFailedJob": 142160842397,
+      "controllers": 2,
+      "sameHost": true,
+      "timingBarrier": "read-only source-row FOR UPDATE in disposable DB; no row-content changes",
+      "persistedSuccessors": 2,
+      "sourceForwardPointers": 1,
+      "attemptBoundPerController": 1,
+      "files": [
+        "pg/probe_pg_race.py",
+        "pg/race-workflow.yml.txt",
+        "pg/race-results.txt",
+        "pg/race-initial-attempt.txt"
       ],
       "integrity": "Exact Git blobs; original published binary SHA-256 verified in hosted job"
     }

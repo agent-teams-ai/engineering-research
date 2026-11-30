@@ -1802,3 +1802,77 @@ decision, production dependency or release gate follows.
 [af13-source]: https://github.com/agent-teams-ai/engineering-research/tree/fe5a250ffc2216921c7e93eaa60b84297ed103d6
 [af13-job]: https://github.com/agent-teams-ai/engineering-research/actions/runs/46506149540/job/142156805577
 [af13-limit]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/agent_concurrency.go
+
+### AF-L14 — concurrent automatic handoff on shared PostgreSQL
+
+[L] The same released v0.1.147 binary and shared PostgreSQL
+16.16 profile were tested in a fresh disposable database.
+The [exact fixture][af14-source] starts a seed controller with
+automatic handoff disabled, accepts and holds a synthetic
+invocation, registers a replacement and observes the source
+become orphan-failed. It kills the seed controller before
+releasing the original worker. Two new controllers start
+with automatic handoff enabled, eight-second startup delay
+and a one-attempt bound. A test transaction locks the source
+execution row with SELECT FOR UPDATE before either sweep
+fires. This is an intentional timing barrier: it changes no
+row contents and delays the forward-pointer write, not the
+source eligibility read. It is not evidence about the
+frequency of uninstrumented races.
+
+Both controllers dispatched a replacement invocation before
+the source acquired a forward pointer. After committing the
+test transaction and releasing the replacement worker, the
+[successful job][af14-job] records two distinct execution and
+Run IDs; a direct PostgreSQL read confirms both succeeded.
+Both lineage records have kind resume, the same source
+execution ID and resume_attempt 1. The source API exposes
+only one successor pointer. The worker received exactly two
+replacement invocations and one original invocation.
+
+The initial [failed experiment][af14-initial] already reached
+both dispatches and both controller handoff logs, but the
+fixture's readback attempted to cast bytea metadata directly
+to JSONB. The corrected fixture decodes UTF-8 before parsing
+JSON and reruns the capacity and handoff experiments in the
+same successful job. The failed attempt is not counted as a
+passing persisted-state verification.
+
+The [upstream restart limitations][af11-restart] explicitly
+describe the multi-controller race. The inspected
+[handoff path][af12-handoff] uses process-local claims;
+the [restart implementation][af14-restart] submits to the
+queue before persisting forward pointers. The
+[storage update][af14-store] does not compare-and-set the
+source's previous restart pointer. The result confirms that
+documented limitation under actual shared PostgreSQL. It
+does not claim a violated distributed exactly-once contract
+or measure real provider-side effects.
+
+For our existing Run, custody and effect owners, reserve a
+durable, generation-bound successor or reconciliation intent
+before dispatch; enforce the unique claim across controllers.
+Test simultaneous recovery with delayed persistence and
+verify both lineage directions and worker invocation count.
+Unknown effect acceptance still requires reconciliation,
+not a second unconditional operation. Keep local throttles
+separate from shared capacity reservation (AF-L13). No
+additional scheduler, identity service or dependency follows.
+
+The [race fixture](../../evidence/experiments/agentfield-2026-11-30/pg/probe_pg_race.py),
+[inactive workflow](../../evidence/experiments/agentfield-2026-11-30/pg/race-workflow.yml.txt),
+[successful result lines](../../evidence/experiments/agentfield-2026-11-30/pg/race-results.txt)
+and [initial diagnostics](../../evidence/experiments/agentfield-2026-11-30/pg/race-initial-attempt.txt)
+are retained as exact Git blobs. The central dossier now
+contains 53 isolated cases and 14 released-server scenario
+groups. The tested two-controller, same-host PostgreSQL
+profiles resolve the earlier capacity and concurrent
+handoff questions; network partitions, independent tenants,
+native approval continuation and real provider-side effects
+remain distinct qualification boundaries.
+
+[af14-source]: https://github.com/agent-teams-ai/engineering-research/tree/654792f6a78632c1b94335cfbe552fc36098529c
+[af14-job]: https://github.com/agent-teams-ai/engineering-research/actions/runs/46507514799/job/142161651423
+[af14-initial]: https://github.com/agent-teams-ai/engineering-research/actions/runs/46507286366/job/142160842397
+[af14-restart]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_restart.go#L179-L282
+[af14-store]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/execution_records.go#L1623-L1650
