@@ -822,6 +822,40 @@
       "usedBy": [
         "R89"
       ]
+    },
+    {
+      "subject": "OWASP File Upload Cheat Sheet",
+      "revision": "rolling official documentation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R67"
+      ]
+    },
+    {
+      "subject": "Node.js Async Context Tracking",
+      "revision": "Node v26 documentation",
+      "url": "https://nodejs.org/api/async_context.html",
+      "evidenceClass": "versioned-official-documentation",
+      "usedBy": "R76"
+    },
+    {
+      "subject": "Eclipse CBI Software Supply Chain Best Practices",
+      "revision": "rolling official documentation",
+      "url": "https://www.eclipse.org/cbi/best-practices/software-supply-chain/osssc-best-practices/index.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R81"
+      ]
+    },
+    {
+      "subject": "VS Code Configuration Contribution Points",
+      "revision": "rolling official API documentation",
+      "url": "https://code.visualstudio.com/api/references/contribution-points#contributes.configuration",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R84"
+      ]
     }
   ]
 }
