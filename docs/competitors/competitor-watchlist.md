@@ -1663,3 +1663,70 @@ dependency, ADR change or new release gate is admitted.
 [af11-k8s]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/docs/deploying-on-kubernetes.md#L64-L75
 [af11-pool]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_helpers.go#L1048-L1084
 [af11-restart]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/docs/api/EXECUTION_RESTART.md#limitations
+
+### AF-L12 — automatic handoff before old worker completion
+
+[L] The enabled automatic handoff was tested on the same pinned
+release in two fresh local SQLite profiles, each with two
+asynchronous workers, a two-second drain grace, a one-second
+handoff delay and a one-attempt automatic bound. Execution
+cleanup remains disabled. The old and replacement synthetic
+HTTP endpoints have distinct instance IDs and remain live.
+
+In the late-completion profile, the old worker holds its
+response. After the replacement registers, the source is
+marked failed. With no manual restart request, the source
+acquires a forward pointer to a new execution and Run, and
+the replacement returns a successful result while the old
+request is still held. The original worker then completes.
+The source status becomes succeeded, retains the orphan
+reason and retains its forward restart pointer. A read-only
+SQLite query confirms:
+
+| Execution | Execution status | Workflow execution status |
+| --- | --- | --- |
+| Source | succeeded | failed |
+| Automatic successor | succeeded | succeeded |
+
+Each worker actually received one invocation. This confirms
+that the enabled handoff can execute a successor before the
+departing worker settles, and that AF-L09's terminal-state
+divergence also occurs in the automatic recovery path.
+The original and successor have distinct execution and Run
+identities. The fixture did not perform real external side
+effects or measure model charges, so duplicate external
+effects remain a risk, not an observed occurrence.
+
+The early-completion control releases the original worker
+immediately after replacement registration. The source
+succeeds before the drain deadline, and after another 3.5
+seconds it has no restart pointer and the replacement has
+received zero calls. This is useful positive evidence:
+the recovery path does not restart all completed work.
+
+The [automatic handoff implementation][af12-handoff] has
+an in-process claim and re-reads the source at the firing
+time; the [restart contract][af11-restart] explicitly calls
+handoff best-effort and documents its single-controller
+assumption. Preserve the fresh eligibility check but make
+the claim durable, generation-bound and atomic with the
+successor or reconciliation intent. Do not infer lost
+external effects from an orphan marker. Use existing Run
+authority and Runtime custody/effect receipts and test
+late completion after successor admission; a separate
+workflow engine is not needed.
+
+The [handoff evidence archive](../../evidence/experiments/agentfield-2026-11-30/live-server/live-handoff-evidence.zip)
+retains the exact script and both original JSONL logs; the
+manifest binds its launcher to the preceding recovery archive.
+Git blob `0b4bd7fc7f4e8fc0ecebfbbf7d77438c1cf16a0e`, SHA-256
+`46a849475692bdc8c843568ee4607e2c96571fa3dae71a56b03669a667a78a78`, 4,101 bytes.
+Both commands exited zero. These are observation and control
+assertions, not a qualification of the upstream recovery
+guarantees or of our products. The dossier now has 53
+isolated cases and 12 released-server scenario groups.
+The shared PostgreSQL/multiple-controller behavior and real
+provider effects remain separately qualified only by future
+successful experiments. No production change is admitted.
+
+[af12-handoff]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_resume_interrupted.go
