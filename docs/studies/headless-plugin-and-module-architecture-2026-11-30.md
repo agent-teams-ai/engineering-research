@@ -6,7 +6,7 @@ owner: research/maintainers
 summary: Ninety source-led research passes on headless modules, multi-framework UI, plugin contracts, adversarial security, lifecycle, supply chain, and enterprise-scale operations; preserves trade-offs and owner boundaries.
 ---
 
-# Headless Modules, Plugin Systems and Extension Architecture — 90 Research Passes (2026-11-30)
+# Headless Modules, Plugin Systems and Extension Architecture — 95 Research Passes (2026-11-30)
 
 ## Scope, status and evidence discipline
 
@@ -30,7 +30,7 @@ summary: Ninety source-led research passes on headless modules, multi-framework 
 - **Inference:** our architectural interpretation, explicitly not an upstream claim.
 - **Not established:** behavior requiring a native test, product adoption or matched comparison.
 
-The 90 rounds across three campaigns are distinct research lenses. They do not mean 90 independent product experiments or 90 completed competitor benchmarks. No competitor was installed or run as part of this study. No new product code, dependency pin, public API, sandbox or release was changed.
+The 95 rounds across four campaigns are distinct research lenses. They do not mean 95 independent product experiments or 95 completed competitor benchmarks. No competitor was installed or run as part of this study. No new product code, dependency pin, public API, sandbox or release was changed.
 
 ## Executive synthesis
 
@@ -1771,6 +1771,134 @@ These tests extend, rather than replace, the ten discriminators from campaign tw
 Do not run a Cartesian product of every platform, plugin, tenant and failure. Each test is tied to a named claim, enforcing owner and smallest independent oracle. Use pairwise/risk-based platform coverage and full adversarial tests for security-critical boundaries.
 
 
+## Fourth research campaign — dependency graphs and non-fork plugin composition (Rounds 91–95)
+
+This focused campaign answers the concrete owner question: should plugins depend
+on other plugins like npm packages, and how can one plugin build on or customize
+another without a fork? It distinguishes package installation, capability
+composition and extension semantics instead of copying one ecosystem's
+manifest wholesale.
+
+### Round 91 — One plugin ecosystem contains several different graphs
+
+**Evidence:** Get Modular already owns a deterministic selected module/capability
+graph; EF owns immutable artifact identity/admission; product Hosts own
+extension-point semantics and activation. Backstage separately models plugin
+packages, backend modules and frontend extension trees.
+
+**Useful pattern:** preserve three graphs and an adapter between them:
+(1) artifact dependency graph for installable artifacts and their immutable
+dependency closure; (2) module/capability graph for selected typed providers;
+(3) extension composition graph for add/decorate/replace contributions to
+owner-published extension points. A fourth authority graph is not a composition
+graph: current grants are evaluated by the Host/receiver.
+
+**Pros:** each graph has one owner, one identity space and one validation
+purpose. **Cons:** the Host adapter must translate identities and compatibility
+facts; an authoring tool may display a unified view without merging the models.
+
+**Anti-pattern:** make GM resolve OCI/package versions, let EF choose business
+providers, or let a plugin dependency imply a permission grant.
+
+**Transfer:** GM keeps its existing required/optional/ordered-many module
+semantics. EF resolves verified artifact closure. The Host binds contributions
+and owns product behavior. No second resolver/compiler.
+
+**Falsifier:** a plugin depends on an artifact, consumes one capability, extends
+a different plugin's UI slot and requests a protected effect. Each edge must be
+resolved by the correct owner; no identity or grant can be inferred from another
+edge.
+
+**Confidence:** 10/10. Sources: [Get Modular ADR-0001](https://github.com/agent-teams-ai/get-modular/blob/main/docs/decisions/0001-product-neutral-deterministic-module-composition.md); [EF ADR-0015](https://github.com/agent-teams-ai/extension-foundation/blob/main/docs/decisions/0015-authorize-get-modular-semantic-extraction.md); [Backstage architecture](https://backstage.io/docs/overview/architecture-overview/).
+
+### Round 92 — npm dependency kinds are useful, but their meanings must not be collapsed
+
+**Evidence:** npm distinguishes dependencies, peerDependencies and optionalDependencies. VS Code separately distinguishes runtime package dependencies, extensionDependencies and extensionPack. Jenkins models required and optional plugin dependencies and uses tested BOMs; IntelliJ declares required, optional and incompatible plugin relationships.
+
+**Useful pattern:** adapt the semantics rather than clone field names:
+- required artifact dependency: install and verify a compatible provider artifact;
+- peer/Host requirement: the Host or selected provider supplies the contract, avoid bundling duplicate Host runtime;
+- optional capability dependency: plugin remains useful without it and reports an explicit degraded feature;
+- bundle: co-install convenience only, no functional dependency.
+
+**Pros:** familiar authoring and clearer install plans. **Cons:** dependency managers differ on optional installation, version conflicts and peer auto-install; npm semantics cannot be copied as runtime policy.
+
+**Anti-pattern:** treat extensionPack as a functional dependency; treat npm optional install failure as a safe optional feature; bundle a second copy of the Host/plugin implementation.
+
+**Transfer:** define the neutral semantics first. Use a familiar package manifest shape only if it expresses those semantics clearly. Resolve to immutable artifact digests before execution.
+
+**Falsifier:** required dependency absent, optional provider absent, peer Host unsupported and bundle member manually removed; each case produces the declared behavior rather than a loader crash or hidden install.
+
+**Confidence:** 9/10. Sources: [npm package.json](https://docs.npmjs.com/cli/configuring-npm/package-json/); [VS Code extension manifest](https://code.visualstudio.com/api/references/extension-manifest); [Jenkins dependency management](https://www.jenkins.io/doc/developer/plugin-development/dependency-management/); [Jenkins optional dependencies](https://www.jenkins.io/doc/developer/plugin-development/optional-dependencies/); [IntelliJ plugin configuration](https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html).
+
+### Round 93 — Public extension points enable non-fork customization without private coupling
+
+**Evidence:** Backstage backend modules depend on extension-point contracts exported from a plugin's library package, not the full plugin package, to avoid duplicate plugin installations. A module can add providers to the target's public extension point. Backstage frontend plugins support explicit add/remove/decorate/replace overrides through an app-owned composition API.
+
+**Useful pattern:** a plugin exposes small, versioned extension-point contracts. Another plugin depends on the contract and contributes through it. The target implementation remains private and replaceable. One integration artifact may carry several related contributions, but each contribution retains its own contract, identity, owner and permissions.
+
+**Pros:** ecosystem composition and customization without forks; provider can evolve its internals. **Cons:** every public extension point becomes a compatibility obligation; overly broad extension interfaces become a de facto internal service locator.
+
+**Anti-pattern:** import the provider's private classes, subclass internal implementations, monkey-patch prototypes, expose the full Host container, or let install order decide the winner.
+
+**Transfer:** first support additive contributions to explicit many-provider slots. Decorator chains and replaceable single-provider slots are opt-in only when the owner defines their semantics and ordering. Product Host owns extension points; GM composes selected module bindings.
+
+**Falsifier:** B extends A through a public contract while A changes its private implementation; B still works or receives a clear compatibility rejection. Duplicate replacements and ambiguous decorator order fail deterministically.
+
+**Confidence:** 9/10. Sources: [Backstage backend modules](https://backstage.io/docs/backend-system/architecture/modules/); [Backstage backend extension points](https://backstage.io/docs/next/backend-system/architecture/extension-points/); [Backstage frontend overrides](https://backstage.io/docs/frontend-system/architecture/plugins/).
+
+### Round 94 — Resolve version ranges once; run exact artifacts, not floating dependencies
+
+**Evidence:** Jenkins recommends pinned plugin dependencies and BOMs because plugin/library versions are independently released and can conflict transitively. npm peers express host compatibility; IntelliJ rejects incompatible dependencies and provides optional dependency configuration.
+
+**Useful pattern:** authors declare a tested compatibility range; the Host resolves a complete dependency closure to exact publisher identities, versions, contract revisions and immutable artifact digests. The lock snapshot is reproducible and becomes part of the install/update plan. No runtime "latest" resolution.
+
+**Pros:** author-friendly compatibility ranges plus reproducible deployment. **Cons:** lock refresh, dependency security updates and supported version skew require tooling; exact pins alone can become stale.
+
+**Anti-pattern:** broad wildcards, latest-wins, implicit deduplication of incompatible plugin versions, hidden global overrides, or resolve again on every invocation.
+
+**Transfer:** EF owns artifact compatibility/provenance facts; Host owns the selected installation lock; GM receives already-selected module declarations. Start with one selected version per plugin identity per Host installation scope. Side-by-side versions need an explicit isolation and state-ownership proof.
+
+**Falsifier:** B and C require conflicting versions of A transitively; resolver rejects before code evaluation with an actionable path. Updating a lock to a new digest is a deliberate reviewed operation.
+
+**Confidence:** 9/10. Sources: [Jenkins dependency management](https://www.jenkins.io/doc/developer/plugin-development/dependency-management/); [npm peerDependencies](https://docs.npmjs.com/files/package.json/); [IntelliJ dependencies](https://plugins.jetbrains.com/docs/intellij/plugin-dependencies.html).
+
+### Round 95 — Dependency lifecycle, authority and update impact must be explicit
+
+**Evidence:** Backstage modules are initialized before their target plugin and are constrained to its extension points; VS Code distinguishes required dependencies from extension packs; Jenkins optional dependencies require code to handle absence. These systems demonstrate that dependency presence, load order and actual authority are separate concerns.
+
+**Useful pattern:** installing B resolves A's required artifact closure, but does not inherit A's grants. Updating A computes B's affected compatibility closure; removing A is blocked while required dependents remain unless an explicit cascade is approved. Optional consumers enter declared degraded mode. In-flight work remains pinned to its admitted generation and effect identity.
+
+**Pros:** safe upgrade/uninstall and truthful dependency UX. **Cons:** preflight must explain impact; cascade operations need durable, resumable outcomes and data retention rules.
+
+**Anti-pattern:** auto-remove dependents silently, let dependency presence grant permissions, reload a provider underneath admitted work, or use arbitrary plugin init order as a business contract.
+
+**Transfer:** EF supplies verified artifact facts; Host owns installation, consent, grants and dependent-impact UX; GM validates the selected module graph; LMU owns safe generation replacement. No plugin manager or update algorithm is duplicated.
+
+**Falsifier:** A is revoked or removed while B requires it, C uses it optionally and a B invocation is in flight. New unauthorized effects stop, required dependency impact is visible, C degrades explicitly and the original B invocation is not rebound to unknown code.
+
+**Confidence:** 9/10. Sources: [Backstage plugin modules](https://backstage.io/docs/backend-system/architecture/modules/); [VS Code extension manifest](https://code.visualstudio.com/api/references/extension-manifest); [Jenkins optional dependencies](https://www.jenkins.io/doc/developer/plugin-development/optional-dependencies/); [LMU update operation](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/plans/first-operation-implementation-plan.md).
+
+## Fourth-campaign recommendation
+
+The plugin-on-plugin idea is feasible and valuable. Adopt the semantics as a target,
+not a new universal runtime:
+
+- allow required, optional, peer/Host and bundle relationships as distinct
+  authoring concepts;
+- allow plugins to extend another plugin only through explicitly published
+  extension points;
+- make additive contributions the first supported customization operation;
+- allow decoration/replacement only through owner-defined contracts;
+- resolve artifact dependency closure to an immutable lock before evaluation;
+- reuse GM's existing module graph after artifact selection;
+- preserve independent grants, trust, lifecycle and effect identity.
+
+This is an architecture recommendation. It does not mean the manifest schema,
+artifact resolver, public SPI or decorator/override API is already implemented
+or accepted. The smallest A/B/C fixture should decide the remaining details.
+
+
 ## Source register and pinned observations
 
 Pinned repository sources were inspected at the following commits on 2026-11-30. Official documentation URLs are rolling unless the document itself is versioned. A pinned repository revision identifies the reviewed source; it does not mean every claim was executed.
@@ -1851,7 +1979,7 @@ The [machine-readable source manifest](../../data/headless-plugin-module-archite
 
 ## Maintenance and next research waves
 
-Keep this as the canonical 90-pass synthesis. New owner messages should add new source-led findings to the appropriate round or a dated follow-up, not create one document per chat message. For each new pass record:
+Keep this as the canonical 95-pass synthesis. New owner messages should add new source-led findings to the appropriate round or a dated follow-up, not create one document per chat message. For each new pass record:
 1. question and scope;
 2. exact source/version/commit and access date;
 3. useful mechanism and its intended context;
