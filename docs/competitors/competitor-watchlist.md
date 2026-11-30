@@ -168,3 +168,342 @@ Open research: inspect actual route version selection and rollout pinning, multi
 [p-install]: https://github.com/agent-teams-ai/agent-teams-platform/blob/76fc9734f6128b78c7a8b1bc858859fb1cbe835a/docs/architecture/managed-installation-control.md
 
 Related baselines: [Orchestrator ADR-0114](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/3dccf2c53bf11f3939a19734a58f5e64d96673d0/docs/decisions/0114-canonical-backend-stack-and-distributed-role-adoption.md), [Runtime qualification limits](https://github.com/agent-teams-ai/agent-runtime/blob/cae4d350c947cd9f74bc04130531527c9a36baeb/docs/architecture/readiness.md), [Platform boundary](https://github.com/agent-teams-ai/agent-teams-platform/blob/76fc9734f6128b78c7a8b1bc858859fb1cbe835a/docs/architecture/platform-orchestrator-boundary.md). These are pinned comparison inputs, not automatically current approved scope. Reconcile live owner state before implementation.
+
+## AgentField deeper verification (2026-11-30)
+
+### Evidence scope and review delta
+
+This follow-up refines AF-P01-P12, AF-A01-A12 and AF-E01-E10 above without
+rewriting earlier evidence. The new [upstream tree](https://github.com/Agent-Field/agentfield/tree/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea)
+is three commits ahead of the original pin
+([comparison](https://github.com/Agent-Field/agentfield/compare/1b3c68a3e6fb06c5dcd8869245f954fbc931b982...1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea)).
+The examined control-plane mechanisms did not change in that delta. The Go
+CodeAF provider gained a capability probe; SDK version changes do not
+establish whole-product qualification. Evidence classes retain their earlier
+meaning; **X** means an executed isolated source-extract probe.
+
+Eight offline Go probes passed on Linux amd64, Go 1.23.2, standard library
+only. The replay canonicalizer, signature-cache seen and admission Acquire
+methods retain the upstream algorithms; the selector uses minimal local
+AgentNode/enum stand-ins. No actual AgentField server, database, network,
+provider, credentials or customer workspace was used. The container cannot
+resolve github.com, so the connector supplied pinned source. Full upstream
+execution and independent model review remain unperformed. No changes to
+our production Go/TypeScript stack.
+
+### AF-R01 — Selective replay: value equality is not operation identity
+
+[S] [Replay matcher][af2-match] sorts source Run records by start time,
+filters succeeded node/reasoner/input/context matches and picks the first
+result. Version, artifact digest, workspace revision, provider configuration,
+occurrence/step identity and effect identity are absent from the matching
+predicate. The root executes again. The succeeded-before cutoff compares
+start time, not whether a child finished before the failure. Fork changes
+to the root do not invalidate an otherwise matching child. The
+[restart handler][af2-restart] creates a new Run ID and writes lineage and
+forward pointers separately, logging persistence failures. This is useful
+lineage but not atomic successor acceptance or retry deduplication.
+[Upstream tests][af2-replay-tests] cover successful reuse, before-marker,
+all-succeeded and no-reuse; they are not tests of every crash boundary.
+
+[X] The canonicalizer decodes into Go interface values and re-marshals.
+Distinct integers beyond the safe double-precision range collapse;
+duplicate object keys collapse. Ordinary property order is correctly
+normalized. Payloads may already have lost precision before this function;
+the probe establishes the function behavior, not the ingress boundary.
+[RFC 8785 section 3.1](https://www.rfc-editor.org/rfc/rfc8785.html#section-3.1)
+requires a constrained input domain, no duplicate names and interoperable
+exact-value encoding. JCS is not an arbitrary-precision number format.
+
+**Owner route:** retain Orchestrator ADR-0046 exact quantities, OD-032,
+Temporal-owned history and AR operation reconciliation. Prefer immutable
+receipt replay for the same operation. Cross-Run reuse is a separate,
+explicit choice for declared pure results or immutable artifacts. Bind
+complete input, scope, schema, model/configuration/version, dependency
+fingerprints and current authority. A prior effect receipt is not a new
+effect authorization. Repeated intended invocations have distinct IDs.
+No global memoization service or new workflow engine.
+
+Reject integer collisions, duplicate keys, unintended order sensitivity,
+equal-input distinct effects, changed artifact/schema/authority, late
+child completion, crash between successor and lineage writes, lost
+restart response. Valid pure reuse should save calls without changing
+externally observed effect count.
+
+### AF-R02 — Version routing: real selector, no proven Run affinity
+
+[S/X] [Version selector][af2-selector] uses one atomic process counter,
+healthy/ready filtering, fallback to non-offline/non-pending-approval rows
+and weighted selection. [Preparation][af2-prepare] tries an unversioned
+node first, then versioned selection; later guards still apply. We verified
+non-positive weights become 100. Two eligible versions with weights 100
+and 0 split 100/100 over 200 local selections. Equal weights alternate;
+the selector has no Run identity input. Its fallback can select an
+inactive/ready row, but the subsequent dispatch guard was not exercised.
+[Multi-version example][af2-version-example] shows separate registrations
+and routing headers.
+
+Zero may deliberately mean default in the upstream contract; we do not
+claim its public API promises that zero means disabled, or that a live
+deployment sent traffic to a disabled version. No real rollout was run.
+
+**Owner route:** Platform owns rollout intent and installation lifecycle,
+Orchestrator owns stable new-Run selection, AR owns pinned activation,
+provider binding and generation. Explicit disabled eligibility must be
+separate from positive weights. Persist cohort and revision receipt for
+one Run and authority scope. Keep the active revision across changes;
+incompatible transitions require authorized successor/drain. Reject
+invalid/all-disabled weights, two controllers, configuration revision
+race, active old Run after rollout, rollback, credential revocation, lost
+rollout response. Reuse existing lifecycle; no extra flag server.
+
+### AF-R03 — Authenticity, replay and global quota conservation
+
+[S/X] [DID middleware][af2-did] verifies timestamp, body hash and optional
+nonce using a process-local signature cache. The examined signing base
+does not bind method/target/audience; it inserts into the cache before
+ownership verification. Identical cache key is rejected on the second
+check in one cache, but unseen in an independent cache.
+[Upstream cache tests][af2-did-tests] cover expiry/cleanup. Other route
+checks and deployment restrictions may change actual request behavior;
+no cross-route or cross-replica exploit was executed.
+
+[S/X] [Concurrency limiter][af2-limiter] uses atomic counters and rolls
+back excess. Two independent limiter instances with cap 1 each granted
+one slot for the same node; one limiter rejected the second admission.
+A local protection can be appropriate for one-process deployment; it
+does not establish one global allowance.
+
+**Owner route:** retain selected Identity, TLS, authorization and
+operation receipts. If signed HTTP requests are required, compare
+[RFC 9421](https://www.rfc-editor.org/rfc/rfc9421.html) instead of inventing
+a signature protocol. Bind audience, method, resource/action, body
+digest, key generation, freshness and nonce as appropriate. Authenticity,
+authorization and idempotent admission differ. Local cache may optimize
+verification but cannot replace authoritative scoped consumption; avoid
+a second universal nonce ledger when existing operation identity suffices.
+AR C0-C3 owns technical reservation conservation; product owners own
+business allowance and budget. Test two controllers, lost response,
+restart, key rotation and saturated ordinary traffic with control reserve.
+
+### AF-R04 — Human approval: durable decision is not durable continuation
+
+[S/T] All three SDKs keep in-process waiters: [Python futures][af2-py-pause],
+[Go buffered channels][af2-go-pause], [TS promises][af2-ts-pause].
+Go registers before notifying the control plane and polls status if a
+callback is missed while the original waiter survives.
+[TS tests][af2-ts-pause-tests] exercise callback, expiry, unreachable
+control plane and parent WAITING propagation. These are valuable defenses,
+not proof of stack recovery after process death.
+
+[S] [Approval webhook][af2-approval] persists the decision, handles
+duplicate delivery, permits repeated rounds and permits a pending answer
+after a stale-reaper timeout. Lightweight execution record and workflow
+record are updated separately. A completed envelope with no decision
+defaults to approved for signature/editor templates. That can be valid
+for that particular template, not a general mandatory-approval policy.
+The inspected update closure writes status/decision; conflicting
+answer and round/cutoff races need a real storage-level test before
+asserting the absence of other concurrency protections.
+
+**Owner route:** OD-026 and existing async-question proposal. Explicit
+typed decision, question/round/generation ID, responder authority, effect
+digest, expiry and consume-once continuation receipt. Never infer safety
+approval from a completed form or transport delivery. Persist enough
+continuation intent to reconstruct or safely replan, rather than an
+arbitrary provider stack. Independent work continues; parked parent must
+not starve descendants. Reject kill at request/answer/continuation
+boundaries, competing answers, duplicate and stale round, cutoff,
+expiry versus grant, lost callback and revoked responder.
+
+### AF-R05 — Signed receipts: real cryptography, limited trust
+
+[S] [VC issuance][af2-vc-issue] hashes processed input/output and signs
+Go-serialized documents with Ed25519. It records lineage and has
+configurable issuance/persistence. Anonymous callers may use the agent
+DID, and issuance may be skipped without a DID. [VC chain][af2-vc-chain]
+reports unresolved historical issuers. [Validation][af2-vc-verify]
+checks issuer, signature, proof purpose, validity window and revocation.
+Explicit revoked records are refused. The examined generic execution-VC
+revocation function returns no revocation error if storage is absent or
+lookup fails. That does not prove current non-revocation or the same
+behavior for tag authorization. Proof is removed before signing and
+verification: payload and proof metadata have different coverage;
+verify interoperability and historical key identity before assuming
+the named signature suite is fully implemented.
+
+**Owner route:** separate historical integrity, issuer trust, completeness,
+current revocation freshness, authority and Task Verification. Compare
+typed signed operation receipt over existing immutable digests, W3C VC for
+a real portable credential consumer, and no signature for internal
+owner-local records. [W3C VC Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/)
+leaves issuer trust to the verifier; signature is not truth. Reuse key
+custody/rotation and receipts. Do not add DID, ledger or signing service
+without named consumer. Unavailable revocation is unknown for current
+trust. Test missing receipt, wrong signer, changed payload/metadata, key
+generation and historical key, expired/revoked, unavailable resolver,
+deletion/redaction and cross-language canonical vectors.
+
+### AF-R06 — Remote workers: useful outbound link, not identity authority
+
+[S/T] [NodeLink Hub][af2-link] has bounded frames, heartbeat, delivery IDs,
+acknowledgements, resend and reconnect. [Hub tests][af2-link-tests] cover
+bad credentials, browser origins, unregistered nodes, delayed delivery,
+reconnect and expiry. Inspected link admission accepts shared API/internal
+credentials, or no credential if neither is configured, and checks node
+registration. It does not itself prove unique workload credential and
+fresh owner-generation binding. Pending deliveries are held in process
+memory. [Owner proof][af2-proof] uses scoped HMAC, expiry and persistent
+key where available, and explicitly is not personal/machine identity.
+[Owner policy][af2-proof-policy] can accept missing proof for compatibility.
+Execution preparation creates the execution before separate owner write
+and logs owner-write failure. No actual node takeover was executed.
+
+**Owner route:** OD-038/AR connectivity, no change of accepted transport.
+Bind enrollment to tenant, installation, individual worker credential,
+boot/generation and receiver enforcement. Negotiate capabilities and
+versions; durable command/observation cursor and reconnect. Socket
+liveness, shared key, acknowledgement and lease expiry are not physical
+custody. Reconstruct outstanding durable intents after controller death.
+Reject wrong worker, stale boot, takeover race, lost ack, duplicate
+delivery, stale delegation, incompatible protocol and partition.
+
+### AF-R07 — External ARD: discovery is not executable trust
+
+[S] [Import/bind handlers][af2-ard-handler] separate import from callable
+bindings and gate external invocation. [Registry search][af2-ard] checks
+configured allowlist and disables transitive federation.
+[Invocation][af2-ard-exec] checks allowed operations, URL and uses
+[SSRF-safe client][af2-ssrf], which validates resolved destination at
+connection time and supports explicit deployment allowlists. Preserve
+these real protections. Import stores asserted trust summary; no
+trust-validation protocol was established in the inspected path.
+AuthRef is a stored binding field, but the examined URL path does not
+resolve it or validate returned schema. It reads the entire response
+body and forwards context. Search decodes/appends external results
+before final page-size truncation. These are scoped source observations,
+not proven deployment exploitation or resource-exhaustion results.
+Other adapters may implement additional behavior.
+
+**Owner route:** OD-034 remains deferred. Compare MCP and A2A only for a
+real consumer and pinned protocol/version. Separate catalog, imported
+descriptor, tenant installation, source incarnation, credentials,
+authority and invocation receipt. Default-deny egress and bound
+request/response bytes, result counts, redirects, timeout, concurrency.
+Validate schema and provenance, minimize context, recheck revocation
+at dispatch. No external gateway, ARD fork or marketplace in V1.
+
+### AF-R08 — Memory: scope names and identity claims are insufficient
+
+[S/T] [Memory routes][af2-memory-routes] install authorization only when
+required services exist; if enabled but a service is absent they warn
+and leave routes without that middleware. [Permission][af2-memory-perm]
+prefers verified DID; unsigned requests can use asserted caller headers.
+It rejects matched-deny policies and caller lookup failures.
+[Memory authorizer][af2-memory-auth] checks actual selected scope and
+filters wildcard feeds with bounded participation caching.
+[Regression tests][af2-memory-tests] cover missing identity and
+delimiter aliasing in actual SQLite/BoltDB paths; they demonstrate a
+storage alias and rejection at middleware.
+[Route tests][af2-memory-route-tests] cover hierarchical reads,
+history/wildcard, invalid scope and unavailable lookup. Do not present
+known defended cases as unfixed data leaks.
+
+**Owner route:** existing Memory/Agent Context study, no new memory server.
+Verify principal and explicit tenant/resource scope in retrieval and
+subscriptions. Fail closed on authority initialization/lookup failure;
+no asserted caller fallback in managed/shared profiles. Encode keys as
+unambiguous tuples rather than concatenated opaque IDs. Recheck access
+on actual result, vector namespace, fallback, history and stream event.
+Reject revoked active connection, same ID in different tenants,
+delimiter collisions, cache/restore/deletion failures and malicious
+memory. Provenance is data, not authority.
+
+### Executed probe ledger and reproduction
+
+Run in disposable directory, without external dependencies:
+`GOTOOLCHAIN=local GO111MODULE=off GOPROXY=off go test -v -count=1 .`.
+Local fixture SHA-256:
+`d8a5911068493a4b4b343a51d38d33656c62187f0ea3cd07d8d57567110696d0`.
+This identifies the executed local bytes, not an upstream or centrally
+retained artifact. Reconstruct the source extracts using the exact
+linked functions and inputs below. No upstream fixture was changed.
+
+| Probe | Source and input | Observed result |
+| --- | --- | --- |
+| TestCanonicalIntegerCollision | AF-R01, canonicalReplayPayload; n=9007199254740992 and n=9007199254740993 | Both encoded as 9007199254740992 |
+| TestCanonicalOrdering | Same; object keys b,a versus a,b | Same result, positive control |
+| TestCanonicalDuplicateKey | Same; duplicate a=1,a=2 versus single a=2 | Same result |
+| TestZeroWeight | AF-R02, selector; two active/ready versions stable=100, candidate=0, counter reset to 0, 200 calls | stable=100, candidate=100 |
+| TestNoAffinity | Same; two active/ready versions with weights 1/1, counter reset, two calls | v1 then v2 |
+| TestUnhealthyFallback | Same; only inactive/ready version | Selects that row; later guard not tested |
+| TestIndependentReplayCaches | AF-R03, two fresh caches with minute TTL; same synthetic key twice on A and once on B | A first unseen, A second seen, B unseen |
+| TestIndependentAdmission | AF-R03, two limiters cap=1; same node twice on A and once on B | A first accepted, A second rejected, B accepted |
+
+8/8 passed, zero failures/skips. Tests intentionally assert observed
+limitations and one positive control; PASS does not establish safety
+or a whole-system guarantee.
+
+### Decisions and remaining experiments
+
+| Option | Usefulness / reliability / complexity / confidence | Incremental TS LOC (production / tests) | Recommendation |
+| --- | --- | --- | --- |
+| Existing command receipts and exact-value contracts with rejecting cases | 10/9/3/9 | 0-250 / 120-400 | Inventory existing coverage; close only actual gaps |
+| Explicit pure-result/artifact reuse across successor Runs | 8/7/6/7 | 300-900 / 300-1000 | Research after Run/Context seams; no default reuse |
+| Stable new-Run cohort assignment with existing version/policy owners | 8/8/5/7 | 200-700 / 250-700 | Defer until real rollout consumer; reject in-flight switching |
+| Verifiable receipt over existing evidence versus no portable receipt | 6/7/5/6 | 200-800 / 300-900 if needed; zero without consumer | Compare typed signed envelope and VC; no IAM replacement |
+| External adapter versus retained reference | 5/5/6/6 | 400-1200 / 500-1500 if admitted; zero for reference | Remain deferred |
+
+Estimates are conditional judgments, not measurements. Exclude generated
+code, migrations, native/release/deployment and already planned work.
+Do not sum overlapping options or charge S1-S5/C0-C3 twice.
+
+First real E2E campaign, only for gaps after inventory of current owner
+tests: (A) duplicate and unknown commit/effect/approval round with
+durable store and two controllers; (B) stable versus zero/disabled
+version and restart during overlapping worker custody; (C) authenticated
+remote link, replay and authority failures; (D) schema/receipt cross-language
+vectors with real verification; (E) memory/external binding failure
+with two tenants, revocation and bounded resources. Use existing owner
+fixtures, not customer data or real credentials. No provider calls,
+paid inference or production endpoints. Stop when existing owner
+proof closes a question or no consumer exists.
+
+Full upstream server execution, cross-replica experiments, approval after
+process death, exact public version API semantics, signature suite
+interoperability and multi-tenant isolation remain open. No new ADR,
+deployment qualification, release gate, package or dependency is
+authorized by this research.
+
+### Follow-up source pins
+
+[af2-match]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_prepare.go#L389-L491
+[af2-restart]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_restart.go#L179-L399
+[af2-replay-tests]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_restart_test.go
+[af2-selector]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_helpers.go#L138-L202
+[af2-prepare]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_prepare.go#L89-L281
+[af2-version-example]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/examples/ts-node-examples/multi-version/main.ts
+[af2-did]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/middleware/did_auth.go
+[af2-did-tests]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/middleware/did_auth_cache_additional_test.go
+[af2-limiter]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/agent_concurrency.go
+[af2-py-pause]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/python/agentfield/agent_pause.py
+[af2-go-pause]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/go/agent/pause.go
+[af2-ts-pause]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/typescript/src/agent/pause.ts
+[af2-ts-pause-tests]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/typescript/tests/agent_pause.test.ts
+[af2-approval]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/webhook_approval.go
+[af2-vc-issue]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/vc_issuance.go
+[af2-vc-chain]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/vc_chain.go
+[af2-vc-verify]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/vc_validation.go#L17-L314
+[af2-link]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/nodelink/hub.go
+[af2-link-tests]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/nodelink/hub_test.go
+[af2-proof]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/nodelink/ownerproof.go
+[af2-proof-policy]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/nodelink/ownerpolicy.go
+[af2-ard-handler]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/ard.go
+[af2-ard]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/ard/ard.go#L630-L713
+[af2-ard-exec]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_ard.go
+[af2-ssrf]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/ssrf_safe_client.go
+[af2-memory-routes]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/routes_memory.go
+[af2-memory-perm]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/middleware/memory_permission.go
+[af2-memory-auth]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/middleware/memory_authorizer.go
+[af2-memory-tests]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/memory_authorization_regression_test.go
+[af2-memory-route-tests]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/routes_memory_authorization_test.go
