@@ -1026,6 +1026,51 @@ rejecting evidence through existing readiness gates. Keep unresolved
 cross-system choices visible in the existing Platform review and Orchestrator
 open-decision index; do not reopen immutable ADRs or add another global gate.
 
+### Owner-plan publication checkpoint — 2026-11-30
+
+The owner-selected strategic direction and the first-contract research are
+published in Research
+[`45887cc6`](https://github.com/agent-teams-ai/engineering-research/commit/45887cc6476955e8a1ca9990be4f4d214eaf3c5b).
+That exact commit passed
+[documentation](https://github.com/agent-teams-ai/engineering-research/actions/runs/46480060073),
+[Effect diagnostics](https://github.com/agent-teams-ai/engineering-research/actions/runs/46480059644)
+and [CodeQL](https://github.com/agent-teams-ai/engineering-research/actions/runs/46480058871).
+A local re-execution reproduced the published causal-disclosure (20 orders),
+authority-replacement (4 orders), preparation reachability and credential
+rotation (8 combinations) results; the compaction enumeration reproduced
+11/20 violations for receipt-only admission and 0/18 for the refined model
+under its explicit exclusion of two invalid forgotten-identity states.
+This is abstract model evidence, not product conformance.
+
+At the follow-up checkpoint, the three owner PRs remained open. Their exact
+diffs contain only four existing Markdown files (+352/-0); previous lines,
+frontmatter, accepted ADRs, source, dependencies and workflows are preserved.
+The existing owner decisions and routes remain authoritative. Applicable
+native checks and owner identity checks passed on these exact heads:
+
+| Owner PR and inspected head | Native verification | Separate incomplete results |
+| --- | --- | --- |
+| [Platform #70](https://github.com/agent-teams-ai/agent-teams-platform/pull/70), `8833ce8fffd2675f621d3eb86b651284f19c3b0f` | [Full Node 24/26 checks](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46480376960), [compatibility](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46480376933), [CodeQL](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46480365119) passed | [Managed Docs](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46480377585) failed; [review attempt 2](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46480452727/attempts/2) failed |
+| [Orchestrator #117](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/117), `c4e05989d8090ad5b2ced3fbc36f0ea811a4bc11` | [Full architecture and Node 24 checks, macOS and Windows](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/46480371242), [documentation](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/46480371381), dependency review passed | [Managed Docs](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/46480372475) failed; [review attempt 2](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/46480420256/attempts/2) failed |
+| [Runtime #269](https://github.com/agent-teams-ai/agent-runtime/pull/269), `739c39b4a9dad7e9b7d2c9bdb2037a4a1a39ca9b` | [Native CI](https://github.com/agent-teams-ai/agent-runtime/actions/runs/46464677212), including PostgreSQL, docs and macOS; [Node compatibility](https://github.com/agent-teams-ai/agent-runtime/actions/runs/46464676140) passed. The PR-specific foundation regression lane passed; the inapplicable full lane was skipped. | [Managed Docs](https://github.com/agent-teams-ai/agent-runtime/actions/runs/46464677916) failed; [review attempt 2](https://github.com/agent-teams-ai/agent-runtime/actions/runs/46465284286/attempts/2) failed |
+
+All three retried ReviewRouter jobs terminated without dispatching a review
+agent (`relay_saturated`, `not_dispatched`, `required_work_exhausted`).
+The installed cubic checks report the monthly line limit exhausted, not
+approval. The Orchestrator interaction recovery request was rejected with
+`legacy_review_mutation_blocked`/403 and GitHub permission denial. No
+independent approval is inferred from self-review, CI, absent findings,
+neutral checks or an exhausted review. The separate managed Docs
+compatibility incident remains under Central #477; no authorization,
+reviewer configuration, protection or source workflow was changed here.
+
+Recheck exact heads and obtain the required content review through a supported
+review path before merging the documentation PRs. Then verify the actual
+resulting default branches and their applicable checks. This checkpoint does
+not claim product implementation, complete managed admission, or a merged
+owner-plan delivery. The selected strategic direction does not resolve the
+proposed exact contract, freshness, migration and retention choices.
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
