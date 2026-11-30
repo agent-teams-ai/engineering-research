@@ -3,10 +3,10 @@ id: research.studies.headless-plugin-module-architecture-2026-11-30
 type: study
 status: active
 owner: research/maintainers
-summary: One hundred fifteen source-led research passes on headless modules, plugin dependency graphs, package-management reuse, multi-framework UI, extension composition, adversarial security, lifecycle, supply chain and enterprise-scale operations; preserves trade-offs and owner boundaries.
+summary: One hundred forty-five source-led research passes on headless modules, plugin dependency graphs, package-management reuse, multi-framework UI, extension composition, adversarial security, lifecycle, supply chain and enterprise-scale operations; preserves trade-offs and owner boundaries.
 ---
 
-# Headless Modules, Plugin Systems and Extension Architecture — 115 Research Passes (2026-11-30)
+# Headless Modules, Plugin Systems and Extension Architecture — 145 Research Passes (2026-11-30)
 
 ## Scope, status and evidence discipline
 
@@ -30,7 +30,7 @@ summary: One hundred fifteen source-led research passes on headless modules, plu
 - **Inference:** our architectural interpretation, explicitly not an upstream claim.
 - **Not established:** behavior requiring a native test, product adoption or matched comparison.
 
-The 115 rounds across five campaigns are distinct research lenses. They do not mean 115 independent product experiments or 115 completed competitor benchmarks. No competitor was installed or run as part of this study. No new product code, dependency pin, public API, sandbox or release was changed.
+The 145 rounds across six campaigns are distinct research lenses. They do not mean 145 independent product experiments or 145 completed competitor benchmarks. No competitor was installed or run as part of this study. No new product code, dependency pin, public API, sandbox or release was changed.
 
 ## Executive synthesis
 
@@ -2231,6 +2231,291 @@ Permissions are orthogonal policy checks, not inherited graph edges. An artifact
 Use one base plugin A, extension B, optional integration C and unrelated plugin D. Verify the dependency closure, lock, public contract package, add-only extension, denied authority, conflicting version, cycle, update impact, required-dependent removal and unrelated-plugin survival. Add one decorator or replacement only if that same useful scenario needs it. Reuse current GM/EF/LMU fixtures and owners; do not introduce a second solver, registry, installer or updater.
 
 
+## Sixth research campaign — irreversible contracts and failure at ecosystem scale (Rounds 116–145)
+
+Owner direction, 2026-11-30: target 10–100 million lines across independent
+projects and 10,000–100,000 published plugins, not 100,000 simultaneously
+installed or active plugins. Treat those as design scenarios, not measured
+capacity. Public module/plugin contracts and implementations are to be separate
+packages; keep authoring guidance current and enforce the relevant boundaries
+before external authors depend on them. This is owner direction, not admission
+of a specific schema, runtime, SDK, resolver dependency or stable SPI.
+
+Sources are official documentation, policy or primary literature observed on
+2026-11-30; no new source-code execution or matched benchmarks. All transfer
+recommendations and confidence scores are engineering judgments. Every
+falsifier is planned, not executed. The existing 115 rounds remain evidence.
+
+### Round 116 — Behavioral compatibility survives neither typechecking nor SemVer alone
+
+- **Evidence:** Google discusses observable dependencies and changes that break consumers despite appearing safe. [Google Software Engineering at Google, ch. 21 Dependency Management](https://abseil.io/resources/swe-book/html/ch21.html).
+- **Costs and counterweight:** Promising every observed behavior freezes implementation; publishing vague contracts instead externalizes breaking changes.
+- **Transfer and owner:** Contract owner specifies ordering, error classification, cancellation, retries, default values and effect semantics only where users may rely on them; preserve private freedom.
+- **Falsifying experiment (not executed):** Run an old packed consumer against a new implementation with identical declarations but changed error or ordering behavior; verify the behavioral oracle rejects it.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 117 — External consumers cannot participate in an atomic refactor
+
+- **Evidence:** Google distinguishes coordinated in-tree changes from separately controlled dependency networks. [Google Software Engineering at Google, ch. 21 Dependency Management](https://abseil.io/resources/swe-book/html/ch21.html).
+- **Costs and counterweight:** A permanent compatibility shim for every release multiplies maintenance; forcing all authors to upgrade together is also infeasible.
+- **Transfer and owner:** Owner declares supported contract profiles, sunset process, migration guide and measured adoption; MVP rules and existing promises remain distinct.
+- **Falsifying experiment (not executed):** An independently versioned consumer remains on an admitted contract while another upgrades; neither requires a source checkout of the Host.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 118 — Public surface snapshots expose accidental contract expansion
+
+- **Evidence:** API Extractor documents declaration reports and API review tooling. [Microsoft API Extractor](https://api-extractor.com/pages/overview/intro/).
+- **Costs and counterweight:** A declaration diff can miss semantics and report harmless refactoring; adopting a new tool without TS7 validation risks duplicate tooling.
+- **Transfer and owner:** Engineering Foundation evaluates a compatible API report/diff mechanism, while feature owner reviews intentional changes and contract tests.
+- **Falsifying experiment (not executed):** Add a private exported type and a deliberate public addition; the selected checker must distinguish policy-relevant drift, then run behavioral tests.
+- **Confidence:** 8/10 (ordinal architectural judgment).
+
+### Round 119 — Stable, experimental and private surface need distinct admission
+
+- **Evidence:** API Extractor supports release tags and declaration rollups. [Microsoft API Extractor](https://api-extractor.com/pages/overview/intro/).
+- **Costs and counterweight:** Tags are not isolation or authorization; consumers may still reach emitted JavaScript if packaging is careless.
+- **Transfer and owner:** Contract owner advertises stability per entrypoint; experimental authoring is explicit and must not be represented as supported stable SPI.
+- **Falsifying experiment (not executed):** A packed stable consumer cannot import an experimental/private entrypoint by normal package resolution; an explicit experimental consumer can opt in.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 120 — Public exports are an actual package boundary
+
+- **Evidence:** Node documents explicit package exports and subpath encapsulation. [Node.js package exports](https://nodejs.org/api/packages.html).
+- **Costs and counterweight:** Exports do not stop malicious code with filesystem privileges; a wildcard export makes internals accidentally public.
+- **Transfer and owner:** Publish a small contract package with explicit exports; enforce no implementation imports via existing source-boundary and packed-consumer checks.
+- **Falsifying experiment (not executed):** Attempt a deep import via package resolution and a relative workspace bypass; the former fails and architecture lint rejects the latter.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 121 — Environment-specific exports can create incompatible identities
+
+- **Evidence:** Node conditional exports select different entrypoints by environment and import mode. [Node.js package exports](https://nodejs.org/api/packages.html).
+- **Costs and counterweight:** Two physically loaded variants can introduce duplicate classes, symbols or singletons; forbidding all variants would prevent portable builds.
+- **Transfer and owner:** Use stable serialized/namespaced IDs at independent artifact boundaries; separate platform adapters and qualify actual conditional entrypoints; no cross-realm instanceof contract.
+- **Falsifying experiment (not executed):** Load independent copies of a contract package and alternate platform entries; contributions match by declared identity, not JS object identity.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 122 — Frozen contract versions are different from implementation releases
+
+- **Evidence:** Stable AIDL records frozen interfaces and their versioned import dependencies. [Android Stable AIDL](https://source.android.com/docs/core/architecture/aidl/stable-aidl?hl=en).
+- **Costs and counterweight:** Freezing every internal interface adds review and migration cost; freezing nothing makes independently upgraded implementations fragile.
+- **Transfer and owner:** One owner records version and exact contract dependency closure when an independent public boundary is admitted. Keep private static ports lightweight.
+- **Falsifying experiment (not executed):** Build two independent consumers against frozen contract snapshots; change implementation without rebuilding their contracts.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 123 — Contract dependency closure is itself an API surface
+
+- **Evidence:** Stable AIDL records imported interface versions when freezing a version. [Android Stable AIDL](https://source.android.com/docs/core/architecture/aidl/stable-aidl?hl=en).
+- **Costs and counterweight:** A common contracts package importing product models becomes a transitive platform dependency; banning all shared schemas duplicates semantics.
+- **Transfer and owner:** Keep contract dependencies narrow and declared; forbid foreign implementations, runtime composition, UI frameworks and infrastructure SDKs in public contracts; shared vocabulary only with a real owner.
+- **Falsifying experiment (not executed):** Packed declaration/runtime closure contains no foreign implementation and an independent consumer can install only the contracts.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 124 — Enforce private boundaries before an ecosystem learns to bypass them
+
+- **Evidence:** Android documents its progressive restrictions on non-SDK interfaces and a route to request missing APIs. [Android restrictions on non-SDK interfaces](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces).
+- **Costs and counterweight:** Aftermarket restrictions impose painful migrations; a platform offering no extension route encourages hidden API use.
+- **Transfer and owner:** Reject private imports from the initial public authoring fixture; provide an owner-reviewed extension-point request and migration route.
+- **Falsifying experiment (not executed):** Attempt a private import and request the same legitimate feature via a narrow public port; demonstrate the supported route is usable.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 125 — Do not promise a stable internal ABI
+
+- **Evidence:** Linux explicitly distinguishes its internal driver interfaces from its stable userspace interface. [Linux kernel driver interface](https://docs.kernel.org/process/stable-api-nonsense.html).
+- **Costs and counterweight:** A closed external binary ecosystem cannot rely on in-tree rebuilds; universal binary stability limits internal evolution.
+- **Transfer and owner:** Keep implementation and private static modules free to evolve; publish compatibility only for the selected public contracts/profiles, not internal classes or a universal native ABI.
+- **Falsifying experiment (not executed):** Replace an internal model and dependency without changing a packed external contract consumer; reject an unsupported native artifact.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 126 — Deprecation must have an explicit owner and compatibility window
+
+- **Evidence:** Kubernetes defines tracks with distinct deprecation rules for independently versioned API groups. [Kubernetes API deprecation policy](https://kubernetes.io/docs/reference/deprecation-policy/).
+- **Costs and counterweight:** Copying Kubernetes calendar durations would be arbitrary for our MVP and later marketplace; indefinite support makes security upgrades harder.
+- **Transfer and owner:** Record current stability, supported versions, migration path, deprecation notification and removal criteria; choose actual support periods before stable publication.
+- **Falsifying experiment (not executed):** An old supported plugin sees the old contract; an unsupported one receives a preflight explanation rather than a crash.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 127 — Serving version and storage version cannot be conflated
+
+- **Evidence:** Kubernetes requires conversion across supported representations and stages changes to preferred/storage versions. [Kubernetes API deprecation policy](https://kubernetes.io/docs/reference/deprecation-policy/).
+- **Costs and counterweight:** Lossless conversion can be impossible for deliberately destructive changes; pretending rollback is automatic risks silent loss.
+- **Transfer and owner:** Feature owner declares persisted-state revision separately, compatibility/rollback envelope and refusal for irreversible changes; LMU coordinates, not owns, migrations.
+- **Falsifying experiment (not executed):** Write with N+1, then roll back to N; compare preserved records and explicitly reject unsupported downgrade before effects.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 128 — Never recycle externally persisted field or enum identities
+
+- **Evidence:** Protocol Buffers recommends reserving retired field and enum numbers and handles skewed upgrades. [Protocol Buffers authoring best practices](https://protobuf.dev/best-practices/dos-donts/).
+- **Costs and counterweight:** Not every internal TypeScript property is a wire field; reserving every local name creates useless ceremony.
+- **Transfer and owner:** For serialized/durable public contracts reserve or tombstone retired IDs according to chosen format; test unknown values and old records. No Protobuf adoption implied.
+- **Falsifying experiment (not executed):** Decode old serialized fixtures after a field retirement; ensure old bytes cannot be interpreted as a different meaning.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 129 — Strict validation and forward compatibility require an explicit policy
+
+- **Evidence:** JSON Schema distinguishes additional properties and composition behavior. [JSON Schema object reference](https://json-schema.org/understanding-json-schema/reference/object).
+- **Costs and counterweight:** Rejecting every unknown output field breaks additive evolution; accepting unexpected authority-bearing input risks confused-deputy or mass assignment.
+- **Transfer and owner:** Use strict validated security commands and manifest negotiation with explicit unknown-field policy; define additive output compatibility separately; never interpret ignored fields as authorization.
+- **Falsifying experiment (not executed):** Feed unknown optional output, unknown required capability and unexpected privileged input; assert different documented outcomes.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 130 — Optional features should not silently change existing behavior
+
+- **Evidence:** Cargo documents additive feature unification and warns about mutually exclusive features. [Cargo features](https://doc.rust-lang.org/cargo/reference/features.html).
+- **Costs and counterweight:** Plugin integrations are not Cargo compile flags; enabling every compatible optional capability may violate user intent.
+- **Transfer and owner:** Optional integration has explicit opt-in/selection and degraded behavior; use mutually exclusive slot declarations for exclusive providers, not installation-order feature toggles.
+- **Falsifying experiment (not executed):** Enable optional integrations independently and together; preserve baseline invariants and refuse an explicitly exclusive collision.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 131 — Capability identity can be separate from provider identity
+
+- **Evidence:** Debian models alternative dependencies and virtual packages. [Debian package relationships](https://www.debian.org/doc/debian-policy/ch-relationships.html).
+- **Costs and counterweight:** General disjunctive constraints expand resolver complexity and can select a provider the user did not trust.
+- **Transfer and owner:** Keep requirement ID and provider identity distinct so Host can select qualified replacements; initial profile permits explicit selection only, no generic expression language.
+- **Falsifying experiment (not executed):** Two candidates offer one contract; explicit chosen provider is locked, ambiguous candidates produce a choice rather than auto-selection.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 132 — Conflicts, replacements and dependency edges are different facts
+
+- **Evidence:** Debian distinguishes package relationship types including conflicts and replacements. [Debian package relationships](https://www.debian.org/doc/debian-policy/ch-relationships.html).
+- **Costs and counterweight:** Copying filesystem package replacement semantics into plugin state or authority would be incorrect.
+- **Transfer and owner:** Reserve the semantic distinction in planner vocabulary: incompatibility, supersession and owner-declared replaceable slot are not interchangeable; implement only demonstrated kinds.
+- **Falsifying experiment (not executed):** Install conflicting plugins and attempt a slot replacement; verify neither action steals state or grants.
+- **Confidence:** 8/10 (ordinal architectural judgment).
+
+### Round 133 — Reuse a solver engine before implementing unrestricted resolution
+
+- **Evidence:** PubGrub 0.4.0 exposes flexible package/version/provider abstractions and conflict reporting. [PubGrub Rust library](https://pubgrub-rs.github.io/pubgrub/pubgrub/index.html).
+- **Costs and counterweight:** Its Rust deployment and generic search may not fit the TS-first runtime or existing GM composition. Do not select a Rust or Wasm dependency from docs alone.
+- **Transfer and owner:** EF planner owns metadata/policy and exact lock; benchmark bounded local intersection/backtracking against maintained reusable solvers if branching becomes necessary. SemVer parser is not a solver.
+- **Falsifying experiment (not executed):** Use satisfiable diamond, unsatisfiable diamond and a case where greedy latest fails; compare deterministic success/refusal and explanations.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 134 — Bound the search budget independently of catalog size
+
+- **Evidence:** PubGrub exposes a dependency provider and solver diagnostics; resource budgets are our inference, not an upstream complexity claim. [PubGrub Rust library](https://pubgrub-rs.github.io/pubgrub/pubgrub/index.html).
+- **Costs and counterweight:** Some valid dependency sets are expensive; a timeout is not proof of unsatisfiability.
+- **Transfer and owner:** Query candidate closure lazily from a pinned metadata snapshot; cap visited candidates, bytes, time and diagnostics; distinguish unsatisfiable, unavailable and resource-exhausted.
+- **Falsifying experiment (not executed):** Adversarial deep/wide/branching graph reaches limit without activation or partial lock; same input and policy reproducibly give the same selected result when within budget.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 135 — Separate a cross-platform lock from artifact selection
+
+- **Evidence:** Terraform records provider choices and package checksums, including multiple platform packages. [Terraform provider lock](https://developer.hashicorp.com/terraform/language/files/dependency-lock).
+- **Costs and counterweight:** A single digest for different executable bytes is impossible; copying Terraform trust-on-first-use would weaken our existing admission.
+- **Transfer and owner:** EF records target profile and exact digest/variant relation under verified catalog metadata, not one mutable version tag; Host verifies actual selected bytes.
+- **Falsifying experiment (not executed):** Same logical plugin release has browser and server variants; wrong platform or digest fails before evaluation; no one-binary claim without evidence.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 136 — Incremental recomputation is a correctness property before a speed optimization
+
+- **Evidence:** Bazel Skyframe describes immutable keyed values, dependency tracking and change pruning. [Bazel Skyframe](https://bazel.build/reference/skyframe).
+- **Costs and counterweight:** A cached graph that omits trust, scope or policy inputs is incorrect; maintaining a second graph service early adds failure modes.
+- **Transfer and owner:** Keep computation pure over explicit artifact metadata, lock, profile and policy revision; reverse edges can be indexed later by existing catalog owner.
+- **Falsifying experiment (not executed):** For randomized graph mutations compare incremental and full recomputation, including changed trust policy and removed edges.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 137 — Popular dependencies create unavoidable high-fan-out updates
+
+- **Evidence:** Skyframe's change pruning illustrates avoiding downstream work when observable output is unchanged. [Bazel Skyframe](https://bazel.build/reference/skyframe).
+- **Costs and counterweight:** A shared contract change may still require a large reverse closure; caching cannot make a real fan-out disappear.
+- **Transfer and owner:** Maintain scoped affected closure and immutable plan snapshots; no promise of constant-time updates; split hot contracts by real semantic ownership, and stage rollout of high-fan-out changes.
+- **Falsifying experiment (not executed):** Synthetic hub with many dependents: no-op implementation change prunes irrelevant work, actual breaking contract marks every affected installed dependent.
+- **Confidence:** 8/10 (ordinal architectural judgment).
+
+### Round 138 — Source scale needs project and build boundaries, not a giant barrel
+
+- **Evidence:** TypeScript project references support declaration-based project dependencies and incremental build mode. [TypeScript project references](https://www.typescriptlang.org/docs/handbook/project-references.html).
+- **Costs and counterweight:** The exact installed TypeScript 7 toolchain must be qualified; micro-packages and many references can overwhelm development tools.
+- **Transfer and owner:** Use existing Engineering Foundation architecture/build tools and meaningful ownership groups; separate public contracts from implementations without one package per interface; compare build impact and editor memory before selecting tooling.
+- **Falsifying experiment (not executed):** Measure clean/incremental builds and reverse dependency checks on representative workspaces with the pinned TS toolchain.
+- **Confidence:** 8/10 (ordinal architectural judgment).
+
+### Round 139 — Extension composition can be wrong even when every individual plugin is correct
+
+- **Evidence:** Kubernetes recommends collective idempotence of mutating webhooks, not merely individual idempotence. [Kubernetes admission webhook good practices](https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/).
+- **Costs and counterweight:** Not every business decorator is idempotent; demanding generic mutation convergence would be impossible for arbitrary effects.
+- **Transfer and owner:** Use Add by default. Later mutation contracts define phase, inputs, output invariants and terminal validation; repeated effects require explicit idempotency policy, not blind replay.
+- **Falsifying experiment (not executed):** Two locally valid decorators conflict over a field; composed fixture rejects or deterministically resolves according to the owner contract.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 140 — A synchronous extension chain can take the entire Host down
+
+- **Evidence:** Kubernetes admission guidance addresses webhook latency, availability and restricted scope. [Kubernetes admission webhook good practices](https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/).
+- **Costs and counterweight:** Fail-open behavior is unsafe for authorization; fail-closed for all optional telemetry makes unrelated work unavailable.
+- **Transfer and owner:** Classify each extension as protected decision, required business contribution or optional observer; apply owner-defined deadlines, isolation and failure behavior. Never bypass receiver authorization.
+- **Falsifying experiment (not executed):** A slow observer fails independently; a required protected decision fails safely; an unrelated plugin continues.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 141 — Action and transformation hooks need different semantics
+
+- **Evidence:** WordPress exposes actions and filters as different hook kinds. [WordPress plugin hooks](https://developer.wordpress.org/plugins/hooks/).
+- **Costs and counterweight:** Unconstrained callbacks or mutable shared inputs produce surprising side effects; read-only observation is not guaranteed by names or types.
+- **Transfer and owner:** Keep Observe, Add and Decorate distinct; explicit payload schema, effect scope and lifecycle; no global string-based hook bus or mutation of another contribution.
+- **Falsifying experiment (not executed):** Observer receives read-only data and cannot modify final outcome; a permitted transforming hook gets bounded input and deterministic order.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 142 — Persisted state can outlive its implementation by many releases
+
+- **Evidence:** Terraform's provider framework exposes state upgrades keyed by prior schema revision. [Terraform provider state upgrade](https://developer.hashicorp.com/terraform/plugin/framework/resources/state-upgrade).
+- **Costs and counterweight:** Assuming a single N-1 migrator is sufficient loses old backups; maintaining all old revisions forever is costly.
+- **Transfer and owner:** State owner declares readable/migratable versions, fixtures and retention, with preflight and explicit unsupported outcome; LMU must preserve old-generation custody when applicable.
+- **Falsifying experiment (not executed):** Restore a retained old backup and migrate twice across supported versions; verify idempotence or refuse the unsupported history without deleting data.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Round 143 — A plugin ecosystem needs causal diagnostics, not just stack traces
+
+- **Evidence:** VS Code documents extension bisect as a user-facing troubleshooting workflow. [VS Code extension bisect](https://code.visualstudio.com/blogs/2021/02/16/extension-bisect).
+- **Costs and counterweight:** Binary search assumes reproducibility and can miss interaction-only bugs; required dependencies cannot be disabled arbitrarily.
+- **Transfer and owner:** Host diagnostics should capture effective plan, generations and dependency-safe disable simulation; later add graph-aware bisect and repair only where support volume warrants.
+- **Falsifying experiment (not executed):** Reproduce a pairwise conflict and a single-plugin failure; disabling required dependencies must be rejected or included in an explicit reversible plan.
+- **Confidence:** 8/10 (ordinal architectural judgment).
+
+### Round 144 — Repairs should be durable, scoped, and actionable
+
+- **Evidence:** Home Assistant documents stable issue identities, scope, persistence and repair flows. [Home Assistant repairs](https://contributors.home-assistant.io/core/integrations/repairs/).
+- **Costs and counterweight:** Unbounded issue creation leaks private details and produces alarm fatigue; a suggested repair is not permission to change state.
+- **Transfer and owner:** Host owns typed diagnostic/recovery routes and authorization; plugin-specific messages use stable code, scope and safe remediation; deduplicate and expire without losing active failures.
+- **Falsifying experiment (not executed):** Expired contract and missing provider generate distinct repair actions; restart preserves active issue, success clears it, denied repair does not mutate.
+- **Confidence:** 8/10 (ordinal architectural judgment).
+
+### Round 145 — Progressive quality profiles beat a single ecosystem-wide badge
+
+- **Evidence:** Home Assistant uses graded integration quality with checkable criteria and review. [Home Assistant integration quality scale](https://contributors.home-assistant.io/core/quality-scale/).
+- **Costs and counterweight:** A quality badge is not security certification; a single aggregate score hides missing critical protections; manual review of every release does not scale.
+- **Transfer and owner:** Use existing profile/admission evidence: static, headless, installable, isolated, live-update and public-SPI claims are separate; self-service fixtures and review scale with risk. No new quality service or universal gate.
+- **Falsifying experiment (not executed):** A simple static module passes its applicable authoring checks while an unqualified isolated/live-update plugin cannot advertise those guarantees.
+- **Confidence:** 9/10 (ordinal architectural judgment).
+
+### Sixth-campaign synthesis: pre-mortem and timing
+
+| Failure at scale | Prevent before public authoring | Defer until evidence |
+| --- | --- | --- |
+| Contracts become a mega-SDK or implementation facade | Separate packages, narrow exports, explicit stability, dependency closure, one semantic owner | Automated cross-catalog API diff and compatibility dashboards |
+| A contract update breaks thousands of authors | Behavior fixtures, independent packed consumers, explicit compatibility and state revision | Large representative consumer sampling, migration automation and deprecation telemetry |
+| Solver search exhausts local machine or central service | Deterministic bounded planning over metadata snapshots, exact lock and conflict reasons | General solver integration, multi-version namespaces and large-scale incremental indexes |
+| Extension interactions produce emergent errors | Add-only baseline, slot identity, failure class, protected receiver checks, no global hooks | Qualified decoration/replacement semantics, graph-aware diagnostics and combination testing |
+| A platform becomes mandatory for ordinary code | Portable contract/core, local composition and optional adapter profiles | Additional execution, language and UI bridges |
+| Quality becomes governance theater | Profile-specific evidence and real negative cases, separate public SPI admission | Scaled self-service developer portal, ecosystem support and reputation services |
+
+Candidate size experiments: synthetic 10k/100k catalog entries with sparse,
+deep, wide and hub-shaped graphs; separately measure an installation of
+10/100/1,000 plugins. Record cold/warm plan time, p95 under representative
+load, peak RSS, metadata requests, affected closure, explanation size,
+activation time, cleanup debt and correctness against full recomputation.
+These are provisional test tiers, not supported capacity or SLOs. Measure
+on recorded hardware and profiles; no entire-catalog activation or pairwise
+test matrix. Set numerical acceptance budgets only after baseline measurement.
+
+The highest-value discriminator remains a real independently packed consumer
+and an alternate implementation, followed by the existing A/B/C/D fixture
+with one unrelated plugin, an unsatisfiable and a greedy-failure diamond,
+old/new state and a hostile capability request. Research does not select a
+new mechanism owner: EF handles artifact planning and trust, GM static
+composition, Host effects and contribution policy, LMU update coordination,
+feature owners semantics and state, Engineering Foundation authoring tooling.
+Use the existing owner plan/OD-003 for decisions. Do not duplicate a registry,
+general resolver, lifecycle, SDK or central service.
+
 ## Source register and pinned observations
 
 The fourth campaign's additional official references are:
@@ -2263,7 +2548,7 @@ The fifth campaign's additional standards and primary documentation are:
 - [OpenSSF Scorecard](https://scorecard.dev/) and [GitHub Dependency Review](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review)
 
 The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json)
-records **111 references** with observation/revision, evidence class and
+records **132 references** with observation/revision, evidence class and
 research-round mapping.
 
 Pinned repository sources were inspected at the following commits on 2026-11-30. Official documentation URLs are rolling unless the document itself is versioned. A pinned repository revision identifies the reviewed source; it does not mean every claim was executed.
@@ -2339,12 +2624,12 @@ Additional official references inspected on 2026-11-30:
 - [fast-check Model-Based Testing](https://fast-check.dev/docs/advanced/model-based-testing/) and [Race-Condition Testing](https://fast-check.dev/docs/advanced/race-conditions/)
 - [OpenTelemetry Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/)
 
-The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json) records all **85 references**, including pinned repository revisions, internal evidence identities, official specifications and rolling documentation, with observation/evidence class and research-round mapping.
+The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json) records all **132 references**, including pinned repository revisions, internal evidence identities, official specifications and rolling documentation, with observation/evidence class and research-round mapping.
 - [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)
 
 ## Maintenance and next research waves
 
-Keep this as the canonical 115-pass synthesis. New owner messages should add new source-led findings to the appropriate round or a dated follow-up, not create one document per chat message. For each new pass record:
+Keep this as the canonical 145-pass synthesis. New owner messages should add new source-led findings to the appropriate round or a dated follow-up, not create one document per chat message. For each new pass record:
 1. question and scope;
 2. exact source/version/commit and access date;
 3. useful mechanism and its intended context;
