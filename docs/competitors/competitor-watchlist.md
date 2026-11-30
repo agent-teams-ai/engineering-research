@@ -924,3 +924,97 @@ an unrelated product or governance change.
 [af5-api]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/vc_validation.go#L17-L169
 [af5-compliance]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/vc_validation.go#L759-L775
 [af5-w3c]: https://www.w3.org/TR/2025/REC-vc-di-eddsa-20250515/
+
+## AgentField approval storage transition verification (2026-11-30)
+
+This is a targeted closure of the specific storage-level question in
+AF-R04, not a new subsystem proposal. The reviewed
+[upstream revision](https://github.com/Agent-Field/agentfield/tree/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea)
+remains unchanged. Eight additional assertions passed on a disposable,
+file-backed SQLite 3.46.1 database with two independent connections
+and deterministic interleavings. The fixture projects the relevant
+source predicates, canonical state-transition matrix and SQL columns
+into Python. It does not run the actual Go handlers or storage driver,
+PostgreSQL, a live webhook, or an external provider. The cumulative
+research count is 46 isolated cases, not 46 full-system tests.
+
+### AF-R11 — Row serialization does not imply once-only approval admission
+
+[S] Contrary evidence to a blanket storage-race claim:
+[UpdateWorkflowExecution and its transaction][af6-transaction] read
+the current row with a PostgreSQL row lock, apply the update function,
+and retry database lock errors. The
+[write method][af6-write] checks the
+[execution-state transition matrix][af6-state] before updating.
+Terminal succeeded, failed and cancelled states are irreversible
+apart from self-transitions; upstream
+[invariant tests][af6-state-tests] explicitly cover this.
+These are real protections.
+
+[S] The [approval resolution handler][af6-resolve] admits a previously
+read waiting snapshot (or a pending approval under a reaper timeout)
+before the write transaction. The later update closure does not
+recheck the exact request ID, pending approval status, or generation.
+The state guard permits running-to-cancelled and same-state writes.
+The authenticated [direct answer contract][af6-direct] does not carry
+an expected approval request ID; it obtains that ID from the current
+execution row. The [request handler][af6-request] similarly checks
+whether the execution is running and has no pending request before its
+separate writes. The lightweight execution record, workflow record,
+question record and published observation are distinct writes. The
+[resolution event and callback][af6-events] are emitted after the
+decision write; a successful response or a callback cannot itself
+prove a durable continuation.
+
+[X] The projection deliberately serializes writes using BEGIN
+IMMEDIATE and reads the fresh current state in each transaction.
+This isolates the missing semantic predicate, rather than relying on
+an accidentally weaker database lock or nondeterministic timing.
+
+| Deterministic scenario | Observed projection behavior |
+| --- | --- |
+| Both decisions admitted from waiting; approve commits, then reject | Both accepted; final cancelled/rejected |
+| Same snapshot; reject commits, then approve | Second transition rejected by terminal guard |
+| Same decision admitted twice before the first commit | Both writes accepted; not once-only consumption |
+| Fresh duplicate after approval commits | Admission refuses the duplicate |
+| Round 1 admitted; first resolution commits; round 2 becomes pending; delayed round 1 decision commits | Round 2 becomes approved |
+| Two new request admissions observe running | Second waiting-to-waiting write replaces the pending request |
+| Terminal cancellation commits before admitted approval | State guard rejects resurrection |
+| Interruption between the lightweight and workflow commits | The two projected records retain different states |
+
+The projection establishes these counterexamples for the extracted
+predicates, not the frequency of a race or exploitability of a deployed
+AgentField instance. Actual handler/driver interleavings, authorization
+and recovery remain to be qualified if a real consumer requires them.
+
+**Owner route:** OD-026 and the existing Orchestrator question/continuation
+proposal. The product owner must admit an answer against the original
+immutable question, round, Run authority generation, requested effect,
+responder and cutoff. Check the pending state and exact identity in the
+same transaction as the durable decision receipt and outbox/continuation
+intent. An idempotent duplicate reads the original receipt; a conflicting
+or stale answer must not consume the new round. Treat explicit revocation
+or cancellation as a separate typed operation, not an overwritten
+approval. Runtime retains the technical provider operation/permission
+receipt and fencing. Use existing durable workflow and observation
+owners rather than adding a distributed lock, approval service, or
+parallel event engine. For real owner qualification, use two controllers,
+an actual durable store, controlled transaction barriers, a crash between
+writes, and a separately observable counted continuation/effect. Prove
+both the rejection and positive exact-receipt replay cases.
+
+**Evidence:** [projected SQLite fixture](../../evidence/experiments/agentfield-2026-11-30/approval-storage/probe_approval_storage.py),
+[execution log](../../evidence/experiments/agentfield-2026-11-30/approval-storage/results.txt), and
+[manifest](../../evidence/experiments/agentfield-2026-11-30/manifest.json). Eight of eight assertions passed. No new
+production code, architecture decision, dependency or release gate.
+The key residual uncertainty is actual deployment/owner qualification,
+not the need for another hypothetical state machine.
+
+[af6-transaction]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/local.go#L1996-L2073
+[af6-write]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/local.go#L1884-L1941
+[af6-state]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/execution_state_validation.go
+[af6-state-tests]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/execution_state_invariant_test.go
+[af6-resolve]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/webhook_approval.go#L224-L360
+[af6-direct]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execution_approval_response.go
+[af6-request]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_approval.go#L146-L300
+[af6-events]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/webhook_approval.go#L364-L437
