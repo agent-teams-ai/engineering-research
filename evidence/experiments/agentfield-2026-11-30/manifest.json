@@ -8,18 +8,23 @@
     "os": "Linux amd64",
     "go": "1.23.2",
     "python": "3.13.5",
-    "sqlite": "3.46.1"
+    "sqlite": "3.46.1",
+    "node": "22.16.0 (research-only source extraction and type stripping; no compiler qualification)"
   },
   "commands": [
     "cd baseline && GOTOOLCHAIN=local GO111MODULE=off GOPROXY=off go test -v -count=1 .",
     "cd approval && GOTOOLCHAIN=local GO111MODULE=off GOPROXY=off go test -v -count=1 .",
-    "python routing/probe_sqlite.py"
+    "python routing/probe_sqlite.py",
+    "cd schema && node --experimental-strip-types --disable-warning=ExperimentalWarning --test schema-probe.mts",
+    "cd schema && python schema_probe.py"
   ],
   "counts": {
     "baseline": 8,
     "approval": 4,
     "routing": 4,
-    "total": 16
+    "total": 30,
+    "schemaTypescript": 8,
+    "schemaPython": 6
   },
   "blobs": {
     "baseline/main_test.go": "3b0181f5268d8a4124c17f2454e6793f1683d28c",
@@ -28,14 +33,23 @@
     "approval/approval-results.txt": "b46ab1fb25a8b34a6686ee3b5040c8b1278b77dc",
     "routing/probe_sqlite.py": "6b021f2c1dc0c9b1c3295a4662008ad74b0eb4d9",
     "routing/sqlite-results.txt": "b90b2ff58c2fdf9163c559a42554dcdefa8df23a",
-    "LICENSE.agentfield": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    "LICENSE.agentfield": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "schema/schema-probe.mts": "304d3be7b672f3f7b1a2326850099e5e31a57bac",
+    "schema/schema-results.txt": "d70d5c142c62b0a638cdeba830a9e8d70aa6c379",
+    "schema/schema_probe.py": "bc79f0f1560f0f71a3e35d1a8a01a02ddc40a61c",
+    "schema/python-results.txt": "d82cc67406c91f19216c8e87edb5c364637bdaa8"
   },
   "sha256": {
     "baseline/main_test.go": "d8a5911068493a4b4b343a51d38d33656c62187f0ea3cd07d8d57567110696d0",
     "approval/approval_test.go": "2cada3dfd6eb4bd39855192e5660296eff46b369ee82a36013ef8d9a4b9a238a",
     "approval/approval-results.txt": "2b8afd9c2cf28163fa3ded3115182d2a093106479fc7edfb7779efa49710b01a",
     "routing/probe_sqlite.py": "72ca4ae326ba2b43727b69d61c465f37aa036313c9bfa027fe7251492589631a",
-    "routing/sqlite-results.txt": "f634e699cf67a79ad889724e5969f6546482fdcc6c2d1252f157688bb5b7e0f1"
+    "routing/sqlite-results.txt": "f634e699cf67a79ad889724e5969f6546482fdcc6c2d1252f157688bb5b7e0f1",
+    "baseline/probe-results.txt": "048657234954fca0d60e9b41eb71d7f097777f75bb17bc9876cde954c7abc6d8",
+    "schema/schema-probe.mts": "8d36d4c49a7bdad851d8823dfae46f5795a9c3ac56427fa17e7b33b9e9caa20e",
+    "schema/schema-results.txt": "487466fe8c5651ed09caa5facd20fee79fa0cb4b6dedfe72a2690373aa0cd8d5",
+    "schema/schema_probe.py": "b035e1e8667152c3a08523853fde058194c35474ecb987c867e3492ee3e76490",
+    "schema/python-results.txt": "5dc39d585fa9bb0f9dd72504255d9b0199975827259f6c0d2694c521ef7f58f9"
   },
   "attribution": "AgentField upstream algorithms and SQL were extracted with local stand-ins and reformatted; see source pins in the research record and upstream license retained unmodified."
 }

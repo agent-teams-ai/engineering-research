@@ -673,3 +673,131 @@ external execution environment.
 [af3-fresh-process]: https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/packages/contexts/agent-execution/tests/features/contained-agent-turn/postgres-fresh-process-recovery.test.ts
 [af3-egress]: https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/packages/contexts/agent-execution/tests/features/contained-agent-turn/http-egress-authority-adversarial.test.ts
 [af3-readiness]: https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/architecture/readiness.md
+
+## AgentField cross-SDK structured-output contract verification (2026-11-30)
+
+This fourth, narrow source-extract pass closes AF-A09/AF-R04's adjacent
+structured-output research question without changing any accepted product
+decision. Upstream source remains pinned to
+[1d83dbb9](https://github.com/Agent-Field/agentfield/tree/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea).
+The earlier 16 isolated cases remain intact; another 14 cases (8
+TypeScript and 6 Python) passed their expected observation/control
+assertions. These are synthetic local artifacts and dependency stand-ins,
+not a run of the upstream server, an LLM, or a real provider. The actual
+TypeScript function bodies were copied from the pinned source and
+executed with Node 22.16.0's type stripping solely as a research
+fixture; this is not a TypeScript compiler result, production Node
+adoption, or a qualification of our selected TS7 toolchain. Python
+3.13.5 used the standard library and a strict-validator stand-in.
+
+### AF-R09 — A schema, a parsed artifact, and execution success are different facts
+
+[S/X] The [TypeScript schema helper][af4-ts-schema] invokes a validator
+only when a schema object exposes a parse method; a plain JSON Schema
+dictionary is otherwise returned as parsed data. The
+[Python helper][af4-py-schema] explicitly returns data unchanged for a
+dictionary. Executed controls establish that required-field omission and
+enum/extra-field violations are accepted by these plain-schema paths,
+while the supplied strict parser rejects invalid data. This does not
+establish a defect in every Zod/Pydantic or native provider path.
+The [Go runner][af4-go-runner] performs additional schema enforcement
+with a destination structure; its [guard][af4-go-guard] deliberately
+skips this when the data, schema or destination is absent. Do not
+generalize the Python/TypeScript behavior to all Go calls.
+
+[S/X] Both examined repair algorithms remove trailing commas using a
+regular expression that does not distinguish quoted strings. With
+malformed input containing a quoted comma before a closing brace
+and an actual trailing structural comma, the repair changes the
+string's content, not just JSON syntax. Direct valid JSON preserves
+the original string. A separate truncated-object case can be repaired
+into a valid-looking object. This is an observed transformation, not
+an assertion that every repair is harmful. The source-extract fixtures
+use ordinary synthetic values and no external input.
+
+[S/X] The TypeScript [runner success branch][af4-ts-runner] sets
+isError to false when parseAndValidate returns a value, even when the
+synthetic raw provider result carries a nonzero returnCode and crash
+failureType. The [actual result constructor][af4-ts-result] spreads
+these fields without overriding that decision. An isolated test
+confirms the branch for a valid artifact plus provider error and
+another for repaired truncated output plus provider error. A strict
+invalid result follows the schema-failure branch. [Python's initial
+success branch][af4-py-runner] and [Go's initial success branch][af4-go-runner]
+likewise return a parsed result before checking whether the initial
+raw provider execution failed; these latter runner branches were
+inspected, not executed. Recovering useful output from a failed
+provider is a legitimate optional product policy, but is not proof
+of successful completion or reconciled effects.
+
+[S] Python's [cheap-repair path][af4-py-repair] is a useful DX/cost
+idea: a separate focused model request may avoid rerunning the entire
+coding agent merely for output formatting. It passes the original
+text to a LiteLLM completion with the selected model and a timeout.
+The examined helper returns only the parsed result, and the early
+success path accumulates metrics from the original raw results; the
+repair response's usage is not explicitly added there. This does not
+prove missing billing in every lower-level provider integration.
+Actual model routing, cost, cancellation, data transfer, allowed
+authority and accounting must be independently qualified. No repair
+model was invoked in this campaign.
+
+### Proposed owner-local acceptance, not a new result subsystem
+
+Prefer native provider structured output where the negotiated capability
+can express the required schema. Reuse the existing Runtime provider
+binding, operation receipt and artifact custody rather than introducing
+a new verifier, repair service or shared result bus. Validate the
+original canonical schema at the receiving boundary, including exact
+number/string semantics, regardless of provider syntax guarantees.
+Preserve raw bytes/digest, validation provenance, selected schema and
+validator version. Distinguish:
+
+- Provider terminal outcome, including ambiguous execution, cancellation,
+  nonzero exit and verified cleanup.
+- Artifact availability, exact provenance, completeness, validation and
+  any transformation; a repaired artifact is a new derived artifact.
+- External effect/operation receipt and reconciliation.
+- Optional consumer decision to use partial or derived output, with
+  its own explicit authority. This is not task-verification success.
+
+A correction step is an authorized, separately metered, bounded
+derivation. It must not silently send private workspace output to
+another provider, mutate the original artifact, invent missing facts,
+or trigger automatic full-operation replay. Disable implicit salvage
+for strict evidence, financial or security decisions; require exact
+identity and explicit acceptance if a consumer elects to use it.
+Reject missing required properties, invalid enum/extra properties,
+quoted delimiters changed by repair, duplicate keys, large integer
+loss, partial/truncated output, provider failure with valid artifact,
+stale artifact from a previous attempt, incompatible native schema,
+and repair calls without current egress/usage authority. Keep a
+positive control for genuine valid results and deliberate safe
+format-only correction. Reuse existing owner-local fixtures; no
+production changes, provider calls, or new release gate authorized.
+
+### Retained experiment record
+
+The original [manifest](../../evidence/experiments/agentfield-2026-11-30/manifest.json) now records all 30 isolated cases
+and exact Git blob/SHA-256 identities. Source and logs:
+[TypeScript fixture](../../evidence/experiments/agentfield-2026-11-30/schema/schema-probe.mts),
+[TypeScript TAP](../../evidence/experiments/agentfield-2026-11-30/schema/schema-results.txt),
+[Python fixture](../../evidence/experiments/agentfield-2026-11-30/schema/schema_probe.py),
+[Python unittest](../../evidence/experiments/agentfield-2026-11-30/schema/python-results.txt).
+The four new blobs reproduce the executed local bytes. The earlier
+concurrency, approval and SQLite routing probes have different
+scopes and must not be counted as provider or product E2E.
+All findings remain linked to the existing Runtime S1-S5,
+Provider Access, Runtime Security and artifact/operation owners.
+If already covered, retain the existing proof; if a real gap remains,
+size only its owner-local implementation and negative tests. No
+whole-deployment, independent reviewer, or cross-host result is claimed.
+
+[af4-ts-schema]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/typescript/src/harness/schema.ts#L45-L212
+[af4-ts-runner]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/typescript/src/harness/runner.ts#L191-L224
+[af4-ts-result]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/typescript/src/harness/types.ts#L130-L143
+[af4-py-schema]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/python/agentfield/harness/_schema.py#L112-L207
+[af4-py-runner]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/python/agentfield/harness/_runner.py#L496-L545
+[af4-py-repair]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/python/agentfield/harness/_runner.py#L99-L190
+[af4-go-runner]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/go/harness/runner.go#L399-L444
+[af4-go-guard]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/go/harness/runner.go#L650-L661
