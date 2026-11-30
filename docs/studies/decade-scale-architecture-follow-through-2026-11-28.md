@@ -1157,6 +1157,94 @@ outcome with revoked disclosure authority, and a retry after independent
 restore. Use the existing operation/receipt owners and first supported
 version pair rather than add another infrastructure module or readiness gate.
 
+### Compaction across delayed delivery and restored queues
+
+CB-04's admission-horizon constraint needs a reachable positive and negative
+corpus, not only an assumption that a forgotten identity cannot arrive. Two
+independent delays may be sequential. Restoring a queue may also reintroduce
+an original command after its former delivery horizon, while restoring the
+receiver may lose an otherwise unexpired deduplication guard.
+
+For the first selected profile, map each supported ingress path to its
+latest admissible arrival, including offline time, enqueue/retry time,
+redelivery and accepted restoration behavior. A path bound composes
+consecutive delays and takes the latest applicable bound across alternative
+paths. Unknown or unbounded paths cannot justify a finite guard retirement
+time. Receiver-owned admission must enforce the original identity's proven
+cutoff or reject the affected old lineage; a refreshed sender timestamp or
+reset queue retry timer is not a new intent. Preserve recovery obligations
+separately from full payload/receipt retention. The affected receiver history
+must remain provable before reopening admission. No new central service,
+global epoch, production TTL or timestamp field is selected here.
+
+Executed with Python 3.13.5 on 2026-11-30. In this toy model an original
+effect has already executed. Offline delay 0–2 and delivery delay 0–3
+produce twelve paths; three restored-queue arrivals are beyond the original
+combined horizon. Each path is evaluated with retained receiver continuity
+and with a receiver restore that lost the guard. This gives thirty old
+arrivals; two separately authorized fresh identities in a proven history
+are the positive controls. The comparison is deliberately conditional on
+the receiver being able to establish original age and continuity, not proof
+that a real backup or broker supplies them.
+
+| Guard retirement and admission policy | Duplicate admissions / old arrivals | Fresh controls admitted |
+| --- | --- | --- |
+| Maximum of component delays | 21/30 | 2/2 |
+| Composed sequential delay | 18/30 | 2/2 |
+| Composed delay, proven continuity and enforced original cutoff | 0/30 | 2/2 |
+
+```python
+from itertools import product
+
+# Illustrative ticks from original intent, not production TTLs.
+offline, delivery = 2, 3
+horizon = offline + delivery
+old_ages = [
+    a + b for a, b in product(
+        range(offline + 1), range(delivery + 1)
+    )
+]
+old_ages += list(range(horizon + 1, horizon + 4))
+old_cases = list(product(old_ages, (True, False)))
+
+
+def admit(mode, age, continuity, guard):
+    if mode == "composed+continuity+cutoff":
+        return not guard and continuity and age <= horizon
+    return not guard
+
+
+for mode, expected in [
+    ("max", (21, 2)),
+    ("composed", (18, 2)),
+    ("composed+continuity+cutoff", (0, 2)),
+]:
+    limit = max(offline, delivery) if mode == "max" else horizon
+    # Test generator knows the old effect executed; admission does not.
+    duplicates = sum(
+        admit(mode, age, continuity, continuity and age <= limit)
+        for age, continuity in old_cases
+    )
+    fresh = sum(
+        admit(mode, age, True, False) for age in (0, horizon)
+    )
+    assert (duplicates, fresh) == expected
+    print(mode, len(old_cases), duplicates, fresh)
+```
+
+The ordinary late-arrival witness is offline 2 plus delivery 3, which
+exceeds the maximum-component bound of 3 but equals the composed bound of
+5. The latter alone still fails when a restored receiver has lost its
+guard or a recovered sender can arrive beyond the original cutoff. The
+last policy relies on independent, trustworthy evidence of continuity and
+the original horizon; the model does not prove such evidence exists, nor
+does it decide a recovery or disclosure outcome. An implementation must
+verify its actual owner-specific ingress, retained guard/retirement fence,
+restoration and reconciliation paths. Route these cases to CB-04/CB-09,
+OD-009/029 and the existing Runtime S2 recovery owner. Keep the original
+identity excluded after compaction while allowing legitimate fresh intent.
+No product implementation or additional readiness gate is authorized.
+
 ### Next decision sequence and constraints
 
 | Candidate | Fit / expected reliability / complexity (1–10) | Decision boundary |
