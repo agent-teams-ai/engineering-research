@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "observedOn": "2026-11-30",
   "study": "research.studies.headless-plugin-module-architecture-2026-11-30",
-  "basis": "One hundred fifteen source-led research lenses across five campaigns. Pinned repository commits are source identity, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study.",
+  "basis": "One hundred forty-five source-led research lenses across six campaigns. Pinned repository commits identify source, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study.",
   "sources": [
     {
       "subject": "openclaw/openclaw",
@@ -1108,6 +1108,204 @@
       "evidenceClass": "official-documentation-observed-2026-11-30",
       "usedBy": [
         "R114"
+      ]
+    },
+    {
+      "subject": "Google Software Engineering at Google, ch. 21 Dependency Management",
+      "revision": "2020 book chapter, online edition",
+      "url": "https://abseil.io/resources/swe-book/html/ch21.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R116",
+        "R117"
+      ]
+    },
+    {
+      "subject": "Microsoft API Extractor",
+      "revision": "rolling official documentation",
+      "url": "https://api-extractor.com/pages/overview/intro/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R118",
+        "R119"
+      ]
+    },
+    {
+      "subject": "Node.js package exports",
+      "revision": "Node v26.13.1 documentation observed",
+      "url": "https://nodejs.org/api/packages.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R120",
+        "R121"
+      ]
+    },
+    {
+      "subject": "Android Stable AIDL",
+      "revision": "rolling official Android platform documentation",
+      "url": "https://source.android.com/docs/core/architecture/aidl/stable-aidl?hl=en",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R122",
+        "R123"
+      ]
+    },
+    {
+      "subject": "Android restrictions on non-SDK interfaces",
+      "revision": "rolling official Android developer documentation",
+      "url": "https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R124"
+      ]
+    },
+    {
+      "subject": "Linux kernel driver interface",
+      "revision": "rolling kernel project documentation; historical essay",
+      "url": "https://docs.kernel.org/process/stable-api-nonsense.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R125"
+      ]
+    },
+    {
+      "subject": "Kubernetes API deprecation policy",
+      "revision": "rolling official policy",
+      "url": "https://kubernetes.io/docs/reference/deprecation-policy/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R126",
+        "R127"
+      ]
+    },
+    {
+      "subject": "Protocol Buffers authoring best practices",
+      "revision": "rolling official documentation",
+      "url": "https://protobuf.dev/best-practices/dos-donts/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R128"
+      ]
+    },
+    {
+      "subject": "JSON Schema object reference",
+      "revision": "rolling official documentation",
+      "url": "https://json-schema.org/understanding-json-schema/reference/object",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R129"
+      ]
+    },
+    {
+      "subject": "Cargo features",
+      "revision": "rolling stable Cargo Book",
+      "url": "https://doc.rust-lang.org/cargo/reference/features.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R130"
+      ]
+    },
+    {
+      "subject": "Debian package relationships",
+      "revision": "Debian Policy Manual 4.7.4.1",
+      "url": "https://www.debian.org/doc/debian-policy/ch-relationships.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R131",
+        "R132"
+      ]
+    },
+    {
+      "subject": "PubGrub Rust library",
+      "revision": "pubgrub 0.4.0 API documentation",
+      "url": "https://pubgrub-rs.github.io/pubgrub/pubgrub/index.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R133",
+        "R134"
+      ]
+    },
+    {
+      "subject": "Terraform provider lock",
+      "revision": "rolling official documentation",
+      "url": "https://developer.hashicorp.com/terraform/language/files/dependency-lock",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R135"
+      ]
+    },
+    {
+      "subject": "Bazel Skyframe",
+      "revision": "rolling official documentation",
+      "url": "https://bazel.build/reference/skyframe",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R136",
+        "R137"
+      ]
+    },
+    {
+      "subject": "TypeScript project references",
+      "revision": "rolling official handbook; TS7 native parity not established",
+      "url": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R138"
+      ]
+    },
+    {
+      "subject": "Kubernetes admission webhook good practices",
+      "revision": "rolling official documentation",
+      "url": "https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R139",
+        "R140"
+      ]
+    },
+    {
+      "subject": "WordPress plugin hooks",
+      "revision": "rolling official plugin handbook",
+      "url": "https://developer.wordpress.org/plugins/hooks/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R141"
+      ]
+    },
+    {
+      "subject": "Terraform provider state upgrade",
+      "revision": "rolling official Plugin Framework documentation",
+      "url": "https://developer.hashicorp.com/terraform/plugin/framework/resources/state-upgrade",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R142"
+      ]
+    },
+    {
+      "subject": "VS Code extension bisect",
+      "revision": "2021-02-16 official engineering blog",
+      "url": "https://code.visualstudio.com/blogs/2021/02/16/extension-bisect",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R143"
+      ]
+    },
+    {
+      "subject": "Home Assistant repairs",
+      "revision": "official contributor documentation observed 2026-11-30",
+      "url": "https://contributors.home-assistant.io/core/integrations/repairs/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R144"
+      ]
+    },
+    {
+      "subject": "Home Assistant integration quality scale",
+      "revision": "rolling official contributor documentation",
+      "url": "https://contributors.home-assistant.io/core/quality-scale/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R145"
       ]
     }
   ]
