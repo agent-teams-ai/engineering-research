@@ -3,7 +3,7 @@ id: research.studies.headless-plugin-module-architecture-2026-11-30
 type: study
 status: active
 owner: research/maintainers
-summary: Ninety source-led research passes on headless modules, multi-framework UI, plugin contracts, adversarial security, lifecycle, supply chain, and enterprise-scale operations; preserves trade-offs and owner boundaries.
+summary: Ninety-five source-led research passes on headless modules, plugin dependency graphs, multi-framework UI, extension composition, adversarial security, lifecycle, supply chain and enterprise-scale operations; preserves trade-offs and owner boundaries.
 ---
 
 # Headless Modules, Plugin Systems and Extension Architecture — 95 Research Passes (2026-11-30)
@@ -1900,6 +1900,21 @@ or accepted. The smallest A/B/C fixture should decide the remaining details.
 
 
 ## Source register and pinned observations
+
+The fourth campaign's additional official references are:
+
+- [npm package.json dependency semantics](https://docs.npmjs.com/cli/configuring-npm/package-json/)
+- [VS Code Extension Manifest](https://code.visualstudio.com/api/references/extension-manifest)
+- [Backstage Frontend Plugins and Overrides](https://backstage.io/docs/frontend-system/architecture/plugins/)
+- [Backstage Backend Plugin Modules](https://backstage.io/docs/backend-system/architecture/modules/)
+- [Backstage Backend Extension Points](https://backstage.io/docs/next/backend-system/architecture/extension-points/)
+- [Jenkins Optional Plugin Dependencies](https://www.jenkins.io/doc/developer/plugin-development/optional-dependencies/)
+- [Jenkins Plugin Dependency Management](https://www.jenkins.io/doc/developer/plugin-development/dependency-management/)
+- [IntelliJ Plugin Configuration and Optional Dependencies](https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html)
+
+The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json)
+records **93 references** with revision/observation date, evidence class and
+research-round mappings.
 
 Pinned repository sources were inspected at the following commits on 2026-11-30. Official documentation URLs are rolling unless the document itself is versioned. A pinned repository revision identifies the reviewed source; it does not mean every claim was executed.
 
