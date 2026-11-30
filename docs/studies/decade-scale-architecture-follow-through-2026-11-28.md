@@ -753,6 +753,279 @@ the durable recovery decision for the affected storage profile. Later
 availability and compatibility refinements should be resolved at the same
 owners before exposing their dependent surfaces.
 
+## Owner-selected product split and first contract design — 2026-11-30
+
+Owner decision, 2026-11-30: **independent products, narrow contracts, replaceable
+Authority Provider**. This confirms the strategic direction in CB-01 and
+the existing Platform/Orchestrator ownership sources. It is not an acceptance
+of a particular public SPI, authority transfer protocol, wire schema,
+retention number, supported deployment or implementation.
+
+Keep Platform, Orchestrator and AR independently released and semantically
+owned. Standalone and Fully Local Orchestrator do not need commercial
+Platform or cloud Identity. Managed composition uses the explicitly configured
+product authority. Share reusable technical implementations, not business
+state, identity namespaces or a database transaction. The organization
+[contract-first guidance](https://github.com/agent-teams-ai/.github/blob/6621fe57f25f4fbb44afb81733b6edaba2495832/docs/engineering-quality-standard.md#contract-first-module-and-plugin-authoring)
+applies to the real independent contracts; it does not authorize a new generic
+authority framework or change a consumer pin.
+
+### CB-07. What replaceable authority means
+
+**Refinement:** implementation substitution, authentication provider migration,
+and transfer of product authority are three distinct operations. The existing
+[resource binding matrix](https://github.com/agent-teams-ai/agent-teams-platform/blob/3a5316bfa2949ab87b00406b08e4738d9f175568/docs/architecture/platform-orchestrator-review/02-resource-identity-binding-matrix.md)
+already requires a write-unique reverse binding, realm/incarnation continuity
+and quarantine for conflicting restore. The
+[authorization port catalog](https://github.com/agent-teams-ai/agent-teams-platform/blob/3a5316bfa2949ab87b00406b08e4738d9f175568/docs/architecture/platform-orchestrator-review/04-capability-authorization-port-catalog.md)
+already separates consumer-owned feature ports, a proposed public composition
+SPI and the private Managed ACL. Build on those, rather than introduce a
+second registry.
+
+| Actual change | Proposed behavior for first supported contract | Reject |
+| --- | --- | --- |
+| Adapter/replica update, same logical authority and continuity | Explicit compatibility and continuity checks; unchanged business identities; refresh affected evidence under the current binding | Treating binary version or hostname as a new authority, or silently accepting incompatible semantics |
+| Authentication issuer/key change | Identity owner proves the account/principal binding and assurance continuity; product grant authority is unchanged unless separately altered | Linking by email or accepting a credential for the wrong issuer, audience, type or tenant |
+| Change of product authority or independent source incarnation | Explicit owner-approved binding/recovery decision; stop affected new admissions while continuity and old obligations are established; successor binding accepted through its owner | Automatic managed-to-local fallback, union of independent allows, copying grants as if they were current |
+| Source temporarily unavailable | Follow the selected capability's freshness/outage policy, with no new authority source | Choosing the first responding or most permissive adapter |
+| Capability absent or incompatible | Refuse affected capability before mutation; other independently supported capabilities can continue | Permissive default, silent security downgrade |
+
+A physical replacement need not change an authority incarnation; a different
+authority does not become the same merely because it implements the same
+interface. Compare source identity and continuity through the owning contract.
+Provider selection is trusted composition and scope binding, not request
+payload, credential hint, latency or an exception handler. An older response
+must not authorize a successor binding. If a future in-place authority
+migration is selected, the owner must specify fencing of old writers,
+identity and membership-period mapping, policy/model migration, disclosure
+revalidation, old-effect recovery and a truthful cutover or rollback rule.
+Do not require migration machinery for the first static provider selection.
+Preserve the already selected new-scope default for standalone-to-managed
+transfer.
+
+**Recommended first interface direction:** use the I1 direct-human GetTask
+candidate already under Orchestrator OD-012, with one feature-owned decision
+request and typed outcome. The contract is semantic, not a generic
+`check(any action, any subject, any resource)` grant API. Distinguish the
+trusted invocation (actor, subject, client, audience, deadline, proof),
+actual resource and scope binding (including relevant snapshot/revision),
+required capability, selected authority and its evidence, and typed result
+with bounded validity. The consumer owns resource resolution, local domain
+preconditions and disclosure. Provider grants cannot override local denial.
+A no-op implementation is not a viable provider. At independent public seams
+publish a small provider-neutral contract package without concrete adapter
+dependencies, following the common standard and owning ADR. Do not export
+private application ports or Platform DTOs as public SPI. Provider A and B
+must pass the same applicable consumer corpus, with actual integrations
+qualified separately; equality of method names is not substitutability.
+For the first read, no general-purpose offline allow cache is assumed.
+
+[RFC 8725 sections 3.8–3.12](https://www.rfc-editor.org/rfc/rfc8725.html)
+motivate exact issuer, subject, audience and token-kind validation.
+[RFC 8693 section 2.1](https://www.rfc-editor.org/rfc/rfc8693.html#section-2.1)
+explicitly does not supply general revocation propagation for exchanged
+tokens. AWS's
+[confused deputy guidance](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html)
+illustrates why even a trusted service principal must be bound to the intended
+resource/account. These are analogies and requirements lenses, not selection
+of a new credential mechanism or AWS deployment. The
+[anti-corruption layer pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer)
+supports narrow translation without a shared domain. The ACL need not be a
+separate service and must not own a second grant ledger.
+
+### CB-08. Avoid the scope-preparation admission cycle
+
+The [existing Platform state machine](https://github.com/agent-teams-ai/agent-teams-platform/blob/3a5316bfa2949ab87b00406b08e4738d9f175568/docs/architecture/platform-orchestrator-review/06-project-provisioning-binding-state-machine.md#creation-safety-requirements)
+already requires closed Platform admission initially, one Orchestrator-owned
+composite capability, and a terminal composite readiness receipt. The
+[Orchestration Scope owner](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/domain/contexts/orchestration-scope/README.md)
+owns its own lifecycle and admission. It is possible to implement these
+intentions incorrectly by requiring the ordinary Platform Project admission
+gate to be open before the composite preparation can even start. That is a
+circular prerequisite, not a reason to open the gate early.
+
+**Preferred candidate:** authorize preparation as a narrow distinct
+capability of the existing owners, while ordinary Work/Run mutation remains
+denied. Bind trusted workload and its permitted customer/tenant/project
+incarnation, the original preparation intent and relevant preconditions;
+evaluate the applicable source authority and restrictions. A closed ordinary
+gate alone does not deny this explicitly permitted administrative capability,
+and service identity alone does not grant it. Orchestrator internally resolves
+scope identity, binding and local admission under its owner contract, and
+emits terminal evidence. Platform independently validates its current
+incarnation, authority, restrictions and original attempt at its owner-local
+commit. Effective ordinary managed use requires each current applicable gate
+and feature authorization; local readiness or a previous receipt is never
+a substitute. No AR activation or fleet-capacity promise is needed to prepare
+scope. This is a candidate clarification of ADR-0008, not a new lifecycle
+state, two-phase commit or accepted schema.
+
+Resolve the first contract with the existing Project Management and
+Orchestration Scope owners before implementing the Managed Lifecycle ACL.
+The counterpart [AIP-151](https://google.aip.dev/151) distinguishes durable
+long-running operations from resource availability; the existing project
+already has an owner-specific Operation contract, so do not copy Google's
+operation schema. The following scenario sequence is the minimal review:
+
+1. Platform atomically creates visible ProductProject, closed gate, receipt
+   and durable original preparation intent; no remote call inside its UoW.
+2. A currently authorized preparation dispatch targets exactly that binding.
+   Receiver checks its own trusted scope, operation identity and preconditions.
+   The response may be lost after acceptance or terminal completion.
+3. Query or exact replay of the original producer identity follows its
+   declared recovery semantics. An intermediate binding or ordinary not-found
+   is not terminal composite evidence or durable prevention of a delayed send.
+4. Apply terminal evidence under current Platform incarnation, process
+   generation, attempt and authority conditions. A later restriction,
+   retirement or conflicting receipt cannot reopen the gate. A delayed
+   predecessor can be retained for reconciliation, not applied as new intent.
+5. Test that ordinary user operations remain denied throughout preparation,
+   a permitted preparation can progress, revoke-before-send and
+   revoke-after-check do not open stale admission, and cancel after remote
+   commit remains distinct from effect prevention. The remote owner must
+   reconcile/contain accepted predecessor obligations; compensation is an
+   authorized successor operation, not proof of atomic rollback.
+
+The [compensating transaction pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+supports the last distinction. Do not implement general Saga infrastructure
+for this one process. Keep the existing scope and retirement machinery.
+
+### CB-09. Stable intent across retry, rotating credentials and restore
+
+Existing Orchestrator public contracts and Platform ADR-0008 already separate
+command scope/descriptor/request identity, semantic fingerprint,
+server-generated Operation, Platform attempt and terminal receipt. Preserve
+those identities when specifying the actual producer API. A refreshed access
+token, connection, transport timeout, wait preference or trace ID is not new
+business intent. Use the receiving owner's canonical stable command scope,
+not a hash of the current credential, as the replay key. Canonicalization
+must define the actual semantic fields and its version, including which
+stable actor/subject/authority-scope properties affect intent. Excluding an
+ephemeral credential does not exclude authentication or delegation binding.
+If stable identity or semantic preconditions change, use the owner-defined
+conflict or successor route, not a retry that bypasses the original command.
+
+Distinguish these operations:
+
+| Operation | Required result |
+| --- | --- |
+| New admission | Current authorization and current preconditions, stable semantic command identity |
+| Same identity and same meaning | Recover original acceptance/outcome; no second effect |
+| Same identity, changed meaning | Typed conflict without requested mutation |
+| Lookup after credential refresh or revoke | Current lookup/disclosure authorization; a retained outcome is not an access grant |
+| Owner-authorized background reconciliation | Original process/effect identity and its scoped recovery authority; it cannot impersonate a revoked user or start unrelated work |
+| Missing original outcome after retention/restore | Explicit expired, unavailable or unknown according to contract; no new identity inferred from absence |
+
+[AIP-155](https://google.aip.dev/155) and the
+[AWS idempotent API article](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+distinguish request identity, repeated intent and bounded retention. Our
+existing contract is stricter where returning a current resource would
+misrepresent the original terminal receipt. Do not import a service-specific
+retention default. The supported lookup/replay interval, receiver continuity
+and stale-key rejection must be selected with CB-04 and OD-009/029.
+For a feed used as a wake-up hint, [Kubernetes API concepts](https://kubernetes.io/docs/reference/using-api/api-concepts/#efficient-detection-of-changes)
+give an example of explicit expired history and snapshot/resubscribe; they
+do not guarantee our broker or authorization semantics. An expired cursor
+must trigger the declared owner recovery path, not reconstructed success.
+
+### Additional executed abstract models
+
+Locally executed on 2026-11-30 with Python 3 standard library. These models
+exercise deliberately small counterexamples, not real IAM, SQL, transport,
+AR custody or product E2E. The input ordering and output counts are recorded
+for reproduction.
+
+| Model and assumptions | Weaker design | Refined design |
+| --- | --- | --- |
+| Authority change, four valid orders of issue/reply/switch/consume; A grants and successor B denies | Old valid signature alone: 3 allows, 2 under B | Current binding equality: 1 allow, 0 under B |
+| Preparation, both ordinary P and local O gates initially closed; one valid narrow preparation authorization | O waits for P and P waits for O: only initial state reachable | O may prepare under distinct capability: 3 reachable states, joint readiness reachable |
+| Credential rotation, eight combinations of rotation/meaning change/current authorization, original command already accepted | Credential-dependent replay key: 2 unsafe new mutations, 1 replay, 1 conflict | Stable command key: 0 new mutations, 2 authorized replays, 2 conflicts |
+
+Reproducer (the reply event is delivery of the source observation captured at
+issue; the bootstrap model assumes the narrow preparation authority is valid
+and has no revoke/restore event):
+
+```python
+from itertools import permutations, product
+
+orders = [p for p in permutations("IRSC")
+          if p.index("I") < p.index("R") < p.index("C")]
+for aware in (False, True):
+    allows, stale = [], []
+    for p in orders:
+        binding = 1
+        for e in p:
+            if e == "I":
+                proof = (binding, binding == 1)
+            if e == "S":
+                binding = 2
+            if e == "C":
+                ok = proof[1] and (not aware or proof[0] == binding)
+                if ok:
+                    allows.append("".join(p))
+                    if binding == 2:
+                        stale.append("".join(p))
+    print(aware, len(orders), len(allows), stale)
+
+for distinct in (False, True):
+    states = {(False, False)}
+    while True:
+        nxt = states.copy()
+        for p, o in states:
+            if p or distinct:
+                nxt.add((p, True))
+            if o:
+                nxt.add((True, o))
+        if nxt == states:
+            break
+        states = nxt
+    print(distinct, sorted(states))
+
+for stable in (False, True):
+    effects = replays = conflicts = 0
+    for rotated, changed, authorized in product((False, True), repeat=3):
+        samekey = not rotated or stable
+        effects += authorized and not samekey
+        replays += authorized and samekey and not changed
+        conflicts += authorized and samekey and changed
+    print(stable, effects, replays, conflicts)
+```
+
+The authority witnesses are IRSC and ISRC. This example assumes a real
+binding change, not an ordinary compatible replica update; it proves no
+revocation timing bound. The bootstrap result is a liveness counterexample,
+not proof that preparation is secure. The replay example holds stable caller
+scope constant; a separate fixture must reject wrong scope and authority
+incarnation. An actual owner contract must exercise positive cases as well
+as rejection: same-lineage replica replacement, managed and standalone
+composition, legitimate preparation, renewed credential of the same authorized
+principal, and fresh independently authorized intent. Also check delayed
+receipts, changed content, cancelled attempts, lost authority continuity and
+old provider proof after a successor binding. Models do not validate a real
+migration or permission format.
+
+### Next decision sequence and constraints
+
+| Candidate | Fit / expected reliability / complexity (1–10) | Decision boundary |
+| --- | --- | --- |
+| One configured authority, narrow feature decisions, static compatible adapter substitution first | 9 / 9 / 4 | OD-012/019 and its first managed/standalone conformance; migration only with a separate continuity contract |
+| Generic runtime-selectable provider pool with automatic fallback | 3 / 3 / 7 | Reject for protected authority; multiple qualified replicas of one source are a different case |
+| Distinct bounded preparation authority plus existing composite scope operation | 9 / 8 / 5 | Platform ADR-0008 consumer meaning; Orchestration Scope producer, exact auth/receipt contract still open |
+| Open ordinary gate early, or make both owners wait for the other's gate | 2 / 2 / 3 | Reject: unauthorized access window or no progress |
+| Stable command identity and separate current lookup/disclosure | 9 / 8 / 5 | Existing Operation/receipt owners; precise replay/retention and canonicalization follow-through |
+
+These are comparative planning judgments, not reliability measurements.
+No package names, timestamps, SLOs, TTLs, token format, transport, new service
+or implementation have been authorized by the new strategic selection.
+First close I1 authority semantics with the existing OD-012 candidate,
+then the minimal composite scope contract and profile-specific recovery.
+Independent owner-local design/fixtures may proceed within their assigned
+scope. Before first production exposure, each exact owner contract needs
+accepted decision, package/transport scope and independent accepting and
+rejecting evidence through existing readiness gates. Keep unresolved
+cross-system choices visible in the existing Platform review and Orchestrator
+open-decision index; do not reopen immutable ADRs or add another global gate.
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
