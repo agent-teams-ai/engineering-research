@@ -2562,7 +2562,7 @@ not supersede accepted ADRs.
 | PF-08 / P1 | Typed semantic UI and arbitrary custom UI (R04–10, R78, R112) | D; confirmed architectural targets; renderer and isolation profile not selected by study | Accessible semantic UI in two meaningful presentations; malicious custom UI denied Host authority; actual Browser/Desktop target evidence | Before claiming each UI profile; Product Host/presentation owner, EF/LMU |
 | PF-09 / P1 | Installed lifecycle and complete update journey (R11–12, R21–24, R50–56, R77, R95) | D + scoped LMU Q, see current owner ledger; not whole installed journey | Install/use/update/disable/remove/recover with active work, exact effect receipts and cleanup debt | Existing LMU A–F and EF E0–E6; don't repeat completed qualified slices |
 | PF-10 / P1 | Untrusted execution and resource fairness (R14–15, R53–54, R64–68, R85–90) | D; dedicated isolated Linux first profile already selected in LMU plan; not proved here | Native selected worker with denied filesystem/network/IPC, limits, revocation and actual termination | Before untrusted production use; LMU I and Runtime/Host, then other qualified profiles |
-| PF-11 / P1 | Build graph and developer feedback (R27–28, R35, R57–60, R136–138, R145) | D; actual repository build baseline and TS7 checks remain owner-specific | Compare private leaf edit and public-contract edit; packed import graph; no false cache/affected test success | Before scaling authoring; Engineering Foundation and consuming repositories |
+| PF-11 / P1 | Build graph and developer feedback (R27–28, R35, R57–60, R136–138, R145) | D + scoped GM Q: retained generated N100/500/1000 TS7 growth receipt inspected below; real product baseline remains open | Reuse GM P5 controls; compare actual consumer private leaf and shared-contract edits, packed import graph and affected-test correctness | Before scaling authoring; Engineering Foundation and consuming repositories; do not rerun unchanged qualified GM fixture |
 | PF-12 / P2 | Decorate/Replace and composition interaction (R71, R109–111, R139–141) | D; opt-in stronger profiles recommended | Two locally valid decorators conflict; explicit slot replacement, ordering, deadlines and denial; no last-wins | First real owner-published non-additive extension need; Host/feature owner |
 | PF-13 / P2 | General solving, side-by-side versions and incremental catalog planning (R94, R104–107, R131–138) | D; current one-version scoped profile recommended | Benchmark bounded vs reusable solver at measured branching pressure; reverse closure vs full recompute; distinct state/authority for multi-version | Only if current qualified profile cannot represent real valid graph or misses measured budget; EF/Host |
 | PF-14 / P2 | Ecosystem operations and diagnostics (R43–47, R57–60, R79–83, R90, R114–115, R143–145) | D; minimum safety/recovery belongs to P0/P1, advanced automation not selected | Actual maintainer/support workflow, pairwise conflict, dependency-safe disable, active revocation and repair | Measured author/support volume or concrete catalog threat; existing catalog, Host and Foundation owners |
@@ -2811,6 +2811,50 @@ documentation throughput claims or implementing a second package manager.
 No real EF planner, solver or full product profile was executed by this
 follow-up.
 
+### PF-11 evidence reconciliation — reuse the existing GM growth qualification (Q, scoped)
+
+The [Get Modular P5 owner record](https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/docs/qualification/module-fixture-plan.md#p5--measure-one-real-growth-step-at-a-time)
+and its [retained execution receipt](https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/tests/qualification/consumer-fixtures/growth/descriptor-aggregate-evidence/2026-10-23/observations.json) already
+cover a relevant part of PF-11. The receipt, inspected on 2026-11-30 at GM
+main `e5bed69b096949346b9c2ffeed24850f86abd406` (Git blob
+`e293a16c93cd345a880d193a169d998f7333e043`), records the historical
+qualified source `8ad16885da6ffac88f65118071255842c4624732`,
+Linux x64, Node 26.11.1 and TypeScript 7.0.2. This is an inspected owner
+receipt, not a new execution by this study.
+
+The selected complete descriptor-union recipe preserves unused/transitive
+keys and separate predecessor bases. All eight ordinary compiler/runtime
+stages passed at each of N100, N500 and N1000. The independent source series
+matched the cold compiler inputs by source identity; the N8 source controls
+and restoration passed. The receipt also records successful changed, fast
+and full repository checks for that exact historical source.
+
+| Generated feature count | Source files | Cold emit (s) | Private leaf edit (s) | Shared contract edit (s) | Complete case (s) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 100 | 703 | 0.667 | 0.122 | 0.432 | 2.447 |
+| 500 | 3503 | 3.123 | 0.336 | 2.594 | 10.543 |
+| 1000 | 7003 | 8.152 | 0.606 | 7.117 | 25.919 |
+
+These are reported wall-time observations of a single bounded generated
+consumer series, rounded to three decimals. They are not p95, repeat-run
+statistics, installed plugin count or a production SLO; process RSS was
+not collected. The previous inherited-map N500 cold stage had timed out
+at its original 180-second cap. Keep that distinct historical subject and
+do not report a controlled speedup across different recipes.
+
+No new global type framework or generic compiler is needed on the
+strength of these observations. Reuse the existing qualified GM authoring
+representation and P5 controls rather than repeating the same fixture.
+PF-11 remains P1 for actual independently owned product build graphs:
+measure real private versus public-contract edit fan-out, repository
+boundary enforcement and affected-test/cache correctness on pinned
+consumer inputs. PF-01 still requires actual owner package closure and
+compatibility; P5 does not prove that separately packed contract-only
+consumers omit implementations. PF-15 remains P2 and unqualified for
+artifact-catalog resolution, installed/active plugin capacity or
+10k/100k throughput. No adoption, release, runtime or new scale gate
+is implied by this evidence reconciliation.
+
 ### Register maintenance and stopping rule
 
 Use PF identifiers as stable research navigation, not new public API
@@ -2860,7 +2904,7 @@ The fifth campaign's additional standards and primary documentation are:
 - [OpenSSF Scorecard](https://scorecard.dev/) and [GitHub Dependency Review](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review)
 
 The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json)
-records **138 references** with observation/revision, evidence class and
+records **140 references** with observation/revision, evidence class and
 research-round mapping.
 
 Pinned repository sources were inspected at the following commits on 2026-11-30. Official documentation URLs are rolling unless the document itself is versioned. A pinned repository revision identifies the reviewed source; it does not mean every claim was executed.
@@ -2936,7 +2980,7 @@ Additional official references inspected on 2026-11-30:
 - [fast-check Model-Based Testing](https://fast-check.dev/docs/advanced/model-based-testing/) and [Race-Condition Testing](https://fast-check.dev/docs/advanced/race-conditions/)
 - [OpenTelemetry Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/)
 
-The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json) records all **138 references**, including pinned repository revisions, internal evidence identities, official specifications and rolling documentation, with observation/evidence class and research-round mapping.
+The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json) records all **140 references**, including pinned repository revisions, internal evidence identities, official specifications and rolling documentation, with observation/evidence class and research-round mapping.
 - [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)
 
 ## Maintenance and next research waves
