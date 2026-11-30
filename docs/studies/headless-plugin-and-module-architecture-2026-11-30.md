@@ -3,7 +3,7 @@ id: research.studies.headless-plugin-module-architecture-2026-11-30
 type: study
 status: active
 owner: research/maintainers
-summary: Thirty source-led research passes on headless modules, multi-framework UI, plugin contracts, trust, lifecycle, supply chain, and team-scale architecture; preserves trade-offs and owner boundaries.
+summary: Ninety source-led research passes on headless modules, multi-framework UI, plugin contracts, adversarial security, lifecycle, supply chain, and enterprise-scale operations; preserves trade-offs and owner boundaries.
 ---
 
 # Headless Modules, Plugin Systems and Extension Architecture — 90 Research Passes (2026-11-30)
