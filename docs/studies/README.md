@@ -42,7 +42,7 @@ Grouped by research topic.
 - [Composition and Scale Evidence](composition-and-scale-evidence.md) — Reusable module-composition and scale lessons separated from consumer framework pins.
 - [Persistence Tooling Evidence](persistence-tooling-evidence.md) — Reusable persistence-tooling comparisons preserving dated evidence and current storage owners.
 - [Plugin System Research Index](plugin-system-research-index.md) — Pinned discovery of the published Extension Foundation research corpus and historical evidence.
-- [Headless Modules, Plugin Systems and Extension Architecture — 90 Research Passes in three campaigns, 2026-11-30](headless-plugin-and-module-architecture-2026-11-30.md) — Source-led synthesis of framework-neutral behavior, headless UI, custom UI isolation, extension contracts, lifecycle, supply chain, tenant security, version skew, reconciliation, marketplace governance and 90 research lenses across three campaigns.
+- [Headless Modules, Plugin Systems and Extension Architecture — 95 Research Passes in four campaigns, 2026-11-30](headless-plugin-and-module-architecture-2026-11-30.md) — Source-led synthesis of framework-neutral behavior, headless UI, custom UI isolation, extension contracts, lifecycle, supply chain, tenant security, version skew, reconciliation, marketplace governance and 95 research lenses across four campaigns, including plugin dependency resolution and non-fork extension composition.
 
 ### Cross-product architecture and historical comparisons
 
