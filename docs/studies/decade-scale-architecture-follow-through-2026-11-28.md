@@ -1004,6 +1004,66 @@ receipts, changed content, cancelled attempts, lost authority continuity and
 old provider proof after a successor binding. Models do not validate a real
 migration or permission format.
 
+### Restore continuity: equal revisions are not equal histories
+
+Follow-up review of CB-02, CB-04 and CB-07: a revision value is meaningful
+only within its owner's proven comparison domain. An independent restore can
+reuse a binding or resource revision for a different history (the ABA case).
+A previously issued decision may still be within its original deadline and
+match both numeric revisions while no longer covering the actual source or
+content. Comparing only those numbers cannot establish continuity.
+
+For the bounded I1 contract, use the owner's immutable snapshot identity or
+a version comparison that cannot confuse divergent histories. At disclosure,
+verify the applicable current authority binding and actual selected resource
+snapshot within their proven continuity domains. If continuity is unknown,
+the affected old proof is inadmissible; re-evaluate under established current
+authority and local disclosure conditions, or retain the existing recovery
+quarantine. The same logical authority can have compatible replicas without
+changing the binding when continuity is established. Do not prescribe a new
+global epoch service, additional mandatory infrastructure, public field name,
+or a numerical expiry. A new incarnation does not settle predecessor effects.
+
+Locally reproduced on 2026-11-30 with Python 3 standard library: the original
+three models above reproduce their recorded results. This additional bounded
+counterexample holds revision values and invocation deadline equal while
+varying the actual authority history, resource history and continuity
+evidence. Equality-only allows all eight cases: six known or possible history
+mismatches and one matching-history case without continuity evidence are
+unqualified, while one established matching-history case is valid. The
+lineage-aware admission predicate rejects all seven unqualified cases and
+retains the positive control. This is a model of proof adequacy, not a claim
+of seven observed product disclosures or proof of instantaneous revocation.
+
+```python
+from itertools import product
+
+for lineage_aware in (False, True):
+    unsupported = valid = 0
+    for same_binding, same_content, continuity in product(
+        (False, True), repeat=3
+    ):
+        admissible = same_binding and same_content and continuity
+        # Both revision numbers already compare equal.
+        allow = not lineage_aware or admissible
+        unsupported += allow and not admissible
+        valid += allow and admissible
+    assert (unsupported, valid) == (
+        (0, 1) if lineage_aware else (7, 1)
+    )
+    print(lineage_aware, unsupported, valid)
+```
+
+The actual owner corpus should include separately restored binding and Work
+histories with reused revision values, an unprovable restore with unchanged
+visible values, a current decision for a new proven history, and a
+continuity-preserving adapter replacement. For command recovery, preserve
+the predecessor identity and reconcile original effects even if the new
+history permits independently authorized fresh work. An expired receipt or
+new proof is not an authoritative negative about an older effect. These are
+refinements of the existing OD-012/019 and restore/retention choices, not new
+product implementation or a new readiness gate.
+
 ### Next decision sequence and constraints
 
 | Candidate | Fit / expected reliability / complexity (1–10) | Decision boundary |
