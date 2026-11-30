@@ -1064,6 +1064,99 @@ new proof is not an authoritative negative about an older effect. These are
 refinements of the existing OD-012/019 and restore/retention choices, not new
 product implementation or a new readiness gate.
 
+### Replay compatibility across contract versions
+
+CB-06 and CB-09 interact when an accepted command survives an independent
+producer or consumer upgrade. A stable command key is necessary but not
+sufficient: comparing raw wire representations can reject an equivalent
+retry, while interpreting a retained historical request with the current
+parser can silently erase an effect-relevant field. The receiver owns the
+semantic comparison domain, not a transport or adapter version.
+
+The following synthetic case is a refinement of the existing
+[OD-016 recovery/error contract](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/open-decisions/OD-016-public-error-model.md)
+and CB-09. For a supported retry window, compare requests using a retained
+owner-defined semantic identity, or an explicitly qualified mapping between
+the supported representations. Keep the original outcome and identity
+unchanged. If equivalence cannot be established, refuse the affected retry
+under the selected error/recovery contract rather than infer a new command.
+Authorize disclosure under current authority, independently of equivalence.
+Do not require retention of full request payloads, a universal canonical
+schema, or arbitrary backwards compatibility; the owner selects the
+retained evidence and supported version pairs.
+
+Executed on 2026-11-30 using Python standard library. A single retained
+preview command is replayed across two hypothetical wire versions. Eight
+cases are crossed with current disclosure authorization (16 cases total).
+The wire-only comparison produces 4/16 classification mismatches (including
+one equivalent cross-version retry); applying the current parser to old
+requests produces 6/16 (including false equivalence of preview and apply).
+The explicit version-aware mapping produces 0/16 mismatches with both
+equivalent replay cases retained. This is a comparison/disclosure model;
+it does not execute product commands, establish a production error taxonomy,
+or prove migration, storage continuity or timing-channel behavior.
+
+```python
+from itertools import product
+
+original = (1, {"scope": "project", "preview": True})
+replays = [
+    (1, {"scope": "project", "preview": True}, "same"),
+    (2, {"scope": "project", "mode": "preview"}, "same"),
+    (1, {"scope": "project", "preview": False}, "conflict"),
+    (2, {"scope": "project", "mode": "apply"}, "conflict"),
+    (2, {"scope": "other", "mode": "preview"}, "conflict"),
+    (2, {"scope": "project"}, "unsupported"),
+    (3, {"scope": "project", "mode": "preview"}, "unsupported"),
+    (1, {"scope": "project"}, "unsupported"),
+]
+
+
+def semantic(version, body):
+    if version == 1 and set(body) == {"scope", "preview"}:
+        if type(body["preview"]) is bool:
+            return body["scope"], "preview" if body["preview"] else "apply"
+    if version == 2 and set(body) == {"scope", "mode"}:
+        if body["mode"] in ("preview", "apply"):
+            return body["scope"], body["mode"]
+    return None
+
+
+def current_only(version, body):
+    return body["scope"], body.get("mode", "apply")
+
+
+for normalize, expected_count in [
+    (lambda v, b: (v, tuple(sorted(b.items()))), 4),
+    (current_only, 6),
+    (semantic, 0),
+]:
+    wrong = 0
+    for (version, body, expected), authorized in product(
+        replays, (True, False)
+    ):
+        baseline, incoming = normalize(*original), normalize(version, body)
+        if not authorized:
+            outcome, expected = "denied", "denied"
+        elif incoming is None:
+            outcome = "unsupported"
+        else:
+            outcome = "same" if incoming == baseline else "conflict"
+        wrong += outcome != expected
+    assert wrong == expected_count
+    print(wrong)
+```
+
+The model's `unsupported` combines malformed and unsupported representations
+only for the rejection oracle; OD-016 owns their actual distinction.
+Both unsafe comparators already use a stable key and neither is allowed
+to execute a second effect. The model tests classification, not execution.
+The real producer/consumer corpus should include equivalent old/new intent,
+a changed effect-relevant field, an unsupported representation, a retained
+outcome with revoked disclosure authority, and a retry after independent
+restore. Use the existing operation/receipt owners and first supported
+version pair rather than add another infrastructure module or readiness gate.
+
 ### Next decision sequence and constraints
 
 | Candidate | Fit / expected reliability / complexity (1–10) | Decision boundary |
