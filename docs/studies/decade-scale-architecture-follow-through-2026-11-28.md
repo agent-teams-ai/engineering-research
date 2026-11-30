@@ -385,6 +385,374 @@ Existing [preimplementation decisions](../lessons/preimplementation-decisions.md
 [enterprise execution study](one-agent-through-enterprise-execution.md) remain
 canonical for their subjects.
 
+## Critical cross-product boundary review — 2026-11-30
+
+This is a deeper decision review of the existing Platform/Orchestrator/AR
+boundary, not a fourth product architecture or another normative backlog.
+The earlier dated checkpoint remains historical. At this later inspection,
+Central [#499](https://github.com/agent-teams-ai/.github/pull/499) had merged
+as [`6621fe57`](https://github.com/agent-teams-ai/.github/commit/6621fe57f25f4fbb44afb81733b6edaba2495832).
+The common contract-first authoring direction is now maintained guidance;
+consumer admission, exact contracts and versions remain owner-local.
+The three product main baselines in the refresh above remained unchanged.
+The active IAM candidate in Orchestrator #111 is substantive counterevidence
+against starting a second authority design. It already requires current
+source facts, matching projection evidence, FGA allow and local disclosure
+checks, a finite deadline, no reusable positive cache and no managed-to-local
+fallback. Exact fields, profile and parameters remain proposed.
+
+### CB-01. Scope and authority are different from product ownership
+
+**Keep the existing strategic choice.** Platform ADR-0007 owns the commercial
+customer/tenancy/authority boundaries; ADR-0004 owns ProductProject identity and
+retirement; ADR-0008 owns the composite managed preparation requirement.
+Orchestrator ADR-0080 owns stable orchestration scopes and binding/disposition
+coordination; ADR-0079 owns Run/AR binding and cutoff semantics. The
+[authority matrix](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/architecture/platform-orchestrator-review/01-authority-ownership-matrix.md)
+and [identity matrix](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/architecture/platform-orchestrator-review/02-resource-identity-binding-matrix.md)
+already distinguish these models. Fowler's
+[Bounded Context](https://martinfowler.com/bliki/BoundedContext.html) explains why
+related names need not share one domain object.
+
+For the first actual managed authority contract, distinguish verified account
+proof, PlatformPrincipal, membership period, exact grant and authority realm,
+Orchestrator authorship and its actual resource scope, and AR technical
+authority. CustomerOrganization is not Agent Organization; Tenant is not a
+deployment; identity is not a grant. OAuth
+[RFC 8707](https://www.rfc-editor.org/rfc/rfc8707.html) (resource audience) and
+[RFC 8693](https://www.rfc-editor.org/rfc/rfc8693.html) (actor and subject) support
+explicit target and delegation binding, not permission to reuse a token or
+turn delegation history into current authority. A service credential plus a
+caller-supplied user ID is not human authority.
+
+**Preferred delivery:** one configured product-authority owner for the relevant
+realm/scope, consuming the same narrow feature semantics in independent
+standalone and managed compositions; compose the appropriate adapter at the
+Host, not in business domain logic. Reuse the selected I1 direct-human
+GetTask candidate under [OD-012](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-012-identity-authorization-tenant-isolation.md)
+before designing a second SPI. A mandatory Platform proxy for all operations
+adds a fault dependency and cannot establish standalone independence. A shared
+business grant database or duplicated grant writer defeats accepted ownership.
+Neither is a viable new default. The first provider/consumer record must
+specify how resource existence is concealed, how principal detachment differs
+from global account closure, and how a new membership period differs from
+temporary suspension. Test A/B membership independence, wrong issuer/audience,
+wrong scope, repeated login after offboarding, and provider outage without
+authority substitution. Keep later SSO, delegation and public administration
+outside this first direct-read proof.
+
+### CB-02. A valid decision must not disclose a newer unqualified resource
+
+**Refinement, not a claim of a current security vulnerability.** OD-012 already
+requires a current source predicate and projection proof. The additional
+question is whether the resource version actually returned is covered by that
+decision. An authorization observation can precede a revoke, while a later
+content read returns material published after it. Google's
+[Zanzibar paper](https://www.usenix.org/conference/atc19/presentation/pang)
+calls the relevant causal consistency problem the new-enemy problem.
+[OpenFGA consistency modes](https://openfga.dev/blog/query-consistency-options-announcement)
+offer cache bypass; they do not by themselves establish freshness of an
+external source database or bind the returned content to a decision.
+[SpiceDB consistency tokens](https://authzed.com/docs/spicedb/concepts/consistency)
+provide a useful comparator, not a selected replacement or a token contract
+that can be assumed for OpenFGA.
+
+For the first I1 direct read, propose using the actual selected immutable
+resource snapshot or revision and a bounded invocation decision. Before
+disclosure, verify the returned resource/version still meets its bound
+preconditions; otherwise re-evaluate or refuse. The current source/projection
+checks still apply. The Work owner may use a local transaction/snapshot or
+validated version comparison; do not require a cross-service transaction.
+A content version alone is not a fresh grant, and a grant revision alone is
+not a content snapshot. If a later profile needs a causal minimum authorization
+revision, qualify the actual owner-specific mechanism and its comparison
+semantics. Do not invent a global timestamp across PostgreSQL, FGA and AR.
+
+**Three options in the first bounded read:** (A) current source/projection plus
+exact resource snapshot or version check, preferred; (B) owner-qualified causal
+minimum proof with explicit content/proof lineage, useful for later protected
+feeds and shared content; (C) query the authority on every read but fetch
+arbitrary content afterwards, rejected as a sufficient guarantee. A has a
+narrower proof and lower operational dependency than B. B may improve scalable
+reads but needs an actual ordering primitive; a cache TTL alone is insufficient.
+Neither promises an instantaneous global revoke.
+
+First independent cases: old projection permits after source revoke; source
+decision precedes revoke and a later content revision; policy or scope changes
+between request and disclosure; old decision applied to another invocation;
+new grant after revoke must not retroactively authorize the previous invocation.
+Do not claim these cases establish write, search, list/count/cursor or effect
+authorization. Route to OD-012/019 and the existing first-capability conformance,
+not an independent authorization service.
+
+### CB-03. Managed preparation and customer-visible readiness
+
+**Existing contract wins.** Platform already selects asynchronous visible
+ProductProject creation with denied admission, one composite Orchestrator
+capability, and typed BLOCKED recovery. Platform owns its process identity,
+desired state and admission CAS. The Orchestrator owns create/bind/admit
+internally, original command fingerprint, Operation and terminal composite
+receipt. Its producer receipt cannot by itself assert current Platform
+permission; Platform READY cannot assert current Orchestrator or AR authority.
+The [concurrency traces](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/architecture/platform-orchestrator-review/concurrency-failure-traces.md)
+already cover lost response, delayed predecessor and suspension.
+
+Before implementing the real Managed Lifecycle ACL, the existing producer
+and consumer owners should record one exact first contract: scoped command
+identity and canonicalization; trusted principal/Project incarnation and
+preconditions; initial acceptance versus terminal outcome; exact query/replay
+and authoritative-negative evidence; readiness vector and independent capacity
+view; cancellation and abandonment semantics; current authorization for
+disclosing a previous receipt. The operation lifecycle is not a resource
+lifecycle: cancellation after an irreversible remote commit cannot imply that
+the effect never happened. Preserve the existing BLOCKED-and-denied project
+rather than deleting it automatically. Reject a scope ID without readiness,
+same request ID with changed meaning, stale retirement/binding generation,
+wrong provider outcome and a late successful predecessor. This is a contract
+selection and fixture obligation, not new field spellings or a second process.
+
+A synchronous distributed create across both stores and separate Platform
+calls to each Orchestrator internal step were already rejected. The current
+composite boundary should not be reopened merely for easier CRUD. A future
+standalone-to-managed import requires an explicit mapping and new authority;
+preserve the current new-scope default rather than treating install/profile
+change or a copied database as authority transfer. A name or identifier match
+is not continuity; compare
+[Kubernetes object identity](https://kubernetes.io/docs/concepts/overview/working-with-objects/names/).
+
+### CB-04. Restore continuity and safe receipt compaction
+
+**Highest remaining durability question.** Existing OD-009/029, Platform
+retirement semantics and AR guard/recovery contracts cover deletion and
+replay. They leave concrete retention/reuse windows and independently
+restored stores open. PostgreSQL
+[PITR timelines](https://www.postgresql.org/docs/17/continuous-archiving.html)
+distinguish divergent database histories. They cannot prove whether an effect
+occurred in another database or at an external provider.
+[etcd restore guidance](https://etcd.io/docs/v3.6/op-guide/recovery/) explicitly
+invalidates stale watch caches after a revision rollback; bumping a revision
+is not recovery of missing business facts.
+
+Two histories may yield the same restored local snapshot: an external effect
+occurred after the snapshot in one, and did not in the other. No purely local
+algorithm can both always retry safely and always report a truthful outcome.
+An absent record is not authoritative negative evidence when its continuity
+cannot be proved. Treat restoration as a distinct authority/recovery boundary.
+
+Preferred managed direction for the first exact profile: hold affected
+admission closed; identify source/incarnation and required continuity evidence
+for the affected owners; invalidate old projections/positive proofs and
+unreconciled sender state; recover each original identity using a qualified
+receiver receipt or effect-specific reconciliation; reopen only on current
+owner authority and known compatible recovery/cutoff conditions. Preserve
+access-minimizing cleanup/reconciliation paths. A retained checkpoint or
+receipt can help only if its durability/authority survives the claimed failure
+domain; it cannot be trusted simply because it has a higher timestamp.
+If proof was also rolled back or lost, keep the affected lineage quarantined
+and explicitly select a successor/recovery-only route. New authorization or
+incarnation alone does not reconcile an old physical effect. Preserve
+Fully Local independence: do not require a new cloud witness for ordinary
+local work; state what complete local snapshot rollback cannot prove.
+
+Compare (A) independent restore with owner-qualified surviving continuity
+and receiver reconciliation, preferred for supported managed profiles;
+(B) coordinated backup/restore of the actual participating stores plus
+independent external-effect reconciliation, useful in a selected operational
+profile but not a general guarantee; (C) fail-closed recovery/new incarnation
+for unprovable history, necessary fallback rather than a promise of transparent
+resumption. Do not introduce a new global epoch service or cross-product
+transaction. Do not select retention or RPO numbers from intuition.
+
+Before freezing a durable contract, separate full replayable receipt retention,
+minimal non-sensitive reuse/deduplication guard, deletion/retirement fence,
+and external-effect recovery obligation. The receiving owner may compact
+only once no supported ingress, queue, offline client, old compatible writer
+or accepted backup recovery path can make that old identity admissible as
+new, and outstanding recovery obligations are preserved. Express the latest
+admissible arrival in an explicit end-to-end timeline: consecutive offline
+delay and delivery retry can compose; the maximum of unrelated TTL constants
+alone is not a bound. A restore must not revive a forgotten key. Full receipt
+expiry can change the response to a typed expired/unavailable outcome; it is
+not permission for another effect. Exact replay also requires current
+disclosure authorization; a past successful write does not entitle a caller
+to its retained payload. Preserve deletion/privacy constraints and avoid
+indefinitely retaining raw content just to deduplicate. AWS's
+[Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+provides the late-arrival/deleted-resource example; its service-specific
+retention choice is not our default.
+
+First rejecting cases: restore Platform and Orchestrator independently before
+and after retirement, restore AR before acceptance of an already executed
+effect, old receipt plus revoked principal, old cursor on new source
+incarnation, delayed original command after receipt compaction, and retry
+after guard continuity loss. Also prove legitimate new intent can proceed
+once its authority is accepted; avoid making indefinite quarantine the normal
+operation. Route to OD-009/029, the existing Platform failure traces and AR
+S2 recovery contract. No retention number or new storage dependency is chosen.
+
+### CB-05. Platform availability is not permission continuity
+
+The preferred architecture stays consistent with the accepted product split:
+Platform supplies managed authority/commercial/installation decisions and
+Orchestrator owns its business admission and work. Ordinary standalone does
+not depend on Platform. For managed operation, distinguish unavailable
+authority, verified revocation, expiry, explicit restriction and valid
+independent tenant-autonomous basis. Do not revoke every autonomous Run on
+one user's logout; do not renew a subject-bound grant from stale evidence.
+The [Platform freshness matrix](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/architecture/platform-orchestrator-review/05-decision-freshness-failure-matrix.md)
+and [OD-037](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-037-commercial-capability-entitlements.md)
+already establish much of this distinction. AWS
+[control/data plane static stability](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/)
+motivates keeping valid owner-local execution and recovery off an unavailable
+management dependency; it does not authorize stale security decisions.
+
+Before each managed capability ships, record a finite decision class and its
+failure behavior: read disclosure, new mutation, external dispatch, continuing
+already admitted work, recovery/cutoff, commercial feature admission. Select
+maximum evidence age, expiry/skew, refresh trigger, outage behavior and
+reconciliation owner per class. Prefer an exact live proof for the first
+protected I1 read; selectively cached decisions need separate qualification.
+New effects require the applicable receiver check and cutoff guarantees;
+in-flight behavior follows the existing authority basis and profile rather
+than a blanket allow or blanket kill. Commercial expiry cannot itself block
+system cleanup or customer-owned baseline/export; current user authorization
+is still required for user-initiated access or action. No unsafe fail-open
+fallback. Separate commercial eligibility from operational reservations,
+actual provider consumption, cost attribution and eventual invoicing; OD-024
+owns usage and budget semantics, AR owns technical capacity, Platform
+Commercial Access owns entitlement. Do not infer payment or resource
+reservation from a grant, or charge twice from replayed observation.
+
+An outage/revoke matrix must demonstrate both safety and useful continued
+behavior where explicitly promised. A per-operation global synchronous
+Platform lookup has high latency/fault coupling; unlimited stale allow is
+unsafe. Scoped online checks plus owner-local durable work and separately
+qualified bounded evidence are the preferred incremental direction, not an
+adopted lease schema. Bound retries and recovery queues at existing owners
+([AWS retry guidance](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp03.html)).
+Resolve OD-012/032/037 exact conditions before affected exposure.
+
+### CB-06. Compatibility of behavior, not only schemas
+
+The new contract-first common guidance and existing owner contracts complement
+each other. Producer-owned versioned public contract packages are appropriate
+at independent consumer seams; a private managed Platform artifact remains
+private. Consumer-owned ports remain consumer abstractions. Do not publish
+a shared Platform/Orchestrator domain package or require every private helper
+to be a package. Distinguish generated binary/JSON/source compatibility,
+semantic meaning, authority, persisted-format readability and recovery.
+[Protobuf practices](https://protobuf.dev/best-practices/dos-donts/) prohibit
+reusing tags; [Buf breaking categories](https://buf.build/docs/breaking/)
+separately check source and encoding. Even a wire-compatible optional field
+can change behavior: an older receiver ignoring a newly required authority
+precondition must not be allowed to perform the protected effect.
+
+For the first actual producer/consumer pair, publish the exact required
+capabilities, supported previous/current matrix, allowed additive changes,
+stable outcome/reason mapping, unknown-required refusal, receipt and durable
+format horizon, migration/rollback and removal conditions. Exercise old
+consumer/new producer and new consumer/old producer, including a deliberately
+ignored required safety field, new unknown outcome, lost acknowledgement
+across upgrade, and old compatible recovery path. A schema checker and
+same-version compilation do not prove semantic compatibility. Prefer
+producer-owned conformance and consumer-local negative cases rather than a
+shared implementation-derived oracle or fleet-wide lockstep release. Existing
+OD-004/008/016/019 and the Platform
+[conformance ownership matrix](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/architecture/platform-orchestrator-review/08-contract-conformance-ownership.md)
+own these choices. Apply the common contract-only package requirement at the
+selected independent seams without silently changing current pins.
+
+### Executed bounded design counterexamples
+
+A disposable Python 3 model was run locally on 2026-11-30. It is a
+self-contained abstract state enumeration, not the real repositories,
+PostgreSQL/OpenFGA, an implementation conformance suite or an E2E claim.
+The models deliberately simplify facts to isolate failure mechanisms.
+
+| Model | Weaker candidate | Refined candidate and limits |
+| --- | --- | --- |
+| Causal disclosure, 20 valid event orders | Graph-only: 16 disclosures, 8 new-content violations. Source plus graph: 8 disclosures, 3 violations. | Add equality of selected/returned resource version: 5 disclosures, 0 new-content violations in this model. It does not prove zero-window revocation or actual source/projection atomicity. |
+| Restore, two indistinguishable histories | Retry duplicates the effect in one history; reporting not-executed or done is false in one respective history. | Quarantine has zero false claims or duplicate effects, but both histories remain unresolved without additional evidence. |
+| Receipt replay, 8 already-executed identity/authorization/incarnation combinations | Full receipt TTL alone: 7 cases violate no-repeat or current disclosure. | Separate guard and current authorization: 0 violations in this corpus; assumes the old identity remains excluded from new admission. |
+| Compaction plus fresh-intent control | Receipt-only policy: 11 violations in 20 enumerated states, one legitimate fresh admission. | Retain guard or reject old epoch: 0 in 18 valid states and one legitimate fresh admission. Two states with forgotten executed identity in current epoch are deliberately excluded by the required invariant; actual retention/restore must prove exclusion, not assume it. |
+
+Reproducer of the causal model (R revoke, G projection catch-up, N new
+content after revoke, C check, D disclosure). The independent oracle is
+disclosure of version 1 after its causal revoke, not equality to the check
+implementation:
+
+```python
+from itertools import permutations
+orders = [p for p in permutations("RGNCD")
+          if p.index("R") < p.index("G")
+          and p.index("R") < p.index("N")
+          and p.index("C") < p.index("D")]
+for mode in ("graph", "source+graph", "source+graph+version"):
+    leaks = []
+    delivered = 0
+    for p in orders:
+        grant = graph = True
+        version, checked_version, allow = 0, -1, False
+        for a in p:
+            if a == "R": grant = False
+            elif a == "G": graph = False
+            elif a == "N": version = 1
+            elif a == "C":
+                allow = graph and (mode == "graph" or grant)
+                checked_version = version
+            elif a == "D":
+                disclose = allow and (
+                    mode != "source+graph+version"
+                    or checked_version == version)
+                delivered += disclose
+                if disclose and version == 1:
+                    leaks.append("".join(p))
+    print(mode, len(orders), delivered, len(leaks), leaks[:1])
+```
+
+The graph-only witness is RNCGD; the source-plus-graph witness is CRGND.
+The model assumes one revoke and no re-grant. In a real implementation an
+exact immutable returned snapshot, evidence version and subsequent
+authorization deadline must be verified by the owning feature.
+
+For the restore witness, begin with the same snapshot lacking an operation
+record. Toggle whether the external non-idempotent action happened before
+restore; retry, deny past execution, declare completion and quarantine are
+the four evaluated decisions. For compaction, enumerate Boolean original
+execution, full receipt, retained guard, old epoch and current authorization;
+discard receipt/guard without original execution. Receipt-only admits on
+authorized absent receipt and discloses any present receipt. The refined
+policy admits only if authorized and receipt/guard/old epoch are all absent;
+it discloses only an authorized same-epoch receipt. Exclude the two forgotten
+current-epoch old-identity states explicitly, which is the missing compaction
+proof. The independent oracle rejects a new effect on an executed or old-epoch
+identity or disclosure without current authorization/same epoch. This model
+does not account for corruption, forged epoch, re-grants or multi-effect
+commands; add those at the actual owner contract.
+
+### Decision priority and bounded recommendation
+
+| Decision | Preferred next result | Fit / expected reliability / complexity (1–10) | Incremental planning scope |
+| --- | --- | --- | --- |
+| CB-01/02 | Reuse I1; bind selected content and exact decision, test managed and standalone separately | 9 / 8 / 5 | Extend the existing I1 decision and corpus; do not count the underlying IAM implementation twice |
+| CB-03 | Specify one producer composite scope contract and two independent replay/negative oracles | 9 / 8 / 5 | Existing Platform/Orchestrator owner records, not another state machine |
+| CB-04 | Owner-specific recovery continuity plus fail-closed unresolved history and explicit compaction admission horizon | 9 / 8 / 8 | Profile-specific retention/recovery choice must precede estimates; external target abilities are unknown |
+| CB-05 | Capability-specific availability/freshness matrix, no unconditional fallback | 9 / 8 / 6 | Extend OD-012/032/037 and existing Platform matrix; numerical policies require owner selection |
+| CB-06 | Independent producer/consumer version pair and safety-relevant negative evidence | 9 / 8 / 5 | Existing contract owners and contract-first rule; no new shared domain |
+
+These scores are comparative engineering judgments under stated assumptions,
+not measured reliability. Confidence in exact implementation cost is low
+(3/10): the draft I1, first actual composite API, recovery profile and artifact
+support window are not yet selected. Production/test LOC for this documentation
+delivery are both zero; do not present unknown future implementation LOC as
+zero. Size each concrete owner-selected slice once, using the existing I1 and
+S2 estimates where applicable. The scope is not all seven Platform contexts
+or every future runtime. The immediate next planning action is to agree the
+first two producer/consumer contracts and their rejecting cases, followed by
+the durable recovery decision for the affected storage profile. Later
+availability and compatibility refinements should be resolved at the same
+owners before exposing their dependent surfaces.
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
