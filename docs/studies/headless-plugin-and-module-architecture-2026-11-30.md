@@ -32,6 +32,8 @@ summary: One hundred forty-five source-led research passes on headless modules, 
 
 The 145 rounds across six campaigns are distinct research lenses. They do not mean 145 independent product experiments or 145 completed competitor benchmarks. No competitor was installed or run as part of this study. No new product code, dependency pin, public API, sandbox or release was changed.
 
+For current research priorities, proof gaps, conditional implementation triggers and the package-boundary experiment, start at the [maintained evidence and priority register](#maintained-evidence-and-priority-register-2026-11-30). It routes work to existing owners rather than authorizing another implementation roadmap.
+
 ## Executive synthesis
 
 The strongest target is a **progressive-complexity extension platform** with separate, composable concerns:
@@ -2516,6 +2518,177 @@ feature owners semantics and state, Engineering Foundation authoring tooling.
 Use the existing owner plan/OD-003 for decisions. Do not duplicate a registry,
 general resolver, lifecycle, SDK or central service.
 
+## Maintained evidence and priority register, 2026-11-30
+
+This is the active research navigation and triage layer for the 145 lenses,
+not a second product delivery plan, approval ledger or new service.
+Update this register when evidence changes, not merely when a round is written.
+Existing owner decisions, exact evidence, E0–E6, the LMU competitive plan
+and local adoption gates retain authority. Keep earlier evidence identities.
+The owner asked for explicit timing, open research, spikes and priorities.
+Research, architecture decisions and actual delivery are separate axes.
+
+- **P0:** a wrong decision becomes costly before independent/public authoring,
+  first relevant durable data or first protected execution. Resolve the
+  applicable semantics before dependent code; independently assigned work
+  may continue.
+- **P1:** the next useful discriminator or already scoped foundation delivery
+  slice; execute before claiming that profile, not before every ordinary
+  module. Confirmed strategic targets such as Browser, Desktop and untrusted
+  extensions must not disappear simply because their first production use is
+  staged.
+- **P2:** contingent extension or scale optimization. Record the observable
+  trigger and retain a small seam; no implementation merely to increase the
+  feature count.
+
+Evidence labels: **D** = primary documentation/source inspected; **S** =
+bounded executed spike with stated environment; **Q** = specific qualified
+owner artifact/profile with linked receipts; **U** = unresolved or missing
+current applicable evidence. D/S/Q describe different claims; Q for one
+profile does not prove another. Design states are agreed direction,
+recommended, open, or already owned/accepted; delivery status remains in
+the linked owner record, not inferred from research. A new proposal does
+not supersede accepted ADRs.
+
+| ID / priority | Direction and supporting rounds | Decision / evidence today | Next falsifier or specific research gap | Timing or implementation trigger / owner |
+| --- | --- | --- | --- | --- |
+| PF-01 / P0 | Contract vs implementation packaging (R108, R116–125) | Agreed separation at independent consumption; D + S below; same-release private subpaths viable | Packed consumer, actual bundle/lock/SBOM, pinned TS7 declarations and public import closure; old consumer vs alternate provider | Before first public or independently replaceable boundary; Central authoring, feature owner, GM CMS |
+| PF-02 / P0 | Capability identity, public compatibility, state/wire version (R18, R31, R34–36, R122–129) | D; GM exact revisions already accepted, not a general compatible range | Current vs older packed contract, additive vs breaking behavior, unknown security fields, persisted state read/write | Resolve before dependent public/durable code; feature owner and GM/EF at their seams |
+| PF-03 / P0 | Artifact dependency planner, exact lock, provider selection (R91–107, R113, R130–137) | D; bounded first profile recommended, solver engine open | Satisfiable, unsatisfiable and greedy-failure diamonds; metadata unavailable vs budget exhausted; no evaluation | Before first interdependent installed artifacts; EF/Host, reuse existing GM static composition |
+| PF-04 / P0 | Authority, trust, manifest admission and provenance (R13–17, R38–47, R61–69, R79–82) | D; EF accepted trust/admission; no general hostile runtime proof | Signed malicious payload, denied effect at receiver, revoked grant, wrong scope and actual byte identity | Before executing admitted artifact or privileged effect; EF, Host/security owner, Runtime |
+| PF-05 / P0 | State ownership, generation and durable recovery (R20–23, R48–56, R73–76, R83–84, R142) | D; LMU Q for bounded cooperative Node/Chromium operation at cited owner receipt; broader state/continuity open | Old/new state compatibility, interrupted migration, unknown effect, exclusive-resource disposition | Before affected live/durable operation; feature/state owner, LMU/Runtime |
+| PF-06 / P0 | Deterministic extension slots, Add vs mutation (R06, R70–72, R93, R109–111, R139–141) | D; Configure + Add recommended first, exact owner semantics not published | Independent A/B/C/D contributions, exclusive collision, optional absence and unrelated D; no ambient mutation | Before exposing extension point; Host and contract owner, EF/GM integration |
+| PF-07 / P1 | Headless portability and author ergonomics (R01–05, R19, R26–30) | D; independently wired consumer proof must be scoped to actual artifacts | Same packed useful behavior in independent Hosts, one alternate implementation, type-only vs runtime authoring | First foundation authoring journey; GM/EF/feature owner, reuse existing fixtures |
+| PF-08 / P1 | Typed semantic UI and arbitrary custom UI (R04–10, R78, R112) | D; confirmed architectural targets; renderer and isolation profile not selected by study | Accessible semantic UI in two meaningful presentations; malicious custom UI denied Host authority; actual Browser/Desktop target evidence | Before claiming each UI profile; Product Host/presentation owner, EF/LMU |
+| PF-09 / P1 | Installed lifecycle and complete update journey (R11–12, R21–24, R50–56, R77, R95) | D + scoped LMU Q, see current owner ledger; not whole installed journey | Install/use/update/disable/remove/recover with active work, exact effect receipts and cleanup debt | Existing LMU A–F and EF E0–E6; don't repeat completed qualified slices |
+| PF-10 / P1 | Untrusted execution and resource fairness (R14–15, R53–54, R64–68, R85–90) | D; dedicated isolated Linux first profile already selected in LMU plan; not proved here | Native selected worker with denied filesystem/network/IPC, limits, revocation and actual termination | Before untrusted production use; LMU I and Runtime/Host, then other qualified profiles |
+| PF-11 / P1 | Build graph and developer feedback (R27–28, R35, R57–60, R136–138, R145) | D; actual repository build baseline and TS7 checks remain owner-specific | Compare private leaf edit and public-contract edit; packed import graph; no false cache/affected test success | Before scaling authoring; Engineering Foundation and consuming repositories |
+| PF-12 / P2 | Decorate/Replace and composition interaction (R71, R109–111, R139–141) | D; opt-in stronger profiles recommended | Two locally valid decorators conflict; explicit slot replacement, ordering, deadlines and denial; no last-wins | First real owner-published non-additive extension need; Host/feature owner |
+| PF-13 / P2 | General solving, side-by-side versions and incremental catalog planning (R94, R104–107, R131–138) | D; current one-version scoped profile recommended | Benchmark bounded vs reusable solver at measured branching pressure; reverse closure vs full recompute; distinct state/authority for multi-version | Only if current qualified profile cannot represent real valid graph or misses measured budget; EF/Host |
+| PF-14 / P2 | Ecosystem operations and diagnostics (R43–47, R57–60, R79–83, R90, R114–115, R143–145) | D; minimum safety/recovery belongs to P0/P1, advanced automation not selected | Actual maintainer/support workflow, pairwise conflict, dependency-safe disable, active revocation and repair | Measured author/support volume or concrete catalog threat; existing catalog, Host and Foundation owners |
+| PF-15 / P2 | Scale experiments (R24–28, R34–35, R53–54, R136–138) | D; no catalog/installation throughput established | 10k/100k metadata catalog versus 10/100/1k installed sets; deep, wide, sparse, hub and adversarial shapes; cold/warm, p95, RSS and impact | After first planner and comparable baseline; EF/Host/GM; no numerical promise from design |
+
+Owner routes and counterevidence: the [accepted GM CMS package/contract
+rules](https://github.com/agent-teams-ai/get-modular/blob/main/docs/architecture/common-assembly.md#module-packages-and-contracts)
+already define descriptor ownership, exact current revisions and peer/tooling
+rules; do not build a parallel descriptor or change them through this study.
+The [accepted EF extension model](https://github.com/agent-teams-ai/extension-foundation/blob/main/docs/architecture/extension-model.md)
+distinguishes capability, extension, artifact, contribution and Host.
+The [LMU competitive implementation plan](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/plans/competitive-extension-implementation-plan.md)
+owns the cross-repository journey, stronger profiles and actual continuation
+ledger. Its [first-operation plan](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/plans/first-operation-implementation-plan.md)
+records cooperative native Node/Chromium runs at its exact source identities;
+those claims are not extrapolated to arbitrary plugins or production Hosts.
+The [decade-scale follow-through](decade-scale-architecture-follow-through-2026-11-28.md)
+covers other first durable/public contracts, not a competing research backlog.
+Consult the current owner before each action.
+
+### PF-01 evidence update — packaging is not tree shaking
+
+Primary sources observed 2026-11-30:
+
+- [Backstage extension points](https://backstage.io/docs/next/backend-system/architecture/extension-points/):
+  separate plugin node library contracts, but internal module extension
+  points may remain in the same module package.
+- [Node package exports](https://nodejs.org/api/packages.html): explicit
+  public subpaths restrict normal resolution, not filesystem privileges.
+- [npm package dependencies](https://docs.npmjs.com/cli/configuring-npm/package-json/)
+  and [npm pack](https://docs.npmjs.com/cli/v11/commands/npm-pack/):
+  install and package contents are distinct from the imported entrypoint.
+- [webpack tree shaking](https://webpack.js.org/guides/tree-shaking/) and
+  [esbuild tree shaking](https://esbuild.github.io/api/#tree-shaking):
+  static ESM dead-code elimination depends on the reachable graph and
+  side-effect analysis. Incorrect side-effect declarations can remove
+  required behavior; tree shaking is not a dependency installer or sandbox.
+- [TypeScript verbatimModuleSyntax](https://www.typescriptlang.org/tsconfig/verbatimModuleSyntax.html):
+  type-only imports are erased; declarations and runtime schema/descriptor
+  values remain different concerns. Pinned TS7 parity is a separate check.
+
+**Recommended boundary (refines PF-01, not a new FMS edition):**
+
+| Packaging shape | When appropriate | Remaining cost/risk |
+| --- | --- | --- |
+| Two independently addressable packages | Public extension point, independent external consumer or provider, independently selected runtime, lifecycle/trust/dependency closure or cross-platform contract | Extra package/build/release graph entries; one workspace and coordinated release allowed |
+| One package with explicit contract and implementation subpaths | Internal cohesive module with same release, trust and dependency closure, no requirement for independent contract-only installation or evolution | Implementation bytes and mandatory dependencies remain in the package; changing release affects the whole package |
+| Private type/port in module | Ordinary implementation-local use | No independent public guarantee; no package ceremony |
+
+A package count alone does not establish isolation or independent releases.
+Prefer the narrowest sufficient boundary. Enforce inert contract imports,
+avoid barrels re-exporting concrete implementations, use explicit exports,
+type-only imports where appropriate, and verify actual packed dependency
+closure independently of bundle size. Do not replace the already accepted
+GM CMS descriptor and revision contract with a second neutral registry;
+a GM-specific descriptor may use its admitted narrow authoring API while
+portable semantic types/behavior do not depend on a Host or loader.
+
+#### Executed package-boundary spike (S)
+
+Environment: Node v22.16.0, npm 10.9.2, disposable local packages, 2026-11-30.
+Each consumer declared exactly one direct dependency using an absolute
+local tarball path. The combined package declared an implementation-only
+dependency; the split implementation declared contracts and the same
+dependency. All dependencies were local tarballs, no registry network,
+no install scripts, no workspace alias, no production repository changes.
+The fixture includes deliberate import-time logging as a rejecting example,
+not a recommended implementation style.
+
+Reproduction outline: make four ESM packages with explicit exports:
+a dependency exporting 42 and logging IMPL_DEP_EVALUATED; a combined
+package whose root re-exports contract and implementation, with
+/contracts mapped directly to an inert contract exporting id=review;
+a contract-only package with the same ID; a separate implementation
+importing the contracts and dependency, logging IMPLEMENTATION_EVALUATED
+and exporting review() returning 42. The combined and separate implementation
+manifests declare their local tarball dependencies; each consumer declares
+only the relevant package. Pack each with `npm pack --offline --ignore-scripts --json`;
+install in an independent directory with
+`npm install --offline --ignore-scripts --no-audit --no-fund`;
+inspect the actual lock package entries and run Node ESM imports.
+Use the same dependency and contract code in both shapes.
+
+| Consumer case | Installed package entries (excluding root) | Observed stdout / result |
+| --- | --- | --- |
+| Combined root import | combined, impl-dep | IMPL_DEP_EVALUATED; IMPLEMENTATION_EVALUATED; review |
+| Combined /contracts subpath | combined, impl-dep | review; neither implementation log |
+| Split contract package | contracts | review; no implementation or impl-dep installed |
+| Split implementation package | contracts, impl-dep, implementation | IMPL_DEP_EVALUATED; IMPLEMENTATION_EVALUATED; 42 |
+| Unexported contract /index.js | contracts | exit 1, ERR_PACKAGE_PATH_NOT_EXPORTED |
+
+Assertions: **5/5 PASS**. This is actual npm pack/install + Node native
+ESM behavior, not a tree-shaking benchmark, native dependency install-script
+test, TS7 compilation, pnpm qualification or security isolation test.
+The illustrative payload size is synthetic; do not generalize sizes.
+The first execution used an explicit root dependency tarball override;
+the final reported run instead used transitive file: dependencies in
+the actual package manifests. No such absolute paths are suggested for
+published production packages.
+
+**Next test (P0 at first affected authoring boundary):** use the repository's
+pinned TS7 and package manager and actual supported bundler on the same
+semantic fixture; compare packed tarball contents, lock/installation
+closure, declaration graph, emitted browser/server JS and runtime import
+trace. Test inert ESM, a real side-effectful implementation, native-only
+dependency, type-only vs value contract import, and explicit externalized
+dependency. Verify bundled and unbundled consumers independently. An
+incorrect sideEffects annotation is a rejecting control, not a workaround.
+This local environment has no installed bundler or pinned TS7; do not
+substitute an older compiler or claim that follow-up passed.
+
+### Register maintenance and stopping rule
+
+Use PF identifiers as stable research navigation, not new public API
+identities. Add or revise a row only for a distinct question/changed proof.
+For every update preserve the date, exact source/profile/command, result,
+counterexample, owner, scope of claim and next test or explicit defer
+trigger. Mark unresolved questions U; do not count a paper read or an
+owner-approved plan as implementation. A follow-up spike may resolve a
+specific unknown without increasing the 145-round counter. If a new
+question is already covered, link the original round and owner evidence.
+The highest-priority executable gaps are PF-01 (actual pinned build
+closure), PF-03 (constraint model), PF-07 (independent author task), and
+the applicable existing PF-09/PF-10 owner lanes. No additional runtime,
+service, universal gate or product feature is assigned by this register.
+
 ## Source register and pinned observations
 
 The fourth campaign's additional official references are:
@@ -2548,7 +2721,7 @@ The fifth campaign's additional standards and primary documentation are:
 - [OpenSSF Scorecard](https://scorecard.dev/) and [GitHub Dependency Review](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review)
 
 The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json)
-records **132 references** with observation/revision, evidence class and
+records **136 references** with observation/revision, evidence class and
 research-round mapping.
 
 Pinned repository sources were inspected at the following commits on 2026-11-30. Official documentation URLs are rolling unless the document itself is versioned. A pinned repository revision identifies the reviewed source; it does not mean every claim was executed.
@@ -2624,7 +2797,7 @@ Additional official references inspected on 2026-11-30:
 - [fast-check Model-Based Testing](https://fast-check.dev/docs/advanced/model-based-testing/) and [Race-Condition Testing](https://fast-check.dev/docs/advanced/race-conditions/)
 - [OpenTelemetry Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/)
 
-The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json) records all **132 references**, including pinned repository revisions, internal evidence identities, official specifications and rolling documentation, with observation/evidence class and research-round mapping.
+The [machine-readable source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json) records all **136 references**, including pinned repository revisions, internal evidence identities, official specifications and rolling documentation, with observation/evidence class and research-round mapping.
 - [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)
 
 ## Maintenance and next research waves
@@ -2637,6 +2810,6 @@ Keep this as the canonical 145-pass synthesis. New owner messages should add new
 5. transfer decision and existing owner;
 6. confidence, smallest falsifying experiment and current evidence class.
 
-The next highest-value follow-up is not another broad library catalogue. It is the small executable discriminator in experiments 1–4: same headless capability across two Hosts, one standard semantic UI contribution, one isolated arbitrary UI and one live replacement with an in-flight operation. Only after those results should we decide whether any new shared UI SDK or protocol adapter deserves extraction.
+Use the maintained priority register above to select the next evidence gap. The next highest-value follow-up is not another broad library catalogue. It is the small executable discriminator in experiments 1–4: same headless capability across two Hosts, one standard semantic UI contribution, one isolated arbitrary UI and one live replacement with an in-flight operation. Only after those results should we decide whether any new shared UI SDK or protocol adapter deserves extraction.
 
 **Boundary:** this research does not modify Get Modular, Extension Foundation, LMU, Runtime, Orchestrator, Platform or Central product policy. Product owners must adopt any resulting contract through their existing ADR, implementation, review and qualification paths.
