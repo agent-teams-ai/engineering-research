@@ -6,7 +6,7 @@ owner: research/maintainers
 summary: Thirty source-led research passes on headless modules, multi-framework UI, plugin contracts, trust, lifecycle, supply chain, and team-scale architecture; preserves trade-offs and owner boundaries.
 ---
 
-# Headless Modules, Plugin Systems and Extension Architecture — 30 Research Passes (2026-11-30)
+# Headless Modules, Plugin Systems and Extension Architecture — 60 Research Passes (2026-11-30)
 
 ## Scope, status and evidence discipline
 
@@ -30,7 +30,7 @@ summary: Thirty source-led research passes on headless modules, multi-framework 
 - **Inference:** our architectural interpretation, explicitly not an upstream claim.
 - **Not established:** behavior requiring a native test, product adoption or matched comparison.
 
-The 30 rounds below are 30 distinct research lenses. They do not mean 30 independent product experiments or 30 completed competitor benchmarks. No competitor was installed or run as part of this study. No new product code, dependency pin, public API, sandbox or release was changed.
+The 60 rounds across two campaigns are distinct research lenses. They do not mean 60 independent product experiments or 60 completed competitor benchmarks. No competitor was installed or run as part of this study. No new product code, dependency pin, public API, sandbox or release was changed.
 
 ## Executive synthesis
 
@@ -696,6 +696,588 @@ Report executed results separately from plans. Competitor comparisons require sa
 | Temporal / Kubernetes | Durable versioning, reconciliation and controlled admission | Tight integration of plugin generations with actual agent work and UI lifecycle | Original effect identity, current authority and physical cleanup under crash/retry |
 
 No overall superiority score is published here. The research supports specific target choices; current implementation readiness and competitive performance require matched evidence.
+
+## Second research campaign — Enterprise Plugin Ecosystem & Architecture at Scale (Rounds 31–60)
+
+This campaign deepens the first 30 lenses by studying the operational system around a plugin ecosystem: identity, discovery precedence, dependency closure, version skew, tenant security, policy enforcement, publisher trust, supply-chain attacks, update metadata, storage, configuration, reconciliation, effect delivery, resource fairness, rollout, support and governance. It deliberately avoids repeating the first campaign's general headless/UI/lifecycle arguments. Each round identifies the relevant owner and a falsifying scenario.
+
+### Round 31 — Plugin identity must survive renames, forks and publisher changes
+
+**Evidence:** VS Code Marketplace security documents publisher verification, name-squatting controls and extension blocklisting. Package ecosystems often have package names, publisher identities, repository URLs and display names that are not interchangeable.
+
+**Useful pattern:** define an immutable plugin identity independent of its display name, current repository URL, distribution endpoint or package coordinate. Bind identity to a verified publisher principal and an immutable artifact digest; model transfer of ownership as an explicit reviewed event, not a silent name takeover.
+
+**Pros:** stable installation references, safer updates and unambiguous audit history. **Cons:** identity migration, publisher transfer and fork lineage need UX and policy; an immutable ID is not proof that the publisher remains trustworthy.
+
+**Anti-pattern:** identify a plugin only by its display name or mutable URL; allow a new publisher to inherit old install authority by reusing a name; use download count as identity.
+
+**Transfer:** EF owns artifact identity/provenance; product Host owns installation records and grants. Preserve old publisher identity in audit records after transfer or revocation.
+
+**Falsifier:** same display name under another publisher, renamed repository, malicious package takeover, publisher key rotation and legitimate ownership transfer must not silently replace the installed plugin.
+
+**Confidence:** 9/10. Sources: [VS Code extension runtime security](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security); [OpenAI plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines).
+
+### Round 32 — Discovery and activation are separate protocols
+
+**Evidence:** OpenClaw's manifest-first approach and VS Code's extension runtime model distinguish metadata/activation from execution. A catalog can be searched without loading every candidate.
+
+**Useful pattern:** discovery reads inert metadata, validates schema and source identity, resolves the selected artifact and only then authorizes activation. Discovery results are hints until the Host verifies the exact selected artifact and current policy.
+
+**Pros:** faster startup, safe inspection and better diagnostics. **Cons:** stale catalogs and cached metadata require invalidation; dynamic native capability discovery may require a separate trusted probe.
+
+**Anti-pattern:** import every candidate to discover its name, capabilities or UI; run install hooks during catalog listing; trust workspace paths over a verified package because they are nearer in the filesystem.
+
+**Transfer:** one discovery authority per Host/catalog snapshot. Keep package resolution, admission and runtime activation distinct. Cache only immutable metadata keyed by digest and policy revision.
+
+**Falsifier:** a malicious package whose module top-level code attempts filesystem/network access must not execute during list/search/inspect; a stale catalog must not bypass revoked publisher status.
+
+**Confidence:** 9/10. Sources: [OpenClaw architecture](https://github.com/openclaw/openclaw/blob/f3d7932f1eb18a64e1614d66d556ab4f7ad73d67/docs/plugins/architecture.md); [VS Code extension security](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security).
+
+### Round 33 — Source precedence must be explicit and deterministic
+
+**Evidence:** developer tools often support built-in, organization, user, workspace and development versions of extensions. These sources have different trust and update authority.
+
+**Useful pattern:** model source and precedence as an explicit resolution policy. An installed immutable artifact has a stable origin; workspace development overrides are visible and scoped to development/trusted workspaces; built-in extensions cannot be silently shadowed by a same-name package. Report every collision and chosen winner.
+
+**Pros:** reproducible development and predictable enterprise policy. **Cons:** override rules are more visible and sometimes less convenient; multiple catalogs can create duplicate identities.
+
+**Anti-pattern:** implicit first-path-wins, hidden local overrides in production, or “latest source wins” without trust ordering.
+
+**Transfer:** Host owns source selection. EF provides identity/provenance facts; catalog UI explains origin and override. Do not add a global resolver to GM.
+
+**Falsifier:** install an identically named malicious workspace plugin beside a signed built-in and a private organization plugin; resolution must be deterministic and the override must be explicit.
+
+**Confidence:** 8/10. Sources: [VS Code extension runtime security](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security); [VS Code extension marketplace](https://code.visualstudio.com/docs/configure/extensions/extension-marketplace).
+
+### Round 34 — Dependency closure is part of the plugin compatibility contract
+
+**Evidence:** Backstage documents package version skew rules and notes that a platform composed of hundreds of packages needs release-line discipline. Module Federation documents singleton/shared dependency constraints and duplicate framework runtime risks.
+
+**Useful pattern:** record which dependencies are Host-provided peers, plugin-private dependencies, shared runtime contracts or native external requirements. Verify the actual packed artifact and dependency closure, not only package.json declarations. Resolve duplicate framework copies intentionally.
+
+**Pros:** fewer runtime-context collisions and more predictable updates. **Cons:** sharing can couple release schedules; private dependencies increase memory and attack surface.
+
+**Anti-pattern:** singleton every package; let plugins import undocumented Host internals; infer compatibility from matching major versions alone.
+
+**Transfer:** EF verifies package/artifact facts; product build/Host decides shared dependencies. GM does not own npm dependency resolution. Use exact compatibility ranges and real packed-consumer tests.
+
+**Falsifier:** install two plugins requiring incompatible versions of a UI runtime and one shared capability package; the Host must isolate, reject or resolve them deterministically rather than produce a split context.
+
+**Confidence:** 9/10. Sources: [Backstage versioning policy](https://backstage.io/docs/overview/versioning-policy/); [Module Federation shared dependencies](https://module-federation.io/configure/shared).
+
+### Round 35 — A release train is not the same thing as every package sharing one version
+
+**Evidence:** Backstage combines an umbrella release with independently versioned packages and an explicit skew policy. It allows some older plugin/library versions while requiring the core packages and frontend/backend plugin pairs to satisfy stated compatibility relationships.
+
+**Useful pattern:** distinguish platform release train, public API package version, plugin artifact version, capability contract revision and runtime generation. Publish a compatibility matrix that states which combinations are supported, not one global version number.
+
+**Pros:** controlled ecosystem upgrades without forcing every plugin to release together. **Cons:** matrix complexity and support burden grow if ranges are too broad.
+
+**Anti-pattern:** one version for every package; or fully independent versions with no compatibility declaration and no tested matrix.
+
+**Transfer:** define a small set of supported compatibility profiles. For a product release, produce a tested cohort of core packages and adapters; allow plugins outside the cohort only when their declared contract is supported.
+
+**Falsifier:** one frontend plugin is newer than its backend companion while Host core is on a later release; unsupported skew must fail before effects, supported skew must pass an actual consumer test.
+
+**Confidence:** 9/10. Source: [Backstage release and versioning policy](https://backstage.io/docs/overview/versioning-policy/).
+
+### Round 36 — Compatibility negotiation and authorization must never share one meaning
+
+**Evidence:** Pact tests consumer/provider interactions; Backstage has package skew rules; OPA separates policy decisions from enforcement. A capability being supported does not mean the caller is allowed to use it.
+
+**Useful pattern:** negotiate technical capability support first: contract revision, required/optional features, data format and execution profile. Separately authorize a specific operation against the current principal, tenant, resource, purpose and grant revision.
+
+**Pros:** compatibility remains portable and testable; permission changes do not require a new plugin version. **Cons:** two checks and clearer error semantics are required.
+
+**Anti-pattern:** treat a manifest-declared capability as a permission grant; use feature flags to encode authorization; silently drop an unknown required capability.
+
+**Transfer:** EF owns technical admission evidence; product Host owns grants; Runtime/native receiver enforces each effect. A UI must not cache permission as permanent merely because it rendered a button.
+
+**Falsifier:** a plugin remains API-compatible after a user's grant is revoked; it must still be denied at the effect receiver.
+
+**Confidence:** 10/10. Sources: [Pact](https://docs.pact.io/); [OPA](https://www.openpolicyagent.org/docs); [Backstage versioning](https://backstage.io/docs/overview/versioning-policy/).
+
+### Round 37 — Separate control plane from plugin data plane
+
+**Evidence:** AWS multi-tenant reference architectures distinguish shared control-plane capabilities from tenant-specific application/data paths. OPA deployment guidance recommends placing policy decision points close to enforcement points where low latency and local availability matter.
+
+**Useful pattern:** control plane owns catalog, artifact policy, installation intent, grants, compatibility and rollout intent. Data plane performs actual plugin calls and local resource operations. Cache verified immutable policy/metadata locally where safe; keep emergency revocation and current authorization semantics explicit.
+
+**Pros:** reduces central runtime coupling and makes Fully Local operation possible. **Cons:** cache freshness and offline revocation semantics need a deliberate contract.
+
+**Anti-pattern:** every plugin call synchronously depends on a central marketplace/catalog service; the control plane becomes a runtime proxy for all business operations.
+
+**Transfer:** do not introduce a new plugin control-plane service just because a diagram contains one. Reuse existing Platform/Identity/EF/Host owners; local Host remains capable of executing already admitted local capabilities according to its offline policy.
+
+**Falsifier:** disconnect the control plane after a local plugin is installed; the selected Fully Local profile should continue permitted local work, while operations requiring fresh online authority fail honestly.
+
+**Confidence:** 8/10. Sources: [AWS multi-tenant architectures](https://docs.aws.amazon.com/solutions/multi-tenant-architectures-on-aws/); [OPA deployment](https://www.openpolicyagent.org/docs/deploy).
+
+### Round 38 — Tenant isolation is a spectrum, not one database setting
+
+**Evidence:** AWS describes silo, bridge and pool data models, with different isolation/cost/complexity trade-offs, and supports hybrid models for variable tenant load.
+
+**Useful pattern:** define isolation by asset and threat: process, memory, filesystem, credentials, network, database rows, queues, cache, telemetry and backups. A tenant may use pooled storage for low-risk metadata and a dedicated execution boundary for untrusted code or high-value credentials.
+
+**Pros:** cost-efficient where safe and stronger isolation where needed. **Cons:** hybrid routing and operational support are more complex than one uniform topology.
+
+**Anti-pattern:** claim tenant isolation because each row has tenant_id; assume process separation guarantees data isolation; share secrets and cache keys across tenants.
+
+**Transfer:** map each plugin execution profile to an explicit tenant-isolation profile. Host and product owners own tenant identity and data access; EF's plugin manifest cannot choose its own isolation level.
+
+**Falsifier:** two tenants with the same plugin, overlapping IDs, cached results, shared worker pool and a compromised plugin must not read or mutate one another's state.
+
+**Confidence:** 9/10. Source: [AWS multi-tenant architectures](https://docs.aws.amazon.com/solutions/multi-tenant-architectures-on-aws/).
+
+### Round 39 — Tenant context must be authenticated, propagated and non-forgeable
+
+**Evidence:** multi-tenant architectures rely on a trusted tenant boundary; SPIFFE provides workload identities that can be attested and used for mutual authentication. A tenant identifier in a message body is not an authenticated principal.
+
+**Useful pattern:** bind each invocation to a Host-authenticated tenant/principal context and a scoped resource reference. Propagate that context through typed RPC, queues and background jobs with integrity and expiry. Re-check access at the resource-owning service.
+
+**Pros:** prevents confused-deputy and cross-tenant confused context bugs. **Cons:** context propagation and delegation become explicit; background work needs durable authority semantics.
+
+**Anti-pattern:** accept tenant_id from plugin input as authority; reuse a process-global “current tenant”; trust a trace baggage field as an authorization token.
+
+**Transfer:** use existing Identity and receiver contracts. Context can carry correlation and routing facts, but only authenticated grants authorize effects.
+
+**Falsifier:** plugin A passes tenant B's identifier to a privileged host tool; receiver must derive or verify tenant from authenticated context and deny the mismatch.
+
+**Confidence:** 9/10. Sources: [SPIFFE concepts](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/); [AWS tenant isolation](https://docs.aws.amazon.com/solutions/multi-tenant-architectures-on-aws/).
+
+### Round 40 — Workload identity should be short-lived and bound to the actual process
+
+**Evidence:** SPIFFE/SPIRE attests workloads using platform/process selectors and issues short-lived X.509-SVID or JWT-SVID identities. The Workload API avoids requiring each workload to store its own long-lived identity token.
+
+**Useful pattern:** for isolated plugin workers and remote plugin services, prefer short-lived workload identities and audience-scoped credentials over static secrets in environment variables or plugin configuration. Bind identity to the actual worker instance and its approved role.
+
+**Pros:** lower secret leakage impact, revocable/rotatable identity and clear service-to-service attribution. **Cons:** requires identity infrastructure, attestation configuration and renewal behavior; not justified for every simple in-process library.
+
+**Anti-pattern:** embed platform API keys in plugin manifests; pass long-lived Host credentials to workers; identify a worker solely by a user-controlled process label.
+
+**Transfer:** reuse existing Identity/Keycloak and workload identity direction where applicable. Do not add SPIRE to a local app without a real process/service identity requirement.
+
+**Falsifier:** worker restarts, changes tenant, loses attestation or is revoked; old credentials must expire and new work must not inherit the previous worker's authority.
+
+**Confidence:** 8/10. Sources: [SPIFFE concepts](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/); [SPIFFE Workload API](https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE_Workload_API.md).
+
+### Round 41 — Policy decision and policy enforcement are separate owners
+
+**Evidence:** OPA defines itself as a policy decision point; application components remain policy enforcement points. OPA recommends deployment near the enforcement point when local calls improve latency and reliability.
+
+**Useful pattern:** a policy evaluator may return a decision, obligations and policy revision, but the component holding the protected resource enforces it. Policy inputs must be authenticated and sufficiently fresh; denial and evaluator outage behavior must be explicit.
+
+**Pros:** reusable policy evaluation across products and testable rules. **Cons:** policy engines add data synchronization, latency, language learning and failure-mode complexity.
+
+**Anti-pattern:** central policy service becomes the only enforcement boundary; callers trust a prior UI decision; cache allow decisions forever.
+
+**Transfer:** retain existing Identity/OpenFGA and owner-specific authorization mechanisms. Consider OPA only for demonstrably cross-product policy reuse; do not duplicate OpenFGA relationship facts or every service's simple local checks.
+
+**Falsifier:** stale allow decision after grant revocation, policy service outage, malformed input and a forged tenant identity; the receiver must not perform an unauthorized effect.
+
+**Confidence:** 9/10. Sources: [OPA concepts](https://www.openpolicyagent.org/docs); [OPA deployment](https://www.openpolicyagent.org/docs/deploy).
+
+### Round 42 — Capability tokens need attenuation, audience and revocation semantics
+
+**Evidence:** capability-security systems and workload identity systems distinguish possession of a narrowly scoped authority from a general user session. SPIFFE identity is a workload identity, not itself a product permission.
+
+**Useful pattern:** when delegating authority to a worker, use short-lived, audience-bound, resource-scoped grants with minimal operations and explicit expiry/revocation. A child operation may receive only a subset of the parent authority. Do not forward an entire user session to an untrusted plugin.
+
+**Pros:** limits blast radius and makes delegated work auditable. **Cons:** token minting/renewal and cancellation paths are more complex; too many tokens can create operational overhead.
+
+**Anti-pattern:** pass the Host's unrestricted bearer token to every plugin; treat plugin identity as permission; allow a delegated worker to broaden its own capabilities.
+
+**Transfer:** existing Identity/Platform/Runtime owners should define token semantics. A local trusted module may use in-process typed capabilities rather than cryptographic tokens; use tokens at real trust/process/network boundaries.
+
+**Falsifier:** a worker attempts a different resource, tenant, audience or action; the receiver rejects it even when the token remains cryptographically valid.
+
+**Confidence:** 8/10. Sources: [SPIFFE Workload API](https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE_Workload_API.md); [OPA](https://www.openpolicyagent.org/docs).
+
+### Round 43 — Publisher verification is reputation evidence, not a security guarantee
+
+**Evidence:** VS Code Marketplace describes verified publishers, malware scanning, dynamic detection, name-squatting controls, blocklists and signature verification. It still warns that extensions execute with the extension host's permissions.
+
+**Useful pattern:** expose separate trust signals: publisher identity verification, package signature, build provenance, static scan, dynamic scan, community reports, maintenance status and installed permissions. A verified badge should explain exactly what was verified.
+
+**Pros:** helps users assess supply-chain risk. **Cons:** scanning can miss behavior; publisher verification does not guarantee safe code; reputation can be gamed.
+
+**Anti-pattern:** show one green “trusted” badge; treat popularity or verified domain ownership as proof of code safety.
+
+**Transfer:** EF can provide verifiable artifact/provenance facts; product marketplace UX communicates independent signals. Host still enforces runtime capabilities.
+
+**Falsifier:** signed package from a verified but compromised publisher attempts a forbidden effect; the runtime receiver must deny it regardless of badge.
+
+**Confidence:** 9/10. Source: [VS Code extension runtime security](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security).
+
+### Round 44 — Marketplace admission is a layered review pipeline, not one scan
+
+**Evidence:** VS Code Marketplace combines package signature verification, malware/secret scans, dynamic detection, verified publisher identity, suspicious usage monitoring and blocklists. OpenAI plugin guidelines emphasize user trust, privacy and fair, transparent developer expectations.
+
+**Useful pattern:** use multiple independent signals: artifact and publisher verification, static dependency analysis, secret scanning, sandboxed dynamic tests, capability review, privacy/data disclosure and post-publication monitoring. Risk-based review should be stricter for network/filesystem/credential capabilities.
+
+**Pros:** layered detection and transparent trust. **Cons:** false positives, review latency and operating cost; no scan proves absence of malicious behavior.
+
+**Anti-pattern:** rely on one antivirus scan or human approval; scan only first release and ignore updates; let review latency become a universal bottleneck for private/internal plugins.
+
+**Transfer:** separate public marketplace admission from local/private plugin installation. Keep EF's artifact checks automated; apply risk-proportionate product review for higher-impact capabilities.
+
+**Falsifier:** a harmless low-risk UI-only plugin and a plugin requesting filesystem/network/credential access must not receive identical review solely because their package sizes match.
+
+**Confidence:** 8/10. Sources: [VS Code security](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security); [OpenAI plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines).
+
+### Round 45 — Build provenance must describe the actual artifact, not just the source repository
+
+**Evidence:** SLSA v1.2 separates Build and Source tracks. Build provenance describes who built an artifact, the process and its inputs; higher levels strengthen tamper resistance and dependency completeness. The spec explicitly expects consumers to define what provenance they accept.
+
+**Useful pattern:** bind the artifact digest to source revision, builder identity, workflow identity, resolved dependencies and build parameters. Verify provenance against consumer-owned expectations, not merely that an attestation exists.
+
+**Pros:** traceable artifact production and better incident response. **Cons:** build platform hardening and dependency completeness require investment; not every language/toolchain can immediately reach the same level.
+
+**Anti-pattern:** accept any valid provenance; assume repository URL means canonical source; claim reproducibility when no independent rebuild has been compared.
+
+**Transfer:** extend EF's existing provenance verification with explicit policy levels per artifact profile. Do not turn a provenance level into a blanket runtime permission.
+
+**Falsifier:** artifact built from an unapproved workflow, fork, mutable dependency or changed builder identity must fail despite a cryptographically valid attestation.
+
+**Confidence:** 9/10. Sources: [SLSA tracks v1.2](https://slsa.dev/spec/v1.2/tracks); [SLSA build provenance](https://slsa.dev/spec/v1.2/build-provenance).
+
+### Round 46 — Update metadata must resist rollback, freeze and mix-and-match attacks
+
+**Evidence:** TUF defines signed metadata roles, threshold trust, delegation, metadata version checks and expiry. The spec explicitly requires clients to reject rollback and freeze conditions.
+
+**Useful pattern:** maintain monotonic trusted metadata versions, expiry, delegated publisher roles and explicit revocation. A client should not accept a previously valid but now stale manifest simply because its signature still verifies.
+
+**Pros:** protects offline caches and update clients from stale/malicious mirrors. **Cons:** client persistent state and recovery from lost metadata become important; key rotation/delegation adds operational complexity.
+
+**Anti-pattern:** “signature valid” equals “latest and authorized”; accept downgrade silently; let one long-lived root key publish all plugins and policies.
+
+**Transfer:** reuse EF's signed artifact and source-bound policy; investigate TUF metadata semantics only at the plugin catalog/update authority boundary. Do not implement TUF wholesale if the existing registry already supplies equivalent verified guarantees.
+
+**Falsifier:** mirror replays old package metadata, serves a mix of versions or freezes a client on a revoked artifact; client must detect and refuse.
+
+**Confidence:** 9/10. Sources: [TUF specification](https://github.com/theupdateframework/specification/blob/master/tuf-spec.md); [TUF roles and metadata](https://updateframework.com/docs/metadata/).
+
+### Round 47 — SBOM and dependency vulnerability response are lifecycle obligations
+
+**Evidence:** SLSA provenance supports dependency tracing; VS Code Marketplace scans extension packages and can block or uninstall extensions whose dependencies are found vulnerable. A plugin's private transitive dependency tree matters even when the plugin's top-level package is unchanged.
+
+**Useful pattern:** generate an SBOM for the shipped artifact, retain dependency digests and licenses, continuously map advisories to installed plugin versions, and define the action: warn, update, disable, quarantine or revoke. Distinguish direct and transitive exposure.
+
+**Pros:** faster impact assessment and targeted response. **Cons:** false positives, license interpretation and long-tail old versions create support burden.
+
+**Anti-pattern:** scan only package.json; update every dependency automatically without compatibility evidence; leave known critical vulnerable artifacts installed indefinitely without an explicit exception.
+
+**Transfer:** EF owns artifact/package facts; product Host owns installed-version inventory and user-facing remediation; central vulnerability response must not silently mutate user data or execute plugin migrations.
+
+**Falsifier:** a critical vulnerability appears in a nested dependency shared by multiple plugins; enumerate affected artifact digests and demonstrate scoped remediation without disabling unrelated plugins.
+
+**Confidence:** 8/10. Sources: [SLSA provenance](https://slsa.dev/spec/v1.2/build-provenance); [VS Code extension security](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security).
+
+### Round 48 — Plugin-owned storage needs an explicit tenancy and ownership contract
+
+**Evidence:** Paperclip scopes plugin migrations to plugin namespaces; AWS tenant guidance distinguishes pooled, bridged and siloed data. Neither approach means every plugin should own a separate database.
+
+**Useful pattern:** define data owner, tenant scope, plugin identity, schema revision, retention, backup/export, encryption boundary and deletion policy for each persisted dataset. Prefer a Host-mediated data capability with namespaced access over arbitrary plugin SQL.
+
+**Pros:** safe upgrades/uninstall and clear data portability. **Cons:** namespacing and migration coordination add work; one shared store still needs strong query/row-level enforcement.
+
+**Anti-pattern:** plugin tables become canonical product state; uninstall drops user data by default; plugin-supplied tenant key determines storage scope.
+
+**Transfer:** product data owner controls canonical storage; plugin gets explicit namespace and APIs. Use dedicated stores only when isolation, scale or independent lifecycle justifies them.
+
+**Falsifier:** plugin uninstall, tenant transfer, plugin fork, backup restore and schema migration must preserve unrelated product data and respect deletion consent.
+
+**Confidence:** 9/10. Sources: [AWS tenant architecture](https://docs.aws.amazon.com/solutions/multi-tenant-architectures-on-aws/); [Paperclip plugin spec](https://github.com/paperclipai/paperclip/blob/629281b1e8a4bae014d682a99aa6cd790508414d/doc/plugins/PLUGIN_SPEC.md).
+
+### Round 49 — Configuration precedence is a public contract
+
+**Evidence:** large plugin platforms combine defaults, product policy, organization settings, tenant settings, user settings, workspace configuration and plugin-local state. VS Code extension settings and Backstage configuration illustrate different levels of owner-controlled configuration.
+
+**Useful pattern:** document a deterministic precedence chain, schema version, source/owner, validation, secret classification and effective-value explanation. Separate policy-enforced values from user-editable preferences. A plugin may request configuration but cannot override Host security policy.
+
+**Pros:** reproducible behavior and explainable effective settings. **Cons:** precedence is easy to misunderstand; dynamic reload requires atomic snapshots and validation.
+
+**Anti-pattern:** last-write-wins across unrelated scopes; silently ignore unknown required config; store secrets in ordinary plugin settings; let workspace config override enterprise restrictions.
+
+**Transfer:** Host owns effective configuration and policy. Plugins expose typed schemas and defaults; they do not implement a second configuration engine.
+
+**Falsifier:** conflicting org, tenant, user and workspace values plus a revoked security setting; the effective value and explanation must be deterministic.
+
+**Confidence:** 8/10. **Next evidence:** one end-to-end config fixture with precedence, schema upgrade and secret redaction.
+
+Sources: [VS Code extension settings](https://code.visualstudio.com/api/references/contribution-points#contributes.configuration); [Backstage configuration](https://backstage.io/docs/conf/).
+
+### Round 50 — Disable, uninstall, delete-data and finalization are separate operations
+
+**Evidence:** Kubernetes deletion uses a finalization phase; finalizers may run independently and ordering is deliberately not enforced because ordered finalizers can deadlock. Paperclip also distinguishes plugin lifecycle operations and plugin-owned data.
+
+**Useful pattern:** model disable (stop new activation), drain (finish/cancel admitted work), uninstall (remove runtime/package), archive (retain recoverable metadata/data) and delete data (explicit irreversible operation) separately. Cleanup is owner-specific and idempotent; a stuck finalizer remains visible with retry/force policy.
+
+**Pros:** avoids accidental data loss and false completion. **Cons:** cleanup debt and operator recovery need UI and telemetry.
+
+**Anti-pattern:** uninstall means delete all data; report success after scheduling cleanup; enforce a global sequential cleanup chain with hidden cross-dependencies.
+
+**Transfer:** LMU owns generation retirement; Host owns installation and data deletion; Runtime owns physical process cleanup. No single component should claim physical release without evidence.
+
+**Falsifier:** process is offline during uninstall, a resource owner fails, another plugin shares a provider, and the user requests data export; cleanup must resume without deleting shared resources.
+
+**Confidence:** 9/10. Sources: [Kubernetes API finalization](https://kubernetes.io/docs/reference/using-api/api-concepts/); [Kubernetes garbage collection](https://kubernetes.io/docs/concepts/architecture/garbage-collection/).
+
+### Round 51 — Desired/observed reconciliation should be idempotent and scoped
+
+**Evidence:** Kubernetes controllers repeatedly reconcile desired and observed state. Finalizers and owner references make cleanup explicit; Temporal Worker Controller coordinates versioned worker deployments and retires old versions when safe.
+
+**Useful pattern:** represent desired plugin version/grants/placement separately from observed installed/active/healthy generation. A reconciler computes the smallest corrective action, records progress and can safely repeat after crash. It must not infer success from a command being issued.
+
+**Pros:** recoverable control loops and reduced manual repair. **Cons:** drift detection, retry budgets and stale observation handling need design.
+
+**Anti-pattern:** imperative scripts with no durable intent; one global reconciler mutating every product; treat “request accepted” as “converged”.
+
+**Transfer:** product Host owns desired state; LMU/Platform/Runtime provide observed facts at their owners. Reconcile only affected installations and preserve independent progress.
+
+**Falsifier:** crash between prepare and publish, stale observation, duplicate reconcile and unavailable worker; retry converges once without repeating irreversible effects.
+
+**Confidence:** 9/10. Sources: [Kubernetes API concepts](https://kubernetes.io/docs/reference/using-api/api-concepts/); [Temporal Worker Controller](https://temporal.io/changelog/worker-versioning-continue-as-new-worker-controller).
+
+### Round 52 — At-least-once delivery requires idempotent effects and explicit unknown outcomes
+
+**Evidence:** JetStream provides at-least-once delivery: an unacknowledged message can be redelivered. Its docs distinguish ack, nak, term and in-progress; a duplicate delivery is normal after crash or lost acknowledgement.
+
+**Useful pattern:** each effect has a stable identity and payload digest; receiver records accepted/completed outcome; retries reuse the same identity. Separate transport acknowledgement from business effect completion. Unknown outcome is reconciled, not blindly repeated.
+
+**Pros:** safe retries and auditable recovery. **Cons:** receiver-side durable deduplication and retention are required; not all external providers support idempotency.
+
+**Anti-pattern:** claim exactly-once because the queue has deduplication; create a new effect ID for every retry; ack before durable effect acceptance.
+
+**Transfer:** use existing Runtime/ReviewRouter effect receipts and NATS owner contracts. Plugins must use Host-mediated effect APIs for high-impact actions, not invent private retry semantics.
+
+**Falsifier:** provider accepted an action but ACK was lost; retry must resolve the original effect receipt and produce one business effect.
+
+**Confidence:** 10/10. Sources: [NATS JetStream](https://docs.nats.io/concepts/jetstream); [JetStream ack/redelivery](https://docs.nats.io/learn/jetstream/acknowledgment).
+
+### Round 53 — Backpressure must bound bytes and work, not just task counts
+
+**Evidence:** JetStream pull consumers support bounded batches, expiry and maximum pending acknowledgements; docs warn that a message-count batch can consume unexpectedly large memory and provide byte bounds. Flow control is shared across workers attached to a consumer.
+
+**Useful pattern:** bound queue depth, in-flight count, bytes, stream buffer, retry backlog, response size and per-plugin concurrency. Apply backpressure at ingress and preserve capacity for cancellation, revocation and cleanup.
+
+**Pros:** protects Host and unrelated plugins under overload. **Cons:** admission may reject/defer work; byte estimates and fairness need measurement.
+
+**Anti-pattern:** unbounded Promise queues, unbounded streams, count-only limits for large payloads, or a single global semaphore that lets one plugin starve all others.
+
+**Transfer:** Runtime and NATS own actual execution/transport bounds; LMU accounts for overlap and old-generation work; plugin manifest can declare requested resource classes but cannot choose its own quotas.
+
+**Falsifier:** one plugin produces large slow messages while another needs stop/revoke; memory and control-plane latency remain within measured bounds.
+
+**Confidence:** 9/10. Sources: [NATS pull consumers](https://docs.nats.io/learn/jetstream/pull-consumers); [NATS JetStream consumers](https://docs.nats.io/nats-concepts/jetstream/consumers).
+
+### Round 54 — Resource fairness is multidimensional and hierarchical
+
+**Evidence:** NATS has consumer-level pending limits; AWS tenant models trade isolation against utilization; Temporal recommends sizing queues and workers by workload type. These mechanisms do not alone provide fair multi-tenant resource allocation.
+
+**Useful pattern:** account separately for CPU, memory, process slots, network, storage, API rate, concurrency and provider spend. Apply hierarchy: organization → product → tenant → plugin → invocation. Distinguish hard safety limits from soft fairness targets and reserve control/cleanup capacity.
+
+**Pros:** noisy-neighbor protection and predictable budgets. **Cons:** vector accounting and borrowed capacity are complex; overly strict per-plugin quotas waste idle resources.
+
+**Anti-pattern:** one concurrency number represents all resource costs; tenant can bypass limits by installing many plugins; cleanup shares a saturated queue with ordinary work.
+
+**Transfer:** reuse existing Runtime C0–C3 capacity work and product budget ownership. Do not add a second scheduler inside EF or LMU.
+
+**Falsifier:** one tenant fans out many cheap-looking but memory-heavy plugins; another tenant's cancellation and critical control path still progresses.
+
+**Confidence:** 8/10. Sources: [AWS multi-tenant guidance](https://docs.aws.amazon.com/solutions/multi-tenant-architectures-on-aws/); [Temporal worker deployment](https://docs.temporal.io/best-practices/worker).
+
+### Round 55 — Durable work must be pinned to the code version that understands it
+
+**Evidence:** Temporal Worker Versioning pins workflows to a worker deployment version and recommends it over ad hoc code patching for production deployments. Long-running workflows can upgrade at Continue-as-New boundaries.
+
+**Useful pattern:** record artifact digest, contract revision and execution generation for every durable obligation. Existing work remains on a compatible version or crosses a declared safe continuation/migration boundary. New work routes to the new generation after the publication barrier.
+
+**Pros:** avoids old histories executing incompatible new code. **Cons:** old worker versions and artifacts must be retained; long-lived work delays retirement.
+
+**Anti-pattern:** deploy a new plugin package and let every old serialized task resume on it; assume schema migration rewrites provider history safely.
+
+**Transfer:** LMU and Runtime own generation/continuation; product Host owns desired routing; EF retains verified artifact bytes. Use Temporal's versioning concept without duplicating Temporal's workflow engine.
+
+**Falsifier:** a months-long task resumes after a breaking plugin update; it must use the pinned version or a tested safe upgrade boundary.
+
+**Confidence:** 9/10. Sources: [Temporal worker best practices](https://docs.temporal.io/best-practices/worker); [Worker Versioning](https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning).
+
+### Round 56 — Canary rollout is per target and per risk domain, not a fleet-wide pause
+
+**Evidence:** Backstage has release cohorts and package skew rules; Temporal Worker Versioning supports gradual traffic ramp, version-specific pinning and rollback. TUF handles stale/rollback metadata independently of application rollout.
+
+**Useful pattern:** qualify a target, run canaries against declared consumers, promote it, then allow compatible consumers to migrate independently. Serialize only conflicting appends, same-resource migrations or a target's own canary remediation. Independent targets should proceed concurrently when their contracts and resources do not conflict.
+
+**Pros:** reduces blast radius without making unrelated teams wait. **Cons:** multiple target cohorts require clear compatibility and resource-conflict modelling.
+
+**Anti-pattern:** one global rollout lock for unrelated repos; or remove every rollout guard and allow unqualified targets into production.
+
+**Transfer:** this supports the scoped Central policy direction in [#496](https://github.com/agent-teams-ai/.github/pull/496). Preserve same-target pre-recommendation canary controls and append-only evidence; remove only unrelated global serialization after validator and immutable workflow audit.
+
+**Falsifier:** two independent repositories move to different qualified targets while a third uses a shared dependency; independent work proceeds but the shared-resource conflict is still rejected.
+
+**Confidence:** 8/10. Sources: [Temporal Worker Versioning](https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning); [Backstage versioning](https://backstage.io/docs/overview/versioning-policy/).
+
+### Round 57 — Support policy is part of the public API
+
+**Evidence:** Backstage explicitly documents deprecation phases, release channels, supported Node versions and frontend/backend plugin skew. VS Code web extensions have a different runtime from Node extensions despite sharing the extension shape.
+
+**Useful pattern:** publish supported Host/API versions, runtime profiles, deprecation dates, migration guide and security backport policy. Distinguish “still installs”, “supported”, “security-maintained” and “works but unsupported”.
+
+**Pros:** predictable upgrades for external authors. **Cons:** support windows create maintenance obligations and constrain breaking changes.
+
+**Anti-pattern:** support every historical plugin version forever; remove APIs without notice; assume desktop Node plugin runs in browser because the manifest is shared.
+
+**Transfer:** EF owns package compatibility facts; product owners define supported Host profiles; release train policy is shared but not an arbitrary global lockstep.
+
+**Falsifier:** a plugin's backend supports a new API while its frontend remains old; the compatibility matrix must state whether the pair is deployable and which update order is required.
+
+**Confidence:** 9/10. Sources: [Backstage versioning policy](https://backstage.io/docs/overview/versioning-policy/); [VS Code Web Extensions](https://code.visualstudio.com/api/extension-guides/web-extensions).
+
+### Round 58 — Observability schemas should be designed for cross-team reuse and bounded cardinality
+
+**Evidence:** OpenTelemetry semantic conventions recommend reusing common attributes, defining owners and prototyping conventions before stabilizing them. Plugin ecosystems need comparable lifecycle, error and resource measurements.
+
+**Useful pattern:** stable low-cardinality metrics for plugin class, profile, runtime and outcome; high-cardinality install/generation/invocation identities belong in traces/logs with privacy controls. Define semantic conventions and owners before dozens of teams invent similar attributes.
+
+**Pros:** comparable dashboards and reusable diagnostics. **Cons:** conventions need governance; excessive attributes increase storage, privacy and query costs.
+
+**Anti-pattern:** tenant/user/plugin-instance IDs as metric labels; plugin code can forge Host audit events; logs become the only record of security decisions.
+
+**Transfer:** reuse OpenTelemetry and existing Agent Notifications/Runtime telemetry owners. Authoritative permission, artifact and effect events are emitted by the actual owner, not inferred from plugin logs.
+
+**Falsifier:** 100k plugin instances generate telemetry; metrics remain queryable and bounded while an individual invocation remains traceable.
+
+**Confidence:** 9/10. Sources: [OpenTelemetry conventions](https://opentelemetry.io/docs/specs/semconv/how-to-write-conventions/); [OpenTelemetry resource attributes](https://opentelemetry.io/docs/specs/semconv/resource/).
+
+### Round 59 — Independent conformance must test the ecosystem, not just the SDK
+
+**Evidence:** Pact consumer-driven contracts test the interactions consumers actually use; Backstage release lines maintain compatibility constraints; VS Code Marketplace tests/scans packaged extensions, not just source code.
+
+**Useful pattern:** provide a conformance kit with independent consumer Hosts, packed artifact verification, positive/negative capability tests, UI contribution validation, runtime profile tests and upgrade/uninstall recovery. Each Host supplies an independent oracle for its actual behavior.
+
+**Pros:** external authors can self-serve compatibility before submission. **Cons:** conformance maintenance and test fixtures are ongoing work; a single universal test matrix can become too large.
+
+**Anti-pattern:** SDK tests the SDK against itself; two adapters around the same implementation count as independent providers; only source tests run and the packed package is never installed.
+
+**Transfer:** EF owns package/contract conformance; GM owns composition behavior; LMU owns update lifecycle evidence; products own actual useful outcomes. Reuse the existing A–J and owner test suites instead of duplicating them.
+
+**Falsifier:** a package passes unit tests but has missing exports, incompatible peer dependencies or a denied receiver action; conformance must catch the actual consumer failure.
+
+**Confidence:** 9/10. Sources: [Pact](https://docs.pact.io/); [Pact Broker compatibility matrix](https://docs.pact.io/pact_broker); [VS Code Marketplace security](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security).
+
+### Round 60 — The plugin ecosystem needs self-service governance and a real support model
+
+**Evidence:** VS Code Marketplace publishes security indicators, verified publishers, reporting and blocklist response; Backstage documents release policy and deprecation; Team Topologies describes platform-as-a-service interactions and the cost of permanent collaboration.
+
+**Useful pattern:** give plugin authors a self-service path for registration, documentation, local conformance, provenance, capability requests, compatibility, publishing, deprecation and vulnerability response. Every plugin has an owning team/contact and support status. Escalate review based on actual capability risk, not every routine change.
+
+**Pros:** scales beyond the core team and enables external contributions. **Cons:** marketplace moderation, security response and API support require staffing; self-service does not mean no review.
+
+**Anti-pattern:** every plugin update requires a central architecture board; or no one owns abandoned plugins, vulnerabilities or breaking changes.
+
+**Transfer:** Engineering Research records shared lessons; EF provides reusable admission/conformance; product Host owns installation/grants; plugin publisher owns maintenance and security response. Define service levels only when the organization can staff them.
+
+**Falsifier:** core team is unavailable and an external author submits a compatible low-risk patch; routine checks can self-serve, while a high-risk permission change receives a proportionate review and an abandoned vulnerable plugin can be revoked.
+
+**Confidence:** 8/10. Sources: [VS Code runtime security](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security); [Backstage versioning policy](https://backstage.io/docs/overview/versioning-policy/); [Team Topologies](https://teamtopologies.com/key-concepts).
+
+## Second-campaign synthesis — additional decisions that matter at ecosystem scale
+
+The 30 new rounds do not justify a new universal control plane. They sharpen the original architecture:
+
+1. **Stable identity and provenance:** plugin identity, publisher, artifact digest, source and runtime generation are separate facts.
+2. **Explicit precedence:** built-in, organization, user, workspace and development sources cannot silently shadow one another.
+3. **Compatibility as a graph:** package release train, capability revision, runtime profile and frontend/backend skew need explicit supported combinations.
+4. **Security is enforced at the receiver:** manifest, signature, publisher badge, UI and policy decision are not grants.
+5. **Trust is layered:** trusted in-process, trusted worker and untrusted sandbox are distinct; UI trust and backend trust are separate.
+6. **Tenant scope is end-to-end:** process, credentials, data, queues, cache, storage and telemetry all need an explicit isolation story.
+7. **Supply-chain security continues after install:** provenance, SBOM, vulnerability mapping, revocation, update freshness and rollback defense are lifecycle functions.
+8. **Desired state is not observed success:** reconcile idempotently, retain cleanup debt, and only claim completion when the owning subsystem proves it.
+9. **Effects are at-least-once unless proven otherwise:** stable identity, payload digest, receipt and reconciliation are essential.
+10. **Performance protection is multi-dimensional:** byte limits, concurrency, memory, CPU, external API quotas and control-plane reserve all matter.
+11. **Long-running work is version-affine:** old work must execute against compatible code or cross an explicit safe upgrade boundary.
+12. **Independent rollout is the default:** serialize real conflicts, not unrelated repositories or AI agents.
+13. **Support is a contract:** deprecation, security backports, compatibility windows and publisher responsibility must be visible.
+14. **Conformance is consumer-owned:** test the actual packed artifact, independent Host, negative authorization and lifecycle, not just the SDK itself.
+15. **Governance must be self-service:** platform rules should encode real invariants and keep routine changes moving.
+
+## Additional anti-patterns from the second campaign
+
+| Anti-pattern | Failure at scale | Safer pattern |
+|---|---|---|
+| Mutable display name as plugin identity | Name squatting and ownership confusion | Immutable ID plus publisher principal and artifact digest |
+| Implicit source precedence | Workspace or user package shadows trusted extension | Explicit source rank and visible override |
+| One platform version for every plugin | Forced synchronized releases | Release train plus independently versioned packages and compatibility matrix |
+| Capability equals permission | Manifest becomes self-authorizing | Technical negotiation then receiver-side grant enforcement |
+| One central runtime proxy for all plugin calls | Latency and availability bottleneck | Local data plane; control plane for policy and metadata |
+| Tenant ID accepted from plugin input | Confused deputy / cross-tenant access | Authenticated context and owner-side resource check |
+| Static API keys in plugin config | Secret theft and poor revocation | Short-lived workload identity at real process boundaries |
+| “Verified publisher” means trusted code | Reputation signal is overstated | Separate publisher, provenance, scan, grant and runtime enforcement signals |
+| Single malware scan is a security gate | Misses dependency, behavior and later update risks | Layered static/dynamic/provenance review and ongoing monitoring |
+| Signed artifact without freshness | Rollback/freeze/mix-and-match attacks | Monotonic metadata, expiry, delegation and revocation |
+| SBOM generated but never used | Vulnerable installed versions remain unknown | Map advisories to installed immutable artifact digests |
+| Plugin owns canonical product tables | Upgrade/uninstall crosses domain ownership | Host-owned data ports and namespaced plugin state |
+| Unspecified config precedence | Security override or user preference is silently lost | Deterministic precedence and effective-value explanation |
+| Uninstall equals delete | Data loss and false cleanup success | Separate disable, drain, uninstall, archive and delete-data |
+| Imperative deployment script only | Crash leaves unknown partial state | Desired/observed state and idempotent reconciliation |
+| Queue ack means effect happened | Duplicate or lost external actions | Stable effect identity, receiver receipt and reconciliation |
+| Count-only queue limits | Large payloads exhaust memory | Byte + count + concurrency budgets |
+| One semaphore for all plugins | Noisy neighbor blocks critical work | Hierarchical quotas and reserved control capacity |
+| New code runs old durable work | Version/schema mismatch corrupts history | Pin work to compatible generation or upgrade at safe boundary |
+| Global rollout lock | Independent teams and agents wait unnecessarily | Per-target and shared-resource conflict checks |
+| Unlimited support promise | Permanent compatibility burden | Explicit support/deprecation/security windows |
+| Telemetry ID as metric label | Cardinality explosion | Low-cardinality metrics plus trace correlation |
+| SDK self-tests are conformance | Shared implementation hides shared defects | Independent consumer Host and oracle |
+| Central review for every change | Platform team becomes throughput bottleneck | Risk-tiered self-service and explicit high-risk review |
+| Abandoned plugin has no owner | Vulnerabilities and breaking changes linger | Publisher ownership, support status, revocation and transfer policy |
+
+## Decision register — recommended defaults and remaining uncertainty
+
+Scores are R/U/C (reliability, confidence, complexity), each out of ten; complexity 10 is hardest. LOC are rough incremental handwritten production / test code for a representative first Host after reuse of existing owners, not a total programme estimate.
+
+| Question | Options and recommendation | R/U/C | P / T LOC | What would change the decision |
+|---|---|---:|---:|---|
+| Immutable plugin identity | A: publisher-scoped immutable ID + artifact digest (recommended); B: package coordinate only; C: display name | 9/9/3 | 100–250 / 150–300 | A real federation/catalog migration may require an explicit identity-transfer protocol |
+| Source precedence | A: explicit Host policy (recommended); B: first path wins; C: latest wins | 9/8/3 | 80–180 / 120–250 | A product-specific development workflow may add a clearly scoped local override |
+| Release compatibility | A: release train + package/capability compatibility matrix (recommended); B: one global version; C: unconstrained independent semver | 9/8/5 | 250–600 / 400–900 | Number of independently deployed Hosts and plugin pairs |
+| Tenant isolation | A: profile by threat and data class (recommended); B: one shared pool; C: one silo per tenant | 9/8/6 | Existing owner work; 300–800 / 500–1,200 for first integration | Threat model, tenant size distribution and actual process/DB deployment |
+| Workload identity | A: reuse existing Identity, short-lived credentials at worker boundary (recommended); B: static env secrets; C: introduce SPIRE everywhere | 9/7/6 | 150–400 / 250–500 | Number of cross-host processes and actual credential rotation requirements |
+| Policy engine | A: owner-local enforcement, optional shared PDP (recommended); B: OPA for every call; C: duplicated policy in each plugin | 9/8/5 | 100–300 / 200–450 | Demonstrated policy reuse and latency/availability measurements |
+| Plugin storage | A: Host-mediated namespace and owner APIs (recommended); B: direct plugin SQL; C: separate DB per plugin | 9/8/4 | 150–350 / 250–500 | Data isolation, independent lifecycle or workload scale justifies a separate store |
+| Update metadata | A: existing verified authority plus TUF-equivalent freshness/rollback guarantees (recommended); B: add full TUF client; C: signature-only | 9/8/6 | 250–700 / 400–900 | Existing EF proof does not cover an actual freeze/rollback threat |
+| Marketplace review | A: risk-tiered layered checks (recommended); B: one scan; C: manual approval of all updates | 9/8/5 | 250–600 / 400–900 | Public marketplace launch and staffed moderation/support |
+| Reconciliation | A: owner-scoped idempotent reconciliation (recommended); B: imperative scripts; C: central universal reconciler | 9/8/5 | Existing LMU/Platform work; only missing adapter | Actual cross-owner convergence gap |
+| Effect delivery | A: stable receipts and at-least-once recovery (recommended); B: assume exactly once; C: blind retry | 10/9/5 | Existing Runtime contracts; 100–250 / 250–500 for plugin adapter | Provider-native idempotency/receipt capability |
+| Resource fairness | A: hierarchical multi-dimensional budgets (recommended); B: single concurrency cap; C: unlimited per-plugin work | 9/8/7 | Existing Runtime C0–C3; avoid duplicate code | Real capacity traces and workload distribution |
+| Long-running versioning | A: pin to compatible generation and explicit safe boundary (recommended); B: always latest; C: keep every version forever | 9/8/6 | Existing LMU/Runtime work; only missing joins | Real provider continuation semantics |
+| Observability | A: OpenTelemetry semantic conventions with bounded cardinality (recommended); B: custom per-repo metric names; C: all IDs as labels | 9/8/4 | 100–250 / 150–300 | Existing telemetry ownership and retention policy |
+| Ecosystem governance | A: self-service with risk-tiered review and publisher support obligations (recommended); B: central approval for all; C: unreviewed public installs | 9/8/5 | 200–500 / 300–700 | Marketplace size and actual operations staffing |
+
+## Next discriminating experiments — avoid a giant test matrix
+
+These are the smallest tests that can disprove the most consequential assumptions. Reuse existing product test Hosts and owner harnesses.
+
+1. **Identity/precedence test:** same name, different publishers, workspace override, built-in and private organization source. Confirm deterministic winner and no silent trust transfer.
+2. **Version-skew test:** independently versioned core, plugin UI, backend and worker; test supported and unsupported combinations before execution.
+3. **Tenant-boundary test:** two tenants, same plugin and IDs, shared worker, cache, queue and storage; attempt forged tenant context and stale grant.
+4. **Supply-chain test:** valid signature but wrong source, wrong workflow, old metadata, revoked publisher, vulnerable transitive dependency and artifact mutation.
+5. **Uninstall/reconcile test:** Host offline during disable/uninstall, worker process survives, cleanup owner fails, retry occurs twice, shared provider remains borrowed.
+6. **Effect test:** provider accepts but ACK is lost; redelivery reuses the original receipt and produces one effect.
+7. **Fairness/backpressure test:** large payload producer saturates one plugin; independent plugin and cleanup/control actions retain bounded latency.
+8. **Long-running version test:** workflow/task waits across deployment; old generation is pinned or migrates at a supported boundary.
+9. **Publisher lifecycle test:** author transfers plugin, abandons it, rotates key, receives vulnerability notice and revokes release. Audit and user-visible state remain truthful.
+10. **Conformance test:** clean external consumer installs packed artifact with no source checkout; independent oracle catches incompatible contract, unauthorized effect and incomplete cleanup.
+
+Do not add a universal 10 × runtime × framework × OS × trust × tenant matrix before these discriminators. Partition by claims and risk; use targeted mandatory profiles, broad scheduled compatibility coverage and real soak tests where they answer a defined question.
+
+## Research status and boundaries
+
+This second campaign is source-led and documentation-based. It adds no product implementation, no marketplace, no identity provider, no policy engine, no TUF client, no universal plugin runtime and no new product release gate. Existing product owners decide whether a finding changes their ADR or accepted plan.
+
+The first 30 rounds and this second 30 rounds together form a 60-lens research corpus. They are distinct research questions, not 60 executed product experiments. Previously executed internal probes remain in [Composition and Scale Evidence](composition-and-scale-evidence.md) with their original evidence class. New claims from official docs remain documented capabilities until tested in our actual product profiles.
+
 
 ## Source register and pinned observations
 
