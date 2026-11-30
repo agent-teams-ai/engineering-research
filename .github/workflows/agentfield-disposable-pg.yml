@@ -42,3 +42,7 @@ jobs:
           unzip -p evidence/experiments/agentfield-2026-11-30/live-server/live-recovery-evidence.zip probe_recovery.py > "$temp/probe_recovery.py"
           cp evidence/experiments/agentfield-2026-11-30/pg/probe_pg.py "$temp/"
           python3 "$temp/probe_pg.py"
+          "$pg_bin/createdb" -h 127.0.0.1 -p 15432 afrace
+          export AF_PG_URL="postgresql://$(id -un)@127.0.0.1:15432/afrace?sslmode=disable"
+          cp evidence/experiments/agentfield-2026-11-30/pg/probe_pg_race.py "$temp/"
+          python3 "$temp/probe_pg_race.py"
