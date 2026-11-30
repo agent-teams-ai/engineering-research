@@ -1245,6 +1245,100 @@ OD-009/029 and the existing Runtime S2 recovery owner. Keep the original
 identity excluded after compaction while allowing legitimate fresh intent.
 No product implementation or additional readiness gate is authorized.
 
+### Partial preparation across successor attempts
+
+A separate owner-local question follows from ADR-0008's "resolve or create"
+semantics and the CF-05 partial-success recovery trace. A successor process
+generation and request identity are not necessarily a new logical managed
+scope. If the predecessor already created the scope but failed before terminal
+readiness, deduplication by request ID alone cannot establish uniqueness across
+attempts. Conversely, blindly reusing a scope by Project ID alone cannot
+establish the compatibility of its binding or current lifecycle.
+
+Source: [Platform ADR-0008](https://github.com/agent-teams-ai/agent-teams-platform/blob/d90d5875ed8d5139bf60d7f0dc534fb2e8ada182/docs/decisions/0008-composite-managed-project-scope-readiness.md)
+and [CF-05](https://github.com/agent-teams-ai/agent-teams-platform/blob/d90d5875ed8d5139bf60d7f0dc534fb2e8ada182/docs/architecture/platform-orchestrator-review/concurrency-failure-traces.md#cf-05-partial-failure-and-reconciliation).
+The existing
+[Platform port](https://github.com/agent-teams-ai/agent-teams-platform/blob/d90d5875ed8d5139bf60d7f0dc534fb2e8ada182/packages/contexts/project-management/src/features/managed-project-scope-admission/application/ports/orchestration-scope-admission.ts)
+already separates project incarnation, process generation and command identity.
+It is a consumer-owned shape, not the receiving implementation or wire schema.
+
+**Proposed acceptance refinement:** the Orchestration Scope owner should
+distinguish the logical resource obligation from the request attempt. For a
+resumable obligation, resolve an existing compatible scope through the receiving
+owner before choosing whether to create. Incompatible binding, retirement or
+unprovable continuity requires explicit reconciliation, not a second scope or
+blind reuse. A different legitimate Project incarnation can proceed under its
+own current preconditions. Keep the Platform operation identity and producer
+identity separate. A compatible partial scope still requires the remaining
+producer-owned readiness steps before any terminal readiness receipt.
+
+The following bounded model was executed in Python 3.13.5 on 2026-12-01.
+It assumes the receiver has already reconciled the predecessor and has a
+continuous history, at most one existing scope record, and an independently
+established current admission decision for the successor. It tests the selected
+resource outcome only, not concurrent commits, authority transfer, cleanup or
+terminal readiness. The independent expected outcome table includes an
+unrelated old incarnation and a genuinely fresh one.
+
+| Candidate | Duplicate scope records | Incompatible or retired reuse | Other outcome errors | Correct legitimate outcomes |
+| --- | ---: | ---: | ---: | ---: |
+| Create per attempt | 3/20 | 0/20 | 0/20 | 7/8 |
+| Resolve by incarnation alone | 0/20 | 2/20 | 0/20 | 8/8 |
+| Resolve with binding and lifecycle checks | 0/20 | 0/20 | 0/20 | 8/8 |
+
+```python
+from itertools import product
+
+# Existing receiver-owned record: (project incarnation, binding, retired).
+# Predecessor reconciliation and current admission are separate preconditions.
+histories = (None, ('p1', 'a', False), ('p1', 'b', False),
+             ('p1', 'a', True), ('p0', 'a', False))
+# Independently specified expected results for p1 and p2 if authorized.
+expected = (('created', 'created'), ('reused', 'created'),
+            ('reconcile', 'created'), ('reconcile', 'created'),
+            ('created', 'created'))
+
+def apply(mode, records, key, allowed):
+    if not allowed:
+        return 'denied', records
+    found = next((r for r in records if r[0] == key), None)
+    if mode == 'attempt' or found is None:
+        return 'created', records + [(key, 'a', False)]
+    if mode == 'guarded' and (found[1] != 'a' or found[2]):
+        return 'reconcile', records
+    return 'reused', records
+
+cases = list(product(range(5), range(2), (False, True)))
+for mode in ('attempt', 'key-only', 'guarded'):
+    duplicates = invalid = errors = valid = 0
+    for i, j, allowed in cases:
+        before = [] if histories[i] is None else [histories[i]]
+        key = ('p1', 'p2')[j]
+        want = expected[i][j] if allowed else 'denied'
+        result, after = apply(mode, before, key, allowed)
+        duplicate = sum(r[0] == key for r in after) > 1
+        wrong_reuse = result == 'reused' and want == 'reconcile'
+        duplicates += duplicate
+        invalid += wrong_reuse
+        errors += ((result != want and not (duplicate or wrong_reuse))
+                   or (want == 'denied' and after != before))
+        valid += result == want and want in ('created', 'reused')
+    print(mode, len(cases), duplicates, invalid, errors, valid)
+    if mode == 'guarded':
+        assert (duplicates, invalid, errors, valid) == (0, 0, 0, 8)
+```
+
+Real owner conformance should cover concurrent successor delivery, a crash
+after scope creation but before binding, a crash after binding but before
+readiness, and delayed predecessor completion after the successor is admitted.
+The producer must prove its own durable resolution and reject invalid reuse;
+the consumer must validate only the current terminal composite receipt. Keep
+the existing CF-01/05 unknown-outcome and cancellation requirements. Do not
+infer that a fresh request proves predecessor non-acceptance. No new shared
+database, coordinator, product schema or accepted identifier is introduced by
+this model. This is synthetic research, not an implementation defect claim or
+product E2E.
+
 ### Next decision sequence and constraints
 
 | Candidate | Fit / expected reliability / complexity (1–10) | Decision boundary |
