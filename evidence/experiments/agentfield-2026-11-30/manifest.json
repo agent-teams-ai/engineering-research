@@ -50,7 +50,8 @@
     "approval-storage/results.txt": "4228fac4bb4412504e05733dce3e03f5a3e6485e",
     "delivery/probe_delivery.py": "65aee170c538e2cf8c3bf29709dbe9fa2d17b1d0",
     "delivery/results.txt": "fda6177f7cd1e8125499a05e6879c4a4f1f31c4b",
-    "live-server/live-evidence.zip": "d604b093ff0f83b1a8852f30aee8363a0c2b6169"
+    "live-server/live-evidence.zip": "d604b093ff0f83b1a8852f30aee8363a0c2b6169",
+    "live-server/live-replay-evidence.zip": "5bf506e51fffea37f33c43106fb50c80de25aeba"
   },
   "sha256": {
     "baseline/main_test.go": "d8a5911068493a4b4b343a51d38d33656c62187f0ea3cd07d8d57567110696d0",
@@ -69,7 +70,8 @@
     "approval-storage/results.txt": "ecb04c38e905f5ac0cf1c96bafbb9b2feed8d66052cecb5589a837cbd2bf804d",
     "delivery/probe_delivery.py": "5b65af512fc4ff3c09abd24d28fccb20a076bc1f53366bfdc6733182618b321d",
     "delivery/results.txt": "99c533622e0a329605f14f7ae03dd862839028c164e745d2a767816615cbe99d",
-    "live-server/live-evidence.zip": "69b7ebbe68695cc71d1f16e97d5a2168995a9ba65781128e3051c132418f1ddc"
+    "live-server/live-evidence.zip": "69b7ebbe68695cc71d1f16e97d5a2168995a9ba65781128e3051c132418f1ddc",
+    "live-server/live-replay-evidence.zip": "29db63aac8e1bdd721232c6974e9bddd78e7cf76dde21550fd926528c79f294d"
   },
   "attribution": "AgentField upstream algorithms and SQL were extracted with local stand-ins and reformatted; see source pins in the research record and upstream license retained unmodified.",
   "liveServer": {
@@ -82,19 +84,27 @@
     "binaryBytes": 43094480,
     "binarySha256": "7ae0613ec6ce30ee7b350952863da3d78c544e0db9157cff3d8cd764b7b4583f",
     "binaryVersion": "0.1.147 / 1d83dbb9 / Go 1.26.11 / linux-amd64",
-    "executedScripts": 3,
+    "executedScripts": 4,
     "scenarioGroups": [
       "AF-L01 actual routing and distinct admission",
       "AF-L02 premature completion notification",
       "AF-L03 controller crash after delivery claim",
       "AF-L04 actual approval API round semantics",
-      "AF-L05 relay retention/replay and owner-scoped access"
+      "AF-L05 relay retention/replay and owner-scoped access",
+      "AF-L06 actual nested workflow restart and replay occurrence identity"
     ],
     "scope": "Single actual control plane with SQLite and synthetic loopback HTTP worker/receiver; not full product, provider, multi-tenant, or multi-host qualification",
     "archive": "live-server/live-evidence.zip",
     "archiveBytes": 12051,
     "archiveSha256": "69b7ebbe68695cc71d1f16e97d5a2168995a9ba65781128e3051c132418f1ddc",
     "archiveGitBlob": "d604b093ff0f83b1a8852f30aee8363a0c2b6169",
-    "innerManifest": "live-manifest.json"
+    "innerManifest": "live-manifest.json",
+    "replayEvidence": {
+      "archive": "live-server/live-replay-evidence.zip",
+      "archiveBytes": 3611,
+      "archiveSha256": "29db63aac8e1bdd721232c6974e9bddd78e7cf76dde21550fd926528c79f294d",
+      "archiveGitBlob": "5bf506e51fffea37f33c43106fb50c80de25aeba",
+      "innerManifest": "replay-manifest.json"
+    }
   }
 }

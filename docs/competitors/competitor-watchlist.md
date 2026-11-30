@@ -1369,3 +1369,45 @@ implementation is admitted by this record.
 [af8-webhook-state]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/execution_webhooks.go
 [af8-relay]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/nodelink/pipe.go
 [af8-relay-http]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/relay.go
+
+### AF-L06 — actual nested replay and occurrence identity
+
+[L] The same verified release was executed again in a fresh disposable
+SQLite profile using two synthetic HTTP workers. The root invokes the
+same child target twice with equal input and forwards the real Run,
+parent and replay headers. The child returns a counted ordinal.
+
+| Actual execution | Root worker calls, cumulative | Child worker calls, cumulative | Result |
+| --- | ---: | ---: | --- |
+| Original synchronous root | 1 | 2 | [1, 2] |
+| Workflow restart, all-succeeded | 2 | 2 | [1, 1] |
+| Workflow restart, none | 3 | 4 | [3, 4] |
+
+Both restart requests were accepted (202) and their successor
+executions actually succeeded. The all-succeeded successor has two
+distinct child execution IDs. Both status_reason values independently
+name the first original child as replayed_from_execution. The
+no-reuse control dispatches both child calls. This confirms the
+documented [restart semantics](https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/docs/api/EXECUTION_RESTART.md)
+and the [source matcher](https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_prepare.go#L400-L491):
+the root reruns and equal-input calls reuse the first matching
+recorded result. It is a documented reuse tradeoff, not an allegation
+that a documented once-only execution guarantee was violated.
+Neither model cost nor real external effect safety was measured.
+
+For our owner contracts, distinguish one operation's receipt replay,
+workflow history replay, and opt-in cross-Run pure-result reuse.
+Even a pure result can depend on occurrence or context. Bind exact
+identity, version, authority and relevant input/dependency fingerprints.
+A new intended effect cannot be deduplicated just because input is
+equal. Use existing Temporal and Runtime reconciliation; no new
+workflow engine or global cache.
+
+The [replay evidence archive](../../evidence/experiments/agentfield-2026-11-30/live-server/live-replay-evidence.zip) contains the
+exact fourth executed script, original JSONL output and its manifest,
+and uses the launcher in the preceding archive. Git blob
+`5bf506e51fffea37f33c43106fb50c80de25aeba`, SHA-256
+`29db63aac8e1bdd721232c6974e9bddd78e7cf76dde21550fd926528c79f294d`, 3,611 bytes. The fourth script exited successfully.
+The updated manifest retains 53 isolated cases plus six distinct
+real released-server scenario groups. No provider, multi-host or
+production qualification is implied.
