@@ -1018,3 +1018,173 @@ not the need for another hypothetical state machine.
 [af6-direct]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execution_approval_response.go
 [af6-request]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_approval.go#L146-L300
 [af6-events]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/webhook_approval.go#L364-L437
+
+## AgentField durable relay and webhook delivery verification (2026-11-30)
+
+This targeted follow-up closes a remaining distinction in AF-R06/R07:
+the outbound link, transcript data, delivery receipt and business outcome
+are different durability boundaries. The upstream commit remains
+[1d83dbb9](https://github.com/Agent-Field/agentfield/tree/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea).
+Seven additional isolated assertions passed using SQLite 3.46.1 with
+a disposable file-backed database, separate connections and a real
+child-process exit immediately after one committed claim. The cumulative
+research count is 53 isolated cases; none is a full upstream server,
+provider or product E2E. The fixture copies the relevant SQL statements
+with minimal tables and an explicit scheduling projection, not the
+complete Go implementation.
+
+### AF-R12 — Preserve the useful durable transcript relay
+
+[S/T] Correct the possible overgeneralization that all AgentField
+remote-link state is process-local. The [Pipe contract][af7-pipe],
+[relay SQL][af7-relay], and [run-owner storage][af7-owners] establish a
+separate durable, bounded-retention transcript relay and first-owner-wins
+Run ownership. The control plane holds entries until subscriber
+acknowledgement or retention expiry; the subscriber owns the transcript.
+The [upstream restart test][af7-pipe-test] exercises reopening the
+storage, replay of unanswered entries, reconnect and scoped consumption.
+It is inspected upstream evidence, not a test executed in this campaign.
+
+[S/X] An identical retained sequence is ignored and retained entries
+remain queryable in order through a fresh database connection. These
+are positive SQL controls. A conflicting payload at the same sequence
+is also ignored (first write wins). Once acknowledgement deletes a
+row, the SQL layer can insert it again. The [Pipe receive][af7-put] and
+[acknowledgement][af7-ack] maintain an in-memory high-water mark;
+the upstream contract explicitly delegates duplicate suppression after
+controller restart to the subscriber's durable store. This is a
+documented tradeoff, not a claim that all transcripts are duplicated.
+The [Go producer][af7-sdk] keeps unanswered entries in a pending slice
+and retries; the inspected slice is not proof of worker-crash recovery
+or a bounded total buffer.
+
+Our route: reuse the existing Runtime observation feed and Orchestrator
+cursor/replay owner. Separate an accepted technical command, an
+authoritative event, a retained transcript, an acknowledgement and a
+subscriber-owned projection. Use exact stream/incarnation/sequence and
+payload identity, explicit gaps and retention, and durable receiver
+checkpoint where required by the product contract. Reject conflicting
+duplicate identity instead of silently replacing a business fact.
+A best-effort transcript may drop data under an explicit, observable
+retention contract; an accepted effect or terminal receipt may not be
+discarded by that policy. Do not create a second transcript engine or
+infer durable command authority from a transport ACK.
+
+### AF-R13 — Durable webhook registration needs recoverable claim authority
+
+[S] The [preparation path][af7-register] registers a pending webhook
+with a due time during execution preparation. The
+[dispatcher startup][af7-start] immediately scans due items; its
+[poller and Notify paths][af7-scan] claim items via a durable conditional
+update. The [actual SQL][af7-webhook-sql] selects pending, due rows
+and atomically changes them to delivering. A good property is that two
+claims of the same pending row cannot both win that conditional update.
+However, a delivering row has no lease expiry or claim-generation
+predicate in these inspected statements. The startup query selects
+pending rows only. Notify can refresh delivery state, and the final
+update is keyed by execution ID rather than a claim generation.
+The [upstream storage tests][af7-webhook-test] explicitly require
+that already-delivering rows not be marked again.
+
+[X] A synthetic child process really commits the claim on a local
+SQLite file, then exits before enqueuing or sending anything. A fresh
+connection still observes delivering; neither the due scan at a much
+later logical time nor the same pending claim selects that row.
+This establishes the behavior of the exact SQL path, not that no
+other operational recovery exists in any deployment. A projected
+refresh and subsequent successful delivery can also be overwritten
+by a stale state update, because the final statement does not compare
+claim identity. The test deliberately sequences those statements;
+it does not simulate arbitrary network timing.
+
+[S/X] The due query does not join execution terminal state; a
+registration associated with a running execution is eligible in the
+SQL fixture. The [delivery worker][af7-process] loads the execution
+and constructs an event; its [event classification][af7-event]
+maps all non-succeeded states to execution.failed. The
+[upstream classifier test][af7-classifier-test] explicitly expects
+this for running and pending. Together these create a source-level
+premature-terminal-notification concern if the poller reaches a
+registration before completion. The actual HTTP event path and full
+runtime scheduling were not executed. Do not claim a reproduced
+false production notification or lost actual webhook.
+
+| Probe | Result |
+| --- | --- |
+| Pending claim by two connections | Exactly one winner |
+| Child exits after committed claim; later scan | Delivering row persists but is not selected or reclaimed |
+| Pending registration with running execution | Eligible for due selection |
+| Stale final update after projected refresh/new delivery | Row returns to pending |
+| Relay reopened and exact resend | Retained ordered entries; duplicate ignored |
+| Same sequence with changed payload | Existing payload retained, no conflict report |
+| Relay acknowledgement deletes row; reopened SQL store | Same sequence can be inserted again |
+
+Our route: keep existing outbox/inbox and notification owner, not a
+new scheduler. Durable delivery must be scoped to an immutable eligible
+event (not a mutable current execution row), use a bounded claim with
+owner/generation and expiry, reconcile unknown HTTP acceptance, and
+finalize only against the matching current claim. Expiry is not proof
+that the remote effect did not happen. Use receiver idempotency where
+the contract provides it; otherwise retain the uncertain state and
+explicit reconciliation rather than promise exactly-once HTTP.
+Retry budget, next attempt, deduplication identity and terminal outcome
+must survive process death. Add a real owner-local case with loss of the
+response after the receiver accepts the event, plus death after claim,
+late finalization and nonterminal source rejection. Preserve current
+Notification/Attention and Runtime observation authority boundaries.
+
+### Additional authorization counterevidence and stop condition
+
+The [memory event filter][af7-memory] does recheck its scope authorization
+before consulting the positive participation cache, and bounds the
+number of cached scope keys and uncached lookup rate. This is useful
+counterevidence to any assertion that the stream performs no checks.
+Its cached positive participation has no time-based expiry in the
+inspected live filter, and the local scope helper is not itself a
+fresh tenant grant decision. Historical participation and currently
+authorized access must be distinguished by the existing Memory/Agent
+Context owner. No new live data disclosure test was executed.
+
+The exact upstream release tag
+[v0.1.147](https://github.com/Agent-Field/agentfield/releases/tag/v0.1.147)
+was resolved through annotated tag 4f049c156a52fc01e2e89a5987771dc0303d1c62
+to the audited commit. Release metadata advertises a Linux amd64
+binary with SHA-256
+7ae0613ec6ce30ee7b350952863da3d78c544e0db9157cff3d8cd764b7b4583f.
+The actual asset bytes could not be obtained through the available
+official download routes; GitHub DNS and the public URL download
+precondition were unavailable. The digest is issuer metadata, not
+a locally verified binary digest. No executable was installed or run.
+This is a remaining evidence acquisition constraint, not a reason to
+infer whole-server behavior from the SQL probes.
+
+The [fixture](../../evidence/experiments/agentfield-2026-11-30/delivery/probe_delivery.py),
+[original log](../../evidence/experiments/agentfield-2026-11-30/delivery/results.txt) and
+[manifest](../../evidence/experiments/agentfield-2026-11-30/manifest.json) preserve exact local evidence. All seven
+assertions passed. These observations refine existing owner decisions,
+not new product dependencies, ADRs or release gates. The central
+dossier now covers every original research topic at a bounded source
+or isolated-experiment level. For the remaining external-server,
+cross-process/cross-host provider and owner-specific qualification,
+use a genuinely available disposable environment with pinned binaries
+and synthetic identities. Do not extend this campaign with redundant
+projections merely to increase the test count. New research requires
+a material changed source, identified consumer or discriminating
+end-to-end experiment.
+
+[af7-pipe]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/nodelink/pipe.go#L19-L63
+[af7-put]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/nodelink/pipe.go#L222-L272
+[af7-ack]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/nodelink/pipe.go#L536-L554
+[af7-relay]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/relay.go#L35-L120
+[af7-owners]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/relay.go#L151-L216
+[af7-pipe-test]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/nodelink/pipe_test.go#L491-L522
+[af7-sdk]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/sdk/go/agent/relay.go#L38-L150
+[af7-register]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/handlers/execute_prepare.go#L263-L305
+[af7-start]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/webhook_dispatcher.go#L113-L153
+[af7-scan]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/webhook_dispatcher.go#L154-L264
+[af7-process]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/webhook_dispatcher.go#L277-L397
+[af7-event]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/webhook_dispatcher.go#L472-L479
+[af7-webhook-sql]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/execution_webhooks.go#L134-L276
+[af7-webhook-test]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/storage/execution_webhooks_test.go#L231-L360
+[af7-classifier-test]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/services/webhook_dispatcher_test.go#L640-L659
+[af7-memory]: https://github.com/Agent-Field/agentfield/blob/1d83dbb9ec886db99a0401f6d6ce67f594f2c4ea/control-plane/internal/server/middleware/memory_authorizer.go#L153-L305

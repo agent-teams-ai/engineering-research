@@ -28,6 +28,8 @@ Grouped by research purpose.
 - [Competitor Watchlist](competitor-watchlist.md) — Relevant product, framework and infrastructure cohorts with honest audit status.
 - [AgentField targeted source audit — 2026-11-30](competitor-watchlist.md#agentfield-targeted-source-audit-2026-11-30) — Pinned control-plane and harness patterns, failure modes, acceptance cases and owner routes; no executed competitor tests or new adoption.
 - [AgentField deeper verification — 2026-11-30](competitor-watchlist.md#agentfield-deeper-verification-2026-11-30) — Eight executed isolated probes, exact replay/routing/security/approval findings, further owner-local acceptance research.
+- [AgentField evidence reconciliation and owner gap review](competitor-watchlist.md#agentfield-evidence-reconciliation-and-owner-gap-review-2026-11-30) — Current owner evidence and residual experiments.
+- [AgentField further verification and final research scope](competitor-watchlist.md#agentfield-durable-relay-and-webhook-delivery-verification-2026-11-30) — Durable relay and webhook results, exact release identity, retained 53 isolated cases, and limits on further adoption claims.
 
 ### Specialist review mechanisms
 
