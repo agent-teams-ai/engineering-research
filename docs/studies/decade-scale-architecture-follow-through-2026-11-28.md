@@ -1339,6 +1339,91 @@ database, coordinator, product schema or accepted identifier is introduced by
 this model. This is synthetic research, not an implementation defect claim or
 product E2E.
 
+#### Concurrent allocation and interrupted binding
+
+The previous model intentionally excluded concurrent commits. The existing
+[Orchestration Scope aggregate matrix](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/48a51175fe4afba51fa9d5851bc90a41bbdde121/docs/domain/contexts/orchestration-scope/README.md#aggregate-decision-matrix)
+assigns binding uniqueness and generation CAS to that owner. The proposed
+[reverse-binding matrix](https://github.com/agent-teams-ai/agent-teams-platform/blob/d90d5875ed8d5139bf60d7f0dc534fb2e8ada182/docs/architecture/platform-orchestrator-review/02-resource-identity-binding-matrix.md#concurrency-and-recovery)
+requires at most one write-authoritative binding. Neither requirement alone
+proves that an interrupted allocation left no unresolved resource.
+
+A small owner-local model assumes two eligible requests for one logical
+obligation and a read that observes only bound scopes. It compares committing
+from a prior observation, checking uniqueness only at binding, and resolving
+the allocation against current owner state. Eligibility of two competing
+generations is deliberately not established by the model. It does not simulate
+authority, lifecycle races, external allocation, or terminal readiness.
+
+| Candidate | Orders with extra allocation | Orders with one recorded binding |
+| --- | ---: | ---: |
+| Check then create | 4/6 | 6/6 |
+| Enforce uniqueness only at binding | 4/6 | 6/6 |
+| Atomic owner-local resolution | 0/6 | 6/6 |
+
+The recorded binding count is not an authorization or readiness assertion.
+In the separate interrupted-allocation case, late uniqueness creates a second
+record; the atomic resolution candidate retains one unresolved record and
+does not bind or create another. Distinct obligations remain independent.
+
+Executed locally with Python 3.13.5 on 2026-12-01:
+
+```python
+from itertools import permutations
+
+orders = [p for p in permutations(('AR', 'AC', 'BR', 'BC'))
+          if p.index('AR') < p.index('AC')
+          and p.index('BR') < p.index('BC')]
+
+def run(order, mode, initial=None):
+    records, bound = ([] if initial is None else [initial]), None
+    seen = {}
+    for event in order:
+        attempt, stage = event
+        if stage == 'R':
+            seen[attempt] = bound
+            continue
+        if mode == 'atomic':
+            if bound is None:
+                if records:
+                    continue  # Unresolved allocation; reconcile.
+                records.append(attempt)
+                bound = attempt
+        elif seen[attempt] is None:
+            records.append(attempt)
+            if mode == 'late_unique' and bound is not None:
+                continue
+            bound = attempt
+    return len(records), int(bound is not None), len(records) - int(bound is not None)
+
+for mode in ('check_then_create', 'late_unique', 'atomic'):
+    results = [run(p, mode) for p in orders]
+    extra = sum(n > 1 for n, _, _ in results)
+    bound = sum(b == 1 for _, b, _ in results)
+    print(mode, len(orders), extra, bound)
+    if mode == 'atomic':
+        assert (extra, bound) == (0, 6)
+
+for mode in ('late_unique', 'atomic'):
+    result = run(('AR', 'AC'), mode, initial='prior')
+    print('crash', mode, result)
+    if mode == 'atomic':
+        assert result == (1, 0, 1)
+
+assert run(('AR', 'AC'), 'atomic') == (1, 1, 0)
+assert run(('BR', 'BC'), 'atomic') == (1, 1, 0)
+```
+
+The contract-level acceptance question is allocation custody, not a new global
+lock. The receiving owner can compare a single owner-local atomic resolution
+with an existing durable reservation and reconciliation mechanism if allocation
+cannot be atomic. Both need evidence that a loser or interrupted attempt
+cannot publish readiness and that unresolved allocations remain discoverable
+under their original obligation. An intentionally provisional resource is
+not itself a defect if its lifecycle and reconciliation are explicitly owned.
+Do not require a cross-context transaction, choose a storage schema, or treat
+this synthetic model as product E2E.
+
 ### Next decision sequence and constraints
 
 | Candidate | Fit / expected reliability / complexity (1–10) | Decision boundary |
