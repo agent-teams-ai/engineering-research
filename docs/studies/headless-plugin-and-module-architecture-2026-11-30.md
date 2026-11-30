@@ -2552,7 +2552,7 @@ not supersede accepted ADRs.
 
 | ID / priority | Direction and supporting rounds | Decision / evidence today | Next falsifier or specific research gap | Timing or implementation trigger / owner |
 | --- | --- | --- | --- | --- |
-| PF-01 / P0 | Contract vs implementation packaging (R108, R116–125) | Agreed separation at independent consumption; D + S below; same-release private subpaths viable | Packed consumer, actual bundle/lock/SBOM, pinned TS7 declarations and public import closure; old consumer vs alternate provider | Before first public or independently replaceable boundary; Central authoring, feature owner, GM CMS |
+| PF-01 / P0 | Contract vs implementation packaging (R108, R116–125) | Agreed separation at independent consumption; D + S: native TS7/pnpm/esbuild discriminator passed below; same-release private subpaths viable | Actual owner package/SBOM and target bundler/profile, old consumer vs alternate provider, supported contract revision behavior | Before first public or independently replaceable boundary; Central authoring, feature owner, GM CMS |
 | PF-02 / P0 | Capability identity, public compatibility, state/wire version (R18, R31, R34–36, R122–129) | D; GM exact revisions already accepted, not a general compatible range | Current vs older packed contract, additive vs breaking behavior, unknown security fields, persisted state read/write | Resolve before dependent public/durable code; feature owner and GM/EF at their seams |
 | PF-03 / P0 | Artifact dependency planner, exact lock, provider selection (R91–107, R113, R130–137) | D + S: finite counterexample below; bounded first profile recommended, solver engine open | Actual EF satisfiable, unsatisfiable and greedy-failure diamonds; metadata unavailable vs budget exhausted; no evaluation | Before first interdependent installed artifacts; EF/Host, reuse existing GM static composition |
 | PF-04 / P0 | Authority, trust, manifest admission and provenance (R13–17, R38–47, R61–69, R79–82) | D; EF accepted trust/admission; no general hostile runtime proof | Signed malicious payload, denied effect at receiver, revoked grant, wrong scope and actual byte identity | Before executing admitted artifact or privileged effect; EF, Host/security owner, Runtime |
@@ -2663,16 +2663,60 @@ the final reported run instead used transitive file: dependencies in
 the actual package manifests. No such absolute paths are suggested for
 published production packages.
 
-**Next test (P0 at first affected authoring boundary):** use the repository's
-pinned TS7 and package manager and actual supported bundler on the same
-semantic fixture; compare packed tarball contents, lock/installation
-closure, declaration graph, emitted browser/server JS and runtime import
-trace. Test inert ESM, a real side-effectful implementation, native-only
-dependency, type-only vs value contract import, and explicit externalized
-dependency. Verify bundled and unbundled consumers independently. An
-incorrect sideEffects annotation is a rejecting control, not a workaround.
-This local environment has no installed bundler or pinned TS7; do not
-substitute an older compiler or claim that follow-up passed.
+#### Hosted follow-up — pinned TS7, pnpm and representative bundler (S)
+
+The earlier local environment lacked TS7 and a bundler. The exact isolated
+[experiment](../../evidence/experiments/plugin-package-boundary-2026-11-30/README.md)
+now exists, with an integrity-pinned lock, strict native compiler check and
+a read-only path-scoped workflow. The
+[executed receipt](../../evidence/experiments/plugin-package-boundary-2026-11-30/hosted-46464634539.json)
+is extracted from
+[run 46464634539 / job 142009844950](https://github.com/agent-teams-ai/engineering-research/actions/runs/46464634539/job/142009844950),
+on source head `8b7e54281fc593d42262010fc6d4a07602a1768f` and PR merge
+checkout `3d140b1`. All ten observations passed on Linux x64, Node 24.22.1,
+pnpm 11.25.0, stock native TS7 7.0.2 and esbuild 0.28.1. The compiler
+executable SHA-256 matches the existing Effect experiment; the receipt
+binds the bundler and exact harness/lock hashes. No lifecycle scripts or
+external fixture dependencies ran.
+
+| Observed fixture | Minified JS bytes | Implementation-only dependency in installation lock | Observable result |
+| --- | ---: | --- | --- |
+| Pure combined root | 31 | Present | review |
+| Correct side effect in combined root | 71 | Present | registration and review |
+| Externalized Node bundle | 59 | Present | registration and review at runtime |
+| Combined contract subpath | 31 | Present | review |
+| Separate contract | 31 | Absent | review |
+| Incorrect sideEffects declaration | 31 | Present | registration lost; expected negative control |
+| Node-only combined root, browser target | No bundle | Present | exact node:fs resolution rejection |
+| Node-only combined contract subpath | 31 | Present | review |
+| Type-only contract import | 47 | Absent | 42; TS7 emit has no contract import |
+| Independent implementation consumer | 41 | Present | 42 |
+
+The pure combined and split-contract bundles were byte-identical. This
+directly supports the owner's tree-shaking observation for the chosen
+ESM fixture, while proving that bundle pruning and dependency installation
+are different. Explicit subpath imports avoided the implementation
+declarations and the Node-only bundle error; the package's required
+dependency still appeared in the installation lock. An intentionally
+incorrect sideEffects annotation removed observable behavior even though
+the unbundled import executed that behavior. The negative control is not a
+recommendation to suppress side effects.
+
+The current experiment is bounded S evidence: the browser-target console
+outputs were executed with Node, not a browser; the actual product bundler,
+platform variants, security containment, real package SBOM/provenance and
+cross-version public SPI are not qualified. The synthetic byte values do
+not estimate product bundle or install size. The implementation of a
+contract and its release/admission continue to be owned by the applicable
+product and existing FMS/CMS rules.
+
+**Next test (P0 at first applicable public authoring boundary):** run the
+same discriminator against the actual packed owner contract, alternative
+implementation, supported target bundler/profile, and prior consumer
+revision. Inspect actual runtime/declaration/installation closure and
+SBOM; test behavior and security/authority separately. The earlier local
+Node/npm and the hosted TS7/pnpm/esbuild results are retained, not silently
+reclassified as a whole product qualification.
 
 ### PF-03 evidence update — newest-first is not a complete resolver
 
@@ -2725,8 +2769,10 @@ trigger. Mark unresolved questions U; do not count a paper read or an
 owner-approved plan as implementation. A follow-up spike may resolve a
 specific unknown without increasing the 145-round counter. If a new
 question is already covered, link the original round and owner evidence.
-The highest-priority executable gaps are PF-01 (actual pinned build
-closure), PF-03 (actual constraint planner against the independent oracle), PF-07 (independent author task), and
+The highest-priority executable gaps are PF-01 (actual owner package and
+supported target profile, after the passing synthetic TS7/bundler spike),
+PF-03 (actual constraint planner against the independent oracle),
+PF-07 (independent author task), and
 the applicable existing PF-09/PF-10 owner lanes. No additional runtime,
 service, universal gate or product feature is assigned by this register.
 
