@@ -20,6 +20,7 @@ Grouped by research purpose.
 - [Paperclip](paperclip.md) — Source-audited execution strengths, scaling risks, counterevidence and transferable lessons.
 - [AutoGPT vs Agent Teams: architecture and Python ecosystem](autogpt-vs-agent-teams-architecture-and-python-ecosystem.md) — Current Platform source, Runtime v3 target comparison, plugins, Python/memory, reproducible narrow probe and independent review.
 - [Waku Agent source audit — 2026-11-23](waku-agent-2026-11-23.md) — Pinned loop, graph, memory, inbox/approval/hosted analysis; current-versus-target scorecard, owner-specific ideas and risk cases.
+- [Waku Agent second-pass source audit — 2026-11-23](waku-agent-second-pass-2026-11-23.md) — Dated exact-head CI and Docker evidence, defensive risk review and bounded owner follow-through; historical scores remain unchanged.
 
 ### Comparison and follow-up
 

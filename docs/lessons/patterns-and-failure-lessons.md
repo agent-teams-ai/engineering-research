@@ -125,3 +125,5 @@ paired with deterministic vs judged evaluations. Detailed adoption boundaries
 and optional experiments belong to the single [dossier](../competitors/waku-agent-2026-11-23.md#transferable-ideas-and-ownership-adopt-the-lesson-not-a-second-subsystem),
 not to a second maintained decision card. Product owners decide whether any
 experiment is warranted; no new gate or acceptance is implied.
+
+**Second-pass addition:** [dated Waku source and CI audit](../competitors/waku-agent-second-pass-2026-11-23.md) adds evidence for existing MR-13/14 external-effect crash windows, MR-03/04 and GP-09 graph/complexity questions, and a scoped credential-isolation review prompt for Runtime Security. Upstream CI at the later exact Waku revision recorded 4,865 passed / 62 skipped standard tests and 52 passed / 0 skipped Docker cases. These are dated source observations and upstream test evidence, not demonstrated exploitation, new qualification, or product policy.
