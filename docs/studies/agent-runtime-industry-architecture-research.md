@@ -1270,6 +1270,8 @@ is limited to the synthetic exploration and repository readback.
 
 ### Agent start here
 
+Read the [critical implementation review](#14-critical-implementation-review-checkpoint-freshness-causal-context-and-switching-boundaries) before closing D2–D5 or CONT-0: it adds checkpoint freshness, native identifier/branch distinctions, accepted queue disposition and preparation-effect constraints from actual source and counterexamples.
+
 Owner direction, 2026-12-01: plan the product capability for seamless,
 maintainable continuation of one agent's work across compatible models,
 harnesses and runtime sessions. The owner supports this direction and
