@@ -1792,6 +1792,8 @@ success as native or real-provider qualification.
 
 ### 11. Implementation cards and completion conditions
 
+CONT-0 through CONT-6 are research-local implementation card labels, not
+Runtime's existing capacity C0–C3 or ADR-0091's A–F delivery cards.
 Read current owning repo AGENTS and active issue/PR before every card.
 Use one scoped PR per affected repository, not a cross-repo combined patch.
 Documentation in research is evidence, not an adopted product gate; update
@@ -1802,13 +1804,13 @@ chosen stack to make a fixture pass.
 
 | Card | Assigned owner and work | Entry and exit conditions |
 | --- | --- | --- |
-| C0 contract reconciliation | Run Orchestration + Agent Communication/Context + AR AE owners: D1–D6, concrete current code inventory, exact identity/authority and D4 decision | Entry current accepted ADR and source/tests. Exit one owner per fact, chosen minimal scope, admitted decision/plan, explicit unsupported, source-pinned negative cases. No production expansion before relevant owner admission. |
-| C1 technical foundation | AR AE: qualify or reuse existing interactive API/SPI, explicit fresh target and close/cutoff/restore semantics; typed profile evidence; preserve existing PostgreSQL and package contracts | Existing feature tests remain green; real owner/store synthetic C, actual scoped custody evidence, duplicate/unknown/cancel/restore cases; no contained-turn modification. If current interface already sufficient, no new API. |
-| C2 minimal product continuation | Orchestrator existing direct-conversation, Agent Context and Run owners: after-turn fresh portable A→B, owner-local process and exact prerequisite checks | C0/D4 and required C1 capabilities. AC01,03–19 as applicable, real two-worker DB race and two fake harnesses, no duplicate accepted input, unchanged Conversation/Work. No native affinity required yet. |
-| C3 native affinity | AR AE/adapter owners and Run target association: Codex/Claude exact supported profiles, A→B→A; retained or checkpoint-backed successor only | C1/C2 plus actual restore/cutoff proof; AC02,04,05,20,21,23. Explicit portable continuation when unavailable, no implicit fallback of uncertain operation. |
-| C4 shared UX | Existing SDK/control and UI owners: switch command/projection, picker, timeline and recovery details | C2 published contract, AC19,24; simple flow and shared headless behavior, no driver access. Native UI affordance only after C3 evidence. |
-| C5 additional profiles | Per owning capability: same-harness model change, OpenCode/ACP/Pi/others, targeted active switch, fallback, fork, remote/host move | Only when user/consumer requires; each separately qualified profile and exact compatible tuple. No one mega adapter rollout. |
-| C6 measured refinement | Existing observability/capacity/context owners | Compare quality, latency, costs and resource use; add indexing, bounded selection or other optimization only after real evidence of bottleneck. |
+| CONT-0 contract reconciliation | Run Orchestration + Agent Communication/Context + AR AE owners: D1–D6, concrete current code inventory, exact identity/authority and D4 decision | Entry current accepted ADR and source/tests. Exit one owner per fact, chosen minimal scope, admitted decision/plan, explicit unsupported, source-pinned negative cases. No production expansion before relevant owner admission. |
+| CONT-1 technical foundation | AR AE: qualify or reuse existing interactive API/SPI, explicit fresh target and close/cutoff/restore semantics; typed profile evidence; preserve existing PostgreSQL and package contracts | Existing feature tests remain green; real owner/store synthetic C, actual scoped custody evidence, duplicate/unknown/cancel/restore cases; no contained-turn modification. If current interface already sufficient, no new API. |
+| CONT-2 minimal product continuation | Orchestrator existing direct-conversation, Agent Context and Run owners: after-turn fresh portable A→B, owner-local process and exact prerequisite checks | CONT-0/D4 and required CONT-1 capabilities. AC01,03–19 as applicable, real two-worker DB race and two fake harnesses, no duplicate accepted input, unchanged Conversation/Work. No native affinity required yet. |
+| CONT-3 native affinity | AR AE/adapter owners and Run target association: Codex/Claude exact supported profiles, A→B→A; retained or checkpoint-backed successor only | CONT-1/CONT-2 plus actual restore/cutoff proof; AC02,04,05,20,21,23. Explicit portable continuation when unavailable, no implicit fallback of uncertain operation. |
+| CONT-4 shared UX | Existing SDK/control and UI owners: switch command/projection, picker, timeline and recovery details | CONT-2 published contract, AC19,24; simple flow and shared headless behavior, no driver access. Native UI affordance only after CONT-3 evidence. |
+| CONT-5 additional profiles | Per owning capability: same-harness model change, OpenCode/ACP/Pi/others, targeted active switch, fallback, fork, remote/host move | Only when user/consumer requires; each separately qualified profile and exact compatible tuple. No one mega adapter rollout. |
+| CONT-6 measured refinement | Existing observability/capacity/context owners | Compare quality, latency, costs and resource use; add indexing, bounded selection or other optimization only after real evidence of bottleneck. |
 
 Priorities: P0 contract semantics before dependent durable/public freeze,
 not before unrelated V1/S1–S5/C0–C3 deliveries; P1 minimum portable switch
@@ -1822,7 +1824,7 @@ Sizing: preceding estimate 1,900–5,300 additional production LOC and
 2,700–7,100 test LOC was conditional on existing prerequisites. Now known
 source existence reduces risk of duplicating code but does not justify
 revising the estimate without actual gap inventory. Re-estimate per card
-after C0. Architecture fit 9/10, attainable reliability 9/10, complexity
+after CONT-0. Architecture fit 9/10, attainable reliability 9/10, complexity
 6–7/10, direction confidence 8/10, LOC confidence 3/10 (judgments, not
 measurements). No deadline promised.
 
