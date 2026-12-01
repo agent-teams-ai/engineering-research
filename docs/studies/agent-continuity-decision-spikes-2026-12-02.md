@@ -29,6 +29,18 @@ current Orchestrator [sandbox admission][sandbox] and Runtime [interactive
 slice][interactive-adr] retain their scope. This change adds no production
 implementation, public DTO, service or workflow engine.
 
+### Owner decision records
+
+| Owner record | Accepted design scope | Separate publication and implementation boundary |
+| --- | --- | --- |
+| [Orchestrator ADR-0119][orchestrator-decision] | Stable product identity, fresh target, separate application and Run-owned recovery through the selected Temporal route. | [Owner PR 119][orchestrator-pr] contains the decision, scoped owner links and its immutable baseline entry; sandbox implementation admission stays unchanged. |
+| [Runtime ADR-0094][runtime-decision] | Exact technical application identity/binding, current authority, truthful receipt/readback and original-identity reconciliation. | [Owner PR 271][runtime-pr] contains the decision and adopted baseline entry; the current API remains unsupported for no-turn application. |
+
+Both records capture the delegated choice. Their live PRs retain publication
+gate status; this study does not claim that a published branch is already merged
+or that accepted design supplies a callable provider capability. Read the merged
+owner state before dependent implementation.
+
 ### Inputs and reproduction
 
 | Input | Exact revision or executed cohort |
@@ -46,6 +58,14 @@ TypeScript file receives strict TS7 checking; the intentional negative consumer
 must fail for its exact expected reasons. The scoped CI runs the same entrypoint;
 its definition alone is not hosted evidence. Consult the actual run and combined
 receipt, not merely a retained successful lane output.
+
+The [first hosted reproduction][hosted-run] passed on attempt 1 for Research head
+`0d8434bb5f75cadc0f871bc37399efa4c9a4b0a6` and PR merge revision
+`de6fd73535e5bd952e60847aff4fa68872bd2944`. Its logs confirm Node 24.22.1, the
+frozen TS7 cohort, both exact product source pins and successful completion of
+all three lanes on a clean Ubuntu runner. This is additional experiment evidence
+with the same limits. Durable local receipts above remain available independently
+of the hosted artifact's retention window.
 
 ## Evidence and counterevidence
 
@@ -118,8 +138,8 @@ business effect. Effectful preparation before winning admission fails the contro
 | Bounded Run-owned process, commit before dispatch, durable pending wakeup | Reuses application ports, outbox/reconciliation and selected Temporal production adapter. SQL prototype proves only its own mechanism. | Exact production role/transport and workflow admission evidence. |
 | Exact predecessor/observation binding | UI idle, interrupt ACK, old readiness and logical closure do not prove containment, current authority or successor completion. | Existing ADR-0079 disposition and applicable lifecycle/receiver qualification. |
 
-These choices are selected under owner delegation and are to be recorded in the
-owner ADRs alongside this evidence. Research does not adopt them. OD-004/005/006
+These choices are recorded under owner delegation in the owner ADRs linked above.
+Research does not adopt them. OD-004/005/006
 remain open for their broader questions; full Work/Context models, last-mile
 authority and module foundation admission remain distinct.
 
@@ -199,3 +219,8 @@ was used. Existing independently assigned LMU work remains separately owned.
 [pg-isolation]: https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED
 [outbox]: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
 [temporal-activities]: https://docs.temporal.io/activity-execution
+[orchestrator-decision]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/e861059cf46eeb260c4f7ca8b9ab1ea8fa12c9c8/docs/decisions/0119-manual-after-turn-portable-continuation-design.md
+[runtime-decision]: https://github.com/agent-teams-ai/agent-runtime/blob/4ed3efa6ac64d3de8ac7d1a03f491fdae5e705c4/docs/decisions/0094-portable-continuation-context-application-design.md
+[orchestrator-pr]: https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/119
+[runtime-pr]: https://github.com/agent-teams-ai/agent-runtime/pull/271
+[hosted-run]: https://github.com/agent-teams-ai/engineering-research/actions/runs/46766084244
