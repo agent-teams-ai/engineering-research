@@ -1,0 +1,310 @@
+TAP version 13
+# Subtest: scope-bound factory drives multiple inputs, snapshot identities and independent interaction replies through canonical SPI
+ok 1 - scope-bound factory drives multiple inputs, snapshot identities and independent interaction replies through canonical SPI
+  ---
+  duration_ms: 5.26177
+  type: 'test'
+  ...
+# Subtest: canonical handoff mismatched CID is uncertain; explicit known-not-sent remains distinguishable
+ok 2 - canonical handoff mismatched CID is uncertain; explicit known-not-sent remains distinguishable
+  ---
+  duration_ms: 0.670977
+  type: 'test'
+  ...
+# Subtest: factory result arriving after close remains owned for bounded cleanup reconciliation
+ok 3 - factory result arriving after close remains owned for bounded cleanup reconciliation
+  ---
+  duration_ms: 0.43047
+  type: 'test'
+  ...
+# Subtest: unsupported capability closes the concrete session instead of admitting a partial runtime
+ok 4 - unsupported capability closes the concrete session instead of admitting a partial runtime
+  ---
+  duration_ms: 0.247357
+  type: 'test'
+  ...
+# Subtest: failed construction has owner teardown authority even when public close is denied
+ok 5 - failed construction has owner teardown authority even when public close is denied
+  ---
+  duration_ms: 1.606077
+  type: 'test'
+  ...
+# Subtest: timed-out construction retains and tears down a late handle without requiring caller close permission
+ok 6 - timed-out construction retains and tears down a late handle without requiring caller close permission
+  ---
+  duration_ms: 0.466743
+  type: 'test'
+  ...
+# Subtest: an asynchronous interaction response stays pending independently of the full prompt queue
+ok 7 - an asynchronous interaction response stays pending independently of the full prompt queue
+  ---
+  duration_ms: 0.822332
+  type: 'test'
+  ...
+# Subtest: asynchronous rejected interaction response stays uncertain and is never replayed
+ok 8 - asynchronous rejected interaction response stays uncertain and is never replayed
+  ---
+  duration_ms: 0.578089
+  type: 'test'
+  ...
+# Subtest: asynchronous unknown interaction response stays uncertain and is never replayed
+ok 9 - asynchronous unknown interaction response stays uncertain and is never replayed
+  ---
+  duration_ms: 0.435767
+  type: 'test'
+  ...
+# Subtest: native cancelled result is terminal only after output normalization and admits the next sequential input
+ok 10 - native cancelled result is terminal only after output normalization and admits the next sequential input
+  ---
+  duration_ms: 0.9827
+  type: 'test'
+  ...
+# Subtest: durable admission replay returns its original runtime-generated operation; conflicting payload cannot dispatch
+ok 11 - durable admission replay returns its original runtime-generated operation; conflicting payload cannot dispatch
+  ---
+  duration_ms: 2.805099
+  type: 'test'
+  ...
+# Subtest: unknown create/claim commits never authorize open or handoff; restart recovers without replay
+ok 12 - unknown create/claim commits never authorize open or handoff; restart recovers without replay
+  ---
+  duration_ms: 0.699189
+  type: 'test'
+  ...
+# Subtest: unknown handoff fences queued input and is never resent
+ok 13 - unknown handoff fences queued input and is never resent
+  ---
+  duration_ms: 0.642675
+  type: 'test'
+  ...
+# Subtest: known-not-sent is explicit; successful terminal receipt releases exactly the next admitted input
+ok 14 - known-not-sent is explicit; successful terminal receipt releases exactly the next admitted input
+  ---
+  duration_ms: 0.723405
+  type: 'test'
+  ...
+# Subtest: interaction reply is independent of full prompt queue; revoked and expired callbacks cannot receive a grant
+ok 15 - interaction reply is independent of full prompt queue; revoked and expired callbacks cannot receive a grant
+  ---
+  duration_ms: 2.345406
+  type: 'test'
+  ...
+# Subtest: result racing an interrupt acknowledgement cannot release the next handoff
+ok 16 - result racing an interrupt acknowledgement cannot release the next handoff
+  ---
+  duration_ms: 0.793078
+  type: 'test'
+  ...
+# Subtest: unknown control acknowledgement keeps future handoff fenced
+ok 17 - unknown control acknowledgement keeps future handoff fenced
+  ---
+  duration_ms: 0.476238
+  type: 'test'
+  ...
+# Subtest: close seals immediately, joins callers and requires both driver close and custody proof
+ok 18 - close seals immediately, joins callers and requires both driver close and custody proof
+  ---
+  duration_ms: 0.739228
+  type: 'test'
+  ...
+# Subtest: host deadline failure preserves cleanup uncertainty and still invokes custody
+ok 19 - host deadline failure preserves cleanup uncertainty and still invokes custody
+  ---
+  duration_ms: 0.337311
+  type: 'test'
+  ...
+# Subtest: selected checkpoint restore advances generation and never restores an old callback or accepts an old ref
+ok 20 - selected checkpoint restore advances generation and never restores an old callback or accepts an old ref
+  ---
+  duration_ms: 0.670477
+  type: 'test'
+  ...
+# Subtest: unattributed background facts retain no operation; bounds stop admission without trimming cursor history
+ok 21 - unattributed background facts retain no operation; bounds stop admission without trimming cursor history
+  ---
+  duration_ms: 0.34992
+  type: 'test'
+  ...
+# Subtest: denied close neither seals admission nor caches a denial against a later authorized close
+ok 22 - denied close neither seals admission nor caches a denial against a later authorized close
+  ---
+  duration_ms: 0.242901
+  type: 'test'
+  ...
+# Subtest: dispatch suspended at authorization cannot begin handoff after an authorized close cutoff
+ok 23 - dispatch suspended at authorization cannot begin handoff after an authorized close cutoff
+  ---
+  duration_ms: 0.219626
+  type: 'test'
+  ...
+# Subtest: reply suspended at authorization never invokes a callback revoked by interrupt
+ok 24 - reply suspended at authorization never invokes a callback revoked by interrupt
+  ---
+  duration_ms: 0.476758
+  type: 'test'
+  ...
+# Subtest: late effect completions preserve closed state and canceled callback facts
+ok 25 - late effect completions preserve closed state and canceled callback facts
+  ---
+  duration_ms: 0.781932
+  type: 'test'
+  ...
+# Subtest: unknown cleanup retains the owner handle and can reconcile without reissuing logical close
+ok 26 - unknown cleanup retains the owner handle and can reconcile without reissuing logical close
+  ---
+  duration_ms: 0.347336
+  type: 'test'
+  ...
+# Subtest: invalid interaction answers cannot persist a decision or grant a provider callback
+ok 27 - invalid interaction answers cannot persist a decision or grant a provider callback
+  ---
+  duration_ms: 0.636065
+  type: 'test'
+  ...
+# Subtest: question reply fingerprint is independent of dictionary insertion order and oversized answers cannot claim
+ok 28 - question reply fingerprint is independent of dictionary insertion order and oversized answers cannot claim
+  ---
+  duration_ms: 0.515446
+  type: 'test'
+  ...
+# Subtest: interaction validation snapshots data without caller get traps and contains reflective Proxy failures
+ok 29 - interaction validation snapshots data without caller get traps and contains reflective Proxy failures
+  ---
+  duration_ms: 0.542517
+  type: 'test'
+  ...
+# Subtest: lost-owner closure requires independent exact-generation logical and grant proof before compatible idle restore
+ok 30 - lost-owner closure requires independent exact-generation logical and grant proof before compatible idle restore
+  ---
+  duration_ms: 0.778587
+  type: 'test'
+  ...
+# Subtest: physical lost-owner closure cannot replay or restore an uncertain active handoff
+ok 31 - physical lost-owner closure cannot replay or restore an uncertain active handoff
+  ---
+  duration_ms: 0.401366
+  type: 'test'
+  ...
+# Subtest: restored provider may reuse its local interaction ID while old-generation authority stays revoked
+ok 32 - restored provider may reuse its local interaction ID while old-generation authority stays revoked
+  ---
+  duration_ms: 1.146684
+  type: 'test'
+  ...
+# Subtest: trusted factory disposal retains cleanup authority after public close permission is revoked
+ok 33 - trusted factory disposal retains cleanup authority after public close permission is revoked
+  ---
+  duration_ms: 0.880969
+  type: 'test'
+  ...
+# Subtest: a late factory handle is retired after independent custody closure without a post-cutoff readiness probe
+ok 34 - a late factory handle is retired after independent custody closure without a post-cutoff readiness probe
+  ---
+  duration_ms: 0.438662
+  type: 'test'
+  ...
+# Subtest: construction does not migrate; migration is explicit and borrows its pool
+ok 35 - construction does not migrate; migration is explicit and borrows its pool
+  ---
+  duration_ms: 1.006506
+  type: 'test'
+  ...
+# Subtest: existing schema missing, weakened or unvalidated CHECK constraints is held before adoption
+ok 36 - existing schema missing, weakened or unvalidated CHECK constraints is held before adoption
+  ---
+  duration_ms: 1.071963
+  type: 'test'
+  ...
+# Subtest: lost COMMIT response returns unknown without readback or retry and discards uncertain connection
+ok 37 - lost COMMIT response returns unknown without readback or retry and discards uncertain connection
+  ---
+  duration_ms: 1.909188
+  type: 'test'
+  ...
+# Subtest: failure before commit rolls back; failed rollback discards the connection and preserves the original failure
+ok 38 - failure before commit rolls back; failed rollback discards the connection and preserves the original failure
+  ---
+  duration_ms: 0.55163
+  type: 'test'
+  ...
+# Subtest: CAS rejects a cross-scope record or a resurrection before issuing SQL
+ok 39 - CAS rejects a cross-scope record or a resurrection before issuing SQL
+  ---
+  duration_ms: 0.360145
+  type: 'test'
+  ...
+# Subtest: missing required checked-out error registration fails closed: on
+ok 40 - missing required checked-out error registration fails closed: on
+  ---
+  duration_ms: 0.225725
+  type: 'test'
+  ...
+# Subtest: missing required checked-out error registration fails closed: removeListener
+ok 41 - missing required checked-out error registration fails closed: removeListener
+  ---
+  duration_ms: 0.093549
+  type: 'test'
+  ...
+# Subtest: checked-out error after a query rejects safely, discards and removes only its listener
+ok 42 - checked-out error after a query rejects safely, discards and removes only its listener
+  ---
+  duration_ms: 0.264072
+  type: 'test'
+  ...
+# Subtest: checked-out failure during COMMIT remains unknown without replay and cleans registration
+ok 43 - checked-out failure during COMMIT remains unknown without replay and cleans registration
+  ---
+  duration_ms: 0.422077
+  type: 'test'
+  ...
+# Subtest: socket fault during release fails closed after a successful read query
+ok 44 - socket fault during release fails closed after a successful read query
+  ---
+  duration_ms: 0.243302
+  type: 'test'
+  ...
+# Subtest: socket fault during release fails closed after a successful migration query
+ok 45 - socket fault during release fails closed after a successful migration query
+  ---
+  duration_ms: 0.150694
+  type: 'test'
+  ...
+# Subtest: release-time socket fault after COMMIT yields unknown and never replays the write
+ok 46 - release-time socket fault after COMMIT yields unknown and never replays the write
+  ---
+  duration_ms: 0.466804
+  type: 'test'
+  ...
+# Subtest: throwing release after COMMIT preserves unknown and the error guard
+ok 47 - throwing release after COMMIT preserves unknown and the error guard
+  ---
+  duration_ms: 0.327106
+  type: 'test'
+  ...
+# Subtest: failed write preserves its original error when release also throws before COMMIT
+ok 48 - failed write preserves its original error when release also throws before COMMIT
+  ---
+  duration_ms: 0.433274
+  type: 'test'
+  ...
+# Subtest: a throwing release does not remove the guard before client custody is transferred
+ok 49 - a throwing release does not remove the guard before client custody is transferred
+  ---
+  duration_ms: 0.241679
+  type: 'test'
+  ...
+# Subtest: CI disposable PostgreSQL checks actual interactive session constraints
+ok 50 - CI disposable PostgreSQL checks actual interactive session constraints # SKIP
+  ---
+  duration_ms: 0.074822
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 332.748543

@@ -1,0 +1,6 @@
+{
+  "name": "continuity-context-contract-probe",
+  "private": true,
+  "type": "module",
+  "scripts": {"check": "node qualify.ts"}
+}

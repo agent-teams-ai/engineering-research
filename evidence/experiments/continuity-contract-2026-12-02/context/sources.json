@@ -1,0 +1,230 @@
+{
+  "researchCommit": "6554ec9b05074365388fd4afb50df81c32473d2f",
+  "researchCheckoutHead": "6554ec9b05074365388fd4afb50df81c32473d2f",
+  "runtimeCommit": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+  "orchestratorCommit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+  "sources": [
+    {
+      "repository": "agent-runtime",
+      "commit": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/index.ts",
+      "sha256": "1dfa419a02f8d36f81f9206f760d9e3389564aa58f109d1f732de52f3631d516",
+      "workingCopyMatchesPinned": true,
+      "stagedCopy": "runtime/index.ts"
+    },
+    {
+      "repository": "agent-runtime",
+      "commit": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/contracts/interactive-session.ts",
+      "sha256": "452315ba8d1a44e75d3cab6c1436b3e4325eda0a463d129d32fb6a8fdbb37932",
+      "workingCopyMatchesPinned": true,
+      "stagedCopy": "runtime/contracts/interactive-session.ts"
+    },
+    {
+      "repository": "agent-runtime",
+      "commit": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/contracts/interactive-provider-driver.ts",
+      "sha256": "6b9a6c6dc5e68da4879aa9968d28aafab0ec5b163a508f5afbd3450264f81a36",
+      "workingCopyMatchesPinned": true,
+      "stagedCopy": "runtime/contracts/interactive-provider-driver.ts"
+    },
+    {
+      "repository": "agent-runtime",
+      "commit": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/application/ports/outbound/interactive-provider-driver.ts",
+      "sha256": "7093382a534a609e782ea7de7bb8d16f5323e0b563a801e61c96f5c42979192f",
+      "workingCopyMatchesPinned": true,
+      "stagedCopy": "runtime/application/ports/outbound/interactive-provider-driver.ts"
+    },
+    {
+      "repository": "agent-runtime",
+      "commit": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/domain/session.ts",
+      "sha256": "d48e7381531fc66cea5cd25c679366abb1f661ce8fcdd9f9c68bbf1e106f7f56",
+      "workingCopyMatchesPinned": true,
+      "stagedCopy": "runtime/domain/session.ts"
+    },
+    {
+      "repository": "agent-teams-orchestrator",
+      "commit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "path": "packages/contexts/agent-context/src/features/sandbox-manifest/api.ts",
+      "sha256": "66b62101984b4b1d7b1e82fcb1d3e3fb8a0d052015c583a8c1a7298ac35a1661",
+      "workingCopyMatchesPinned": true,
+      "stagedCopy": "orchestrator/api.ts"
+    },
+    {
+      "repository": "agent-teams-orchestrator",
+      "commit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "path": "packages/contexts/agent-context/src/features/sandbox-manifest/application/api.ts",
+      "sha256": "9184bfbd614d607a61482c1542831b88f88f06b17d58fec17d63f499f752a3f1",
+      "workingCopyMatchesPinned": true,
+      "stagedCopy": "orchestrator/application/api.ts"
+    },
+    {
+      "repository": "agent-teams-orchestrator",
+      "commit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "path": "packages/contexts/agent-context/src/features/sandbox-manifest/application/manifest-validation.ts",
+      "sha256": "e3dcbc2373ef9d25d8ca724753b52abc219f679e58c1e566fb0a00e994ae4317",
+      "workingCopyMatchesPinned": true,
+      "stagedCopy": "orchestrator/application/manifest-validation.ts"
+    },
+    {
+      "repository": "agent-teams-orchestrator",
+      "commit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "path": "packages/contexts/agent-context/src/features/sandbox-manifest/application/create-manifest-api.ts",
+      "sha256": "c96bfd900206be91f14ab5b8e0cc2c36930cc5180ffd236bd78306cadcd24b2a",
+      "workingCopyMatchesPinned": true,
+      "stagedCopy": "orchestrator/application/create-manifest-api.ts"
+    },
+    {
+      "repository": "agent-teams-orchestrator",
+      "commit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "path": "packages/contexts/agent-context/src/features/sandbox-manifest/application/ports/manifest-store.ts",
+      "sha256": "1ab5a05d8b71c1cc85581a7280c56b55a230b5383f653b08608eb4070942b1df",
+      "workingCopyMatchesPinned": true,
+      "stagedCopy": "orchestrator/application/ports/manifest-store.ts"
+    },
+    {
+      "repository": "agent-teams-orchestrator",
+      "commit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "path": "packages/contexts/agent-context/src/features/sandbox-manifest/domain/manifest.ts",
+      "sha256": "564c71c67afddabef75fdfd37c0090f671675e576ddd9b4f4d2de0c77c14e6f1",
+      "workingCopyMatchesPinned": true,
+      "stagedCopy": "orchestrator/domain/manifest.ts"
+    },
+    {
+      "repository": "agent-runtime",
+      "commit": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+      "path": "packages/contexts/agent-execution/src/index.ts",
+      "sha256": "35b4a385cdd25b72c9367a7599e8a72ec7a7f45b3a5e2674469aaa9f904b3bdc",
+      "workingCopyMatchesPinned": true
+    },
+    {
+      "repository": "agent-runtime",
+      "commit": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+      "path": "packages/contexts/agent-execution/src/interactive-contracts.ts",
+      "sha256": "305a9060aa0c77b4ea1f6db47a6bb671a6a68ef623ef7d0ecd50d974a9214512",
+      "workingCopyMatchesPinned": true
+    },
+    {
+      "repository": "agent-runtime",
+      "commit": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+      "path": "packages/contexts/agent-execution/package.json",
+      "sha256": "8763bdb5406634a14045840272700b2b63cc5b52283d456bf43738668970786c",
+      "workingCopyMatchesPinned": true
+    },
+    {
+      "repository": "agent-runtime",
+      "commit": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+      "path": "docs/decisions/0091-interactive-agent-session-synthetic-vertical-slice.md",
+      "sha256": "557e26299460da2eac994c7dd92fe9e715431ac083369f3de7e7d8a98b6eca03",
+      "workingCopyMatchesPinned": true
+    },
+    {
+      "repository": "agent-teams-orchestrator",
+      "commit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "path": "packages/contexts/agent-context/src/index.ts",
+      "sha256": "d2b3aca36e94578c12536c72830dfa91659687900d16f16b914e224d2cd670fc",
+      "workingCopyMatchesPinned": true
+    },
+    {
+      "repository": "agent-teams-orchestrator",
+      "commit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "path": "packages/contexts/agent-context/package.json",
+      "sha256": "e88a5d9020fc3ac7a67719035b4478ea4153a2aaa68b554dc886da8f470b2189",
+      "workingCopyMatchesPinned": true
+    },
+    {
+      "repository": "agent-teams-orchestrator",
+      "commit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "path": "packages/contexts/agent-context/src/features/sandbox-manifest/README.md",
+      "sha256": "e63d22b4382e2bbc25207b8b1773845e39c0ff2a1c8944204b4a4b59231cea04",
+      "workingCopyMatchesPinned": true
+    },
+    {
+      "repository": "agent-teams-orchestrator",
+      "commit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "path": "docs/open-decisions/OD-004-runtime-capability-ports.md",
+      "sha256": "16ca38087874106765e141a3837582ab3aef47bfb7364012deeb38ea2bb8dcdf",
+      "workingCopyMatchesPinned": false
+    },
+    {
+      "repository": "agent-teams-orchestrator",
+      "commit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "path": "docs/architecture/runtime-boundary.md",
+      "sha256": "48f4639911059216e3171176608803a2595637daff1a0490239ff951937e2076",
+      "workingCopyMatchesPinned": true
+    },
+    {
+      "repository": "agent-teams-orchestrator",
+      "commit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "path": "docs/domain/contexts/agent-context/README.md",
+      "sha256": "a0dacff35def32ff37164a6d7ce4229b0ed5e75643c34bea8d687082711b5012",
+      "workingCopyMatchesPinned": false
+    },
+    {
+      "repository": "agent-teams-orchestrator",
+      "commit": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "path": "scripts/orchestration-specs/desktop-first-slice-v1.test.ts",
+      "sha256": "b7348a8451a95732822b0837cacdec27b0d7dda3562a8697802e57c119083afc",
+      "workingCopyMatchesPinned": true
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "application-counterexamples.ts",
+      "sha256": "6913986aca405b6f8224890e4d0902c29d54e870d2b3fd2b3df623becb25025d"
+    },
+    {
+      "path": "fit-counterexamples.ts",
+      "sha256": "9d9a3b51a6acc2b9422bb8f4ce304af235bda9d76f2b695aa0c14d2623f70a4a"
+    },
+    {
+      "path": "fixtures/public-contract-negative.ts",
+      "sha256": "9b8ff9d14c696049e66f71919cdf91bfbf8337d928491191604608f556c27473"
+    },
+    {
+      "path": "fixtures/public-contract-positive.ts",
+      "sha256": "3ca81d266c76758f2536a2a7d15bd822c1cbe898e10cee6f763349c15d1b8435"
+    },
+    {
+      "path": "manifest-cases.ts",
+      "sha256": "9d0ef632b04fbb9ae65f9421168b0715918d6bf644375f409dc220439924bdb0"
+    },
+    {
+      "path": "oracle.ts",
+      "sha256": "7dfccaa9bbef817d90947041af7d088497a00d434041c799853ea7e94d8088ed"
+    },
+    {
+      "path": "package.json",
+      "sha256": "0da85a4528feaf235bff43fd64b0568849300dbbc4605695a0729ff1c570e123"
+    },
+    {
+      "path": "payload-counterexample.ts",
+      "sha256": "66462479829904fadb0412b34249a798f9971d113494c6bf4405cacc4de204b9"
+    },
+    {
+      "path": "qualify.ts",
+      "sha256": "4caf293a7af018638a248b27d4997f043b7e99fce45245206ee3b4d484e8a2d7"
+    },
+    {
+      "path": "suite.ts",
+      "sha256": "6377f46216e6a122549802e4cfdffde8344628375bf8c4e5d0d3543f866ede02"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "b9db75ab7d53caa813ed9de076db65b3b6a8fffbe9bec0792d7813dfb5de7dd2"
+    }
+  ],
+  "toolchain": {
+    "node": "v24.22.3",
+    "nodeExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "typescript": "7.0.2",
+    "compilerPackageName": "@typescript/typescript-linux-x64",
+    "compiler": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+    "compilerSha256": "4f2de678286401759b3fb4475bafe35b8f32b4b3a07d92642bbf37eadc9b34a4",
+    "compilerPackageSha256": "d229521d1ab1d09e60eeb887c8be8e9454a1ea184fe801dcbfa276da3c569cf7",
+    "nodeTypes": "24.13.3",
+    "typeRoots": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@types+node@24.13.3/node_modules/@types"
+  }
+}

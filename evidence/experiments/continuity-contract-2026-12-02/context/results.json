@@ -1,0 +1,270 @@
+{
+  "observedAt": "2026-12-01T22:59:32.936Z",
+  "claim": "Bounded source/compiler and proposed adapter evidence; no no-turn capability or product qualification",
+  "toolchain": {
+    "node": "v24.22.3",
+    "nodeExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "typescript": "7.0.2",
+    "compilerPackageName": "@typescript/typescript-linux-x64",
+    "compiler": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+    "compilerSha256": "4f2de678286401759b3fb4475bafe35b8f32b4b3a07d92642bbf37eadc9b34a4",
+    "compilerPackageSha256": "d229521d1ab1d09e60eeb887c8be8e9454a1ea184fe801dcbfa276da3c569cf7",
+    "nodeTypes": "24.13.3",
+    "typeRoots": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@types+node@24.13.3/node_modules/@types"
+  },
+  "contractProbe": {
+    "positiveSurfaceStrictTypecheck": "passed",
+    "negativeExpectedCodes": [
+      "2339",
+      "2339",
+      "2339",
+      "2322"
+    ],
+    "noTurnApplicationOnInspectedApi": "absent",
+    "publicExportRoutesChecked": true,
+    "limit": "Exact exported type-source closure was compiled; installed-package resolution and production admission were not qualified."
+  },
+  "suite": {
+    "manifest": {
+      "evidenceClass": "executed-exact-source-local-owner-validation",
+      "cases": [
+        {
+          "id": "valid-sandbox-manifest",
+          "expected": "accepted",
+          "actual": "accepted"
+        },
+        {
+          "id": "foreign-tenant",
+          "expected": "PERMISSION_DENIED",
+          "actual": "PERMISSION_DENIED"
+        },
+        {
+          "id": "foreign-workspace",
+          "expected": "INVALID_ARGUMENT",
+          "actual": "INVALID_ARGUMENT"
+        },
+        {
+          "id": "raw-workspace-path",
+          "expected": "INVALID_ARGUMENT",
+          "actual": "INVALID_ARGUMENT"
+        },
+        {
+          "id": "untrusted-application-claim",
+          "expected": "INVALID_ARGUMENT",
+          "actual": "INVALID_ARGUMENT"
+        },
+        {
+          "id": "noncanonical-exact-time",
+          "expected": "INVALID_ARGUMENT",
+          "actual": "INVALID_ARGUMENT"
+        },
+        {
+          "id": "large-exact-time",
+          "expected": "accepted",
+          "actual": "accepted"
+        },
+        {
+          "id": "optional-work-snapshot-absent",
+          "expected": "accepted",
+          "actual": "accepted"
+        },
+        {
+          "id": "changed-instruction-ref",
+          "expected": "fingerprint-changed",
+          "actual": "fingerprint-changed"
+        },
+        {
+          "id": "changed-work-snapshot-ref",
+          "expected": "fingerprint-changed",
+          "actual": "fingerprint-changed"
+        },
+        {
+          "id": "held-authority-read",
+          "expected": "entry-snapshot-preserved",
+          "actual": "entry-snapshot-preserved"
+        },
+        {
+          "id": "repeated-read-current-authority",
+          "expected": "PERMISSION_DENIED",
+          "actual": "PERMISSION_DENIED"
+        }
+      ],
+      "limitations": [
+        "No PostgreSQL adapter or provider was invoked.",
+        "The admitted SandboxManifest permits an absent Work snapshot; it does not certify portable carryover completeness.",
+        "Scoped source-reference validation and authorized retrieval are not context application."
+      ]
+    },
+    "application": {
+      "evidenceClass": "executed-proposed-adapter-counterexamples-not-production-qualification",
+      "cases": [
+        {
+          "id": "exact-context-receipt",
+          "expected": "applied",
+          "actual": "applied"
+        },
+        {
+          "id": "only-sdk-consumed",
+          "expected": "not-applied",
+          "actual": "not-applied"
+        },
+        {
+          "id": "lost-application-acknowledgement",
+          "expected": "unknown",
+          "actual": "unknown"
+        },
+        {
+          "id": "old-manifest-fingerprint",
+          "expected": "stale",
+          "actual": "stale"
+        },
+        {
+          "id": "foreign-tenant-receipt",
+          "expected": "stale",
+          "actual": "stale"
+        },
+        {
+          "id": "wrong-session-receipt",
+          "expected": "stale",
+          "actual": "stale"
+        },
+        {
+          "id": "old-runtime-generation",
+          "expected": "stale",
+          "actual": "stale"
+        },
+        {
+          "id": "old-config-revision",
+          "expected": "stale",
+          "actual": "stale"
+        },
+        {
+          "id": "old-tool-contract-revision",
+          "expected": "stale",
+          "actual": "stale"
+        },
+        {
+          "id": "old-source-revision-at-same-ordinal",
+          "expected": "stale",
+          "actual": "stale"
+        },
+        {
+          "id": "old-grant-revision-at-same-ordinal",
+          "expected": "stale",
+          "actual": "stale"
+        },
+        {
+          "id": "other-application-command",
+          "expected": "stale",
+          "actual": "stale"
+        },
+        {
+          "id": "different-payload-digest",
+          "expected": "stale",
+          "actual": "stale"
+        },
+        {
+          "id": "assistant-output-during-no-turn",
+          "expected": "anomaly",
+          "actual": "anomaly"
+        },
+        {
+          "id": "tool-output-during-no-turn",
+          "expected": "anomaly",
+          "actual": "anomaly"
+        },
+        {
+          "id": "required-content-omitted",
+          "expected": "required-content-missing",
+          "actual": "required-content-missing"
+        }
+      ],
+      "wrongControls": [
+        {
+          "mutation": "handoff",
+          "killed": true,
+          "mismatches": [
+            "only-sdk-consumed"
+          ]
+        },
+        {
+          "mutation": "binding",
+          "killed": true,
+          "mismatches": [
+            "old-manifest-fingerprint",
+            "foreign-tenant-receipt",
+            "wrong-session-receipt",
+            "old-runtime-generation",
+            "old-config-revision",
+            "old-tool-contract-revision",
+            "old-source-revision-at-same-ordinal",
+            "old-grant-revision-at-same-ordinal",
+            "other-application-command",
+            "different-payload-digest"
+          ]
+        },
+        {
+          "mutation": "output",
+          "killed": true,
+          "mismatches": [
+            "assistant-output-during-no-turn",
+            "tool-output-during-no-turn"
+          ]
+        }
+      ],
+      "representationFit": {
+        "cases": [
+          {
+            "id": "mandatory-content-fits",
+            "expected": "compiled",
+            "actual": "compiled"
+          },
+          {
+            "id": "optional-content-omitted",
+            "expected": "compiled-with-optional-omission",
+            "actual": "compiled-with-optional-omission"
+          },
+          {
+            "id": "mandatory-content-overflow",
+            "expected": "mandatory-overflow",
+            "actual": "mandatory-overflow"
+          }
+        ],
+        "mandatoryOverflowApplyCalls": 0,
+        "wrongControl": {
+          "id": "truncate-mandatory-and-report-compiled",
+          "killed": true,
+          "expected": "mandatory-overflow",
+          "observed": "compiled"
+        },
+        "limit": "The byte budget describes this disposable representation only; actual provider formatting/tokenization remains unqualified."
+      },
+      "payload": {
+        "evidenceClass": "executed-proposed-payload-fixture",
+        "retainedOccurrenceRefs": [
+          "TEST_occurrence_3",
+          "TEST_occurrence_4"
+        ],
+        "nextUserInputRef": "TEST_occurrence_5",
+        "nextUserInputAbsentFromTransferredPayload": true,
+        "wrongControl": {
+          "id": "deduplicate-history-by-text",
+          "killed": true
+        },
+        "limit": "This payload fixture preserves attributed occurrences; it is not a provider-native transcript or authority grant."
+      },
+      "recordingReceiver": {
+        "applicationRequests": 1,
+        "exactPayloadDigest": "17bb6fbfdfb7c24ac773193a985fa1e700c9c71891dc5d45cb6a7c8629e5e7df",
+        "exactTargetAndPayloadMatched": true,
+        "unknownRetainedCommandId": "TEST_apply_B_1"
+      },
+      "limitations": [
+        "The context-application receiver and receipt are hypothetical. No inspected runtime API or provider SPI implements them.",
+        "Exact receipt classification establishes neither current authorization nor product readiness or model understanding.",
+        "No provider tokenizer, SDK, transport, durable application ledger, retry scheduler, restart or real application was executed.",
+        "Source and grant revisions are fixture bindings; their authoritative adapters remain owner work."
+      ]
+    }
+  }
+}

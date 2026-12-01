@@ -1,0 +1,198 @@
+{
+  "schema": "continuity-runtime-owner-spike/v1",
+  "observedAt": "2026-12-01T22:59:31.229Z",
+  "runtimeRevision": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+  "node": "v24.22.3",
+  "typescript": "7.0.2",
+  "compilerPackage": "@typescript/typescript-linux-x64",
+  "nodeTypes": "24.13.3",
+  "pg": "8.23.0",
+  "sourceHashes": [
+    {
+      "path": "docs/decisions/0091-interactive-agent-session-synthetic-vertical-slice.md",
+      "sha256": "557e26299460da2eac994c7dd92fe9e715431ac083369f3de7e7d8a98b6eca03"
+    },
+    {
+      "path": "architecture/foundation/scaffold-tsconfig.json",
+      "sha256": "3e88b48e78d963ce38ece4b9b074ead08e47b4b4afb2499120f92daef36b9a00"
+    },
+    {
+      "path": "packages/contexts/agent-execution/tsconfig.json",
+      "sha256": "5bc2ee18ca787c86479009f44f942e10e30039342f2284c6b838030835e5896d"
+    },
+    {
+      "path": "packages/contexts/agent-execution/package.json",
+      "sha256": "8763bdb5406634a14045840272700b2b63cc5b52283d456bf43738668970786c"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/README.md",
+      "sha256": "7b090bef3cc60d6d920296e642872be433489e78101e68a0a744c290d25e96e2"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/adapters/outbound/postgres-session-store.ts",
+      "sha256": "976d8cb5e6e374dd80f6f32291656e8cb0be42f4fb1d46eadd58ce391b06dffc"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/application/ports/outbound/interactive-provider-driver.ts",
+      "sha256": "7093382a534a609e782ea7de7bb8d16f5323e0b563a801e61c96f5c42979192f"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/application/ports/outbound/interactive-session-ports.ts",
+      "sha256": "e8fb0276c20fe528dd946f264ccacfa7e120ed461bfc6b91ca0f93f224ead366"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/application/use-cases/interaction-answer.ts",
+      "sha256": "15beb142543b8955585ebbd4531c44949957b02e1a83872b675c3c7f5982bb5b"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/application/use-cases/interactive-session-owner.ts",
+      "sha256": "de65ca20763b16ed28e9ba7f39ed8aae2f86e28873c8cbc4236f3aace3ac60e4"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/application/use-cases/normalize-provider-event.ts",
+      "sha256": "68d693ffa501f9ac1e93ace5e20284824a2b0a1b983c81f45ed625a9a9d135c9"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/application/use-cases/session-mutation.ts",
+      "sha256": "404abe010a2479a9a90a6fb99f02c8b10927621a06b413a066df5abd057511af"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/composition/interactive-session-factory.ts",
+      "sha256": "499426801f8c9894224182680f3dab3360ca07e9756eadb53aa01ef70a960569"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/contracts/interactive-provider-driver.ts",
+      "sha256": "6b9a6c6dc5e68da4879aa9968d28aafab0ec5b163a508f5afbd3450264f81a36"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/contracts/interactive-session.ts",
+      "sha256": "452315ba8d1a44e75d3cab6c1436b3e4325eda0a463d129d32fb6a8fdbb37932"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/domain/session.ts",
+      "sha256": "d48e7381531fc66cea5cd25c679366abb1f661ce8fcdd9f9c68bbf1e106f7f56"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/index.ts",
+      "sha256": "1dfa419a02f8d36f81f9206f760d9e3389564aa58f109d1f732de52f3631d516"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/internal.ts",
+      "sha256": "107fb2c9b9e3cf631a5079372dadc73f75fc1dc4d894a7fea8306def155cf74b"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/interactive-contracts.ts",
+      "sha256": "305a9060aa0c77b4ea1f6db47a6bb671a6a68ef623ef7d0ecd50d974a9214512"
+    },
+    {
+      "path": "packages/contexts/agent-execution/tests/features/interactive-agent-session/support.ts",
+      "sha256": "30be8752ea7fee9b48a8be0a405532e74b25fecde1cc0492e54113d7a161dcf0"
+    },
+    {
+      "path": "packages/contexts/agent-execution/tests/features/interactive-agent-session/owner.test.ts",
+      "sha256": "cba3dd4259751b955c46c5f0743f9736c15c630e83821ed8703b7b72ccfe9de4"
+    },
+    {
+      "path": "packages/contexts/agent-execution/tests/features/interactive-agent-session/composition.test.ts",
+      "sha256": "54176fa4b6ecf410bb010e37000f74798988d75a67f1e365b2b8bd0d187d2f4c"
+    },
+    {
+      "path": "packages/contexts/agent-execution/tests/features/interactive-agent-session/postgres-store.test.ts",
+      "sha256": "648801d9d52e58cbdaac0df2184bb2847bb5e374d76422f4a35e2f4cebc2c958"
+    }
+  ],
+  "execution": {
+    "build": {
+      "command": [
+        "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+        "--project",
+        "/tmp/TEST-continuity-runtime-vQhxvJ/subject/tsconfig.json",
+        "--pretty",
+        "false"
+      ],
+      "environmentOverrides": {},
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "typecheck": {
+      "command": [
+        "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+        "--project",
+        "/tmp/TEST-continuity-runtime-vQhxvJ/tsconfig.json",
+        "--pretty",
+        "false"
+      ],
+      "environmentOverrides": {},
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "retained": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "/tmp/TEST-continuity-runtime-vQhxvJ/subject/tests/features/interactive-agent-session/owner.test.ts",
+        "/tmp/TEST-continuity-runtime-vQhxvJ/subject/tests/features/interactive-agent-session/composition.test.ts",
+        "/tmp/TEST-continuity-runtime-vQhxvJ/subject/tests/features/interactive-agent-session/postgres-store.test.ts"
+      ],
+      "environmentOverrides": {
+        "POSTGRES_DURABILITY_URL": null
+      },
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# Subtest: scope-bound factory drives multiple inputs, snapshot identities and independent interaction replies through canonical SPI\nok 1 - scope-bound factory drives multiple inputs, snapshot identities and independent interaction replies through canonical SPI\n  ---\n  duration_ms: 5.26177\n  type: 'test'\n  ...\n# Subtest: canonical handoff mismatched CID is uncertain; explicit known-not-sent remains distinguishable\nok 2 - canonical handoff mismatched CID is uncertain; explicit known-not-sent remains distinguishable\n  ---\n  duration_ms: 0.670977\n  type: 'test'\n  ...\n# Subtest: factory result arriving after close remains owned for bounded cleanup reconciliation\nok 3 - factory result arriving after close remains owned for bounded cleanup reconciliation\n  ---\n  duration_ms: 0.43047\n  type: 'test'\n  ...\n# Subtest: unsupported capability closes the concrete session instead of admitting a partial runtime\nok 4 - unsupported capability closes the concrete session instead of admitting a partial runtime\n  ---\n  duration_ms: 0.247357\n  type: 'test'\n  ...\n# Subtest: failed construction has owner teardown authority even when public close is denied\nok 5 - failed construction has owner teardown authority even when public close is denied\n  ---\n  duration_ms: 1.606077\n  type: 'test'\n  ...\n# Subtest: timed-out construction retains and tears down a late handle without requiring caller close permission\nok 6 - timed-out construction retains and tears down a late handle without requiring caller close permission\n  ---\n  duration_ms: 0.466743\n  type: 'test'\n  ...\n# Subtest: an asynchronous interaction response stays pending independently of the full prompt queue\nok 7 - an asynchronous interaction response stays pending independently of the full prompt queue\n  ---\n  duration_ms: 0.822332\n  type: 'test'\n  ...\n# Subtest: asynchronous rejected interaction response stays uncertain and is never replayed\nok 8 - asynchronous rejected interaction response stays uncertain and is never replayed\n  ---\n  duration_ms: 0.578089\n  type: 'test'\n  ...\n# Subtest: asynchronous unknown interaction response stays uncertain and is never replayed\nok 9 - asynchronous unknown interaction response stays uncertain and is never replayed\n  ---\n  duration_ms: 0.435767\n  type: 'test'\n  ...\n# Subtest: native cancelled result is terminal only after output normalization and admits the next sequential input\nok 10 - native cancelled result is terminal only after output normalization and admits the next sequential input\n  ---\n  duration_ms: 0.9827\n  type: 'test'\n  ...\n# Subtest: durable admission replay returns its original runtime-generated operation; conflicting payload cannot dispatch\nok 11 - durable admission replay returns its original runtime-generated operation; conflicting payload cannot dispatch\n  ---\n  duration_ms: 2.805099\n  type: 'test'\n  ...\n# Subtest: unknown create/claim commits never authorize open or handoff; restart recovers without replay\nok 12 - unknown create/claim commits never authorize open or handoff; restart recovers without replay\n  ---\n  duration_ms: 0.699189\n  type: 'test'\n  ...\n# Subtest: unknown handoff fences queued input and is never resent\nok 13 - unknown handoff fences queued input and is never resent\n  ---\n  duration_ms: 0.642675\n  type: 'test'\n  ...\n# Subtest: known-not-sent is explicit; successful terminal receipt releases exactly the next admitted input\nok 14 - known-not-sent is explicit; successful terminal receipt releases exactly the next admitted input\n  ---\n  duration_ms: 0.723405\n  type: 'test'\n  ...\n# Subtest: interaction reply is independent of full prompt queue; revoked and expired callbacks cannot receive a grant\nok 15 - interaction reply is independent of full prompt queue; revoked and expired callbacks cannot receive a grant\n  ---\n  duration_ms: 2.345406\n  type: 'test'\n  ...\n# Subtest: result racing an interrupt acknowledgement cannot release the next handoff\nok 16 - result racing an interrupt acknowledgement cannot release the next handoff\n  ---\n  duration_ms: 0.793078\n  type: 'test'\n  ...\n# Subtest: unknown control acknowledgement keeps future handoff fenced\nok 17 - unknown control acknowledgement keeps future handoff fenced\n  ---\n  duration_ms: 0.476238\n  type: 'test'\n  ...\n# Subtest: close seals immediately, joins callers and requires both driver close and custody proof\nok 18 - close seals immediately, joins callers and requires both driver close and custody proof\n  ---\n  duration_ms: 0.739228\n  type: 'test'\n  ...\n# Subtest: host deadline failure preserves cleanup uncertainty and still invokes custody\nok 19 - host deadline failure preserves cleanup uncertainty and still invokes custody\n  ---\n  duration_ms: 0.337311\n  type: 'test'\n  ...\n# Subtest: selected checkpoint restore advances generation and never restores an old callback or accepts an old ref\nok 20 - selected checkpoint restore advances generation and never restores an old callback or accepts an old ref\n  ---\n  duration_ms: 0.670477\n  type: 'test'\n  ...\n# Subtest: unattributed background facts retain no operation; bounds stop admission without trimming cursor history\nok 21 - unattributed background facts retain no operation; bounds stop admission without trimming cursor history\n  ---\n  duration_ms: 0.34992\n  type: 'test'\n  ...\n# Subtest: denied close neither seals admission nor caches a denial against a later authorized close\nok 22 - denied close neither seals admission nor caches a denial against a later authorized close\n  ---\n  duration_ms: 0.242901\n  type: 'test'\n  ...\n# Subtest: dispatch suspended at authorization cannot begin handoff after an authorized close cutoff\nok 23 - dispatch suspended at authorization cannot begin handoff after an authorized close cutoff\n  ---\n  duration_ms: 0.219626\n  type: 'test'\n  ...\n# Subtest: reply suspended at authorization never invokes a callback revoked by interrupt\nok 24 - reply suspended at authorization never invokes a callback revoked by interrupt\n  ---\n  duration_ms: 0.476758\n  type: 'test'\n  ...\n# Subtest: late effect completions preserve closed state and canceled callback facts\nok 25 - late effect completions preserve closed state and canceled callback facts\n  ---\n  duration_ms: 0.781932\n  type: 'test'\n  ...\n# Subtest: unknown cleanup retains the owner handle and can reconcile without reissuing logical close\nok 26 - unknown cleanup retains the owner handle and can reconcile without reissuing logical close\n  ---\n  duration_ms: 0.347336\n  type: 'test'\n  ...\n# Subtest: invalid interaction answers cannot persist a decision or grant a provider callback\nok 27 - invalid interaction answers cannot persist a decision or grant a provider callback\n  ---\n  duration_ms: 0.636065\n  type: 'test'\n  ...\n# Subtest: question reply fingerprint is independent of dictionary insertion order and oversized answers cannot claim\nok 28 - question reply fingerprint is independent of dictionary insertion order and oversized answers cannot claim\n  ---\n  duration_ms: 0.515446\n  type: 'test'\n  ...\n# Subtest: interaction validation snapshots data without caller get traps and contains reflective Proxy failures\nok 29 - interaction validation snapshots data without caller get traps and contains reflective Proxy failures\n  ---\n  duration_ms: 0.542517\n  type: 'test'\n  ...\n# Subtest: lost-owner closure requires independent exact-generation logical and grant proof before compatible idle restore\nok 30 - lost-owner closure requires independent exact-generation logical and grant proof before compatible idle restore\n  ---\n  duration_ms: 0.778587\n  type: 'test'\n  ...\n# Subtest: physical lost-owner closure cannot replay or restore an uncertain active handoff\nok 31 - physical lost-owner closure cannot replay or restore an uncertain active handoff\n  ---\n  duration_ms: 0.401366\n  type: 'test'\n  ...\n# Subtest: restored provider may reuse its local interaction ID while old-generation authority stays revoked\nok 32 - restored provider may reuse its local interaction ID while old-generation authority stays revoked\n  ---\n  duration_ms: 1.146684\n  type: 'test'\n  ...\n# Subtest: trusted factory disposal retains cleanup authority after public close permission is revoked\nok 33 - trusted factory disposal retains cleanup authority after public close permission is revoked\n  ---\n  duration_ms: 0.880969\n  type: 'test'\n  ...\n# Subtest: a late factory handle is retired after independent custody closure without a post-cutoff readiness probe\nok 34 - a late factory handle is retired after independent custody closure without a post-cutoff readiness probe\n  ---\n  duration_ms: 0.438662\n  type: 'test'\n  ...\n# Subtest: construction does not migrate; migration is explicit and borrows its pool\nok 35 - construction does not migrate; migration is explicit and borrows its pool\n  ---\n  duration_ms: 1.006506\n  type: 'test'\n  ...\n# Subtest: existing schema missing, weakened or unvalidated CHECK constraints is held before adoption\nok 36 - existing schema missing, weakened or unvalidated CHECK constraints is held before adoption\n  ---\n  duration_ms: 1.071963\n  type: 'test'\n  ...\n# Subtest: lost COMMIT response returns unknown without readback or retry and discards uncertain connection\nok 37 - lost COMMIT response returns unknown without readback or retry and discards uncertain connection\n  ---\n  duration_ms: 1.909188\n  type: 'test'\n  ...\n# Subtest: failure before commit rolls back; failed rollback discards the connection and preserves the original failure\nok 38 - failure before commit rolls back; failed rollback discards the connection and preserves the original failure\n  ---\n  duration_ms: 0.55163\n  type: 'test'\n  ...\n# Subtest: CAS rejects a cross-scope record or a resurrection before issuing SQL\nok 39 - CAS rejects a cross-scope record or a resurrection before issuing SQL\n  ---\n  duration_ms: 0.360145\n  type: 'test'\n  ...\n# Subtest: missing required checked-out error registration fails closed: on\nok 40 - missing required checked-out error registration fails closed: on\n  ---\n  duration_ms: 0.225725\n  type: 'test'\n  ...\n# Subtest: missing required checked-out error registration fails closed: removeListener\nok 41 - missing required checked-out error registration fails closed: removeListener\n  ---\n  duration_ms: 0.093549\n  type: 'test'\n  ...\n# Subtest: checked-out error after a query rejects safely, discards and removes only its listener\nok 42 - checked-out error after a query rejects safely, discards and removes only its listener\n  ---\n  duration_ms: 0.264072\n  type: 'test'\n  ...\n# Subtest: checked-out failure during COMMIT remains unknown without replay and cleans registration\nok 43 - checked-out failure during COMMIT remains unknown without replay and cleans registration\n  ---\n  duration_ms: 0.422077\n  type: 'test'\n  ...\n# Subtest: socket fault during release fails closed after a successful read query\nok 44 - socket fault during release fails closed after a successful read query\n  ---\n  duration_ms: 0.243302\n  type: 'test'\n  ...\n# Subtest: socket fault during release fails closed after a successful migration query\nok 45 - socket fault during release fails closed after a successful migration query\n  ---\n  duration_ms: 0.150694\n  type: 'test'\n  ...\n# Subtest: release-time socket fault after COMMIT yields unknown and never replays the write\nok 46 - release-time socket fault after COMMIT yields unknown and never replays the write\n  ---\n  duration_ms: 0.466804\n  type: 'test'\n  ...\n# Subtest: throwing release after COMMIT preserves unknown and the error guard\nok 47 - throwing release after COMMIT preserves unknown and the error guard\n  ---\n  duration_ms: 0.327106\n  type: 'test'\n  ...\n# Subtest: failed write preserves its original error when release also throws before COMMIT\nok 48 - failed write preserves its original error when release also throws before COMMIT\n  ---\n  duration_ms: 0.433274\n  type: 'test'\n  ...\n# Subtest: a throwing release does not remove the guard before client custody is transferred\nok 49 - a throwing release does not remove the guard before client custody is transferred\n  ---\n  duration_ms: 0.241679\n  type: 'test'\n  ...\n# Subtest: CI disposable PostgreSQL checks actual interactive session constraints\nok 50 - CI disposable PostgreSQL checks actual interactive session constraints # SKIP\n  ---\n  duration_ms: 0.074822\n  type: 'test'\n  ...\n1..50\n# tests 50\n# suites 0\n# pass 49\n# fail 0\n# cancelled 0\n# skipped 1\n# todo 0\n# duration_ms 332.748543\n",
+      "stderr": ""
+    },
+    "tests": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "/tmp/TEST-continuity-runtime-vQhxvJ/owner-boundary.test.ts"
+      ],
+      "environmentOverrides": {
+        "CONTINUITY_RESULT_PATH": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/runtime/results/owner-observations.json",
+        "CONTINUITY_REFERENCE_BAD": "0"
+      },
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# Subtest: C-R1: a fresh technical target differs from same-session checkpoint restore\nok 1 - C-R1: a fresh technical target differs from same-session checkpoint restore\n  ---\n  duration_ms: 4.624774\n  type: 'test'\n  ...\n# Subtest: C-R2: concurrent duplicate admission retains its original receipt and conflicting content refuses\nok 2 - C-R2: concurrent duplicate admission retains its original receipt and conflicting content refuses\n  ---\n  duration_ms: 1.112814\n  type: 'test'\n  ...\n# Subtest: C-R3: lost admission ACK resolves by original-identity readback before dispatch\nok 3 - C-R3: lost admission ACK resolves by original-identity readback before dispatch\n  ---\n  duration_ms: 0.505802\n  type: 'test'\n  ...\n# Subtest: C-R4: unknown dispatch-claim commit gives neither the current nor reconstructed owner dispatch authority\nok 4 - C-R4: unknown dispatch-claim commit gives neither the current nor reconstructed owner dispatch authority\n  ---\n  duration_ms: 0.670347\n  type: 'test'\n  ...\n# Subtest: C-R5: lost handoff ACK remains unknown across duplicate receipt, reconstruction, close and attempted restore\nok 5 - C-R5: lost handoff ACK remains unknown across duplicate receipt, reconstruction, close and attempted restore\n  ---\n  duration_ms: 0.792027\n  type: 'test'\n  ...\n# Subtest: C-R6: cancellation requires control settlement plus terminal observation and never revives old callbacks\nok 6 - C-R6: cancellation requires control settlement plus terminal observation and never revives old callbacks\n  ---\n  duration_ms: 2.653253\n  type: 'test'\n  ...\n# Subtest: C-R7: restore refuses missing/incompatible checkpoint and old generation callbacks carry no grant\nok 7 - C-R7: restore refuses missing/incompatible checkpoint and old generation callbacks carry no grant\n  ---\n  duration_ms: 1.486389\n  type: 'test'\n  ...\n1..7\n# tests 7\n# suites 0\n# pass 7\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 106.862143\n",
+      "stderr": ""
+    },
+    "referenceBadControl": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "/tmp/TEST-continuity-runtime-vQhxvJ/owner-boundary.test.ts"
+      ],
+      "environmentOverrides": {
+        "CONTINUITY_RESULT_PATH": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/runtime/results/reference-bad-observations.json",
+        "CONTINUITY_REFERENCE_BAD": "1"
+      },
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# Subtest: C-R-BAD: unsafe fresh-session retry after a lost handoff ACK must violate the independent effect oracle\nnot ok 1 - C-R-BAD: unsafe fresh-session retry after a lost handoff ACK must violate the independent effect oracle\n  ---\n  duration_ms: 4.281674\n  type: 'test'\n  location: '/tmp/TEST-continuity-runtime-vQhxvJ/owner-boundary.test.ts:356:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    one continuation handoff must not create two provider effects\n    \n    2 !== 1\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 1\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    assertSingleEffect (file:///tmp/TEST-continuity-runtime-vQhxvJ/owner-boundary.test.ts:102:10)\n    TestContext.<anonymous> (file:///tmp/TEST-continuity-runtime-vQhxvJ/owner-boundary.test.ts:376:5)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 95.122426\n",
+      "stderr": ""
+    }
+  },
+  "referenceBadControlDetected": true,
+  "scope": "Byte-identical interactive source compiled in disposable staging and called through its existing feature factory; retained memory-store fixture and synthetic driver. Not packed public API, full workspace, real provider or native qualification.",
+  "exactInvocation": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/runtime/run-spike.ts"
+    ],
+    "environmentOverrides": {
+      "CONTINUITY_RUNTIME_ROOT": "/workspace/scratch/ff51aefc8834/continuity-spikes/agent-runtime",
+      "CONTINUITY_TYPESCRIPT_PACKAGE": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64",
+      "CONTINUITY_NODE_TYPES_PACKAGE": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@types+node@24.13.3/node_modules/@types/node",
+      "CONTINUITY_PG_PACKAGE": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/pg@8.23.0/node_modules/pg",
+      "CONTINUITY_RUNTIME_EVIDENCE": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/runtime/results"
+    }
+  },
+  "retainedRealDatabaseCase": "Skipped intentionally: POSTGRES_DURABILITY_URL is absent from this subprocess; the separately owned PostgreSQL lane records its own execution.",
+  "portableInvocation": "CONTINUITY_RUNTIME_ROOT=<pinned checkout> CONTINUITY_TYPESCRIPT_PACKAGE=<typescript or @typescript/typescript-linux-x64 package directory >=7.0.2> CONTINUITY_NODE_TYPES_PACKAGE=<@types/node package directory> CONTINUITY_PG_PACKAGE=<pg8.23.0 package directory> node runtime/run-spike.ts"
+}

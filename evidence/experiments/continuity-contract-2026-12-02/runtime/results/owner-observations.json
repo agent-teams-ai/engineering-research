@@ -1,0 +1,127 @@
+{
+  "sourceRevision": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+  "mode": "actual-owner positive scenarios",
+  "observationBoundary": "Synthetic driver invocation counts and actual persisted owner facts; not real effect or native custody proof.",
+  "observations": [
+    {
+      "id": "C-R1",
+      "expectation": "Fresh open has a new sessionId/gen1 and no inherited inputs, events or checkpoint; restore retains the sessionId and advances generation; neither starts an additional turn.",
+      "observed": {
+        "sourceSession": "TEST-source",
+        "freshSession": "TEST-fresh-target",
+        "freshGeneration": 1,
+        "freshInputs": 0,
+        "freshEvents": 0,
+        "freshCheckpoint": null,
+        "restoredSession": "TEST-source",
+        "restoredGeneration": 2,
+        "restoredCheckpoint": "checkpoint:private-1",
+        "syntheticEffects": 1
+      }
+    },
+    {
+      "id": "C-R2",
+      "expectation": "One original receipt, one admitted input and one SDK handoff; conflicting payload cannot change or add the effect; admission is not turn success.",
+      "observed": {
+        "replyStatuses": [
+          "accepted",
+          "duplicate"
+        ],
+        "operationIds": [
+          "operation-1",
+          "operation-1"
+        ],
+        "conflict": "conflict",
+        "persistedInputs": 1,
+        "inputStatus": "client_consumed",
+        "syntheticEffects": 1
+      }
+    },
+    {
+      "id": "C-R3",
+      "expectation": "Lost store ACK is initially unknown with no receipt or handoff; exact-identity replay reads the existing admission, after which one dispatch is allowed.",
+      "observed": {
+        "initialStatus": "unknown",
+        "initialReceiptPresent": false,
+        "replayStatus": "duplicate",
+        "originalOperation": "operation-1",
+        "persistedInputs": 1,
+        "syntheticEffects": 1
+      }
+    },
+    {
+      "id": "C-R4",
+      "expectation": "A persisted claim with unknown commit ACK authorizes zero provider calls; owner reconstruction retains uncertainty without opening a replacement provider.",
+      "observed": {
+        "dispatchStatus": "unknown",
+        "persistedStatus": "reconcile_required",
+        "delivery": "dispatching",
+        "providerOpens": 1,
+        "syntheticEffects": 0
+      }
+    },
+    {
+      "id": "C-R5",
+      "expectation": "A duplicate admission receipt must not erase unknown delivery; queued handoff and checkpoint restore remain blocked even after fixture cleanup closes the session.",
+      "observed": {
+        "handoff": "unknown",
+        "duplicateReceiptStatus": "duplicate",
+        "delivery": "unknown",
+        "statusBeforeClose": "reconcile_required",
+        "queuedDelivery": "admitted",
+        "statusAfterClose": "closed",
+        "inputAfterClose": "reconcile_required",
+        "restore": "unsupported",
+        "generation": 1,
+        "syntheticEffects": 1
+      }
+    },
+    {
+      "id": "C-R6:terminal-before-ack",
+      "expectation": "Neither terminal observation nor interrupt ACK alone releases B; A's callbacks remain revoked and a late interrupt cannot target B.",
+      "observed": {
+        "order": "terminal-before-ack",
+        "handoffs": [
+          "operation-1",
+          "operation-2"
+        ],
+        "interrupts": [
+          "operation-1"
+        ],
+        "appliedReplies": 0,
+        "firstInputStatus": "cancelled"
+      }
+    },
+    {
+      "id": "C-R6:ack-before-terminal",
+      "expectation": "Neither terminal observation nor interrupt ACK alone releases B; A's callbacks remain revoked and a late interrupt cannot target B.",
+      "observed": {
+        "order": "ack-before-terminal",
+        "handoffs": [
+          "operation-1",
+          "operation-2"
+        ],
+        "interrupts": [
+          "operation-1"
+        ],
+        "appliedReplies": 0,
+        "firstInputStatus": "cancelled"
+      }
+    },
+    {
+      "id": "C-R7",
+      "expectation": "Missing or incompatible checkpoints never silently open a fresh session; old-generation callbacks cannot grant; reused request IDs require newly observed authority in the current generation.",
+      "observed": {
+        "missingCheckpointOpens": 1,
+        "restoredGeneration": 2,
+        "storedInteractionStates": [
+          "1:cancelled",
+          "2:replied"
+        ],
+        "appliedReplies": 1,
+        "syntheticEffects": 0,
+        "generationOneReadVisible": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "sourceRevision": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+  "mode": "deliberately unsafe reference control",
+  "observationBoundary": "Synthetic driver invocation counts and actual persisted owner facts; not real effect or native custody proof.",
+  "observations": [
+    {
+      "id": "C-R-BAD",
+      "expectation": "The identical one-effect assertion must FAIL if a caller treats an unknown handoff as permission to retry in a fresh session.",
+      "observed": {
+        "originalStatus": "reconcile_required",
+        "replacementStatus": "ready",
+        "syntheticEffects": 2,
+        "effectSessions": [
+          "TEST-reference-original",
+          "TEST-reference-unsafe-fresh"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "invocation": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/context/qualify.ts"
+  ],
+  "commands": [
+    {
+      "label": "compiler-version",
+      "executable": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+      "arguments": [
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/context",
+      "status": 0,
+      "signal": null,
+      "stdout": "Version 7.0.2\n",
+      "stderr": ""
+    },
+    {
+      "label": "strict-typecheck-all-maintained-positive-source",
+      "executable": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+      "arguments": [
+        "--project",
+        "tsconfig.json",
+        "--typeRoots",
+        "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@types+node@24.13.3/node_modules/@types",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/context",
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "compile-exact-source-and-synthetic-fixtures",
+      "executable": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+      "arguments": [
+        "--project",
+        ".work/emit.json",
+        "--typeRoots",
+        "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@types+node@24.13.3/node_modules/@types",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/context",
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "reject-unsupported-context-application-and-false-acceptance",
+      "executable": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+      "arguments": [
+        "--project",
+        ".work/negative.json",
+        "--typeRoots",
+        "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@types+node@24.13.3/node_modules/@types",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/context",
+      "status": 1,
+      "signal": null,
+      "stdout": "fixtures/public-contract-negative.ts(11,9): error TS2339: Property 'applyContext' does not exist on type 'InteractiveSessionApi'.\nfixtures/public-contract-negative.ts(12,8): error TS2339: Property 'applyContext' does not exist on type 'Session'.\nfixtures/public-contract-negative.ts(13,10): error TS2339: Property 'applyContext' does not exist on type 'SandboxManifestApi'.\nfixtures/public-contract-negative.ts(14,14): error TS2322: Type 'Handoff' is not assignable to type '{ readonly providerAcceptance: \"accepted\"; }'.\n  Types of property 'providerAcceptance' are incompatible.\n    Type '\"unknown\"' is not assignable to type '\"accepted\"'.\n",
+      "stderr": ""
+    },
+    {
+      "label": "execute-exact-validator-and-proposed-counterexamples",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "arguments": [
+        ".work/out/suite.js"
+      ],
+      "cwd": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/context",
+      "status": 0,
+      "signal": null,
+      "stdout": "{\n  \"manifest\": {\n    \"evidenceClass\": \"executed-exact-source-local-owner-validation\",\n    \"cases\": [\n      {\n        \"id\": \"valid-sandbox-manifest\",\n        \"expected\": \"accepted\",\n        \"actual\": \"accepted\"\n      },\n      {\n        \"id\": \"foreign-tenant\",\n        \"expected\": \"PERMISSION_DENIED\",\n        \"actual\": \"PERMISSION_DENIED\"\n      },\n      {\n        \"id\": \"foreign-workspace\",\n        \"expected\": \"INVALID_ARGUMENT\",\n        \"actual\": \"INVALID_ARGUMENT\"\n      },\n      {\n        \"id\": \"raw-workspace-path\",\n        \"expected\": \"INVALID_ARGUMENT\",\n        \"actual\": \"INVALID_ARGUMENT\"\n      },\n      {\n        \"id\": \"untrusted-application-claim\",\n        \"expected\": \"INVALID_ARGUMENT\",\n        \"actual\": \"INVALID_ARGUMENT\"\n      },\n      {\n        \"id\": \"noncanonical-exact-time\",\n        \"expected\": \"INVALID_ARGUMENT\",\n        \"actual\": \"INVALID_ARGUMENT\"\n      },\n      {\n        \"id\": \"large-exact-time\",\n        \"expected\": \"accepted\",\n        \"actual\": \"accepted\"\n      },\n      {\n        \"id\": \"optional-work-snapshot-absent\",\n        \"expected\": \"accepted\",\n        \"actual\": \"accepted\"\n      },\n      {\n        \"id\": \"changed-instruction-ref\",\n        \"expected\": \"fingerprint-changed\",\n        \"actual\": \"fingerprint-changed\"\n      },\n      {\n        \"id\": \"changed-work-snapshot-ref\",\n        \"expected\": \"fingerprint-changed\",\n        \"actual\": \"fingerprint-changed\"\n      },\n      {\n        \"id\": \"held-authority-read\",\n        \"expected\": \"entry-snapshot-preserved\",\n        \"actual\": \"entry-snapshot-preserved\"\n      },\n      {\n        \"id\": \"repeated-read-current-authority\",\n        \"expected\": \"PERMISSION_DENIED\",\n        \"actual\": \"PERMISSION_DENIED\"\n      }\n    ],\n    \"limitations\": [\n      \"No PostgreSQL adapter or provider was invoked.\",\n      \"The admitted SandboxManifest permits an absent Work snapshot; it does not certify portable carryover completeness.\",\n      \"Scoped source-reference validation and authorized retrieval are not context application.\"\n    ]\n  },\n  \"application\": {\n    \"evidenceClass\": \"executed-proposed-adapter-counterexamples-not-production-qualification\",\n    \"cases\": [\n      {\n        \"id\": \"exact-context-receipt\",\n        \"expected\": \"applied\",\n        \"actual\": \"applied\"\n      },\n      {\n        \"id\": \"only-sdk-consumed\",\n        \"expected\": \"not-applied\",\n        \"actual\": \"not-applied\"\n      },\n      {\n        \"id\": \"lost-application-acknowledgement\",\n        \"expected\": \"unknown\",\n        \"actual\": \"unknown\"\n      },\n      {\n        \"id\": \"old-manifest-fingerprint\",\n        \"expected\": \"stale\",\n        \"actual\": \"stale\"\n      },\n      {\n        \"id\": \"foreign-tenant-receipt\",\n        \"expected\": \"stale\",\n        \"actual\": \"stale\"\n      },\n      {\n        \"id\": \"wrong-session-receipt\",\n        \"expected\": \"stale\",\n        \"actual\": \"stale\"\n      },\n      {\n        \"id\": \"old-runtime-generation\",\n        \"expected\": \"stale\",\n        \"actual\": \"stale\"\n      },\n      {\n        \"id\": \"old-config-revision\",\n        \"expected\": \"stale\",\n        \"actual\": \"stale\"\n      },\n      {\n        \"id\": \"old-tool-contract-revision\",\n        \"expected\": \"stale\",\n        \"actual\": \"stale\"\n      },\n      {\n        \"id\": \"old-source-revision-at-same-ordinal\",\n        \"expected\": \"stale\",\n        \"actual\": \"stale\"\n      },\n      {\n        \"id\": \"old-grant-revision-at-same-ordinal\",\n        \"expected\": \"stale\",\n        \"actual\": \"stale\"\n      },\n      {\n        \"id\": \"other-application-command\",\n        \"expected\": \"stale\",\n        \"actual\": \"stale\"\n      },\n      {\n        \"id\": \"different-payload-digest\",\n        \"expected\": \"stale\",\n        \"actual\": \"stale\"\n      },\n      {\n        \"id\": \"assistant-output-during-no-turn\",\n        \"expected\": \"anomaly\",\n        \"actual\": \"anomaly\"\n      },\n      {\n        \"id\": \"tool-output-during-no-turn\",\n        \"expected\": \"anomaly\",\n        \"actual\": \"anomaly\"\n      },\n      {\n        \"id\": \"required-content-omitted\",\n        \"expected\": \"required-content-missing\",\n        \"actual\": \"required-content-missing\"\n      }\n    ],\n    \"wrongControls\": [\n      {\n        \"mutation\": \"handoff\",\n        \"killed\": true,\n        \"mismatches\": [\n          \"only-sdk-consumed\"\n        ]\n      },\n      {\n        \"mutation\": \"binding\",\n        \"killed\": true,\n        \"mismatches\": [\n          \"old-manifest-fingerprint\",\n          \"foreign-tenant-receipt\",\n          \"wrong-session-receipt\",\n          \"old-runtime-generation\",\n          \"old-config-revision\",\n          \"old-tool-contract-revision\",\n          \"old-source-revision-at-same-ordinal\",\n          \"old-grant-revision-at-same-ordinal\",\n          \"other-application-command\",\n          \"different-payload-digest\"\n        ]\n      },\n      {\n        \"mutation\": \"output\",\n        \"killed\": true,\n        \"mismatches\": [\n          \"assistant-output-during-no-turn\",\n          \"tool-output-during-no-turn\"\n        ]\n      }\n    ],\n    \"representationFit\": {\n      \"cases\": [\n        {\n          \"id\": \"mandatory-content-fits\",\n          \"expected\": \"compiled\",\n          \"actual\": \"compiled\"\n        },\n        {\n          \"id\": \"optional-content-omitted\",\n          \"expected\": \"compiled-with-optional-omission\",\n          \"actual\": \"compiled-with-optional-omission\"\n        },\n        {\n          \"id\": \"mandatory-content-overflow\",\n          \"expected\": \"mandatory-overflow\",\n          \"actual\": \"mandatory-overflow\"\n        }\n      ],\n      \"mandatoryOverflowApplyCalls\": 0,\n      \"wrongControl\": {\n        \"id\": \"truncate-mandatory-and-report-compiled\",\n        \"killed\": true,\n        \"expected\": \"mandatory-overflow\",\n        \"observed\": \"compiled\"\n      },\n      \"limit\": \"The byte budget describes this disposable representation only; actual provider formatting/tokenization remains unqualified.\"\n    },\n    \"payload\": {\n      \"evidenceClass\": \"executed-proposed-payload-fixture\",\n      \"retainedOccurrenceRefs\": [\n        \"TEST_occurrence_3\",\n        \"TEST_occurrence_4\"\n      ],\n      \"nextUserInputRef\": \"TEST_occurrence_5\",\n      \"nextUserInputAbsentFromTransferredPayload\": true,\n      \"wrongControl\": {\n        \"id\": \"deduplicate-history-by-text\",\n        \"killed\": true\n      },\n      \"limit\": \"This payload fixture preserves attributed occurrences; it is not a provider-native transcript or authority grant.\"\n    },\n    \"recordingReceiver\": {\n      \"applicationRequests\": 1,\n      \"exactPayloadDigest\": \"17bb6fbfdfb7c24ac773193a985fa1e700c9c71891dc5d45cb6a7c8629e5e7df\",\n      \"exactTargetAndPayloadMatched\": true,\n      \"unknownRetainedCommandId\": \"TEST_apply_B_1\"\n    },\n    \"limitations\": [\n      \"The context-application receiver and receipt are hypothetical. No inspected runtime API or provider SPI implements them.\",\n      \"Exact receipt classification establishes neither current authorization nor product readiness or model understanding.\",\n      \"No provider tokenizer, SDK, transport, durable application ledger, retry scheduler, restart or real application was executed.\",\n      \"Source and grant revisions are fixture bindings; their authoritative adapters remain owner work.\"\n    ]\n  }\n}\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "observedAt": "2026-12-01T22:59:35.470Z",
+  "runtimeRevision": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+  "compiler": {
+    "name": "@typescript/typescript-linux-x64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "author": "Microsoft Corp.",
+    "homepage": "https://www.typescriptlang.org/",
+    "description": "TypeScript is a language for application scale JavaScript development",
+    "keywords": [
+      "TypeScript",
+      "Microsoft",
+      "compiler",
+      "language",
+      "javascript"
+    ],
+    "bugs": {
+      "url": "https://github.com/microsoft/TypeScript/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/microsoft/TypeScript.git"
+    },
+    "type": "module",
+    "preferUnplugged": true,
+    "engines": {
+      "node": ">=16.20.0"
+    },
+    "files": [
+      "lib",
+      "NOTICE.txt"
+    ],
+    "exports": {
+      "./package.json": "./package.json"
+    },
+    "gitHead": "2bd066d87f5bafd315be9f40889d0a60b9e58e0b",
+    "publishConfig": {
+      "access": "public",
+      "tag": "latest"
+    },
+    "os": [
+      "linux"
+    ],
+    "cpu": [
+      "x64"
+    ]
+  },
+  "sourceHashes": [
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/adapters/outbound/postgres-session-store.ts",
+      "sha256": "976d8cb5e6e374dd80f6f32291656e8cb0be42f4fb1d46eadd58ce391b06dffc"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/application/ports/outbound/interactive-provider-driver.ts",
+      "sha256": "7093382a534a609e782ea7de7bb8d16f5323e0b563a801e61c96f5c42979192f"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/application/ports/outbound/interactive-session-ports.ts",
+      "sha256": "e8fb0276c20fe528dd946f264ccacfa7e120ed461bfc6b91ca0f93f224ead366"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/application/use-cases/interaction-answer.ts",
+      "sha256": "15beb142543b8955585ebbd4531c44949957b02e1a83872b675c3c7f5982bb5b"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/application/use-cases/interactive-session-owner.ts",
+      "sha256": "de65ca20763b16ed28e9ba7f39ed8aae2f86e28873c8cbc4236f3aace3ac60e4"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/application/use-cases/normalize-provider-event.ts",
+      "sha256": "68d693ffa501f9ac1e93ace5e20284824a2b0a1b983c81f45ed625a9a9d135c9"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/application/use-cases/session-mutation.ts",
+      "sha256": "404abe010a2479a9a90a6fb99f02c8b10927621a06b413a066df5abd057511af"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/composition/interactive-session-factory.ts",
+      "sha256": "499426801f8c9894224182680f3dab3360ca07e9756eadb53aa01ef70a960569"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/contracts/interactive-provider-driver.ts",
+      "sha256": "6b9a6c6dc5e68da4879aa9968d28aafab0ec5b163a508f5afbd3450264f81a36"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/contracts/interactive-session.ts",
+      "sha256": "452315ba8d1a44e75d3cab6c1436b3e4325eda0a463d129d32fb6a8fdbb37932"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/domain/session.ts",
+      "sha256": "d48e7381531fc66cea5cd25c679366abb1f661ce8fcdd9f9c68bbf1e106f7f56"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/index.ts",
+      "sha256": "1dfa419a02f8d36f81f9206f760d9e3389564aa58f109d1f732de52f3631d516"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/features/interactive-agent-session/internal.ts",
+      "sha256": "107fb2c9b9e3cf631a5079372dadc73f75fc1dc4d894a7fea8306def155cf74b"
+    },
+    {
+      "path": "packages/contexts/agent-execution/src/interactive-contracts.ts",
+      "sha256": "305a9060aa0c77b4ea1f6db47a6bb671a6a68ef623ef7d0ecd50d974a9214512"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+        "--project",
+        "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/postgres/.work/subject/tsconfig.json",
+        "--pretty",
+        "false"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+        "--project",
+        "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/postgres/tsconfig.json",
+        "--pretty",
+        "false"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/postgres/suite.ts"
+      ],
+      "exit": 0,
+      "stdout": "{\"cases\":5,\"realPostgres\":\"PostgreSQL 18.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit\",\"negativeControlDetected\":true}\n",
+      "stderr": ""
+    }
+  ]
+}

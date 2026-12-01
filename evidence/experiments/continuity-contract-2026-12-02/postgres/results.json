@@ -1,0 +1,47 @@
+{
+  "schema": "continuity-postgres-spike/v1",
+  "startedAt": "2026-12-01T22:59:34.940Z",
+  "observedAt": "2026-12-01T22:59:35.443Z",
+  "server": "PostgreSQL 18.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "node": "v24.22.3",
+  "observations": [
+    {
+      "case": "actual-store-concurrent-CAS",
+      "outcomes": [
+        "written",
+        "conflict"
+      ],
+      "independentBackends": 2,
+      "expectedWinners": 1
+    },
+    {
+      "case": "actual-store-lost-COMMIT-reply",
+      "returned": "unknown",
+      "persistedRevision": 2,
+      "originalOperationId": "TEST-operation-original",
+      "foreignTenantVisible": false
+    },
+    {
+      "case": "prototype-worker-killed-after-COMMIT-before-wake",
+      "acceptedIntents": 1,
+      "effectsBeforeKill": 0,
+      "killedSignal": "SIGKILL",
+      "databaseRestarted": true,
+      "recoveredIntent": "TEST-intent-A",
+      "recoveredOriginalChildCommand": "TEST-command-A",
+      "effectsAfterRecovery": 1,
+      "actualSessionUnknownSurvivedRestart": true
+    },
+    {
+      "case": "prototype-unrelated-participant",
+      "accepted": true
+    },
+    {
+      "case": "wrong-control-dispatch-before-CAS",
+      "acceptedIntents": 1,
+      "effects": 2,
+      "independentOneEffectOracleRejected": true
+    }
+  ],
+  "scope": "Actual pinned Runtime store with real PostgreSQL18.4; injected lost COMMIT response after successful SQL. Separate private SQL intent/wake prototype with independent Node worker processes and synthetic database receiver. Graceful database restart plus forced worker kill; no DB crash/power-loss, Temporal execution, provider or product E2E qualification."
+}
