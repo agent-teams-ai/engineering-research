@@ -1,0 +1,84 @@
+name: Agent Continuity Contract Spike
+
+on:
+  pull_request:
+    paths:
+      - 'evidence/experiments/continuity-contract-2026-12-02/**'
+      - '.github/workflows/continuity-contract-spike.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'evidence/experiments/continuity-contract-2026-12-02/**'
+      - '.github/workflows/continuity-contract-spike.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: continuity-contract-spike-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bounded-spike:
+    name: Pinned owner, context and PostgreSQL evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PNPM_MAX_WORKERS: '1'
+      GOMAXPROCS: '2'
+      CONTINUITY_RUNTIME_ROOT: ${{ github.workspace }}/evidence/experiments/continuity-contract-2026-12-02/.work/sources/agent-runtime
+      CONTEXT_SPIKE_ORCHESTRATOR_ROOT: ${{ github.workspace }}/evidence/experiments/continuity-contract-2026-12-02/.work/sources/agent-teams-orchestrator
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Clear retained receipts in the ephemeral CI checkout
+        id: receipts-reset
+        working-directory: evidence/experiments/continuity-contract-2026-12-02
+        run: |
+          rm -f execution.json context/results.json context/sources.json context/commands.json
+          rm -f postgres/results.json postgres/execution.json
+          rm -rf runtime/results
+      - name: Checkout the exact Runtime source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: agent-teams-ai/agent-runtime
+          ref: be8a55df3f5cf177a08fe7e2c5492c957872cbaf
+          path: evidence/experiments/continuity-contract-2026-12-02/.work/sources/agent-runtime
+          persist-credentials: false
+      - name: Checkout the exact Orchestrator source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: agent-teams-ai/agent-teams-orchestrator
+          ref: 88e3d6081055b3d16b0369197729adab2fa2867d
+          path: evidence/experiments/continuity-contract-2026-12-02/.work/sources/agent-teams-orchestrator
+          persist-credentials: false
+      - uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9 # v6.0.9
+        with:
+          run_install: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Install only the frozen private fixture cohort
+        working-directory: evidence/experiments/continuity-contract-2026-12-02
+        run: pnpm install --frozen-lockfile --ignore-scripts --network-concurrency=1 --child-concurrency=1
+      - name: Execute the three bounded lanes with native TS7
+        working-directory: evidence/experiments/continuity-contract-2026-12-02
+        run: pnpm check
+      - name: Retain only this run's experiment receipts
+        if: always() && steps.receipts-reset.outcome == 'success'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1; existing Runtime workflow pin
+        with:
+          name: continuity-contract-spike-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            evidence/experiments/continuity-contract-2026-12-02/execution.json
+            evidence/experiments/continuity-contract-2026-12-02/runtime/results/
+            evidence/experiments/continuity-contract-2026-12-02/context/results.json
+            evidence/experiments/continuity-contract-2026-12-02/context/sources.json
+            evidence/experiments/continuity-contract-2026-12-02/context/commands.json
+            evidence/experiments/continuity-contract-2026-12-02/postgres/results.json
+            evidence/experiments/continuity-contract-2026-12-02/postgres/execution.json

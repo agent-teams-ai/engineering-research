@@ -1270,6 +1270,8 @@ is limited to the synthetic exploration and repository readback.
 
 ### Agent start here
 
+Latest checkpoint: [executed decision spikes — 2026-12-02](agent-continuity-decision-spikes-2026-12-02.md). The owner delegated bounded choices for manual after-turn portable A→B; [owner decision records](agent-continuity-decision-spikes-2026-12-02.md#owner-decision-records) now capture that design. Read actual-owner, compiler and PostgreSQL findings, hosted reproduction, live publication status and remaining provider/admission limits before resuming CONT-0. Earlier sections retain their dated evidence; research does not replace owner ADRs or qualify product execution.
+
 Start with [architecture fit and minimum commitments](#16-architecture-fit-and-minimum-commitments). It corrects the admitted/proposed Context boundary, preserves the selected Orchestrator engine and separates decisions needed before dependent code from mechanisms justified only by a later profile.
 
 Then use the [critical implementation review](#14-critical-implementation-review-checkpoint-freshness-causal-context-and-switching-boundaries) for D2–D5/CONT-0: checkpoint freshness, native identifier/branch distinctions, accepted queue disposition and preparation-effect constraints from actual source and counterexamples.

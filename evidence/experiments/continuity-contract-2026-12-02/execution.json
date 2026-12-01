@@ -1,0 +1,175 @@
+{
+  "schema": "continuity-bounded-spike-run/v1",
+  "startedAt": "2026-12-01T22:59:29.387Z",
+  "completedAt": "2026-12-01T22:59:35.488Z",
+  "status": "passed",
+  "node": "v24.22.3",
+  "nodeExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+  "platform": "linux",
+  "arch": "x64",
+  "sources": {
+    "runtimeRevision": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+    "orchestratorRevision": "88e3d6081055b3d16b0369197729adab2fa2867d"
+  },
+  "compilerSha256": "4f2de678286401759b3fb4475bafe35b8f32b4b3a07d92642bbf37eadc9b34a4",
+  "packages": [
+    {
+      "name": "@typescript/typescript-linux-x64",
+      "version": "7.0.2",
+      "path": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64",
+      "packageSha256": "d229521d1ab1d09e60eeb887c8be8e9454a1ea184fe801dcbfa276da3c569cf7"
+    },
+    {
+      "name": "@types/node",
+      "version": "24.13.3",
+      "path": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@types+node@24.13.3/node_modules/@types/node",
+      "packageSha256": "a4d29a0f9a3b45be30a130591091ea1f7707d4193489960ef4ee98f35375a4e9"
+    },
+    {
+      "name": "pg",
+      "version": "8.23.0",
+      "path": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/pg@8.23.0/node_modules/pg",
+      "packageSha256": "e42dd36cba6e9dd8dbb6f773a2f7be8a8c3c273e18b155e42e75961a4cb8bc28"
+    },
+    {
+      "name": "@types/pg",
+      "version": "8.23.1",
+      "path": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@types+pg@8.23.1/node_modules/@types/pg",
+      "packageSha256": "d122ef1e1bdb760edd5cff70d39597b9b3ae757c80e829bc297cd34fb7f01bd3"
+    },
+    {
+      "name": "embedded-postgres",
+      "version": "18.4.0-beta.17",
+      "path": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/embedded-postgres@18.4.0-beta.17/node_modules/embedded-postgres",
+      "packageSha256": "ce8355940ae8606065f2620f298d1ecbe3dbf123967cc5ed58e8e1a78076699d"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "qualify.ts",
+      "sha256": "b94137081de2f466fb241bd2081f3086e4dfe3660c6b28bf133696e719ff8532"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "496587ea1e78963032081c1da15cd284b9eab17d0bc0541e2fa47c0d2d6e4d35"
+    },
+    {
+      "path": "package.json",
+      "sha256": "e5894005d05e232b6b043e87c641c33a9ecc3db96d26753e979b8d5d40d4a468"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "b9b7f2b83a5389e73161f76973976c08112773340f8f317d41cac4a3293aa4b7"
+    }
+  ],
+  "environment": {
+    "GOMAXPROCS": "2",
+    "CONTINUITY_RUNTIME_ROOT": "/workspace/scratch/ff51aefc8834/continuity-spikes/agent-runtime",
+    "CONTEXT_SPIKE_RUNTIME_ROOT": "/workspace/scratch/ff51aefc8834/continuity-spikes/agent-runtime",
+    "CONTEXT_SPIKE_ORCHESTRATOR_ROOT": "/workspace/scratch/ff51aefc8834/continuity-spikes/agent-teams-orchestrator",
+    "CONTINUITY_TYPESCRIPT_PACKAGE": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64",
+    "CONTEXT_SPIKE_TYPESCRIPT_PACKAGE": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64",
+    "CONTINUITY_NODE_TYPES_PACKAGE": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@types+node@24.13.3/node_modules/@types/node",
+    "CONTEXT_SPIKE_TYPE_ROOTS": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@types+node@24.13.3/node_modules/@types",
+    "CONTINUITY_PG_PACKAGE": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/pg@8.23.0/node_modules/pg",
+    "CONTINUITY_PG_TYPES_PACKAGE": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@types+pg@8.23.1/node_modules/@types/pg",
+    "CONTINUITY_EMBEDDED_POSTGRES_PACKAGE": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/embedded-postgres@18.4.0-beta.17/node_modules/embedded-postgres"
+  },
+  "commands": [
+    {
+      "name": "pinned-runtime-source",
+      "executable": "git",
+      "arguments": [
+        "-C",
+        "/workspace/scratch/ff51aefc8834/continuity-spikes/agent-runtime",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf\n",
+      "stderr": ""
+    },
+    {
+      "name": "pinned-orchestrator-source",
+      "executable": "git",
+      "arguments": [
+        "-C",
+        "/workspace/scratch/ff51aefc8834/continuity-spikes/agent-teams-orchestrator",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "88e3d6081055b3d16b0369197729adab2fa2867d\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-typescript-version",
+      "executable": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+      "arguments": [
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "Version 7.0.2\n",
+      "stderr": ""
+    },
+    {
+      "name": "strict-top-level-runner",
+      "executable": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+      "arguments": [
+        "--project",
+        "tsconfig.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "runtime/run-spike.ts",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "arguments": [
+        "runtime/run-spike.ts"
+      ],
+      "cwd": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "{\n  \"runtimeRevision\": \"be8a55df3f5cf177a08fe7e2c5492c957872cbaf\",\n  \"typecheck\": \"passed\",\n  \"retainedTests\": \"passed\",\n  \"ownerTests\": \"passed\",\n  \"referenceBadControl\": \"detected\",\n  \"evidence\": \"/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02/runtime/results\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "context/qualify.ts",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "arguments": [
+        "context/qualify.ts"
+      ],
+      "cwd": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "Context contract/source probe passed: evidence/experiments/continuity-contract-2026-12-02/context/results.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "postgres/qualify.ts",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "arguments": [
+        "postgres/qualify.ts"
+      ],
+      "cwd": "/workspace/scratch/ff51aefc8834/continuity-spikes/engineering-research/evidence/experiments/continuity-contract-2026-12-02",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "scope": "Pinned source, deterministic counterexamples and owned disposable PostgreSQL only; no provider or product qualification.",
+  "hostedStatus": "not-hosted-evidence"
+}

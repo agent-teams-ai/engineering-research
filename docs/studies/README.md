@@ -46,6 +46,7 @@ The following follow-up studies preserve the dated architecture comparisons, bou
 
 ### Agent Runtime: architecture, execution and durability
 
+- [Agent Continuity decision spikes 2026-12-02](agent-continuity-decision-spikes-2026-12-02.md) — Executed actual-owner, exported type-source and PostgreSQL counterexamples for the bounded manual after-turn A→B decision; explicit synthetic receiver and production qualification limits.
 - [Agent Continuity — Implementation Handoff 2026-12-01](agent-runtime-industry-architecture-research.md#agent-continuity-implementation-handoff--2026-12-01) — Start with [architecture fit and minimum commitments](agent-runtime-industry-architecture-research.md#16-architecture-fit-and-minimum-commitments): admitted versus proposed owner scope, selected recovery, session/context and lifetime boundaries; then checkpoint review, [independent evolution](agent-runtime-industry-architecture-research.md#15-continuity-while-work-behavior-composition-and-authority-evolve), six joined scenarios and existing cards. Research, not product admission.
 - [Agent Runtime Industry Architecture Research](agent-runtime-industry-architecture-research.md) — Dated industry evidence migrated from Runtime with original source identities and limits.
 - [Agent Runtime Framework Research](agent-runtime-framework-research.md) — Dated agent-framework evidence migrated from Runtime with product applicability distinguished.
