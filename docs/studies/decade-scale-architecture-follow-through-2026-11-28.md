@@ -1920,6 +1920,42 @@ research model, provider selection, product contract or protection change.
   contract, product implementation or H1/H2/H3 acceptance is asserted.
 
 
+
+### Delivery delta — 2026-12-01, 23:34 UTC (2026-12-02 EET)
+
+- Central main is now `5a6f97e4caac1bf16ef6360298ed0047be10ece5`.
+  #501 has been reconciled without rewriting history at
+  [77bdf8a3](https://github.com/agent-teams-ai/.github/commit/77bdf8a39a80c1b090e3f3bfaf82efc0fe58f4db).
+  Independent read-only comparison of three complete Git tree censuses found
+  all 35 changed path/blob/mode tuples identical to the previous reviewed
+  candidate, and all five other changed documents identical to current main.
+  The two ordered parents are the old reviewed head and current main.
+- The owning executor published a new V16 preparation source
+  [0a63558e](https://github.com/agent-teams-ai/.github/commit/0a63558eef72071e4c3497ea5134ee6cb1aac668).
+  Its separate finite binding matches the new exact base/head and ordered
+  parent census; it preserves the frozen V14 target. The current Protect main
+  scope includes both the default branch and explicit main; the source checks
+  that scope and retains the team approval requirement. Fresh
+  [full preparation 46771106893](https://github.com/agent-teams-ai/.github/actions/runs/46771106893)
+  is queued on read. No V16 immutable lock is active; retain defining-run and
+  three-canary requirements. Do not reuse the prior preparation PASS.
+- Central #508 B `20f077ae` has actual
+  [trusted-validation 46747475263](https://github.com/agent-teams-ai/.github/actions/runs/46747475263/job/143001121786)
+  SUCCESS: original log confirms trusted-base append-only/schema/lifecycle
+  validation and live evidence for one changed cohort. Its separate
+  [V4 qualification](https://github.com/agent-teams-ai/.github/actions/runs/46747476535/job/143001126143)
+  fails closed on Required main scope drift (explicit main added). Neither
+  old-base B nor Platform #500 may merge before the applicable protected
+  transition and current-base review; no EF selection or H1 acceptance.
+- Platform #72 and Orchestrator #117 are closed as superseded, not merged;
+  their existing owner comments route delivery through #70 and #111.
+  Platform #70 and Runtime #269 retain green native/compatibility workflows
+  and failed managed Documentation Protocol. No new independent approvals
+  or unresolved threads on the direct delivery routes. Research
+  `99d50ceb` passed all three original main workflows.
+  No contract expansion, competing mutation or duplicate qualification.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
