@@ -1855,6 +1855,37 @@ research model, provider selection, product contract or protection change.
   authority outside the finite target. No new product contract or gate.
 
 
+### Delivery delta — 2026-12-01, 21:09 UTC
+
+- The original V14 positive canary [#504, exact run 46738302512](https://github.com/agent-teams-ai/.github/actions/runs/46738302512)
+  is terminal FAILURE: qualify and publish failed, source skipped.
+  The [actual qualification log](https://github.com/agent-teams-ai/.github/actions/runs/46738302512/job/142968157352)
+  rejects main protection drift at `assertMainProtection`: the live rule
+  list lacks the old expected `update` rule. The current main ruleset
+  requires a fresh approval including Team 20957627 and preserves
+  restricted dismissal. The immutable V14 lock and its earlier successful
+  defining evidence remain intact, but are not a passing canary. Central
+  main is still `6621fe57`. The [existing owner recovery](https://github.com/agent-teams-ai/.github/pull/501#issuecomment-7325600258)
+  prepares an exact-profile successor; do not mutate V14 or retry the
+  stale profile. Its [V15 preparation run](https://github.com/agent-teams-ai/.github/actions/runs/46743898108)
+  is cancelled on both lanes, not qualification. #505/#506 are evidence-only.
+- Central [#508](https://github.com/agent-teams-ai/.github/pull/508) now
+  contains the distinct EF-only stable38 A1 candidate at
+  `edc7c35737b9fbf22e1b6036fad7a81a6bbf324a`: adapter 0.10.1,
+  Docs 0.7.1, Foundation 4.2.1, policy 3.2.0. The original
+  [trusted validation run 46735314644/1](https://github.com/agent-teams-ai/.github/actions/runs/46735314644/job/142957488613)
+  completed successfully on that head: trusted-base append-only validation
+  and live evidence verification for one changed Cohort both executed and
+  passed. Ordinary CI and Node24 passed as well. This is real A1 evidence,
+  not B: the draft still records PUBLISHED_UNQUALIFIED. The EF owner must
+  retain A1 evidence, append B, qualify and merge on the actual current
+  base, then separately enroll EF and execute the full H1 before H2/H3.
+  #500 remains a separate Platform-only candidate.
+- The preceding Research publication `84f71fac` passed all six jobs.
+  Platform #70 and Runtime #269 have no independent approval or unresolved
+  review threads. No new product contract or competing owner mutation.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
