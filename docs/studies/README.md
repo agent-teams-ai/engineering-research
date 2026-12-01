@@ -46,7 +46,7 @@ The following follow-up studies preserve the dated architecture comparisons, bou
 
 ### Agent Runtime: architecture, execution and durability
 
-- [Agent Continuity — Implementation Handoff 2026-12-01](agent-runtime-industry-architecture-research.md#agent-continuity-implementation-handoff--2026-12-01) — Agent start route for same-Conversation harness switching: pinned ADR/source reuse, owner decision docket, lifecycle and context contracts, UX, 24 acceptance scenarios and staged implementation cards; research, not product admission.
+- [Agent Continuity — Implementation Handoff 2026-12-01](agent-runtime-industry-architecture-research.md#agent-continuity-implementation-handoff--2026-12-01) — Agent start route for same-Conversation harness switching, checkpoint/context review and [independent evolution](agent-runtime-industry-architecture-research.md#15-continuity-while-work-behavior-composition-and-authority-evolve): existing owner decisions, LMU H1/H2, six joined scenarios, industry evidence and implementation cards; research, not product admission.
 - [Agent Runtime Industry Architecture Research](agent-runtime-industry-architecture-research.md) — Dated industry evidence migrated from Runtime with original source identities and limits.
 - [Agent Runtime Framework Research](agent-runtime-framework-research.md) — Dated agent-framework evidence migrated from Runtime with product applicability distinguished.
 - [Agent Runtime Library Research](agent-runtime-library-research.md) — Dated harness and library evidence migrated from Runtime without changing its adoption decisions.
