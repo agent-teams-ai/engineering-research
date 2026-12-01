@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: scripts/docs/portable-authoring-index.test.mts
+not ok 1 - scripts/docs/portable-authoring-index.test.mts
+  ---
+  duration_ms: 109260.772534
+  type: 'test'
+  location: '/workspace/scratch/23d1c55ffd03/delivery/20261128-followup/runtime/worktree/scripts/docs/portable-authoring-index.test.mts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109274.461104

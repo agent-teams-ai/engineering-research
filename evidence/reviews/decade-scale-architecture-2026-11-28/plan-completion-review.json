@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "recordType": "independent-architecture-planning-publication-review",
+  "reviewer": "/root/orchestrator_docs",
+  "verdict": "APPROVED",
+  "reviewedAtUtc": "2026-11-29T12:04:02.211151+00:00",
+  "repository": "agent-teams-ai/engineering-research",
+  "baseCommit": "846643e566c5ea93e74e3720d8dbf29f393df6ba",
+  "reviewedFiles": [
+    {
+      "path": "docs/studies/decade-scale-architecture-follow-through-2026-11-28.md",
+      "bytes": 37869,
+      "sha256": "4aa486f7fd8df113c41daf1e93a4de3ac012f20d9c7b34b5b4776d8aa5729109",
+      "gitBlob": "4120c6b3aa398928ae0ff383dfe043da3efb98c8"
+    },
+    {
+      "path": "evidence/reviews/decade-scale-architecture-2026-11-28/plan-completion.md",
+      "bytes": 10399,
+      "sha256": "394ec31ada0755af28bf68898aba18f2119f883691dac97f27537ddc9826ed69",
+      "gitBlob": "903fe741193c1517569e01e3307cb25ffecc3066"
+    },
+    {
+      "path": "evidence/reviews/decade-scale-architecture-2026-11-28/plan-completion.json",
+      "bytes": 114058,
+      "sha256": "65fb93d9fa877bcb94b080be808108b9a45465bfc6288572bf857734e8e4dcc3",
+      "gitBlob": "752b00ca57c1f0cf4a5fd5ce3f1f3d79f0a7f58a"
+    }
+  ],
+  "blockingFindings": [],
+  "approvedFinalAddition": {
+    "path": "evidence/reviews/decade-scale-architecture-2026-11-28/plan-completion-review.json",
+    "content": "An exact byte-for-byte copy of this complete independent review receipt.",
+    "allowed": true,
+    "onlyAdditionalFilePermittedByThisApproval": true,
+    "threeReviewedFilesMustRemainByteIdentical": true,
+    "resolvesTheOneIntentionallyPendingReviewLink": true,
+    "noFurtherSemanticReviewNeededForThatUnchangedCopy": true
+  },
+  "sourceAndContentReview": {
+    "studyMatchesPriorApprovedBlob": "4120c6b3aa398928ae0ff383dfe043da3efb98c8",
+    "studyFrontmatterUnchanged": true,
+    "reviewedStudyDiffPreservesHistoricalEvidenceOutsideScopedEdits": true,
+    "orchestratorAuditSummaryMatchesMyOwnReadOnlyAudit": true,
+    "runtimeStudyApprovalAndArchiveBoundaryRetained": true,
+    "currentFiniteSourceAndHistoricalDraftObservationsRemainDistinct": true,
+    "platformOldReviewSourceWithinRuntimeReceiptIsRetainedHistoricalEvidence": true,
+    "finalPlatformReviewSeparatelyBindsTheAmendedPublishedFile": true,
+    "noProductDecisionOrGateOrCohortOrAuthorityIntroduced": true,
+    "planningCompletionDoesNotMeanProductAcceptanceOrExecution": true,
+    "noScopeExpansionIntoExistingSourceTransition": true
+  },
+  "embeddedReceiptChecks": [
+    {
+      "jsonLocation": "platform.prValidation",
+      "source": "platform/pr-validation.json",
+      "sha256": "ad364ad863eb4a35555f30b8be73c14d2f28f49bdca3649f240ac52b631106a3",
+      "embeddedValueEqualsOriginal": true
+    },
+    {
+      "jsonLocation": "platform.mainValidation",
+      "source": "platform/main-validation.json",
+      "sha256": "91e8d3e5a4895fbe949c618bad331ae54dd6cb0a8af4dbfda2c3cd73c53ba18e",
+      "embeddedValueEqualsOriginal": true
+    },
+    {
+      "jsonLocation": "platform.independentReview",
+      "source": "orchestrator/platform-independent-review.json",
+      "sha256": "d4b8a37b0fbed4620c470e0b257517065a0fcc055010683d2300fb4481268771",
+      "embeddedValueEqualsOriginal": true
+    },
+    {
+      "jsonLocation": "research.study.independentReview.data",
+      "source": "runtime-review/research-study-review.json",
+      "sha256": "1cf58a8d999f9a3ebde990801ec371f44a7b61a2c853a579232a600076c644ff",
+      "embeddedValueEqualsOriginal": true
+    }
+  ],
+  "platformPublication": {
+    "pullRequest": 69,
+    "sourceHead": "a57e3ba3cccd9586a05d11cfca552c54457253d1",
+    "testedPrMerge": "ca011d0dcadfb682a5c5750dba555bc1a44c02a8",
+    "actualMain": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+    "tree": "c82e9b2f2f7b33ebf9601ddb08adba888d6fc138",
+    "soleParent": "7b3b271ed33c6c477470d4358797af64fd1e4a57",
+    "fileBlob": "7217d57a7e7a0a6afb23f58ccfd0cde621d7b653",
+    "fileSha256": "afff552ee1f36fe4f5743c7bc049840aadfcb59b67367ec977265deaca928601",
+    "mainRefCommitTreeParentAttributionAndFullMessageIndependentlyRead": true,
+    "publishedOwnerAnchorIndependentlyRead": true,
+    "publishedAnchor": "platform-managed-documentation-admission",
+    "anchorExistsExactlyOnce": true,
+    "platformBeforeResearchPublicationDependencySatisfied": true
+  },
+  "ciClaimReview": {
+    "method": "Compared human claims with unchanged peer receipts containing provider run/job/step states, exact checkout identities, commands and decoded-log excerpts. No CI execution or rerun by this reviewer.",
+    "nativeCommandMatchesUnchangedPlatformPackageScript": true,
+    "prArchitecture": {
+      "run": 46258596291,
+      "result": "success",
+      "nodeLanes": [
+        "26.11.1",
+        "24.21.0"
+      ],
+      "fullPnpmCheck": true,
+      "checkout": "ca011d0dcadfb682a5c5750dba555bc1a44c02a8"
+    },
+    "mainArchitecture": {
+      "run": 46259260638,
+      "result": "success",
+      "nodeLanes": [
+        "26.11.1",
+        "24.21.0"
+      ],
+      "fullPnpmCheck": true,
+      "checkout": "3a5316bfa2949ab87b00406b08e4738d9f175568"
+    },
+    "compatibility": {
+      "prRun": 46258596376,
+      "mainRun": 46259260575,
+      "focusedAndStrictInstall": "success"
+    },
+    "codeql": {
+      "prRun": 46258594245,
+      "mainRun": 46259260803,
+      "bothAnalysisAndUploadJobs": "success",
+      "zeroAlertsNotInferred": true
+    },
+    "nativeDocumentEvidence": {
+      "catalogDocuments": 42,
+      "adoption": "valid",
+      "markdownFiles": 47,
+      "markdownIssues": 0
+    },
+    "nativeTestEvidence": {
+      "reporterBlockCountsPerArchitectureLane": [
+        7,
+        170,
+        14,
+        56,
+        4,
+        5,
+        67,
+        28,
+        5
+      ],
+      "reportedFailuresCancellationsSkipsTodosZero": true,
+      "notPresentedAsUniqueSummedTestCount": true,
+      "conditionalWorkflowStepSkipsRemainDistinctFromTestSummaries": true
+    },
+    "managedDocs": {
+      "prRun": 46258596544,
+      "branchPushRun": 46258574650,
+      "mainRun": 46259260873,
+      "prAndMain": "failure",
+      "branchPush": "skipped",
+      "authorizerSchemaFailureBeforeConsumerChecksPreserved": true,
+      "qualificationAndAggregateFailuresAndStructuralSkipPreserved": true
+    },
+    "automatedReview": {
+      "run": 46258623200,
+      "result": "failure",
+      "reasons": [
+        "provider_quota_exhausted",
+        "provider_capacity_unavailable"
+      ],
+      "reviewedFiles": 0,
+      "totalFiles": 1,
+      "noContentVerdict": true
+    },
+    "allCiGreenClaimed": false,
+    "newProductScenarioOrDeploymentQualificationClaimed": false
+  },
+  "navigationReview": {
+    "relativeLinksInspected": 14,
+    "existingTargetsResolved": 13,
+    "pendingTarget": "evidence/reviews/decade-scale-architecture-2026-11-28/plan-completion-review.json",
+    "pendingTargetResolvedByOnlyApprovedAddition": true,
+    "studyAndPlatformOwnerHeadingVerified": true
+  },
+  "localValidationEvidence": {
+    "reviewedReceipt": "research/final-validation.json",
+    "receiptSha256": "8611974c13fae677528477ccf7bdfae372521b482078c899aca9d816016942e0",
+    "command": "pnpm check",
+    "exit": 0,
+    "node": "24.22.3",
+    "pnpm": "11.25.0",
+    "docsProtocol": "0.6.2",
+    "documents": 46,
+    "adoption": "valid",
+    "logSha256": "bdc2e05ae0cfecd319b0fd58d738592adb3827982f13f55f416fa843341232fd",
+    "threeFileManifestUnchangedAfterCheck": true,
+    "notClaimedAsHostedFinalMainEvidence": true
+  },
+  "publicationBoundary": {
+    "researchMainPublicationNotYetObserved": true,
+    "actualFinalMainDocumentationEffectDiagnosticsAndCodeqlMustBeObservedAfterPush": true,
+    "olderGreenRunsCannotSubstitute": true,
+    "noSelfReferentialFinalMainCiReceiptClaim": true,
+    "reviewerChangedCandidate": false,
+    "reviewerRemoteMutations": 0,
+    "reviewerTestOrNativeSuiteReruns": 0
+  }
+}

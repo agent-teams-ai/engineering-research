@@ -1,0 +1,219 @@
+{
+  "decision": "APPROVED",
+  "reviewer": "/root/orchestrator_docs",
+  "repository": "agent-teams-ai/engineering-research",
+  "intendedParent": "604ca94c2748d4c5b6cdedfeb15517b538ab16b7",
+  "scope": "Exact seven-file Research follow-up checkpoint: additional native verification, truthful negative evidence, central refresh and current publication boundary; no new architecture contract or product E2E qualification.",
+  "reviewedFiles": [
+    {
+      "path": "docs/studies/decade-scale-architecture-follow-through-2026-11-28.md",
+      "sha256": "7d953e2b05db0eb7bb9154364ba7ceb1d8fb79e9b63da7556c3ee507261d27d6",
+      "gitBlob": "89a0ad6c518a97e3b68b98e5e7175fc58f0d9973",
+      "bytes": 29121
+    },
+    {
+      "path": "evidence/reviews/decade-scale-architecture-2026-11-28/delivery.md",
+      "sha256": "deff5c8cb671c06990a0a92cead1dd3c7c7508d0eabd80219202e91e450abb7d",
+      "gitBlob": "74169276b18289523aa6f776b4d53adc2ccc312d",
+      "bytes": 8936
+    },
+    {
+      "path": "evidence/reviews/decade-scale-architecture-2026-11-28/follow-up.json",
+      "sha256": "6b583f595f92b41896bd5b629e73bec0a0345c783af18f93d9237221d5411c9b",
+      "gitBlob": "98bc49d01a147d848ff840b041fcae9f9fd616f1",
+      "bytes": 239897
+    },
+    {
+      "path": "evidence/reviews/decade-scale-architecture-2026-11-28/follow-up.md",
+      "sha256": "f6fa370e60a488163497a4b6e7a19d0bf961ff94bd89b9e83dd7196216ff1a46",
+      "gitBlob": "0e227c82e899bf732e5302ecfac1608761dfc001",
+      "bytes": 18513
+    },
+    {
+      "path": "evidence/reviews/decade-scale-architecture-2026-11-28/runtime-index-corrected.log",
+      "sha256": "83a610768b87ba56d0d2d9d782ad791b003e630528901bc33ce0a2afb20b904d",
+      "gitBlob": "822e6d99a5b01c726dbfd4d59965c4632556514f",
+      "bytes": 552
+    },
+    {
+      "path": "evidence/reviews/decade-scale-architecture-2026-11-28/runtime-index-initial-setup.log",
+      "sha256": "b36f6f568e494b9f8d5994ef7f7e19fbbc142ff78d1ee078ddaf2462084d5bec",
+      "gitBlob": "0381c7e8c43a5e850559be07f9df76ce9c3f81d2",
+      "bytes": 1417
+    },
+    {
+      "path": "evidence/reviews/decade-scale-architecture-2026-11-28/runtime-portable-final256.log",
+      "sha256": "7fdd260e42cc2fd02985c7d1cb9b4823477e844306d4ab114de5a94c98ed1a6a",
+      "gitBlob": "8e135c9979f48c613c934d679e6105e964d85cc4",
+      "bytes": 7003
+    }
+  ],
+  "allReviewedFilesEqualStagedAndWorkingBytes": true,
+  "embeddedSourceRecordsVerified": [
+    {
+      "name": "orchestrator",
+      "originalFile": "orchestrator/final-native-validation.json",
+      "sha256": "09712b80b47f7b79106152e757397ebcb7bf5242a786802581f50fdbe0b85430"
+    },
+    {
+      "name": "orchestratorHostedModel",
+      "originalFile": "orchestrator/hosted-likec4/receipt.json",
+      "sha256": "f8b5f43f6e0ad4d02aeb68c3b749ca56a6f84eba3ba70002c363f2baa5598d6a"
+    },
+    {
+      "name": "orchestratorModelInputs",
+      "originalFile": "orchestrator/hosted-likec4/input-equivalence.json",
+      "sha256": "d4434bd791cd02af922d34a66a65a0380198079a640025d001ffd67de28e351d"
+    },
+    {
+      "name": "platformInitial",
+      "originalFile": "platform/native-checks/results.json",
+      "sha256": "464090c5e0654bd687bba5328d84b1d97259391bcf9988891bba1daf23a61766"
+    },
+    {
+      "name": "platformAdditional",
+      "originalFile": "platform/native-checks/remaining-verification/results.json",
+      "sha256": "b2afbd3c2189b46621708e4fdb23e06d24af57bbea1722a4b14e2cf68fcf5527"
+    },
+    {
+      "name": "runtimeFinalPortable",
+      "originalFile": "runtime/portable-qualification-final256.json",
+      "sha256": "18a5d298cdf7efaa5d390f4ba12cf7218e27a663f9ab70f7598374a137cc05c0"
+    },
+    {
+      "name": "runtimeIndependentReview",
+      "originalFile": "runtime/INDEPENDENT-FINAL256-REVIEW-orchestrator.json",
+      "sha256": "df180cd34b4db95414acb5aedee0e5e87abf6ba64c3717d738377c5655e68ea0"
+    },
+    {
+      "name": "runtimeHistoricalApplicability",
+      "originalFile": "runtime/portable-qualification-applicability.json",
+      "sha256": "0c361278180c8e5e16c518866352b972903498447a5188d616e813aeebe86ff5"
+    },
+    {
+      "name": "liveDeliveryAudit",
+      "originalFile": "platform/final-delivery-audit/audit.json",
+      "sha256": "db63e174cbac0230d84c2e158127171b61eb7fc53e2ab2629242a14562061fcf"
+    },
+    {
+      "name": "centralRefreshIndependentReview",
+      "originalFile": "platform/final-delivery-audit/central-refresh-independent-review-platform.json",
+      "sha256": "25c731aee47a411fcb355b1fd8b33f1daefb9b7cb0611db54a7fee80d9c92385"
+    },
+    {
+      "name": "centralRefreshRemoteReadback",
+      "originalFile": "platform/final-delivery-audit/central-refresh-remote-readback.json",
+      "sha256": "72bc26586031f45dc59e06007ff11c7396ec0364f542507b1afa274ada281571"
+    },
+    {
+      "name": "freshInventoryAndPriorResearchCI",
+      "originalFile": "research/followup-remote-fixed.json",
+      "sha256": "7fcb1c5ae030a38208a254c5ac40b64e7f4e8d470c032f89695f937d7d4686b4"
+    },
+    {
+      "name": "runtimeFocusedDiagnostic",
+      "originalFile": "runtime/index-diagnostic/FINAL-DIAGNOSTIC.json",
+      "sha256": "c682f2643823bc679f778655f8a73a60ea66b87c12c17038a8fa7cf1cd43a674"
+    },
+    {
+      "name": "runtimeFocusedSourceReview",
+      "originalFile": "runtime/index-diagnostic/INDEPENDENT-SOURCE-REVIEW-orchestrator.json",
+      "sha256": "4433567f2f49b4a4ee8cd611f8d47a44b4fd39b548de2602cd273b16e3873b87"
+    },
+    {
+      "name": "runtimeFocusedSetupCorrectionReview",
+      "originalFile": "runtime/index-diagnostic/INDEPENDENT-UUID-DELTA-REVIEW-orchestrator.json",
+      "sha256": "c159cbaea2cd3d124d84214dd5caba42372b71a0281218286804315573589b2a"
+    },
+    {
+      "name": "runtimeFocusedIndependentOutcomeReview",
+      "originalFile": "runtime/index-diagnostic/INDEPENDENT-FINAL-REVIEW-orchestrator.json",
+      "sha256": "fce72922d8f8d17223cbe5fca093ae8572d5b57565da2160d43588f0a64a4a1e"
+    },
+    {
+      "name": "runtimeFocusedSetupFailure",
+      "originalFile": "runtime/index-diagnostic/attempt-1/result.json",
+      "sha256": "29b51110fa56b68921b317a27f4dafb788714df1dca67bae4efba5529942b4dc"
+    },
+    {
+      "name": "runtimeFocusedCorrectedResult",
+      "originalFile": "runtime/index-diagnostic/attempt-2/result.json",
+      "sha256": "02b5c9dfa2a4aafe977b20a68a8c8b0b0f024b42d058c26de55ae57195eedab1"
+    },
+    {
+      "name": "runtimeFocusedForensics",
+      "originalFile": "runtime/index-diagnostic/attempt-2/forensics/inventory.json",
+      "sha256": "2bd9334cc1a20d1675e8ed80e86f436ce08fd35764d862adebbd0d098229fa6b"
+    },
+    {
+      "name": "researchLocalCheckpointCheck",
+      "originalFile": "research/followup-local-docs-check.json",
+      "sha256": "74fec40f6f44c53439502aa77c37c6bbd5c1e63de9906845ef9ce7b010a4cbe6"
+    }
+  ],
+  "frozenDiagnosticSourcesVerified": [
+    {
+      "path": "observer.ts",
+      "sha256": "81252818ad41aa0c938e44d2f101998f5fb072eded348dab9044092e626e6ef3"
+    },
+    {
+      "path": "launcher.py",
+      "sha256": "fc3e90b965deaad78fcf12e9ab99bad89c193979b0f6cfe6f2d638805667436a"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "01987d26460168866f6d1bb6bb00da7b88607d4cc6b674e35846de5d7f2aeb44"
+    },
+    {
+      "path": "package.json",
+      "sha256": "51de0252da14bebd645a79d3829074dcc220b1193d677857e739c9a8cc4d15f3"
+    },
+    {
+      "path": "typecheck-receipt.json",
+      "sha256": "f7523955607bcb5cef24e02f101761bcd6ceeb0cb6373cbc34c0a6edd5f8fd96"
+    },
+    {
+      "path": "input-manifest.json",
+      "sha256": "8edf7c6207fd9a4dae23a16860ad24aed79d53670fdfd5736762b3b6bbb7b4ea"
+    }
+  ],
+  "rawLogsExactCopies": [
+    {
+      "publishedPath": "runtime-portable-final256.log",
+      "source": "runtime/docs-portable-256.log",
+      "sha256": "7fdd260e42cc2fd02985c7d1cb9b4823477e844306d4ab114de5a94c98ed1a6a"
+    },
+    {
+      "publishedPath": "runtime-index-initial-setup.log",
+      "source": "runtime/index-diagnostic/attempt-1/test.log",
+      "sha256": "b36f6f568e494b9f8d5994ef7f7e19fbbc142ff78d1ee078ddaf2462084d5bec"
+    },
+    {
+      "publishedPath": "runtime-index-corrected.log",
+      "source": "runtime/index-diagnostic/attempt-2/test.log",
+      "sha256": "83a610768b87ba56d0d2d9d782ad791b003e630528901bc33ce0a2afb20b904d"
+    }
+  ],
+  "findings": [],
+  "resolvedDraftFinding": "Corrected LikeC4 prose now states its native validator reads neither changed Markdown prose nor frontmatter. Complete unchanged model inputs support model-only hosted evidence reuse.",
+  "confirmed": [
+    "All 20 embedded JSON record values equal their referenced originals and all original SHA-256 values match. All six frozen diagnostic source/config/receipt strings equal exact reviewed originals.",
+    "The three complete published log copies match their retained source bytes. Temporary paths are explicitly provenance inside records/code, not permanent public navigation links.",
+    "Orchestrator native checks and model-only hosted reuse are accurately scoped; no complete candidate CI or whole hosted-job compiler-floor conformance claim is made.",
+    "Runtime full five-case qualification remains FAILED 4/5. Initial diagnostic setup failure and corrected focused SIGKILL are retained separately; no after-call capture, cause, cleanup success or successful scope receipt is invented.",
+    "Focused-diagnostic forensic states are presented as partial serialized inner-consumer observations, not proof of outer-call non-start, publication success or signal origin.",
+    "Historical Runtime base passes cannot substitute for changed candidate fixture-seed inputs. Unlike LikeC4 inputs, all three candidate docs are copied into Runtime qualification fixtures.",
+    "Central refreshed candidate c94c3134 retains the same three reviewed blobs on one parent 57e3f5b9, with all other 456-entry tree content/modes checked by independent review and remote readback.",
+    "Research main publication and historical completed docs merges are distinguished from four preserved product/central candidates. No pending candidate policy is described as active main guidance.",
+    "Native PR-only publication rejection remains the route boundary under the owner no-new-PR instruction. This record does not demand that the owner debug Runtime or claim a failed local test is the sole publication blocker.",
+    "Local Research Docs Protocol 0.6.2 result is scoped to the complete 46-document managed catalog and updated study navigation. Evidence/probe records are outside that configured docs collection.",
+    "Study and initial delivery edits add navigation to the follow-up while preserving historical observation scope. Current decisions, product candidate content and acceptance status are unchanged."
+  ],
+  "reviewerExecution": "Read-only evidence/source/staged-byte comparison; no new test, CLI qualification, remote mutation or recovery execution by this final review.",
+  "publicationBoundary": [
+    "Approves publication of these exact seven Research files and addition of this review as an eighth evidence-only file without changing the reviewed seven.",
+    "Parent remains sole publisher and must verify actual final commit/tree/identity, native direct-main result and actual hosted CI.",
+    "Does not approve product/central main delivery, a PR exception, protection/status changes, full Runtime qualification or product/native/provider E2E.",
+    "Any substantive change to a reviewed file requires new exact-byte review."
+  ]
+}

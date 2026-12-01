@@ -1,0 +1,48 @@
+name: AgentField disposable PostgreSQL experiment
+
+on:
+  push:
+    branches: [research/agentfield-pg-live-20261130]
+
+permissions:
+  contents: read
+
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run two-controller synthetic experiment
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp="$(mktemp -d)"
+          pg_bin="$(pg_config --bindir)"
+          test -x "$pg_bin/initdb"
+          test -x "$pg_bin/pg_ctl"
+          pg_major="$("$pg_bin/postgres" --version | awk '{split($3,v,".");print v[1]}')"
+          pkg="postgresql-${pg_major}-pgvector"
+          sudo apt-get update -qq
+          candidate="$(apt-cache policy "$pkg" | awk '/Candidate:/{print $2}')"
+          test -n "$candidate" && test "$candidate" != "(none)"
+          sudo apt-get install -y --no-install-recommends "$pkg=$candidate"
+          dpkg-query -W "$pkg"
+          trap '"$pg_bin/pg_ctl" -D "$temp/pg" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$temp"' EXIT
+          "$pg_bin/initdb" -D "$temp/pg" --auth-local=trust --auth-host=trust --locale=C --encoding=UTF8 >/dev/null
+          "$pg_bin/pg_ctl" -D "$temp/pg" -o "-h 127.0.0.1 -p 15432 -k $temp" -l "$temp/postgres.log" -w start || { cat "$temp/postgres.log"; exit 1; }
+          "$pg_bin/postgres" --version
+          export AF_PG_URL="postgresql://$(id -un)@127.0.0.1:15432/postgres?sslmode=disable"
+          export AF_BINARY="$temp/agentfield-linux-amd64"
+          curl --proto '=https' --tlsv1.2 --fail --show-error --silent --location --retry 2 'https://github.com/Agent-Field/agentfield/releases/download/v0.1.147/agentfield-linux-amd64' -o "$AF_BINARY"
+          echo "7ae0613ec6ce30ee7b350952863da3d78c544e0db9157cff3d8cd764b7b4583f  $AF_BINARY" | sha256sum -c -
+          chmod 0755 "$AF_BINARY"
+          unzip -p evidence/experiments/agentfield-2026-11-30/live-server/live-recovery-evidence.zip probe_recovery.py > "$temp/probe_recovery.py"
+          cp evidence/experiments/agentfield-2026-11-30/pg/probe_pg.py "$temp/"
+          python3 "$temp/probe_pg.py"
+          "$pg_bin/createdb" -h 127.0.0.1 -p 15432 afrace
+          export AF_PG_URL="postgresql://$(id -un)@127.0.0.1:15432/afrace?sslmode=disable"
+          cp evidence/experiments/agentfield-2026-11-30/pg/probe_pg_race.py "$temp/"
+          python3 "$temp/probe_pg_race.py"

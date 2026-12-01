@@ -1,0 +1,1420 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-11-30",
+  "study": "research.studies.headless-plugin-module-architecture-2026-11-30",
+  "basis": "One hundred forty-five source-led research lenses across six campaigns. Pinned repository commits identify source, not execution evidence. Official docs are rolling unless versioned. No competitor installation, matched benchmark, product E2E or security certification was performed in this study. A targeted package-boundary supplement adds four official references to existing rounds; the offline package spike is separate, bounded execution evidence recorded in the study. A focused PF-03 comparison adds two source references for reusable resolver candidates without increasing the number of research rounds. A factual PF-11 reconciliation links the existing GM P5 owner record and executed synthetic growth receipt; this study did not rerun or extend that qualification.",
+  "sources": [
+    {
+      "subject": "openclaw/openclaw",
+      "revision": "f3d7932f1eb18a64e1614d66d556ab4f7ad73d67",
+      "url": "https://github.com/openclaw/openclaw/blob/f3d7932f1eb18a64e1614d66d556ab4f7ad73d67/docs/plugins/architecture.md",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R01",
+        "R11",
+        "R12",
+        "R21",
+        "R23",
+        "R29"
+      ]
+    },
+    {
+      "subject": "paperclipai/paperclip",
+      "revision": "629281b1e8a4bae014d682a99aa6cd790508414d",
+      "url": "https://github.com/paperclipai/paperclip/blob/629281b1e8a4bae014d682a99aa6cd790508414d/doc/plugins/PLUGIN_SPEC.md",
+      "evidenceClass": "pinned-spec-and-authoring-source",
+      "usedBy": [
+        "R06",
+        "R08",
+        "R13",
+        "R14",
+        "R20",
+        "R29"
+      ]
+    },
+    {
+      "subject": "TanStack/table",
+      "revision": "6d48b56fa6391526b9e38214e13b46e90d5e9501",
+      "url": "https://github.com/TanStack/table/blob/6d48b56fa6391526b9e38214e13b46e90d5e9501/docs/overview.md",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R02",
+        "R05",
+        "R30"
+      ]
+    },
+    {
+      "subject": "chakra-ui/ark",
+      "revision": "d34bb07b764f1af2c86a8cd1963c664058838012",
+      "url": "https://github.com/chakra-ui/ark/tree/d34bb07b764f1af2c86a8cd1963c664058838012",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R03",
+        "R05"
+      ]
+    },
+    {
+      "subject": "chakra-ui/zag",
+      "revision": "cb967cd6678242c7455d3a35d4e2b6209306eb03",
+      "url": "https://github.com/chakra-ui/zag/tree/cb967cd6678242c7455d3a35d4e2b6209306eb03",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R03"
+      ]
+    },
+    {
+      "subject": "radix-ui/primitives",
+      "revision": "eb3a2b7091293e27df8f9ba906632d8daa3d81a3",
+      "url": "https://github.com/radix-ui/primitives/tree/eb3a2b7091293e27df8f9ba906632d8daa3d81a3",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R04"
+      ]
+    },
+    {
+      "subject": "adobe/react-spectrum",
+      "revision": "aadf9e27c03df966bc8caa4ae1d8f06d894b2aa2",
+      "url": "https://github.com/adobe/react-spectrum/tree/aadf9e27c03df966bc8caa4ae1d8f06d894b2aa2",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "subject": "backstage/backstage",
+      "revision": "3e7b88dd5439be33672b146831f49c8d5a98b3da",
+      "url": "https://github.com/backstage/backstage/tree/3e7b88dd5439be33672b146831f49c8d5a98b3da",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R06",
+        "R30",
+        "R96"
+      ]
+    },
+    {
+      "subject": "module-federation/core",
+      "revision": "7ed1f3fd51518727575700ccac8addca0f8e7630",
+      "url": "https://github.com/module-federation/core/tree/7ed1f3fd51518727575700ccac8addca0f8e7630",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R10",
+        "R17"
+      ]
+    },
+    {
+      "subject": "modelcontextprotocol/ext-apps",
+      "revision": "87bcdc8cb626d214917f7485595169d1540db61d",
+      "url": "https://github.com/modelcontextprotocol/ext-apps/tree/87bcdc8cb626d214917f7485595169d1540db61d",
+      "evidenceClass": "pinned-spec-source",
+      "usedBy": [
+        "R07",
+        "R08"
+      ]
+    },
+    {
+      "subject": "Shopify/remote-dom",
+      "revision": "8d6504993e60433e1366624852cd5b62d20d8bfd",
+      "url": "https://github.com/Shopify/remote-dom/tree/8d6504993e60433e1366624852cd5b62d20d8bfd",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R07",
+        "R08",
+        "R09"
+      ]
+    },
+    {
+      "subject": "bytecodealliance/wasmtime",
+      "revision": "88b8d15bf0b2ff02fe31848da1376fa3d0c927fe",
+      "url": "https://github.com/bytecodealliance/wasmtime/tree/88b8d15bf0b2ff02fe31848da1376fa3d0c927fe",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R14",
+        "R15"
+      ]
+    },
+    {
+      "subject": "denoland/deno",
+      "revision": "7d6595b7160af4a673723b3f960cfc3ac1600b51",
+      "url": "https://github.com/denoland/deno/tree/7d6595b7160af4a673723b3f960cfc3ac1600b51",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R13",
+        "R14"
+      ]
+    },
+    {
+      "subject": "nrwl/nx",
+      "revision": "5daf3110aa17d5e0b9ae74b57adcbc4d7429bcbe",
+      "url": "https://github.com/nrwl/nx/tree/5daf3110aa17d5e0b9ae74b57adcbc4d7429bcbe",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R27",
+        "R28"
+      ]
+    },
+    {
+      "subject": "bazelbuild/bazel",
+      "revision": "24c5dcfbbad098703e26dfb75085ed852e007b7d",
+      "url": "https://github.com/bazelbuild/bazel/tree/24c5dcfbbad098703e26dfb75085ed852e007b7d",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R27",
+        "R28"
+      ]
+    },
+    {
+      "subject": "theupdateframework/specification",
+      "revision": "e2bc7d83d0740aaae8dd7133dd4f237ce3d86b16",
+      "url": "https://github.com/theupdateframework/specification/tree/e2bc7d83d0740aaae8dd7133dd4f237ce3d86b16",
+      "evidenceClass": "pinned-spec-source",
+      "usedBy": [
+        "R16",
+        "R23"
+      ]
+    },
+    {
+      "subject": "sigstore/cosign",
+      "revision": "fd42a8ca2855fe1fa50034133ecb10bdb88efdfd",
+      "url": "https://github.com/sigstore/cosign/tree/fd42a8ca2855fe1fa50034133ecb10bdb88efdfd",
+      "evidenceClass": "pinned-source",
+      "usedBy": [
+        "R16",
+        "R29"
+      ]
+    },
+    {
+      "subject": "slsa-framework/slsa",
+      "revision": "b2d82a4ee232f7a85d7311bcfe54cfa3ccdd500c",
+      "url": "https://github.com/slsa-framework/slsa/tree/b2d82a4ee232f7a85d7311bcfe54cfa3ccdd500c",
+      "evidenceClass": "pinned-spec-source",
+      "usedBy": [
+        "R16",
+        "R29"
+      ]
+    },
+    {
+      "subject": "pact-foundation/pact-specification",
+      "revision": "2746817263962c3c470e2f16157153eb78c299bd",
+      "url": "https://github.com/pact-foundation/pact-specification/tree/2746817263962c3c470e2f16157153eb78c299bd",
+      "evidenceClass": "pinned-spec-source",
+      "usedBy": [
+        "R18",
+        "R20",
+        "R36"
+      ]
+    },
+    {
+      "subject": "agent-teams-ai/engineering-research",
+      "revision": "a3eee3a3e588e83224d72a68e3e09a3e3ec19d8c",
+      "url": "https://github.com/agent-teams-ai/engineering-research/tree/a3eee3a3e588e83224d72a68e3e09a3e3ec19d8c/docs/studies/composition-and-scale-evidence.md",
+      "evidenceClass": "internal-existing-study",
+      "usedBy": [
+        "R01",
+        "R11",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R27"
+      ]
+    },
+    {
+      "subject": "agent-teams-ai/live-module-updates",
+      "revision": "cb69b32c26e8fe50b0cd9ac7696cb9e51fe8488c",
+      "url": "https://github.com/agent-teams-ai/live-module-updates/blob/cb69b32c26e8fe50b0cd9ac7696cb9e51fe8488c/docs/architecture/headless-plugins-and-ui.md",
+      "evidenceClass": "internal-draft-owner-architecture",
+      "usedBy": [
+        "R02",
+        "R03",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09"
+      ]
+    },
+    {
+      "subject": "Team Topologies",
+      "revision": "rolling official key concepts",
+      "url": "https://teamtopologies.com/key-concepts",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R26"
+      ]
+    },
+    {
+      "subject": "Microsoft DDD",
+      "revision": "rolling official domain analysis",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R19",
+        "R26"
+      ]
+    },
+    {
+      "subject": "Google Research monorepo paper",
+      "revision": "2015 publication",
+      "url": "https://research.google/pubs/why-google-stores-billions-of-lines-of-code-in-a-single-repository/",
+      "evidenceClass": "primary-literature",
+      "usedBy": [
+        "R27"
+      ]
+    },
+    {
+      "subject": "Google monorepo case study",
+      "revision": "2018 publication",
+      "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/4479.pdf",
+      "evidenceClass": "primary-literature",
+      "usedBy": [
+        "R27"
+      ]
+    },
+    {
+      "subject": "MCP Apps specification",
+      "revision": "2026-01-26 stable specification",
+      "url": "https://github.com/modelcontextprotocol/ext-apps/blob/87bcdc8cb626d214917f7485595169d1540db61d/specification/2026-01-26/apps.mdx",
+      "evidenceClass": "versioned-specification",
+      "usedBy": [
+        "R07",
+        "R08"
+      ]
+    },
+    {
+      "subject": "JetBrains dynamic plugins",
+      "revision": "rolling SDK documentation",
+      "url": "https://plugins.jetbrains.com/docs/intellij/dynamic-plugins.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R12",
+        "R77"
+      ]
+    },
+    {
+      "subject": "VS Code Extension Host",
+      "revision": "rolling API documentation",
+      "url": "https://code.visualstudio.com/api/advanced-topics/extension-host",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R12"
+      ]
+    },
+    {
+      "subject": "OSGi Core R8",
+      "revision": "8.0 specification",
+      "url": "https://docs.osgi.org/specification/osgi.core/8.0.0/framework.wiring.html",
+      "evidenceClass": "versioned-specification",
+      "usedBy": [
+        "R21"
+      ]
+    },
+    {
+      "subject": "Buf breaking",
+      "revision": "rolling official documentation",
+      "url": "https://buf.build/docs/breaking/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R18"
+      ]
+    },
+    {
+      "subject": "OpenTelemetry traces",
+      "revision": "rolling official documentation",
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R25"
+      ]
+    },
+    {
+      "subject": "OpenAI Plugins",
+      "revision": "rolling official developer documentation",
+      "url": "https://developers.openai.com/plugins/plugin-guidelines",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R43",
+        "R44",
+        "R60"
+      ]
+    },
+    {
+      "subject": "OpenAI MCP UI resources",
+      "revision": "rolling official developer documentation",
+      "url": "https://developers.openai.com/plugins/build/chatgpt-ui",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R32",
+        "R44"
+      ]
+    },
+    {
+      "subject": "Google A2UI + MCP Apps integration",
+      "revision": "2026-06-17 publication",
+      "url": "https://developers.googleblog.com/a2ui-and-mcp-apps/",
+      "evidenceClass": "official-source-article-observed-2026-11-30",
+      "usedBy": [
+        "R07",
+        "R08",
+        "R32"
+      ]
+    },
+    {
+      "subject": "Visual Studio Code extension runtime security",
+      "revision": "rolling official documentation",
+      "url": "https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R31",
+        "R32",
+        "R43",
+        "R44",
+        "R47",
+        "R60"
+      ]
+    },
+    {
+      "subject": "Visual Studio Code Web Extensions",
+      "revision": "rolling official documentation",
+      "url": "https://code.visualstudio.com/api/extension-guides/web-extensions",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R57"
+      ]
+    },
+    {
+      "subject": "Visual Studio Code Marketplace",
+      "revision": "rolling official documentation",
+      "url": "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R33",
+        "R44"
+      ]
+    },
+    {
+      "subject": "Backstage release and versioning policy",
+      "revision": "rolling official documentation",
+      "url": "https://backstage.io/docs/overview/versioning-policy/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R34",
+        "R35",
+        "R36",
+        "R56",
+        "R57",
+        "R60"
+      ]
+    },
+    {
+      "subject": "NATS JetStream",
+      "revision": "rolling official documentation",
+      "url": "https://docs.nats.io/concepts/jetstream",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R52",
+        "R53"
+      ]
+    },
+    {
+      "subject": "NATS JetStream pull consumers",
+      "revision": "rolling official documentation",
+      "url": "https://docs.nats.io/learn/jetstream/pull-consumers",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R53",
+        "R54"
+      ]
+    },
+    {
+      "subject": "NATS JetStream acknowledgements",
+      "revision": "rolling official documentation",
+      "url": "https://docs.nats.io/learn/jetstream/acknowledgment",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R52"
+      ]
+    },
+    {
+      "subject": "Temporal worker deployment best practices",
+      "revision": "rolling official documentation",
+      "url": "https://docs.temporal.io/best-practices/worker",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R54",
+        "R55"
+      ]
+    },
+    {
+      "subject": "Temporal Worker Versioning",
+      "revision": "rolling official documentation",
+      "url": "https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R55",
+        "R56"
+      ]
+    },
+    {
+      "subject": "Kubernetes API concepts",
+      "revision": "Kubernetes v1.37 documentation",
+      "url": "https://kubernetes.io/docs/reference/using-api/api-concepts/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R50",
+        "R51"
+      ]
+    },
+    {
+      "subject": "Kubernetes garbage collection",
+      "revision": "rolling official documentation",
+      "url": "https://kubernetes.io/docs/concepts/architecture/garbage-collection/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R50"
+      ]
+    },
+    {
+      "subject": "SPIFFE concepts",
+      "revision": "rolling official documentation",
+      "url": "https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R39",
+        "R40",
+        "R42"
+      ]
+    },
+    {
+      "subject": "SPIFFE Workload API",
+      "revision": "stable specification",
+      "url": "https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE_Workload_API.md",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R40",
+        "R42"
+      ]
+    },
+    {
+      "subject": "Open Policy Agent deployment",
+      "revision": "rolling official documentation",
+      "url": "https://www.openpolicyagent.org/docs/deploy",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R36",
+        "R37",
+        "R41"
+      ]
+    },
+    {
+      "subject": "AWS multi-tenant architecture guidance",
+      "revision": "rolling official documentation",
+      "url": "https://docs.aws.amazon.com/solutions/multi-tenant-architectures-on-aws/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R37",
+        "R38",
+        "R39",
+        "R48",
+        "R54"
+      ]
+    },
+    {
+      "subject": "Deno Sandbox security",
+      "revision": "rolling official documentation",
+      "url": "https://docs.deno.com/sandbox/security/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R14",
+        "R40",
+        "R42"
+      ]
+    },
+    {
+      "subject": "TUF specification",
+      "revision": "v1.0.37 source observed 2026-11-30",
+      "url": "https://github.com/theupdateframework/specification/blob/master/tuf-spec.md",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R16",
+        "R46",
+        "R79"
+      ]
+    },
+    {
+      "subject": "OpenTelemetry semantic conventions",
+      "revision": "rolling official specification",
+      "url": "https://opentelemetry.io/docs/specs/semconv/how-to-write-conventions/",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R25",
+        "R58"
+      ]
+    },
+    {
+      "subject": "Pact Broker",
+      "revision": "rolling official documentation",
+      "url": "https://docs.pact.io/pact_broker",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R18",
+        "R59"
+      ]
+    },
+    {
+      "subject": "OWASP Thick Client Application Security Verification Standard (TCASVS) 5.0 V1",
+      "revision": "5.0",
+      "url": "https://github.com/OWASP/TCASVS/blob/main/5.0/en/0x10-V1-Architecture-and-Threat-Modeling.md",
+      "evidenceClass": "official-standard-observed-2026-11-30",
+      "usedBy": [
+        "R61",
+        "R86",
+        "R89"
+      ]
+    },
+    {
+      "subject": "OWASP Threat Modeling Cheat Sheet",
+      "revision": "rolling official documentation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R61"
+      ]
+    },
+    {
+      "subject": "OWASP LLM07 Insecure Plugin Design",
+      "revision": "2023-24 OWASP LLM Top 10 entry; page observed 2026-11-30",
+      "url": "https://genai.owasp.org/llmrisk2023-24/llm07-insecure-plugin-design/",
+      "evidenceClass": "official-risk-guidance-observed-2026-11-30",
+      "usedBy": [
+        "R62",
+        "R69",
+        "R80"
+      ]
+    },
+    {
+      "subject": "OWASP SSRF Prevention Cheat Sheet",
+      "revision": "rolling official documentation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R63"
+      ]
+    },
+    {
+      "subject": "Node.js Permission Model",
+      "revision": "Node v26.13.1 docs",
+      "url": "https://nodejs.org/api/permissions.html",
+      "evidenceClass": "versioned-official-documentation",
+      "usedBy": [
+        "R64",
+        "R66",
+        "R85"
+      ]
+    },
+    {
+      "subject": "Kubernetes Multi-tenancy",
+      "revision": "Kubernetes v1.37 docs",
+      "url": "https://kubernetes.io/docs/concepts/security/multi-tenancy/",
+      "evidenceClass": "versioned-official-documentation",
+      "usedBy": [
+        "R65",
+        "R79",
+        "R85",
+        "R86"
+      ]
+    },
+    {
+      "subject": "Cloudflare Sandbox Security",
+      "revision": "Sandbox SDK 0.x docs, updated 2026-09-30",
+      "url": "https://developers.cloudflare.com/sandbox/sdk/concepts/security/",
+      "evidenceClass": "versioned-official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R65",
+        "R85"
+      ]
+    },
+    {
+      "subject": "Grafana Plugin Signatures",
+      "revision": "rolling official documentation",
+      "url": "https://grafana.com/docs/grafana/latest/administration/plugin-management/plugin-sign/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R82",
+        "R90"
+      ]
+    },
+    {
+      "subject": "Grafana Backend Plugin System",
+      "revision": "rolling official developer documentation",
+      "url": "https://grafana.com/developers/plugin-tools/key-concepts/backend-plugins",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R68",
+        "R78",
+        "R86"
+      ]
+    },
+    {
+      "subject": "Grafana UI Extensions",
+      "revision": "rolling official developer documentation",
+      "url": "https://grafana.com/developers/plugin-tools/key-concepts/ui-extensions",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R71"
+      ]
+    },
+    {
+      "subject": "IntelliJ Plugin Verifier",
+      "revision": "rolling official repository",
+      "url": "https://github.com/JetBrains/intellij-plugin-verifier",
+      "evidenceClass": "upstream-source-observed-2026-11-30",
+      "usedBy": [
+        "R77",
+        "R78",
+        "R88"
+      ]
+    },
+    {
+      "subject": "Gradle Plugin Best Practices",
+      "revision": "Gradle current docs",
+      "url": "https://docs.gradle.org/current/userguide/best_practices_general.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R70",
+        "R72"
+      ]
+    },
+    {
+      "subject": "Gradle Dependency Graph Resolution",
+      "revision": "Gradle current docs",
+      "url": "https://docs.gradle.org/current/userguide/dependency_graph_resolution.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R70"
+      ]
+    },
+    {
+      "subject": "Azure Saga Pattern",
+      "revision": "rolling official Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R73"
+      ]
+    },
+    {
+      "subject": "Transactional Outbox Pattern",
+      "revision": "microservices.io pattern page",
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "evidenceClass": "primary-pattern-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R74"
+      ]
+    },
+    {
+      "subject": "Chrome Extension Security",
+      "revision": "rolling official developer documentation",
+      "url": "https://developer.chrome.com/docs/extensions/develop/security-privacy/stay-secure",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R68"
+      ]
+    },
+    {
+      "subject": "Netlify Database Migrations",
+      "revision": "rolling official documentation",
+      "url": "https://docs.netlify.com/build/data-and-storage/netlify-database/migrations/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R75",
+        "R84"
+      ]
+    },
+    {
+      "subject": "Google Building Secure and Reliable Systems — Deploying Code",
+      "revision": "published book chapter",
+      "url": "https://google.github.io/building-secure-and-reliable-systems/raw/ch14.html",
+      "evidenceClass": "primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R81",
+        "R83"
+      ]
+    },
+    {
+      "subject": "OWASP Logging Cheat Sheet",
+      "revision": "rolling official documentation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R80"
+      ]
+    },
+    {
+      "subject": "Firecracker Production Host Setup",
+      "revision": "rolling official repository documentation",
+      "url": "https://github.com/firecracker-microvm/firecracker/blob/main/docs/prod-host-setup.md",
+      "evidenceClass": "official-upstream-source-observed-2026-11-30",
+      "usedBy": [
+        "R86"
+      ]
+    },
+    {
+      "subject": "AWS Well-Architected Reliability Pillar",
+      "revision": "rolling official documentation",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R87"
+      ]
+    },
+    {
+      "subject": "Azure Circuit Breaker Pattern",
+      "revision": "rolling official Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R87"
+      ]
+    },
+    {
+      "subject": "Azure Bulkhead Pattern",
+      "revision": "rolling official Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R87"
+      ]
+    },
+    {
+      "subject": "Azure Transient Fault Handling",
+      "revision": "rolling official Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/transient-faults",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R87"
+      ]
+    },
+    {
+      "subject": "Chrome Extension Message Passing Security",
+      "revision": "rolling official developer documentation",
+      "url": "https://developer.chrome.com/docs/extensions/develop/concepts/messaging",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R68"
+      ]
+    },
+    {
+      "subject": "OpenTelemetry Semantic Conventions",
+      "revision": "rolling official documentation",
+      "url": "https://opentelemetry.io/docs/specs/semconv/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R80"
+      ]
+    },
+    {
+      "subject": "fast-check Model-Based Testing",
+      "revision": "fast-check 5.x preview documentation observed 2026-11-30",
+      "url": "https://fast-check.dev/docs/advanced/model-based-testing/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R89"
+      ]
+    },
+    {
+      "subject": "fast-check Race Condition Testing",
+      "revision": "fast-check documentation updated 2026-10-18",
+      "url": "https://fast-check.dev/docs/advanced/race-conditions/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R89"
+      ]
+    },
+    {
+      "subject": "OWASP File Upload Cheat Sheet",
+      "revision": "rolling official documentation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R67"
+      ]
+    },
+    {
+      "subject": "Node.js Async Context Tracking",
+      "revision": "Node v26 documentation",
+      "url": "https://nodejs.org/api/async_context.html",
+      "evidenceClass": "versioned-official-documentation",
+      "usedBy": [
+        "R76"
+      ]
+    },
+    {
+      "subject": "Eclipse CBI Software Supply Chain Best Practices",
+      "revision": "rolling official documentation",
+      "url": "https://www.eclipse.org/cbi/best-practices/software-supply-chain/osssc-best-practices/index.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R81"
+      ]
+    },
+    {
+      "subject": "VS Code Configuration Contribution Points",
+      "revision": "rolling official API documentation",
+      "url": "https://code.visualstudio.com/api/references/contribution-points#contributes.configuration",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R49",
+        "R84"
+      ]
+    },
+    {
+      "subject": "npm package.json dependency semantics",
+      "revision": "rolling official documentation",
+      "url": "https://docs.npmjs.com/cli/configuring-npm/package-json/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R92",
+        "R94"
+      ]
+    },
+    {
+      "subject": "Visual Studio Code Extension Manifest",
+      "revision": "rolling official API documentation",
+      "url": "https://code.visualstudio.com/api/references/extension-manifest",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R92",
+        "R95"
+      ]
+    },
+    {
+      "subject": "Backstage Frontend Plugins and Overrides",
+      "revision": "rolling official documentation",
+      "url": "https://backstage.io/docs/frontend-system/architecture/plugins/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R91",
+        "R93",
+        "R111"
+      ]
+    },
+    {
+      "subject": "Backstage Backend Plugin Modules",
+      "revision": "rolling official documentation",
+      "url": "https://backstage.io/docs/backend-system/architecture/modules/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R91",
+        "R93",
+        "R95",
+        "R96"
+      ]
+    },
+    {
+      "subject": "Backstage Backend Extension Points",
+      "revision": "rolling official documentation",
+      "url": "https://backstage.io/docs/next/backend-system/architecture/extension-points/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R93",
+        "R96",
+        "R109",
+        "R111"
+      ]
+    },
+    {
+      "subject": "Jenkins Optional Plugin Dependencies",
+      "revision": "rolling official documentation",
+      "url": "https://www.jenkins.io/doc/developer/plugin-development/optional-dependencies/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R92",
+        "R95"
+      ]
+    },
+    {
+      "subject": "IntelliJ Plugin Configuration and Optional Dependencies",
+      "revision": "rolling official documentation",
+      "url": "https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R92",
+        "R94"
+      ]
+    },
+    {
+      "subject": "Jenkins Plugin Dependency Management",
+      "revision": "rolling official documentation",
+      "url": "https://www.jenkins.io/doc/developer/plugin-development/dependency-management/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R92",
+        "R94"
+      ]
+    },
+    {
+      "subject": "OCI Distribution Specification",
+      "revision": "OCI Distribution Spec 1.0.0",
+      "url": "https://github.com/opencontainers/distribution-spec",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R97",
+        "R98"
+      ]
+    },
+    {
+      "subject": "ORAS Artifact Manifest Specification",
+      "revision": "rolling specification observed 2026-11-30",
+      "url": "https://github.com/oras-project/artifacts-spec/blob/main/artifact-manifest.md",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R99"
+      ]
+    },
+    {
+      "subject": "ORAS Manifest Referrers API",
+      "revision": "rolling specification observed 2026-11-30",
+      "url": "https://github.com/oras-project/artifacts-spec/blob/main/manifest-referrers-api.md",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R99",
+        "R114"
+      ]
+    },
+    {
+      "subject": "Sigstore Cosign Verification",
+      "revision": "rolling official documentation",
+      "url": "https://docs.sigstore.dev/cosign/verifying/verify/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R97",
+        "R100",
+        "R114"
+      ]
+    },
+    {
+      "subject": "npm Arborist",
+      "revision": "10.0.4 source/package observed 2026-11-30",
+      "url": "https://github.com/npm/arborist",
+      "evidenceClass": "upstream-source-observed-2026-11-30",
+      "usedBy": [
+        "R97",
+        "R101"
+      ]
+    },
+    {
+      "subject": "pnpm Lockfile Format",
+      "revision": "lockfile v9 documentation observed 2026-11-30",
+      "url": "https://pnpm.io/lockfile-format",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R102",
+        "R113"
+      ]
+    },
+    {
+      "subject": "node-semver",
+      "revision": "rolling upstream library documentation",
+      "url": "https://github.com/npm/node-semver",
+      "evidenceClass": "upstream-source-observed-2026-11-30",
+      "usedBy": [
+        "R103"
+      ]
+    },
+    {
+      "subject": "Cargo Dependency Resolution",
+      "revision": "rolling official documentation",
+      "url": "https://doc.rust-lang.org/cargo/reference/resolver.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R104"
+      ]
+    },
+    {
+      "subject": "Bazel Bzlmod User Guide",
+      "revision": "Bazel main docs observed 2026-11-30",
+      "url": "https://bazel.build/external/overview",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R105"
+      ]
+    },
+    {
+      "subject": "OSGi Resolver Service Specification",
+      "revision": "OSGi Core 8",
+      "url": "https://osgi.github.io/osgi/core/service.resolver.html",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R106"
+      ]
+    },
+    {
+      "subject": "Eclipse p2 Installable Units",
+      "revision": "rolling official project documentation",
+      "url": "https://github.com/eclipse-equinox/p2/blob/master/docs/Installable_Units.md",
+      "evidenceClass": "upstream-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R106",
+        "R107"
+      ]
+    },
+    {
+      "subject": "Eclipse p2 Director",
+      "revision": "rolling official platform documentation",
+      "url": "https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.isv/guide/p2_director.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R107",
+        "R115"
+      ]
+    },
+    {
+      "subject": "OpenFeature Hook Ordering",
+      "revision": "OpenFeature specification",
+      "url": "https://openfeature.dev/specification/sections/hooks/",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R110"
+      ]
+    },
+    {
+      "subject": "Webpack Module Federation",
+      "revision": "rolling official documentation",
+      "url": "https://webpack.js.org/concepts/module-federation",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R112"
+      ]
+    },
+    {
+      "subject": "CycloneDX Specification Overview",
+      "revision": "CycloneDX 1.7 documentation observed 2026-11-30",
+      "url": "https://cyclonedx.org/specification/overview/",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R114"
+      ]
+    },
+    {
+      "subject": "SLSA Build Provenance",
+      "revision": "SLSA v1.2",
+      "url": "https://slsa.dev/spec/v1.2/build-provenance",
+      "evidenceClass": "official-specification-observed-2026-11-30",
+      "usedBy": [
+        "R45",
+        "R100",
+        "R114"
+      ]
+    },
+    {
+      "subject": "OpenSSF Scorecard",
+      "revision": "rolling official project documentation",
+      "url": "https://scorecard.dev/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R114"
+      ]
+    },
+    {
+      "subject": "GitHub Dependency Review",
+      "revision": "rolling official documentation",
+      "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R114"
+      ]
+    },
+    {
+      "subject": "Google Software Engineering at Google, ch. 21 Dependency Management",
+      "revision": "2020 book chapter, online edition",
+      "url": "https://abseil.io/resources/swe-book/html/ch21.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R116",
+        "R117"
+      ]
+    },
+    {
+      "subject": "Microsoft API Extractor",
+      "revision": "rolling official documentation",
+      "url": "https://api-extractor.com/pages/overview/intro/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R118",
+        "R119"
+      ]
+    },
+    {
+      "subject": "Node.js package exports",
+      "revision": "Node v26.13.1 documentation observed",
+      "url": "https://nodejs.org/api/packages.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R120",
+        "R121"
+      ]
+    },
+    {
+      "subject": "Android Stable AIDL",
+      "revision": "rolling official Android platform documentation",
+      "url": "https://source.android.com/docs/core/architecture/aidl/stable-aidl?hl=en",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R122",
+        "R123"
+      ]
+    },
+    {
+      "subject": "Android restrictions on non-SDK interfaces",
+      "revision": "rolling official Android developer documentation",
+      "url": "https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R124"
+      ]
+    },
+    {
+      "subject": "Linux kernel driver interface",
+      "revision": "rolling kernel project documentation; historical essay",
+      "url": "https://docs.kernel.org/process/stable-api-nonsense.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R125"
+      ]
+    },
+    {
+      "subject": "Kubernetes API deprecation policy",
+      "revision": "rolling official policy",
+      "url": "https://kubernetes.io/docs/reference/deprecation-policy/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R126",
+        "R127"
+      ]
+    },
+    {
+      "subject": "Protocol Buffers authoring best practices",
+      "revision": "rolling official documentation",
+      "url": "https://protobuf.dev/best-practices/dos-donts/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R128"
+      ]
+    },
+    {
+      "subject": "JSON Schema object reference",
+      "revision": "rolling official documentation",
+      "url": "https://json-schema.org/understanding-json-schema/reference/object",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R129"
+      ]
+    },
+    {
+      "subject": "Cargo features",
+      "revision": "rolling stable Cargo Book",
+      "url": "https://doc.rust-lang.org/cargo/reference/features.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R130"
+      ]
+    },
+    {
+      "subject": "Debian package relationships",
+      "revision": "Debian Policy Manual 4.7.4.1",
+      "url": "https://www.debian.org/doc/debian-policy/ch-relationships.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R131",
+        "R132"
+      ]
+    },
+    {
+      "subject": "PubGrub Rust library",
+      "revision": "pubgrub 0.4.0 API documentation",
+      "url": "https://pubgrub-rs.github.io/pubgrub/pubgrub/index.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R133",
+        "R134"
+      ]
+    },
+    {
+      "subject": "Terraform provider lock",
+      "revision": "rolling official documentation",
+      "url": "https://developer.hashicorp.com/terraform/language/files/dependency-lock",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R135"
+      ]
+    },
+    {
+      "subject": "Bazel Skyframe",
+      "revision": "rolling official documentation",
+      "url": "https://bazel.build/reference/skyframe",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R136",
+        "R137"
+      ]
+    },
+    {
+      "subject": "TypeScript project references",
+      "revision": "rolling official handbook; TS7 native parity not established",
+      "url": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R138"
+      ]
+    },
+    {
+      "subject": "Kubernetes admission webhook good practices",
+      "revision": "rolling official documentation",
+      "url": "https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R139",
+        "R140"
+      ]
+    },
+    {
+      "subject": "WordPress plugin hooks",
+      "revision": "rolling official plugin handbook",
+      "url": "https://developer.wordpress.org/plugins/hooks/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R141"
+      ]
+    },
+    {
+      "subject": "Terraform provider state upgrade",
+      "revision": "rolling official Plugin Framework documentation",
+      "url": "https://developer.hashicorp.com/terraform/plugin/framework/resources/state-upgrade",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R142"
+      ]
+    },
+    {
+      "subject": "VS Code extension bisect",
+      "revision": "2021-02-16 official engineering blog",
+      "url": "https://code.visualstudio.com/blogs/2021/02/16/extension-bisect",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R143"
+      ]
+    },
+    {
+      "subject": "Home Assistant repairs",
+      "revision": "official contributor documentation observed 2026-11-30",
+      "url": "https://contributors.home-assistant.io/core/integrations/repairs/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R144"
+      ]
+    },
+    {
+      "subject": "Home Assistant integration quality scale",
+      "revision": "rolling official contributor documentation",
+      "url": "https://contributors.home-assistant.io/core/quality-scale/",
+      "evidenceClass": "official-documentation-or-primary-literature-observed-2026-11-30",
+      "usedBy": [
+        "R145"
+      ]
+    },
+    {
+      "subject": "webpack tree shaking",
+      "revision": "rolling official documentation",
+      "url": "https://webpack.js.org/guides/tree-shaking/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R108",
+        "R120"
+      ]
+    },
+    {
+      "subject": "esbuild tree shaking",
+      "revision": "rolling official API documentation",
+      "url": "https://esbuild.github.io/api/#tree-shaking",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R108",
+        "R120"
+      ]
+    },
+    {
+      "subject": "TypeScript verbatimModuleSyntax",
+      "revision": "rolling official TSConfig reference; pinned TS7 behavior not executed",
+      "url": "https://www.typescriptlang.org/tsconfig/verbatimModuleSyntax.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R108",
+        "R120",
+        "R138"
+      ]
+    },
+    {
+      "subject": "npm pack",
+      "revision": "npm CLI v11 documentation; experiment uses npm 10.9.2",
+      "url": "https://docs.npmjs.com/cli/v11/commands/npm-pack/",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R108",
+        "R120"
+      ]
+    },
+    {
+      "subject": "PubGrub dependency provider and error semantics",
+      "revision": "rolling official Rust API documentation; no engine selected",
+      "url": "https://pubgrub-rs.github.io/pubgrub/pubgrub/solver/trait.DependencyProvider.html",
+      "evidenceClass": "official-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R104",
+        "R133",
+        "R134"
+      ]
+    },
+    {
+      "subject": "libsolv dependency solver",
+      "revision": "rolling upstream README; implementation and native binding not qualified",
+      "url": "https://github.com/openSUSE/libsolv/blob/master/README",
+      "evidenceClass": "official-project-documentation-observed-2026-11-30",
+      "usedBy": [
+        "R106",
+        "R133",
+        "R134"
+      ]
+    },
+    {
+      "subject": "Get Modular P5 descriptor-aggregate qualification owner record",
+      "revision": "e5bed69b096949346b9c2ffeed24850f86abd406",
+      "url": "https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/docs/qualification/module-fixture-plan.md#p5--measure-one-real-growth-step-at-a-time",
+      "evidenceClass": "internal-owner-qualification-record-inspected-2026-11-30",
+      "usedBy": [
+        "R27",
+        "R28",
+        "R35",
+        "R136",
+        "R137",
+        "R138",
+        "R145"
+      ]
+    },
+    {
+      "subject": "Get Modular P5 executed descriptor-aggregate receipt",
+      "revision": "receipt at e5bed69b096949346b9c2ffeed24850f86abd406; executed source 8ad16885da6ffac88f65118071255842c4624732; Linux x64, TS 7.0.2",
+      "url": "https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/tests/qualification/consumer-fixtures/growth/descriptor-aggregate-evidence/2026-10-23/observations.json",
+      "evidenceClass": "internal-owner-executed-receipt-inspected-2026-11-30",
+      "usedBy": [
+        "R27",
+        "R28",
+        "R35",
+        "R136",
+        "R137",
+        "R138",
+        "R145"
+      ]
+    }
+  ]
+}

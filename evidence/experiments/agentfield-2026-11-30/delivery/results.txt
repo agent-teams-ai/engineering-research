@@ -1,0 +1,13 @@
+SQLite 3.46.1
+test_committed_claim_survives_child_exit_but_not_selected_by_due_scan (__main__.DeliveryProbe.test_committed_claim_survives_child_exit_but_not_selected_by_due_scan) ... ok
+test_deleted_acknowledged_sequence_can_be_inserted_again (__main__.DeliveryProbe.test_deleted_acknowledged_sequence_can_be_inserted_again) ... ok
+test_pending_claim_one_winner_control (__main__.DeliveryProbe.test_pending_claim_one_winner_control) ... ok
+test_relay_restart_and_exact_resend_control (__main__.DeliveryProbe.test_relay_restart_and_exact_resend_control) ... ok
+test_running_execution_registration_is_due (__main__.DeliveryProbe.test_running_execution_registration_is_due) ... ok
+test_same_sequence_different_payload_is_ignored (__main__.DeliveryProbe.test_same_sequence_different_payload_is_ignored) ... ok
+test_state_update_has_no_claim_generation (__main__.DeliveryProbe.test_state_update_has_no_claim_generation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.860s
+
+OK
