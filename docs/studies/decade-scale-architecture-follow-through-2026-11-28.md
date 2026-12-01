@@ -1650,7 +1650,7 @@ complete this documentation delivery. After actual authorized recovery,
 obtain independent review, merge only through ordinary gates and verify
 the resulting main revisions; do not treat this handoff as acceptance.
 
-### Current delivery handoff — 2026-12-01
+### Earlier delivery handoff — 2026-12-01
 
 The preceding handoff is retained as historical evidence. Four
 documentation-only owner deliveries now have distinct exact reviewed heads:
@@ -1701,7 +1701,7 @@ for delivering these documentation changes.
 
 ### E2E dependency ledger — 2026-12-01
 
-This ledger records the exact current delivery chain. Green native/package
+This historical ledger records the exact delivery chain at its original checkpoint. Green native/package
 checks do not substitute for the protected Central consumer gate, independent
 review, managed admission or the resulting-main observation.
 
@@ -1722,6 +1722,58 @@ Central #496 or any other PR. #496 has an independent approval on its reviewed
 old base, but its required protected-source successor check is still refused;
 it is not merged or admitted. No production H1/H2/H3 result may be inferred
 from the source-preparation, isolated native, or synthetic model evidence above.
+
+### Delivery delta — 2026-12-01, 12:52 UTC
+
+This delta supersedes the status observations in the preceding handoff and
+ledger, not their acceptance criteria or the selected architecture.
+
+- Engineering Foundation [#507](https://github.com/agent-teams-ai/engineering-foundation/pull/507)
+  includes #508 and received independent approval
+  [6130734877](https://github.com/agent-teams-ai/engineering-foundation/pull/507#pullrequestreview-6130734877)
+  on `d1f9b8127b21a759b21a7e44db4c4f4ec1582427`. It merged into main at
+  `95f314df65f58a318c770283191809b8cfffbc58` at 11:58 UTC.
+  Resulting-main [CI](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/46641535538)
+  passed all 30 jobs; its [release workflow](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/46641535522)
+  passed both jobs. Main subsequently advanced to
+  `366105a55267a0bc0debec1192f4a70119200910`, consuming both changesets
+  and bumping the Docs adapter to 0.10.1. The exact version-publication
+  [workflow](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/46649638496)
+  was still in progress on observation; its published artifact/provenance,
+  a qualified controller/cohort and fresh H1 remain to be established.
+- Platform [#72](https://github.com/agent-teams-ai/agent-teams-platform/pull/72)
+  is closed, not merged; its delivery route is now
+  [#70](https://github.com/agent-teams-ai/agent-teams-platform/pull/70) at
+  `a726e629bd3a9c60ab46ccb72e490143237ddc8b`.
+  [Architecture](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46633965554),
+  [Node 26](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46633965756)
+  and identity passed; [Trusted Docs](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46633966347)
+  failed. No managed adoption or independent approval is claimed.
+- Orchestrator [#117](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/117)
+  is closed, not merged; its documentation delivery route is
+  [#111](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/111).
+  At `022377f2884d7053637f2d670b0a9a5f9e06f27e`,
+  [OD-035 native CI](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/46649524925)
+  failed all nine jobs at typed lint (unnecessary optional chains in
+  the OpenWorkflow harness); architecture was running and Trusted Docs
+  failed. The existing owning executor retains the native repair.
+- Extension Foundation #70 advanced to
+  `530296457659c471301e0bb889894811e7b97fd7` with reviewer-assignment
+  policy documentation, not H1 recovery. Package conformance and identity
+  pass; [native CI](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46646904487)
+  was queued and Trusted Docs failed. LMU #24 now
+  `318384c2dacfedbd2ca66792a5e0e7a2d83507fe` remains open.
+- Central #498/#500, Runtime #269 and EF #76 remain open. Central still
+  has 20 active rulesets ending at V13, with no V14. Central #496 is
+  unmerged at `e90d41d9ad3c3e9a14400c5b88ab4f78bd4e79ed`;
+  its older approval is not new protected admission. No reviewer
+  assignment, protected mutation or independent approval is performed
+  by this research update.
+
+Next: verify actual published successor provenance, owner-authorized
+Central recovery and fresh H1 before H2/H3; deliver the consolidated
+owner PRs and verify their resulting-main evidence through ordinary
+protected gates. No new research model or product contract is introduced.
 
 ## Implications and limits
 
