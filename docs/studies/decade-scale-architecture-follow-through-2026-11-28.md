@@ -1615,7 +1615,7 @@ not claim product implementation, complete managed admission, or a merged
 owner-plan delivery. The selected strategic direction does not resolve the
 proposed exact contract, freshness, migration and retention choices.
 
-### Current delivery handoff — 2026-11-30
+### Historical delivery handoff — 2026-11-30
 
 This checkpoint supersedes the earlier delivery-status snapshot only, not
 the owner decisions or the evidence pinned above. The five published Python
@@ -1649,6 +1649,46 @@ No new research question or product implementation is required merely to
 complete this documentation delivery. After actual authorized recovery,
 obtain independent review, merge only through ordinary gates and verify
 the resulting main revisions; do not treat this handoff as acceptance.
+
+### Current delivery handoff — 2026-12-01
+
+The preceding handoff is retained as historical evidence. The three
+documentation-only owner deliveries now have different exact reviewed heads:
+
+| Owner delivery | Exact head | Native result and remaining acceptance |
+| --- | --- | --- |
+| [Platform #70](https://github.com/agent-teams-ai/agent-teams-platform/pull/70) | `d90d5875ed8d5139bf60d7f0dc534fb2e8ada182` | [Architecture](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46530901425) and [Node compatibility](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46530901317) passed; managed Docs and independent approval remain incomplete. |
+| [Orchestrator #117](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/117) | `48a51175fe4afba51fa9d5851bc90a41bbdde121` | [Architecture and host control](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/46530960262), including macOS and Windows, and documentation/dependency review passed; managed Docs and independent approval remain incomplete. |
+| [Runtime #269](https://github.com/agent-teams-ai/agent-runtime/pull/269) | `77502ada0236f2547dd96661dfff56c6a6024906` | [Native CI](https://github.com/agent-teams-ai/agent-runtime/actions/runs/46531028648) and [compatibility](https://github.com/agent-teams-ai/agent-runtime/actions/runs/46531028553) passed; managed Docs and independent approval remain incomplete. |
+
+All three are still open. The previously cancelled macOS attempts are
+historical, not a current test failure on Orchestrator #117. The five current
+consumer Docs failures (including Platform #72 and Orchestrator #111) have
+the same upstream policy rejection before consumer code executes. See
+[Central #477](https://github.com/agent-teams-ai/.github/issues/477).
+Do not interpret native checks as managed admission.
+
+The selected strategic boundary and proposed owner-local acceptance cases
+are unchanged. The [latest research revision](https://github.com/agent-teams-ai/engineering-research/commit/f157ab61365fe7d66650c52a50079082ef4acdd6)
+passed six CI jobs. Its successor-adoption/disposition model was reproduced
+again in Python 3.13.5: five of ten conflicting orders for identity-only
+acceptance and none for guarded acceptance. This remains an abstract model.
+
+The [Platform cohort candidate #500](https://github.com/agent-teams-ai/.github/pull/500)
+and [host test #72](https://github.com/agent-teams-ai/agent-teams-platform/pull/72)
+are preparation only: native tests and a static coordinate comparison
+passed, while protected-source qualification is not accepted. The finite
+[Central #498](https://github.com/agent-teams-ai/.github/pull/498) prepared
+target contains both review corrections, but the live PR does not yet
+point to it. An independent approval of [Central #496](https://github.com/agent-teams-ai/.github/pull/496)
+on its exact reviewed revision does not establish protected admission for
+that separate change. Do not treat the finite V14 target as a general grant
+for other PRs. Each protected transition retains its own acceptance.
+
+The next delivery work is authorized Central recovery, applicable independent
+review and ordinary merge, followed by actual resulting-main checks.
+No additional research model or new implementation scope is a prerequisite
+for delivering these documentation changes.
 
 ## Implications and limits
 
