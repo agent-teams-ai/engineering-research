@@ -290,3 +290,341 @@ Codec результат получен чтением source branches и чис
 Это design evidence, а не production qualification, security certification или полный аудит всех ошибок индустрии. Исторические fixes не доказывают, что каждый опубликованный/установленный выпуск уже исправлен; rolling documentation не фиксирует artifact hash. Реальные benchmarking, installed-version audits и native/PG/provider failure campaigns относятся к реализации конкретного среза. Рекомендации проверяются по их инвариантам; чужой бренд не является доказательством нашего преимущества.
 
 Актуальность moving sources — дата чтения 26.10.2026. Перед adoption сверяются exact published artifacts, platform, лицензии, known advisories и совместимость с собственным контрактом. В этом исследовании pins, accepted ADR и frozen contained не изменены.
+
+
+## Cross-harness continuity, native session affinity and switching UX — 2026-12-01
+
+### Scope and evidence
+
+Owner request: change coding agents, harnesses and models during long-running
+work while preserving the user's interaction, Work and workspace; prioritize
+simple UX, Clean Architecture, SOLID, DDD, DRY and independently reusable
+Runtime. Trigger: [Erwin Wu / T3 Code](https://x.com/erwinwu000/status/2127768178160013793).
+Reviewed 2026-12-01 against the greenfield agent-teams-ai organization, not
+legacy Desktop. This dated addendum preserves the historical study and
+original imported evidence unchanged. S = pinned source inspected; D =
+rolling official documentation observed on this date; I = design inference;
+U = unknown/unqualified. No upstream or product tests, real inference,
+credentials, benchmark or independent reviewer ran. A source-inspected test
+is not an executed test. Research is not an accepted ADR or implementation
+authorization.
+
+### Industry survey: mechanisms and counterexamples
+
+| System | Evidence and useful mechanism | Limits / consequence |
+| --- | --- | --- |
+| T3 Code (S1–S4) | Durable app thread, provider threads, delta-since-target-last-seen and full-history strategies; budgeted attributed history, omission references, explicit delivery state around native injection | Most direct reference. Native reasoning, raw tool state and attachments are not portable history. Covered run range does not mean each item was delivered. Unknown injection must not cause blind repeat of accepted work. |
+| Paseo (S5–S7) | Durable agent survives close/reopen; opaque native persistence, close before replacing; cleanup failure retains old runtime; avoids duplicate history hydration; portable fork and idle process eviction | Startup resume is opt-in and best effort, with documented lost/duplicate continuation window. Borrow lifecycle and fork UX, not weaker recovery semantics. |
+| Orca (S8) | Handoff to fresh CLI session using bounded prior transcript; original remains untouched; distinct account/restart UI | Simple portable baseline, not same-session resume or transfer of execution authority. |
+| Codex App Server (D1) | Explicit thread resume/fork, history pagination, native history injection; model-provider mismatch prevents ordinary resume, fork may use new provider; model change warning | Separate native thread, provider, model and product conversation. Verify exact account, binary, profile and tool compatibility; native injection is not inherently idempotent. |
+| Claude Agent SDK (D2) | Explicit resume by session ID, fork; conversation persistence differs from filesystem checkpoints | Never select most-recent session implicitly for a multi-agent product. Session resume does not restore workspace or undo effects. |
+| ACP v1/v2 (S9–S10) | Negotiated capabilities, load versus resume and replay; v2 distinguishes current activity from replay and allows agent-specific retention/concurrent connection behavior | Protocol not a universal cross-harness state format; resume need not imply idle. Qualify exact version. Do not require ACP of every harness. |
+| Pi (D3–D4) | JSONL session tree, active branch reconstructs model context; same-harness model changes; router distinguishes virtual selection from physical dispatch | Useful for model switching inside a harness. Cache misses, signatures and translation remain profile-dependent; cannot replace native external CLI sessions. |
+| OpenHands SDK (S11–S12) | Persisted conversation, event log, agent config/workspace; validates agent type and historical tool compatibility, permits certain LLM/config changes | Compatibility by evidence, not vendor name. Revoked permissions must still be enforced; may require fresh session. |
+| OpenAI Agents SDK (D5) | In-process specialist handoff; history filtering; delegation as a tool distinct from transfer | Useful for role changes and input selection, not whole external harness migration. Server-managed history/filter limits apply. |
+| Letta (D6–D7) | Durable agent/conversation, reconnect/replay, controller-owned product state; connection-owned approval/tool callbacks can disappear on disconnect | Stored IDs or prior approvals cannot resurrect callbacks. Reconcile/reissue current exact interaction. |
+| OpenCode SDK (D8) | Embedded owned host, network and in-process boundaries, separate session/worktree API and cleanup | Confirms no universal PID/stdio requirement. Native continuation and configuration require exact version qualification. |
+| LangGraph (D9, S13) | Checkpointed graph state, separate long-term store; replay completed tasks subject to deterministic/idempotent boundaries | Borrow distinction, not another graph engine. No opaque external process stack migration. |
+| Google ADK (S14) | Workflow resume via events; explicitly warns tools may execute more than once and stopped workflows cannot be modified before resume | Direct counterexample to assuming checkpoint/replay means safe hot swap. |
+| Temporal (D10–D11) | Workflow history, Activity lifecycle and idempotent Activity recommendation | Existing Orchestrator mechanism where applicable; no duplicate workflow engine in AR. Not native session state or exactly-once external effects. |
+| OpenAI caching (D12–D13) | Compatible unchanged prefix can reuse cached model computation | A native session reference does not guarantee a cache hit. Never prioritize caching over correctness, policy or required context. |
+
+T3 Code deeper read: at exact indexed commit
+`4374266d290a4bb35075be9835b00cccd5c9309a`, the preparation service
+builds delta/full strategies and source ranges; the budget helper reserves
+metadata space, selects intact history, tracks omissions and distinguishes
+history from new instructions. The delivery module records pending before
+native injection, then injected/inline, and raises an uncertain-delivery
+error rather than repeating into the same native thread. An upstream
+ProviderSwitch integration test excerpt asserts delta versus full strategy
+and covered ranges; it was not executed. The old V2 lifecycle document path
+was unavailable at a later queried commit, so use the exact source links,
+not a moving historical design page. Replacing a native thread after an
+uncertain context injection does not authorize replay of an accepted user
+operation or unknown tool effect. Its UI documentation advises restating
+critical constraints in long histories; our owner-managed mandatory facts
+need stronger guarantees. Do not copy T3's DTOs, token constants, Effect
+services or database schema into our domain.
+
+### Alternatives compared on one scenario
+
+Common case: one logical participant and linear conversation/Work, one
+workspace, completed turns A1/A2 in harness A, B1/B2 in B, then A3; lost
+context ACK and restart. U/R/C = usefulness, attainable reliability with
+guards, complexity (10 most). Ordinal engineering judgment, not benchmark.
+
+| Approach | U/R/C | Tradeoff and decision |
+| --- | --- | --- |
+| Fresh session + full replay | 6/6/3 | Simple for short chats; repeated tokens, context overflow, native state loss. Keep bounded option. |
+| Fresh session + generated summary | 7/5/4 | Compact, but lossy, nondeterministic, cumulative drift and cost. Optional augmentation only. |
+| One internal harness with model router | 8/8/4 | Excellent same-harness switch; cannot replace whole native Codex/Claude/OpenCode behavior. Use when supported. |
+| Universal native-state conversion | 5/3/10 | Opaque signatures, callbacks, tools and incompatible state. Reject as default; exact supported import only. |
+| Native resume only | 7/8/4 | Great native continuity, insufficient if expired/incompatible. Preferred when qualified. |
+| Native affinity + bounded portable continuation + safe transition | 10/9/7 | Best multi-harness fit; requires coverage/compatibility/recovery contracts. Recommended candidate. |
+| Parallel agents in independent branches/workspaces + explicit merge | 8/7/7 | Useful for alternative approaches or review; not a linear switch. Separate fork/delegation feature. |
+
+Prefer native reuse with verified compatibility; portable fresh session when
+not available. An initial simple portable implementation can precede native
+affinity optimization. Never require all adapters to implement all strategies.
+Fallback after uncertain dispatch is a recovery decision, not normal retry.
+
+### Apply to current Agent Teams architecture
+
+Pinned owner baselines O1–O5: Runtime F01 separates harness, protocol, model,
+environment; section 5.1 already separates new binding, compatible resume
+and explicit cross-harness import/export with known losses. Only first is
+required in bounded delivery. Runtime has session/generation/fence and
+unknown-operation recovery. Orchestrator has ContextLineage, immutable
+ContextManifest, required-content fit and materialization evidence; broader
+provider switching and full Conversation explicitly deferred. Run
+Orchestration has stable RunParticipant, ParticipantActivation, immutable
+RunPlanVersion and ManagedRuntimeBinding. No reason to rewrite these owners.
+
+| Owner | Candidate extension | Must not own |
+| --- | --- | --- |
+| Work Coordination | Stable Task/Work, requirements, checkpoints, results, owner-authorized references | Provider/transcript state |
+| Conversation owner (resolve through existing domain discovery; do not create context prematurely) | Product-visible history, stable occurrence/branch identity, provenance, retention | Runtime authority or provider DTOs |
+| Agent Context | Existing ContextLineage/Manifest: mandatory authorized facts, selected history, artifact refs, omissions/revocation | Native session store or Work mutations |
+| Run Orchestration | Switch intent, desired vs effective target, durable coordination, cutoff/cancel and fallback policy; preserve budget/Work | Native IDs, private fences or provider algorithm |
+| AR Agent Execution | Native binding, continuation, configuration, context application evidence, technical lifecycle/operation/generation/custody | Product Run/Task/Team, product history or routing policy |
+| Provider Access/Runtime Security | Exact credential generation, route/grant, placement and disclosure authorization | Inherited grants solely from saved session |
+| Provider adapter | Supported native resume/import/configuration, rendering and evidence; typed unsupported | Business rules or direct domain-store mutation |
+| Desktop/Web/CLI/API | Shared headless commands and projections; picker and accessible status | Driver invocations or UI-owned transition state machine |
+| Platform | Hosted entitlement, placement and product authority | Another switch coordinator or token mirror |
+
+One logical conversation can outlive one Run. AR v1 session allocation is
+permanently scoped to at most one independent Run; do not silently reassign
+it. Current technical session has a current binding. Compare (a) separate
+technical RuntimeSessions per retained compatible affinity under the same
+Run, explicitly suspend/cut off old before admitting next, (b) reviewed
+successor to allow retained historical bindings inside one runtime session.
+Prefer (a) if existing admission/custody can prove single active writer
+across sessions. If not, resolve authority contract before implementation.
+Orchestrator stores opaque runtime handles, not provider-native IDs. Preserve
+occupancy and existing cutoffs. Retaining session identity is not retaining
+execution permission or a process.
+
+Standalone AR users can supply their own context and desired configuration
+through narrow versioned ports without Orchestrator dependency. Reuse AE,
+PA, RS, Operations and consumer-owned ports. Get Modular composes capabilities;
+LMU module replacement is a separate lifecycle from agent switching.
+No new scheduler, database, broker, global event store, context framework
+or microservice. Do not introduce a package until a repeated independently
+useful mechanism is proven. SRP/DDD: one owner per invariant. ISP: capability
+ports for actual consumers (inspection, resume, context application, control).
+OCP: add adapter/profile without provider-name branches in core. LSP:
+unsupported/unknown honest typed outcomes, not no-op success. DIP:
+infrastructure adapts domain ports. DRY: avoid duplicated domain policy, not
+force unrelated product and technical facts into a mega-session.
+
+### Context and continuation contracts
+
+Separate six axes: same-harness model/effort, model provider/account, entire
+harness, Agent Definition/role/participant, environment/workspace, and
+fork/delegation. Different identity and authority consequences; do not
+implement all at once. Capability facts may express native resume,
+same-session model configuration, context injection without work, portable
+initial input, fork, interrupt/drain, receipt strength and replay semantics.
+Bind support to exact adapter/binary/protocol/model/account/profile, native
+binding incarnation, location/workspace and compatibility revision. Actual
+permission is independent. Unknown support is not supported.
+
+Context composition (proposed, not wire schema):
+1. Include current authorized mandatory requirements, Work snapshot and
+   acceptance criteria, policy/instruction revisions and unresolved obligations.
+   If not fit or not disclosable, explicitly refuse or remediate. A summary
+   never replaces these facts or durable effect/approval state.
+2. Select relevant intact messages and historical results/artifact refs with
+   stable provenance. Do not replay foreign executable tool calls as work.
+3. Add bounded optional history or provenance-bearing summary; keep omitted,
+   redacted and unavailable distinctions. Scoped paginated retrieval checks
+   authorization at read time; not substitute for mandatory content.
+4. Separately reserve new user message/attachment capacity; never silently
+   shorten new prompt. Use provider-specific rendering/size estimates.
+5. Keep native state opaque and provider-owned. Reasoning signatures,
+   credentials, live callbacks and approval handles do not port by default.
+
+One high-water mark suffices only for a fully applied contiguous prefix.
+Example: A knows 1–3, B adds 4–9, A receives only 4 and 9. Cursor 9 cannot
+prove 5–8 applied. Use considered-through separately from confirmed
+coverage, plus bounded included ranges/IDs or immutable coverage-manifest
+reference and explicit gaps/reasons. Tie receipt to exact binding incarnation
+and context basis/revisions. Keep output replay cursor, UI read cursor and
+context application progress distinct. Reuse existing manifest/evidence
+storage, bound retention; do not create universal per-message replication.
+
+Persist stable application identity and payload digest before sending.
+Sent, accepted, technically applied, and unknown differ; even applied does
+not prove model understanding. Advance confirmed coverage only with actual
+profile evidence. Unknown ACK: reconcile or fresh binding only once old
+effects/authority are safely resolved. Do not repeat accepted user input.
+History replay on reconnect must not become new user/tool work. Deduplicate
+original occurrence identity (identical text can be intentional), not text
+hash. Derived handoffs reference original material; never recursively ingest
+handoff-of-handoff as new history. Branch/clear, revisions, changed tools or
+revocation invalidate appropriate coverage even at unchanged message ordinal.
+Fresh clean state may be necessary after revocation; cannot erase already
+disclosed provider data retroactively. No cross-tenant/account/workspace
+disclosure by locator match.
+
+### Transition and UX
+
+Default first slice: completed-operation boundary, same Work/workspace, one
+active actor. Mid-operation "switch now" requests interruption and truthful
+cutoff, not arbitrary migration of a native stack.
+
+- Persist user/policy intent and expected revision; preflight target
+  capability, authorization, budget, account, workspace and disclosure.
+- If active, default to after current step/turn; optionally request stop-now.
+  Distinguish desired target and actual executing target; unresolved effects,
+  child work or custody prevent conflicting action-capable successor.
+- Resolve compatible retained binding or prepare new; assemble immutable
+  context basis; existing generation, cutoff and admission contracts own
+  authority change. Apply context under exact permitted scope and validate
+  readiness, not simply process liveness.
+- Persist actual outcome and visible timeline marker. Failure before cutoff
+  leaves old state; after cutoff remains paused/recovery-needed. Return to
+  previous harness is a fresh authorized transition, not resurrection of
+  stale fence or automatic replay of old operation.
+- Owner-local durable commands, CAS, outbox/inbox and reconciliation; no
+  cross-provider transaction. Retain original obligations and retry/budget
+  totals. Late output not canonical successor output.
+
+UX proposal: one composer selector with recent harness/model combinations
+and availability. Advanced settings expose separate harness/model/account/
+location, capabilities and reason unavailable. Idle change applies next turn
+in same chat. Running change offers "After current step" (default) and
+"Stop and switch" with precise unresolved state when needed. Preserve drafts,
+attachments, Work, conversation, workspace and scroll. Small timeline marker
+"Claude Code → Codex" shows actual provider and native vs portable
+continuation, details on demand (context omissions, compatibility, recovery).
+Warn only for consequential change: disclosure boundary, permissions, missing
+required capability, unavailable native state, required context cannot fit,
+or cost/budget. Preserve user input and let cancel/retry/reselect/start fresh.
+Never hide a failed switch as a new chat or require manual session IDs/summaries.
+
+Advanced distinct actions: start fresh, fork from here, return to previous
+harness, switch after step. Fork has its own branch and where necessary
+workspace/Work placement. Queued messages keep their dispatch intent and
+explicit policy revalidation; never silently retarget an accepted turn.
+Opt-in fallback policy only, ordered eligible targets, permitted disclosure,
+total budget/deadline and loop guard. Expose actual provider and reason.
+No surprise cloud transfer. Desktop/Web/CLI consume same headless operation
+and projection; accessible keyboard picker and readable state announcements.
+
+### Reliability, scale and critical review
+
+| Rejecting/positive case | Observable acceptance |
+| --- | --- |
+| Codex → Claude → Codex; two identical user messages | Same conversation and Work; separate occurrences; reuse compatible native A, delta only; no duplicate actions |
+| Budgeted delta 4 and 9, missing 5–8 | Explicit coverage/gaps; required facts present |
+| Native history replays on reconnect | One product history; no new work |
+| Resume but approval callback vanished | Old approval cannot release new action; reconcile or reissue |
+| Crash before/after context ACK | No blind repeat; preserve unknown; fresh state only if safe |
+| Two switch requests, cancel and queued command race | One authority, idempotent/conflict result; cancel not bypassed |
+| Old process, child or external action still uncertain | No conflicting writer; retained cleanup/recovery obligation |
+| Expired native state, incompatible provider/model/toolset, revoked account | Typed refusal or authorized portable fallback |
+| Local restricted data → cloud | Refuse or explicit disclosure authorization |
+| Conversation resumes but workspace differs/dirty | Validate actual workspace, preserve edits; no automatic filesystem rollback |
+| Long histories, A/B/C repeated switches | Bounded bytes/work; no history replication amplification |
+| Outage, cache miss, context limit, cost cap | Safe alternate when allowed; preserve prompt and budget, no fallback loop |
+| Retention deletion, backup/restore, schema/adapter upgrade | No resurrection of deleted state, grants or old authority |
+| Virtual model route | Selected and actual model/harness provenance and usage |
+
+Scale: canonical history once; bounded inactive native affinity references per
+branch, lazy target hydration, indexed occurrence ranges, separate process
+retention. Evict idle process only when custody/background obligations allow.
+Reference retention is not resource retention or native vendor retention SLA.
+Hot path proportional to selected bounded delta and required facts, not all
+messages times all harnesses. Reuse C0–C3 admission/fairness/control progress;
+test 10k dormant identities separately from active switch burst and scale
+claims. No measured capacity here.
+
+Three self-review passes, not independent review: (1) minimalism: fresh
+portable handoff plus existing manifest may meet first need, defer multi-binding
+optimization until qualified benefit; reject universal converter or new context.
+(2) correctness: distinguish native replay, context ACK, approval, effect,
+physical custody; uncertainty and required facts take precedence over UX.
+(3) UX and cost: safe next-step default, visible material loss, no mandatory
+summary, compare cold/warm cache. Unknowns: exact no-turn injection receipts
+by provider, persisted session compatibility, cross-session cutoff/admission,
+Conversation/branch owner and measured cost/quality.
+
+### Delivery proposal and estimates
+
+P0 = settle before affected public/durable semantics freeze, not block
+unrelated deliveries. Do not expand frozen Contained Agent Turn V1, S1–S5
+or C0–C3 automatically.
+
+| Stage | Owner and bounded evidence |
+| --- | --- |
+| 0 | Ecosystem vision: candidate capability; AR section 5.1 and Orchestrator Agent Context/Run decision routes: settle identity, required facts, authority and continuation grades; no invented schema |
+| 1 | Minimal fresh-target portable switch at completed operation, two synthetic harnesses, same Work/workspace; duplicate request, overflow, denied disclosure and late output negative cases |
+| 2 | Native affinity Codex/Claude exact qualified versions; A→B→A, durable coverage and restart, native unavailability falls back visibly; disposable workspace and authorized test profile |
+| 3 | Same-harness configuration, OpenCode/ACP/Pi independently; shared SDK/UX, exact capability tuples and explicit unsupported |
+| 4 | Active stop/switch, opt-in fallback, forks/relocation; lost ACK, partial effects/children, tenant, queue/cancel, budget/workspace cases |
+| 5 | Measure and optimize cache, context selection, inactive binding retention and capacity; no complexity without benefit |
+
+Measure requirement retention against fixed oracle, duplicate side effects,
+mandatory coverage failures, user recovery prompts, native vs portable grade,
+p50/p95 switch-to-ready and first-output (idle vs active), tokens/bytes,
+provider-reported cached tokens, actual cost per successful task and idle
+resources/recovery debt. Compare cold/warm and short/long separately on exact
+profiles; no real user transcript or production credentials.
+
+Incremental estimates conditional on existing domain/store/custody features:
+stage 1 P 700–1,800 / T 900–2,400 LOC; stage 2 additional P 900–2,500 /
+T 1,400–3,500; shared headless UX integration P 300–1,000 / T 400–1,200.
+P = handwritten production/integration; T = tests/fixtures. Excludes
+missing Conversation/Work/platform implementations, native infrastructure,
+broad UI and later profiles; sizing confidence 3/10. Fit 9/10, potential
+reliability 9/10, complexity 7/10, direction confidence 8/10. Estimates
+not measurements. Adopt through owner decision process only.
+
+### Source identities and reproducibility
+
+Pinned inspected source or excerpt; rolling pages observed 2026-12-01.
+Search index commit is not assumed to be latest main. Qualify actual binary
+and adapter versions later.
+
+- S1 T3 Code [ContextHandoffService](https://github.com/pingdotgg/t3code/blob/4374266d290a4bb35075be9835b00cccd5c9309a/apps/server/src/orchestration-v2/ContextHandoffService.ts), [ProviderTurnStartService](https://github.com/pingdotgg/t3code/blob/4374266d290a4bb35075be9835b00cccd5c9309a/apps/server/src/orchestration-v2/ProviderTurnStartService.ts) (latter excerpt).
+- S2 [ContextHandoffDelivery](https://github.com/pingdotgg/t3code/blob/4374266d290a4bb35075be9835b00cccd5c9309a/apps/server/src/orchestration-v2/ContextHandoffDelivery.ts).
+- S3 [handoffBudget](https://github.com/pingdotgg/t3code/blob/4374266d290a4bb35075be9835b00cccd5c9309a/packages/provider-core/src/server/handoffBudget.ts), [ProviderSwitch integration test](https://github.com/pingdotgg/t3code/blob/4374266d290a4bb35075be9835b00cccd5c9309a/apps/server/src/orchestration-v2/testkit/ProviderSwitch.integration.test.ts) (assertion excerpt only).
+- S4 [portable handoffs](https://github.com/pingdotgg/t3code/blob/4374266d290a4bb35075be9835b00cccd5c9309a/docs/user/portable-handoffs.md), [thread migration](https://github.com/pingdotgg/t3code/blob/4374266d290a4bb35075be9835b00cccd5c9309a/docs/user/thread-migration.md), [client handoff](https://github.com/pingdotgg/t3code/blob/4374266d290a4bb35075be9835b00cccd5c9309a/packages/client-runtime/src/handoff.ts).
+- S5/S6 Paseo [agent lifecycle](https://github.com/getpaseo/paseo/blob/f76fd024fbacbba5cfe1e8230017f926c21c970a/docs/agent-lifecycle.md), [glossary](https://github.com/getpaseo/paseo/blob/f76fd024fbacbba5cfe1e8230017f926c21c970a/docs/glossary.md).
+- S7 Paseo [provider plugin contract](https://github.com/getpaseo/paseo/blob/main/public-docs/plugins/providers.md) (rolling excerpt, D-level).
+- S8 Orca [Codex integration](https://github.com/stablyai/orca/blob/952d3b59c021764666db2682bc230bb818920f84/docs/site/content/docs/agents/codex.mdx).
+- S9/S10 ACP [v1](https://github.com/agentclientprotocol/agent-client-protocol/blob/cf69bdd579bcf737bedb9be8ef6f7c379778fd57/docs/protocol/v1/session-setup.mdx), [v2](https://github.com/agentclientprotocol/agent-client-protocol/blob/cf69bdd579bcf737bedb9be8ef6f7c379778fd57/docs/protocol/v2/session-setup.mdx).
+- S11 OpenHands [AgentBase.verify](https://github.com/OpenHands/software-agent-sdk/blob/c7669f498e680c8f5c430bab19ce0b2b8f2dc895/openhands-sdk/openhands/sdk/agent/base.py).
+- S12 [ConversationState](https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-sdk/openhands/sdk/conversation/state.py) (rolling excerpt).
+- S13 LangGraph [Functional API](https://github.com/langchain-ai/docs/blob/main/src/oss/langgraph/functional-api.mdx) (rolling excerpt).
+- S14 ADK [Resume](https://github.com/google/adk-docs/blob/main/docs/runtime/resume.md) (rolling excerpt).
+- D1 [Codex App Server](https://learn.chatgpt.com/docs/app-server).
+- D2 [Claude Agent SDK sessions](https://code.claude.com/docs/en/agent-sdk/sessions).
+- D3/D4 Pi [agent loop/session](https://docs.pi.dev/latest/how-pi-works), [virtual models](https://docs.pi.dev/latest/virtual-models).
+- D5 [OpenAI Agents SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/).
+- D6/D7 Letta [protocol lifecycle](https://docs.letta.com/self-hosting/app-server/protocol-lifecycle), [integration patterns](https://docs.letta.com/self-hosting/app-server/integration-patterns).
+- D8 [OpenCode SDK](https://opencode.ai/docs/build/sdk/).
+- D9 [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence).
+- D10/D11 Temporal [workflows](https://docs.temporal.io/workflows), [activities](https://docs.temporal.io/activities).
+- D12/D13 OpenAI [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching), [unchanged prefix](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged).
+
+Pinned owner routes:
+- O1 [Runtime greenfield v3 plan](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/architecture/agent-runtime-greenfield-foundation-plan.md).
+- O2 [Execution generation model](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/architecture/execution-generation-model.md).
+- O3 [Agent Context](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/domain/contexts/agent-context/README.md).
+- O4 [Run Orchestration](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/domain/contexts/run-orchestration/README.md).
+- O5 [Ecosystem vision](https://github.com/agent-teams-ai/.github/blob/6621fe57f25f4fbb44afb81733b6edaba2495832/docs/architecture/ecosystem-vision.md).
+
+Related existing studies: [frameworks](agent-runtime-framework-research.md),
+[durability](agent-runtime-durability-research.md),
+[antipatterns](agent-runtime-antipattern-register.md),
+[decade-scale follow-through](decade-scale-architecture-follow-through-2026-11-28.md),
+[preimplementation decisions](../lessons/preimplementation-decisions.md).
+No duplication of product authorities or original evidence.
+
+Publication boundary: dated addition to existing indexed study, original text
+and metadata preserved. Local repository clone/network and exact Node/pnpm
+authoring toolchain unavailable in this session; no local Docs Protocol run
+or independent review claimed. Direct main requested by owner; native branch
+protection remains authoritative. No product code or ADR changed.
