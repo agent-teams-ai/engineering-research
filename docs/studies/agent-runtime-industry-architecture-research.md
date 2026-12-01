@@ -1900,3 +1900,375 @@ not product E2E. No accepted ADR bytes, product plans, code, branch
 protection, infrastructure, provider qualification or stack altered here.
 Direct main publication was requested by owner. Local docs checks and
 independent review not claimed; verify through actual repository gates.
+
+
+### 14. Critical implementation review: checkpoint freshness, causal context and switching boundaries
+
+Reviewed 2026-12-01, after the owner requested another deeper critical pass.
+Read this as a bounded refinement of the implementation handoff, not another
+implementation plan or a replacement for accepted ADRs. No product code,
+production credentials, provider state or live user work was modified.
+Runtime main readback: `be8a55df3f5cf177a08fe7e2c5492c957872cbaf`;
+Orchestrator main: `88e3d6081055b3d16b0369197729adab2fa2867d`. Both
+match the preceding owner evidence. New evidence here is targeted source
+inspection, primary rolling documentation observed today, and a finite
+abstract counterexample executed in this review. It is not native E2E,
+independent review or qualification.
+
+#### 14.1. Native continuity is an optimization with a semantic cost
+
+The objective is not to resume as much native state as possible. It is to
+preserve correct Work and authorized conversation continuity with acceptable
+cost and minimal user effort. A dormant native session may carry stale
+assumptions, previous instructions, outdated tool schemas, old file contents,
+an obsolete plan, and a compacted history. B may have changed the workspace
+while A was inactive. Therefore "native state exists" and "native resume is
+the best continuation" are different propositions.
+
+Choose among four explicitly distinct strategies (names illustrative):
+- Native reattach/restore: exact compatible state and authority/cutoff proof,
+  current required facts fit, known context basis. Prefer for the qualified
+  unchanged profile when it benefits continuation.
+- Native resume plus bounded reconciliation: native history retains an
+  eligible basis; deliver changed current constraints, meaningful subsequent
+  occurrences and references to actual current workspace/Work state. Do not
+  send all historical tool calls or replay old commands.
+- Fresh portable continuation: same logical product interaction, newly
+  admitted native state, current mandatory manifest, bounded relevant history.
+  Appropriate if checkpoint expires, compatibility fails, old native context
+  is unsuitable or user explicitly requests a clean model context. Does not
+  change Work/Conversation identity and does not permit blind retry.
+- Refuse/pause/reconcile: any required safety, authorization, effect,
+  compatibility or context-fit fact is unknown or fails. Not a generic
+  fallback branch that automatically tries the next model.
+
+Explicitly distinguish native context reset within the same product
+conversation from "start a new conversation" and "fork". Reset creates a
+fresh technical basis and preserves product history; fork chooses an exact
+source branch/boundary and has independent branch/Work/authority semantics.
+Avoid a silent reset that surprises users or discards authored history.
+
+No cache hit, cost saving, higher quality or full-fidelity continuation
+claim follows from session reuse alone. Benchmark the same admitted
+scenario under native return and fresh portable input. Capture observed
+actual model, prompt/uncached/cached tokens if provided, rendering and
+summarization cost, time to ready/first output, end-to-end task outcome,
+mandatory constraint violations, manual recovery effort and custody debt.
+Cache misses, compaction and short/long context are separate cases. Do not
+build an adaptive model router or predictive cost optimizer for first
+delivery; prefer a deterministic profile policy with explicit reasons.
+
+#### 14.2. Additional precise provider findings and boundary implications
+
+Sources below are evidence about their documented or pinned version, not
+proof of the exact Agent Teams adapter's behavior. Verify the intended binary,
+SDK, account route and protocol capabilities before adopting. Avoid
+deriving a universal meaning from method names such as session, resume,
+checkpoint, interrupt or fork.
+
+| Reference | Newly inspected detail | Architectural consequence |
+| --- | --- | --- |
+| Codex App Server [current official docs][critical-codex] | thread.id and thread.sessionId are different: forked thread can retain root sessionId. Resume uses thread.id; read/pagination without executing; different saved model provider rejects resume, model change can warn; native inject_items is a history append without a user turn. Revert affects history, not files. Required MCP initialization may fail startup. | Do not key affinity or output attribution by native tree-root sessionId. Adapter owns the exact thread/root relation. Do not assume all resume/open paths are read-only or that injection is idempotent. Distinguish same-harness model change from provider change. No rollback of workspace/effects inferred from history revert. |
+| Codex App Server [upstream README][critical-codex-readme] | Account-filtered local discovery retains historical unscoped threads; copied fork attachments are best effort and may include current attachments even at an earlier history boundary. The old thread/rollback method is removed in the described API. | Discovery filtering is not product authorization. Fork's transcript, attachments and workspace each need their own exact source basis and verification. Qualify the actual API version; do not rely on a legacy rollback command. |
+| Claude Code [official session/context guide][critical-claude] and [session browser cookbook][critical-claude-fork] | Resume/fork preserve or copy native transcript; fork remaps message IDs. Native compaction can lose earlier detailed instructions; file checkpoints do not cover remote effects. Worktrees and branch switches change visible files independently of transcript. | Preserve product occurrence IDs across a native fork; do not use a vendor message UUID as the product's authoritative occurrence. Reapply current required facts and workspace information. No universal file/effect checkpoint. Use explicit native reference rather than latest-session selection. |
+| Pi [sessions][critical-pi-sessions], [agent loop][critical-pi-loop] | Session JSONL is a tree; only active branch forms current model history; compaction changes model-visible history without deleting original entries. Steering and follow-up have different queue boundaries. | History presence is not current context coverage. No implicit transfer of abandoned branches. Distinguish provider assistant turn from product accepted operation and queued intent; only claim a safe step boundary when actually qualified. |
+| OpenCode [session API][critical-opencode-api], [server plugin contract][critical-opencode-hooks] | Switch agent/model takes effect from next model call; keyed instruction entries can change at next step without another message turn. Prompt hooks can execute more than once under concurrent admission even though one admission wins; compaction admission is not completion. | Same-harness model switch can be much cheaper than whole-harness continuation, but do not promise precise boundary or actual model use from an ACK. Instruction-entry update is not full history import or proof of model reading. Hook/callback must not own product side effects; actual policy admission remains authoritative. |
+| T3 Code [turn start][critical-t3-start] lines 1458–1542 and 1800–1878; [delivery][critical-t3-delivery] lines 92–166 | Settled history is keyed to target native thread; explicit deliveredItemIds vs coveredItemIds (includes omissions); native attempts distinguished from imported history. Before native fork, checks whether source advanced and is busy. Pending native injection is an uncertainty boundary. | Reinforces separate delivery/consideration/actual native state. Preserve original source identity and coverage; never let a fork's planned boundary drift to source latest. Do not copy full in-memory projection scans as a scalability requirement. Do not generalize context retry into replay of an uncertain user operation. |
+
+For version-specific differences, maintain a small existing provider-profile
+qualification worksheet, not a new runtime registry. Each capability must
+specify (a) exact method/version/route; (b) what acknowledgement proves;
+(c) mutation/side-effect boundary; (d) failure/retry and replay behavior;
+(e) valid source and target identity; (f) positive and rejecting case.
+Example distinction: accepted config selection, SDK-consumed context,
+technically applied context, provider acceptance, actual model invocation,
+terminal result, and physical closure are all different evidence. A provider
+may implement only a subset. Unknown is not unsupported or supported.
+
+Native session trees can contain subagents, forks and shared native host
+resources. Do not assume root conversation ID identifies the only actor.
+Existing product participant authority and AR custody must identify which
+descendants/operations can still perform conflicting effects. A switch of
+one participant must not stop unrelated agents, detach unknown cleanup
+obligations or adopt a child thread as the root. Concurrent delegation and
+whole-harness replacement remain different capabilities.
+
+#### 14.3. Concrete checkpoint freshness gap to qualify in existing source
+
+Read the current [InteractiveSessionOwner][critical-ar-owner],
+[private session record][critical-ar-domain],
+[checkpoint storage port][critical-ar-ports] and [owner tests][handoff-ar-tests].
+Pinned blob of owner source:
+`5f4ac32bb91478a7a835866a9ed5507df4913777`.
+This is a focused source observation, not an established production defect.
+
+The current bounded owner implementation:
+- opens generation 1 with a scoped durable record and fixed config;
+- dispatches one admitted input only when ready, no pending control and no
+  active/uncertain input (lines 142–178);
+- checkpoint checks ready, no active input and no pending control, obtains
+  opaque driver checkpoint, saves private payload under session/config scope
+  and persists a checkpointRef (lines 358–371);
+- restore requires closed status, no active input/pending control, nonempty
+  checkpointRef and matching configRevision, then increments generation
+  and connects (lines 374–383). Existing inspected test checkpoints, closes,
+  rejects wrong config, restores generation 2 and refuses old ref.
+
+The shown checkpoint guards do not require all admitted-but-undispatched
+inputs to have been disposed, and the shown restore predicate does not
+expose a captured history/settlement revision. Subsequent dispatch and
+checkpoint freshness are distinct. This does NOT prove a stale native
+restore bug: the opaque payload may be a locator to current persistent
+conversation, not an immutable snapshot; driver/storage semantics and
+lifecycle proof must be examined for each profile. The current synthetic
+feature intentionally has bounded scope. Do not "fix" it blindly as part
+of unrelated contained-turn or S1–S5 work.
+
+The proposed whole-harness feature needs to distinguish two profiles:
+- Mutable native locator: points to an evolving retained native conversation.
+  Restore must validate the exact native incarnation and actual retained
+  history/source basis. Locator age is not necessarily checkpoint age,
+  and provider list/read metadata is not proof of model-visible history.
+- Immutable checkpoint: captures state at a precise compatible boundary.
+  Record or otherwise prove source session/generation, actual input/
+  settlement and history basis, codec/config compatibility and integrity
+  via the existing private owner/checkpoint port. A newer accepted/settled
+  operation may make it stale for continuing the latest Work. Restoring an
+  earlier checkpoint is an explicitly different branch/recovery intent,
+  not transparent latest continuation. Never replay missing old accepted
+  effects merely to reconstruct history.
+
+Capture must coordinate with old admission and actual receiver dispatch,
+not just a local process lock. For a first qualified snapshot profile:
+(1) prevent new conflicting old dispatch admissions;
+(2) settle active/queued predecessor disposition and required effects;
+(3) capture at stable quiescent boundary with exact source basis;
+(4) retain durable evidence of capture and reconcile any uncertain save/
+publication; (5) complete required cutoff/custody before successor Work;
+(6) compare restore basis against current lineage and grants.
+There is no request to call existing close then checkpoint after close:
+the current checkpoint requires ready state. Choose the minimal owner-local
+quiesce/capture/close sequence compatible with current ADR and SPI, or use
+fresh portable continuation if existing lifecycle cannot express it.
+Avoid adding a generic pause API or another lock manager without an
+actual counterexample. If snapshot save succeeds but reference commit
+fails, account for bounded orphan cleanup using the owning storage contract;
+do not delete a checkpoint that may have been committed under lost ACK.
+
+For a mutable locator, verify provider readback and support for native
+state freshness rather than invent a universal snapshot watermark.
+Neither profile allows old callback grants or filesystem/remote effect
+rollback. Native retention/deletion can race capture/restore; verify
+ownership, compatible reader and retention at use time.
+
+#### 14.4. Executed bounded freshness counterexample
+
+A deterministic JS breadth-first state exploration was executed here.
+It represents an immutable snapshot and abstract seal that cancels queued
+undispatched intent. It does not simulate provider state or implement a
+product command. It complements the prior 84/50-state authority example
+and 18-case decision fixture.
+
+State: head (0..2 settled turns), checkpoint (-1 means absent), queued,
+active, sealed, closed, restored and stale flags. Initial head=0,
+checkpoint=-1, flags false. Explore all enabled transitions until no new
+states, deduplicating the full state; no transitions after restore.
+
+| Action | Guard / update |
+| --- | --- |
+| admit | not sealed/closed/queued/active, head below 2; queued=true |
+| start | queued, not sealed/closed/active; queued=false, active=true |
+| finish | active; active=false, head++ |
+| seal | not sealed/closed; sealed=true, queued=false (stipulated known undispatched cancellation) |
+| snapshot | not closed/active, checkpoint differs from head; guarded version also requires seal; checkpoint=head |
+| close | sealed and inactive, not already closed; closed=true |
+| restore | closed, checkpoint exists; guarded version requires checkpoint=head; restored=true, stale=(checkpoint differs from head) |
+
+| Policy | Reachable states | Stale successful restore | Fresh successful restore states |
+| --- | ---: | --- | ---: |
+| Snapshot at any idle instant | 48 | admit, snapshot, start, finish, seal, close, restore | 3 |
+| Seal then snapshot + compare exact captured basis | 24 | None in this abstraction | 3 |
+
+The counterexample is a snapshot taken while one input is queued but not
+active, then that input completes before close. The naive policy restores
+an older immutable snapshot as if it contained the completed input. The
+guarded policy rejects that interpretation. It is not a claim that
+Agent Runtime exhibits this bug or that these state counts measure
+reliability. Actual mutable native locators, cancellation receipts, store
+commit ambiguity, artifact retention, process custody, provider events
+and semantic source changes are not represented. Actual cutoff is
+stipulated. Translate the counterexample into existing owner/provider
+conformance fixtures only when the chosen profile promises immutable
+snapshot continuity. For mutable locators, test exact native readback
+and stable incarnation instead.
+
+#### 14.5. Queue and switch linearization: the user must know what will run
+
+A common product ambiguity: A is running message 1, message 2 was already
+accepted for A, the user switches to B, then enters message 3. "After current
+turn" could accidentally mean drain the entire old queue, silently move
+message 2, or stop message 1. These are different contracts. The existing
+ADR-0091 queue and Agent Communication delivery ownership must remain
+authoritative; define an explicit product cut boundary in the selected
+profile. Recommended minimal first behavior: same sequential participant,
+no unresolved accepted queue at switch acceptance or an explicitly
+observed after-turn boundary. Reject/defer ambiguous old queued work
+rather than implement generic queue migration.
+
+For later supported queued switches:
+- Not-yet-accepted drafts remain client state. They can be edited or have
+  selection changed before normal command admission.
+- An accepted product message retains occurrence identity and its original
+  per-recipient delivery intent. Its runtime dispatch/operation may still
+  be unclaimed. An explicit owner-local cancel/retarget decision must
+  prove old disposition before admitting a new technical delivery, with
+  stable product message and appropriate new technical identity. Never
+  retarget an accepted RuntimeOperation in-place.
+- A claimed/consumed/acceptance-unknown input is not movable by a queue
+  operation. Preserve its original receipt and predecessor obligations.
+- Decide whether after-turn means "after this accepted operation" or "after
+  all previously accepted messages"; label exactly. First scope can
+  require an empty old queue; user does not lose drafts. Any later
+  migration/reorder profile has separate owner admission.
+- New messages submitted after accepted switch intent bind to an explicit
+  target admission/selection revision or remain pending at product owner
+  until it resolves; no hidden old-target delivery or speculative B
+  dispatch. Multiple rapid A→B→C changes may coalesce unaccepted UI drafts,
+  but an accepted switch/cutoff remains a durable operation with receipt.
+  Superseding it is an explicit command under current revision, not
+  last-writer-wins. Cancel before cutoff and cancel after cutoff differ.
+- Product read-model lag, browser reconnect or duplicate transport events
+  cannot change these decisions. Stable occurrence and command identity,
+  source-owned queue sequence and exact authority/target revision decide.
+
+No new scheduler or broker needed. Use existing Run gate, Agent Communication
+delivery records and AE sequential input claim/cutoff. Do not conflate
+provider steering/sub-turn boundaries (Pi/OpenCode) with an accepted
+product operation. The default UX should say after current turn unless
+the exact smaller boundary is proven.
+
+#### 14.6. Context lineage and preflight: refine the tricky cases
+
+A) Causal/semantic freshness. An ordinal is not a complete context basis.
+Same A native ID and same highest message number may conceal a changed
+required instruction, edited branch, provider compaction, revoked access,
+tool change or altered workspace. On return to A, include current
+requirements and explicit supersession of old decisions, current
+workspace/Work artifact evidence, and missing relevant original
+occurrences. Old text is historical data, not new authority. Do not claim
+that a delta erases already disclosed data or model beliefs. If required
+obsolete material cannot safely be retained (including authorization/
+confidentiality or incompatible context), choose clean portable context
+under policy. Use Agent Context's existing source basis, manifest version
+and validity checks; do not create a new causal clock or vector database.
+Revalidate the relevant required revisions at dispatch, not every unrelated
+UI metadata change. Avoid indefinite reassembly thrash: bounded stale
+result/retry under owner policy; if live facts change, signal typed
+pending/remediation. Context materialized is not model understood.
+
+B) Branch and fork. A conversation branch, a native provider thread tree,
+and a Git/workspace branch are separate concepts. Selecting old product
+message cannot silently revert files, reset task acceptance or repeat a
+deployment. First switch is linear only. A later fork must choose exact
+source product occurrence, authorized source content and current or
+explicitly materialized workspace. Vendor fork may remap message IDs,
+copy current rather than historical attachments, inherit provider child
+tree identity, or fail while source is busy. Revalidate selected source
+boundary at actual fork, retain original provenance, allocate a distinct
+product branch/Work arrangement when admitted, and reauthorize effects.
+Source and fork remain independent; no automatic merge-back or execution
+authority transfer from text summary.
+
+C) Preflight vs preparation. Inspecting static capability/catalogue and
+reading retained metadata are not necessarily the same as opening a
+provider session, loading tools/plugins/MCP, warming a model, or running
+workspace setup. Some open/restore paths have connection/resource and
+tool initialization effects. Never label them read-only simply because
+they have not sent the next prompt. Before predecessor barrier, allow only
+independently admitted bounded non-conflicting preparation with explicitly
+qualified effect class; otherwise defer opening until permitted.
+Recheck actual selected adapter/config/grants and source basis at
+admission. No speculative parallel warmup of all candidate agents for
+latency improvement. If no proof of safe preparation, preserve old
+executor until switch can be attempted, or truthful paused state after
+cutoff. No distributed transaction with provider.
+
+D) Tool and data compatibility. Native conversation reuse can retain
+obsolete tool definitions, native tool identifiers, pending callbacks and
+permission decisions. Same name is not same schema, grant or effect.
+Provider adapters own translation and exact private compatibility
+predicates. Current authoritative tool policy controls actual invocation;
+old history cannot grant execution permission. Native replay of tool
+results is historical context, not execution. Revalidate data egress
+and source access when rendering/reading history; do not infer account
+ownership from local provider discovery. Workspace source facts and
+changed dependencies/config are separate from transcript. No universal
+merge of serialized tool loops.
+
+#### 14.7. Additional acceptance deltas, owner placement and stop rules
+
+These are discriminating subcases of existing AC01–AC24 and CONT-0–6,
+not another release gate or parallel implementation backlog. Put only
+applicable ones into existing owner-local fixtures before the relevant
+guarantee is advertised.
+
+| Existing case / owner | Additional rejecting or positive observation |
+| --- | --- |
+| AC02/20, AR AE/adapter | Immutable snapshot before subsequent settled input must not restore as latest continuation; mutable native locator separately proves current retained state. Exact checkpoint vs closure/queue race and lost save/reference ACK. |
+| AC04/05, AR + Run | Same vendor root sessionId but different thread IDs/forks; native message IDs remapped; account-filtered discovery returns unscoped legacy state; no wrong target or disclosure. |
+| AC06/07/18, Run + Agent Communication + AR | A running, accepted queued input, rapid B then C intent, cancel before/after cutoff, delayed old receiver dispatch; stable original message/receipt, no hidden retarget, unrelated participant progresses. |
+| AC12/14/15, Agent Context + AR | No-turn method updates instructions at later step; ACK alone not materialized. Same ordinal with changed required facts/compaction/revocation. Native stale context forces authorized reconciliation or clean portable path; preserve new prompt. |
+| AC16/20/21, Workspace/PA/RS/AR | Same native session and changed workspace files, provider config/tool schema or credential route; explicit compatibility and revalidation. Native history revert/fork never rewinds external effects. |
+| AC19/24, public API/UX | Desired model differs from actual next call; stream reconnect has no execution authority; after-turn label matches actual queue boundary; reset context distinct from new conversation and fork. |
+| AC23, composition and SPI | Exact profile worksheet proves one adapter that only supports inline and one that supports no-turn; no fictitious method, no business-policy/provider DTO leakage; existing feature contract still independently embeddable. |
+| AC22, capacity/context | No eager warmup or all-history native scans as default. Bounded context retention/capture/cleanup; compare native versus portable by measured useful completion, not cache assumption. |
+
+Decision refinements: D2 must specify accepted-old-queue disposition and
+cross-target barrier; D3 must distinguish mutable locator/immutable
+checkpoint and actual capture/readback boundary, including old generation
+semantics; D4 must settle no-turn/in-line evidence, current required source
+basis and compaction/invalidation; D5 must specify preparation effect
+classes and actual workspace/tool/data changes. D6 exposes only the
+meaningful user distinctions. Keep first CONT-2 scope simple (manual,
+completed turn, same Run/participant/direct conversation/workspace, no
+ambiguous queued input); CONT-3 adds qualified native return. Do not
+extend frozen Contained Agent Turn or claim all provider capabilities
+from current synthetic SPI. Do not add generalized checkpoint conversion,
+queue migration, causal event clock, fork/merge engine, global provider
+registry, new scheduler, prewarming fleet, or summarization service.
+If existing owner records and narrow ports can express the required facts,
+extend those rather than create more domain objects.
+
+Critical review lenses: (1) actual current AE source, (2) provider identity
+and version mismatches, (3) checkpoint freshness and source boundary,
+(4) causal context and branch semantics, (5) accepted queue/cancel and
+effect uncertainty, (6) preparation and custody, (7) user-visible semantics
+and support, (8) economics and minimalism. Author review only. No measured
+production performance or reliability score improvement. Direction remains
+conditional on exact owner decisions and qualification. Stop adding
+research abstractions unless a real new counterexample changes the
+selected contract; move the next concrete work to existing CONT-0
+owner-local decision/implementation admission.
+
+Additional sources (rolling official docs observed 2026-12-01; pinned
+source read at exact revision, not installed provider qualification):
+
+[critical-codex]: https://learn.chatgpt.com/docs/app-server
+[critical-codex-readme]: https://github.com/openai/codex/blob/main/codex-rs/app-server/README.md
+[critical-claude]: https://code.claude.com/docs/en/how-claude-code-works
+[critical-claude-fork]: https://platform.claude.com/cookbook/claude-agent-sdk-05-building-a-session-browser
+[critical-pi-sessions]: https://docs.pi.dev/latest/sessions
+[critical-pi-loop]: https://docs.pi.dev/latest/how-pi-works
+[critical-opencode-api]: https://opencode.ai/docs/api
+[critical-opencode-hooks]: https://opencode.ai/docs/build/plugins/server
+[critical-t3-start]: https://github.com/pingdotgg/t3code/blob/4374266d290a4bb35075be9835b00cccd5c9309a/apps/server/src/orchestration-v2/ProviderTurnStartService.ts
+[critical-t3-delivery]: https://github.com/pingdotgg/t3code/blob/4374266d290a4bb35075be9835b00cccd5c9309a/apps/server/src/orchestration-v2/ContextHandoffDelivery.ts
+[critical-ar-owner]: https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/packages/contexts/agent-execution/src/features/interactive-agent-session/application/use-cases/interactive-session-owner.ts
+[critical-ar-domain]: https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/packages/contexts/agent-execution/src/features/interactive-agent-session/domain/session.ts
+[critical-ar-ports]: https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/packages/contexts/agent-execution/src/features/interactive-agent-session/application/ports/outbound/interactive-session-ports.ts
+
+Publication: research-only supplement to indexed implementation handoff.
+Previous findings retained. Local Docs Protocol, independent review, actual
+provider/PG/custody E2E and successful CI not claimed. Executed new evidence
+is only the abstract 48/24-state exploration; source inspections identify
+qualification questions rather than confirmed product regressions.
