@@ -1886,6 +1886,40 @@ research model, provider selection, product contract or protection change.
   review threads. No new product contract or competing owner mutation.
 
 
+### Delivery delta — 2026-12-01, 22:41 UTC (2026-12-02 EET)
+
+- Central main advanced to [`dbc8ff2d`](https://github.com/agent-teams-ai/.github/commit/dbc8ff2de49439efe2f63837df01ef7d1710c9d0),
+  parent `6621fe57`: contributor identity guidance in three Markdown files,
+  no registry or workflow change. Resulting-main CI and Node24 passed;
+  [Fleet Audit 46762318367](https://github.com/agent-teams-ai/.github/actions/runs/46762318367/job/143053846294)
+  failed because Runtime current main lacks successful decisive admitted checks.
+- V16 exact preparation `98346ba1` and V15/B304 `eaf7f017` both passed
+  their original dual-Node preparation jobs ([V16](https://github.com/agent-teams-ai/.github/actions/runs/46747145884),
+  [V15](https://github.com/agent-teams-ai/.github/actions/runs/46749807605)).
+  The V16 source imports the exact old finite target binding and checks the
+  actual protected default-branch SHA twice. #501 remains at `f27d420a`;
+  its comparison with current main is diverged, ahead 1 / behind 1.
+  Therefore the previous preparation does not qualify the new base.
+  [Owner dependency alert](https://github.com/agent-teams-ai/.github/pull/501#issuecomment-7328250977).
+  The existing owner must reconcile and freshly qualify the finite target,
+  protected source and canary preimages; no lock/ref or ruleset mutation here.
+  V14 is still active; V16 is not installed. The actual five required contexts
+  and main-maintainer team review remain in force.
+- Central #508 stable38 has advanced to B `20f077ae`, carrying the genuine A1
+  qualification evidence and proposed VERIFIED/QUALIFIED events. Its required
+  runtime-admission-source-successor-v4 status remains FAILURE, and its base
+  is also stale. This is not a merged cohort or EF enrollment. Central #500
+  remains the separate Platform candidate on the old base; neither may be
+  merged against a stale frozen preimage. Preserve both owning routes.
+- Platform #70 at `a726e629` incorporates the #72 test file byte-for-byte
+  (blob `98f887ee6f4dd195f139d960e882f2761bf6f598`); do not repeat or merge
+  the duplicate preparation prematurely. Native Architecture/Node26 pass;
+  Trusted Docs still fails and independent review remains required. Orchestrator
+  #117 and Runtime #269 have no new review submissions or unresolved threads.
+  Research `6554ec9b` passed its three main workflows. No new architecture
+  contract, product implementation or H1/H2/H3 acceptance is asserted.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
