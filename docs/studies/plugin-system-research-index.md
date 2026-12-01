@@ -108,15 +108,26 @@ product's authority, state and physical execution custody. Clean Architecture,
 SOLID, DRY and DDD apply to those observable boundaries, not one package per
 phase, duplicated business aggregates or a generic service locator.
 
-The separate public name **live-module-updates** is proposed and the transferable
-research package is complete, but the organization repository **has not been
-created or registered**. An unauthenticated 404 does not establish name
-availability. The [organization bootstrap contract](https://github.com/agent-teams-ai/.github/blob/main/docs/repository-admission.md#new-repository-bootstrap)
-requires full FMS v1.1, native and Foundation gates for its **first production
-library bootstrap**; a research-only transfer is not that bootstrap or an
-exemption. Proposed per-feature replacement dossiers (boundary, affected
-dependencies, state owner, recovery mode, retained work and cleanup evidence)
-need a real consumer before changing immutable organization rules.
+The owner has now **created** the public
+[agent-teams-ai/live-module-updates](https://github.com/agent-teams-ai/live-module-updates)
+repository (immutable ID 1469193941; initial
+[main 5ba2eca](https://github.com/agent-teams-ai/live-module-updates/commit/5ba2eca9a175b3cff40fd9725b86b658aece1c47)).
+It contains 17 of 18 current transferred files; CLAUDE.md was excluded from
+the initial commit by the owner's global gitignore. That is a source navigation
+gap, **not** a basis to overwrite the owner's original local file. The prior
+unauthenticated 404 is a superseded pre-creation observation.
+
+The [new repository's Draft PR #1](https://github.com/agent-teams-ai/live-module-updates/pull/1)
+extends the critical evidence register with 18 unqualified invariants, seven
+falsification-first follow-up designs, and a precise mapping of loader, runtime,
+state and cross-client responsibilities. It has **no new native test execution**,
+adopted public updater API, runtime or product integration. Creation is not
+organization classification, registration, managed Docs admission, required-check
+enforcement or production conformance. The
+[organization bootstrap contract](https://github.com/agent-teams-ai/.github/blob/main/docs/repository-admission.md#new-repository-bootstrap)
+requires full FMS v1.1, native and Foundation gates for the **first production
+library bootstrap**. Proposed per-feature replacement dossiers still need a
+real consumer before changing immutable organization rules.
 
 **Decisions intentionally still open:** Q1-Q7 (trust; update unit/shared
 dependencies; state continuity; useful adoption; admitted work; rollback
@@ -127,3 +138,10 @@ lost acknowledgements, old-work affinity, cleanup debt and recovery across
 the relevant supported environment. No source package, API, runtime pin,
 ADR, FMS rule or production dependency is selected by this research update.
 
+
+
+## 2026-11-30 follow-up: headless modules, custom UI and large-scale plugin ecosystems
+
+The new [Headless Modules, Plugin Systems and Extension Architecture — 145 Research Passes](headless-plugin-and-module-architecture-2026-11-30.md) adds a source-led cross-industry synthesis. It does not import or relabel the historical EF PR55 corpus. It adds pinned 2026 source snapshots for OpenClaw, Paperclip, TanStack, Ark UI, Zag, Radix, React Spectrum, Backstage, Module Federation, MCP Apps, Shopify Remote DOM, Wasmtime, Deno, Nx, Bazel, TUF, Cosign, SLSA and Pact, plus official specifications and large-scale literature. One hundred forty-five distinct lenses across six campaigns cover module boundaries, headless UI, renderer adapters, trust, lifecycle, supply chain, tenant isolation, version skew, reconciliation, adversarial inputs, network/filesystem/secret boundaries, plugin composition, artifact dependencies, public extension points, package-manager reuse, lockfiles, provisioning, migrations, recovery, data, team ownership, build topology conformance, irreversible public contracts, bounded planning, interaction failures and repair. Use the [maintained evidence and priority register](headless-plugin-and-module-architecture-2026-11-30.md#maintained-evidence-and-priority-register-2026-11-30) for current triage and the executed package-boundary spike. The accompanying [source manifest](../../data/headless-plugin-module-architecture-2026-11-30-sources.json) preserves 140 references, observation dates, revisions, evidence classes and round mappings, including the scoped GM P5 owner receipt.
+
+The existing [composition and scale study](composition-and-scale-evidence.md) remains the source for its prior executed models, plugin-custody probes and historical evidence; the new report links rather than duplicates those claims. No product ADR, implementation, package pin or security profile is adopted by this shared research.

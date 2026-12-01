@@ -65,6 +65,8 @@ This map is engineering memory, not a competitor defect leaderboard or a new com
 
 ## Recipient and rejecting-case map
 
+The [2026-11-14 Effect architecture study](../studies/effect-architecture-and-reusable-mechanisms-2026-11-14.md) adds pinned T3 Code, OpenCode, LiveStore, Alchemy and Centrifugo evidence for the same MR-13/14, MR-15, MR-17, MR-24 and MR-03/04 / GP-07/08/09 identities. It also records existing Foundation/FMS coverage limits, ready-made alternatives and a good/bad application-use table. Its upstream tests were inspected, not executed; the proposed cases are owner-local options rather than automatically adopted gates.
+
 | Existing lesson / source finding | Recipient | Smallest concrete rejecting case |
 | --- | --- | --- |
 | MR-13/14, GP-07/08; Paperclip finding 5 | Runtime operation/native boundary; Orchestrator continuation | Lose the effect result after dispatch; the next owner must preserve the original identity and expose uncertainty rather than blindly replay |
@@ -124,4 +126,4 @@ and optional experiments belong to the single [dossier](../competitors/waku-agen
 not to a second maintained decision card. Product owners decide whether any
 experiment is warranted; no new gate or acceptance is implied.
 
-**Second-pass addition:** [newer Waku code and CI audit](../competitors/waku-agent-second-pass-2026-11-23.md) adds evidence for existing MR-13/14 external-effect crash windows, MR-03/04 and GP-09 graph/complexity risks, plus a scoped experimental credentials-in-process-args/transcript finding for Runtime Security. It credits 4,865 passed / 62 skipped standard tests and 52 passed / 0 skipped real Docker cases at the later exact Waku HEAD. This is source-derived risk and test evidence, not confirmed upstream exploitation, a new finding namespace, or a product policy change.
+**Second-pass addition:** [dated Waku source and CI audit](../competitors/waku-agent-second-pass-2026-11-23.md) adds evidence for existing MR-13/14 external-effect crash windows, MR-03/04 and GP-09 graph/complexity questions, and a scoped credential-isolation review prompt for Runtime Security. Upstream CI at the later exact Waku revision recorded 4,865 passed / 62 skipped standard tests and 52 passed / 0 skipped Docker cases. These are dated source observations and upstream test evidence, not demonstrated exploitation, new qualification, or product policy.

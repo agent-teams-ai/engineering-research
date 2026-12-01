@@ -12,13 +12,29 @@ Assess the exact edition and evidence basis before reading a score. The watchlis
 
 ## Documents
 
-- [AutoGPT vs Agent Teams: architecture and Python ecosystem](autogpt-vs-agent-teams-architecture-and-python-ecosystem.md) — Current Platform source, Runtime v3 target comparison, plugins, Python/memory, reproducible narrow probe and independent review.
-- [Paperclip](paperclip.md) — Source-audited execution strengths, scaling risks, counterevidence and transferable lessons.
-- [Paperclip targeted triage — 2026-11-18](paperclip-2026-11-18-triage.md) — Incremental cursor and queue implementation changes, reported simulated-load results, owner-plan and watchlist reconciliation; historical scores remain untouched.
-- [Waku Agent source audit — 2026-11-23](waku-agent-2026-11-23.md) — Pinned loop, graph, memory, inbox/approval/hosted analysis; current-versus-target scorecard, owner-specific ideas and risk cases.
-- [Waku Agent second-pass source audit — 2026-11-23](waku-agent-second-pass-2026-11-23.md) — Newer exact-head CI and Docker evidence, potential effect-replay and credential risks, scoped follow-through and complexity review; historical scores remain unchanged.
+Grouped by research purpose.
+
+### Architecture dossiers
+
 - [Agent Teams](agent-teams.md) — Separate current evidence, conditional target design and unresolved product-owner decisions.
+- [Paperclip](paperclip.md) — Source-audited execution strengths, scaling risks, counterevidence and transferable lessons.
+- [AutoGPT vs Agent Teams: architecture and Python ecosystem](autogpt-vs-agent-teams-architecture-and-python-ecosystem.md) — Current Platform source, Runtime v3 target comparison, plugins, Python/memory, reproducible narrow probe and independent review.
+- [Waku Agent source audit — 2026-11-23](waku-agent-2026-11-23.md) — Pinned loop, graph, memory, inbox/approval/hosted analysis; current-versus-target scorecard, owner-specific ideas and risk cases.
+- [Waku Agent second-pass source audit — 2026-11-23](waku-agent-second-pass-2026-11-23.md) — Dated exact-head CI and Docker evidence, defensive risk review and bounded owner follow-through; historical scores remain unchanged.
+
+### Comparison and follow-up
+
 - [Technical Comparison](technical-comparison.md) — Thirty-criterion evidence matrix and explicitly scoped architecture comparison views.
+- [Paperclip targeted triage — 2026-11-18](paperclip-2026-11-18-triage.md) — Incremental cursor and queue implementation changes, reported simulated-load results, owner-plan and watchlist reconciliation; historical scores remain untouched.
 - [Competitor Watchlist](competitor-watchlist.md) — Relevant product, framework and infrastructure cohorts with honest audit status.
+- [AgentField targeted source audit — 2026-11-30](competitor-watchlist.md#agentfield-targeted-source-audit-2026-11-30) — Pinned control-plane and harness patterns, failure modes, acceptance cases and owner routes; no executed competitor tests or new adoption.
+- [AgentField deeper verification — 2026-11-30](competitor-watchlist.md#agentfield-deeper-verification-2026-11-30) — Eight executed isolated probes, exact replay/routing/security/approval findings, further owner-local acceptance research.
+- [AgentField evidence reconciliation and owner gap review](competitor-watchlist.md#agentfield-evidence-reconciliation-and-owner-gap-review-2026-11-30) — Current owner evidence and residual experiments.
+- [AgentField further verification and final research scope](competitor-watchlist.md#agentfield-durable-relay-and-webhook-delivery-verification-2026-11-30) — Durable relay and webhook results, exact release identity, retained 53 isolated cases, and limits on further adoption claims.
+- [AgentField released-server verification](competitor-watchlist.md#agentfield-released-server-verification-2026-11-30) — Verified upstream release binary, five actual local HTTP and crash-recovery scenario groups; exact evidence archive and residual qualification.
+
+### Specialist review mechanisms
+
+- [Task Verification competitor mechanisms](../studies/task-verification-handoff-2026-11-22.md#competitor-mechanisms-and-the-reuse-decision) — Focused requirement verification, feedback, evidence acquisition and bounded correction; linked source audit rather than a second architecture scorecard.
 
 [Documentation map](../README.md)

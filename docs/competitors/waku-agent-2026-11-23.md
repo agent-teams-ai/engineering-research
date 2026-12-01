@@ -8,7 +8,7 @@ summary: Pinned source review of Waku Agent, scoped Agent Teams architecture com
 
 # Waku Agent vs Agent Teams — source audit, 2026-11-23
 
-**Follow-up:** [second-pass code audit at newer Waku HEAD, with real CI logs and additional risks](waku-agent-second-pass-2026-11-23.md). This initial dossier's revision and 13-criterion historical ratings are **not silently replaced**.
+**Follow-up:** [second-pass source audit at a newer Waku revision](waku-agent-second-pass-2026-11-23.md) adds dated CI evidence and bounded defensive findings. This initial dossier's revision and 13-criterion historical ratings are unchanged.
 
 ## Scope, evidence and decision boundary
 

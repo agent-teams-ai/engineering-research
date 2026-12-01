@@ -47,9 +47,9 @@ The [validate workflow](https://github.com/ShenSeanChen/waku-agent/actions/runs/
 
 [Release gate][w-gate] runs judged suites only when an API key is present. If absent, it records `judge=skipped`, prints a skip reason and then prints `GATE OPEN` with exit code zero. This can be a reasonable offline-development policy, **not** evidence of a completed judged release. Distinguish required and optional suites, and never report `SKIPPED`/`QUEUED` as `PASS`. The Waku GitHub default CI verifies deterministic tests; it does not claim the judge tier passed in CI.
 
-### WA-05 — Experimental delegated subprocess may disclose provider credentials
+### WA-05 — Credential isolation at delegated-execution boundaries
 
-The **opt-in** [Pi delegate tool][w-delegate] retrieves a provider API key, adds it to child-process argv and then writes the constructed command line to a plaintext transcript. The [test][w-delegate-test] even expects the API key flag; the [environment helper][w-env] strips only explicitly denied environment names and does not redact argv. This provides a direct **source-level credential exposure path** when that experimental mode and a configured provider key are used; not a claim of a confirmed third-party compromise or default hosted leak. Recommend responsible private upstream review, not public exploit automation. Our Runtime provider/custody adapters should never put secrets into argv, diagnostics, transcripts or errors; verify with a synthetic canary.
+The dated source review raised a potential credential-isolation concern for an optional delegated-execution integration. This is a defensive review prompt, not a verified vulnerability or a demonstrated production incident; affected versions, practical exposure and upstream remediation status were not qualified. Keep the publicly maintained synthesis at the defensive contract level. The Runtime security owner should use synthetic canaries in an isolated, authorized fixture to verify secret transport, redaction and cleanup, including failure and timeout. Do not copy third-party credential handling or infer general security properties from this observation.
 
 ### WA-06 — Shared-channel memory needs authorization, not model etiquette
 
@@ -109,7 +109,7 @@ These are **advisory engineering judgments in named scenarios**, not new scores 
 
 | Priority | Recipient | Minimal proof and what *not* to add |
 | --- | --- | --- |
-| **P0** | Runtime Security + delegated process adapters | Synthetic canary secret: absent from argv, logs, errors, transcript and child environment after launch, failure and timeout. Do not copy Waku's Pi shell contract or add an abstract credentials service. |
+| **P0** | Runtime Security + delegated process adapters | Use a synthetic credential canary in an isolated authorized fixture; verify secret isolation, redaction, lifecycle cleanup and fail-closed behavior. Reuse the existing security owner and contract, not an abstract credentials service. |
 | **P1** | Runtime technical effect + Orchestrator approval | Crash after effect / before receipt, restart/replay, changed approver or stale grant: no unapproved duplicate and truthful `uncertain`. Do not create a second approval Run engine. |
 | **P1** | FMS/architecture authoring owners | Same real small feature change: measure touched modules, non-generated LOC, build/test time, re-export hops, testability and external-consumer use. Do not enforce a universal 500-byte file ban. |
 | **P1** | Fully Local supervisor/deployment owner | Cold start, idle RSS/CPU, disk, port conflict, restart, upgrade/rollback and backup/restore on macOS/Windows/Linux for exact product targets. Do not swap accepted infrastructure on opinion. |
@@ -121,7 +121,7 @@ Test/experiment-only **rough estimates**, not implementation commitments: creden
 
 ## Adversarial review and limitations
 
-**Counterclaim: Waku has poor security.** Rejected as too broad: real Docker/XFS conformance succeeded on pinned HEAD. Keep the narrow Pi credential, privacy-prompt and external-effect source findings with nonproduction caveats.
+**Counterclaim: Waku has poor security.** Rejected as too broad: real Docker/XFS conformance succeeded on pinned HEAD. Keep the narrowly scoped credential-isolation, privacy and external-effect review prompts distinct from reproduced production incidents.
 
 **Counterclaim: Agent Teams already beats Waku.** Rejected for current product usability: Waku local assistant works; our multi-system integration is still limited. The architecture fits the team/fleet goal better *if implemented and qualified*.
 
@@ -145,9 +145,6 @@ Test/experiment-only **rough estimates**, not implementation commitments: creden
 [w-graph]: https://github.com/ShenSeanChen/waku-agent/blob/981d4d171cb5290ad825d7af84fd49fdbd643adb/waku/graph/engine.py#L106-L214
 [w-graph-tests]: https://github.com/ShenSeanChen/waku-agent/blob/981d4d171cb5290ad825d7af84fd49fdbd643adb/evals/deterministic/test_graph_engine.py
 [w-gate]: https://github.com/ShenSeanChen/waku-agent/blob/981d4d171cb5290ad825d7af84fd49fdbd643adb/waku/ops/release_gate.py#L62-L88
-[w-delegate]: https://github.com/ShenSeanChen/waku-agent/blob/981d4d171cb5290ad825d7af84fd49fdbd643adb/waku/tools/experimental.py#L219-L265
-[w-delegate-test]: https://github.com/ShenSeanChen/waku-agent/blob/981d4d171cb5290ad825d7af84fd49fdbd643adb/evals/deterministic/test_delegate.py#L75-L88
-[w-env]: https://github.com/ShenSeanChen/waku-agent/blob/981d4d171cb5290ad825d7af84fd49fdbd643adb/waku/tools/_env.py#L34-L45
 [w-shared]: https://github.com/ShenSeanChen/waku-agent/blob/981d4d171cb5290ad825d7af84fd49fdbd643adb/waku/alwayson/worker.py#L314-L334
 [w-brain]: https://github.com/ShenSeanChen/waku-agent/blob/981d4d171cb5290ad825d7af84fd49fdbd643adb/waku/memory/brain.py#L186-L256
 [w-consolidation]: https://github.com/ShenSeanChen/waku-agent/blob/981d4d171cb5290ad825d7af84fd49fdbd643adb/waku/memory/consolidation.py
