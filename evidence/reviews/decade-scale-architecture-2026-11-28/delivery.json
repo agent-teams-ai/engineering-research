@@ -1,0 +1,129 @@
+{
+  "observedAt": "2026-11-28T21:29:12Z",
+  "research": {
+    "commit": "a0140f3392a2bcfb2f853f08118f172d935f6741",
+    "tree": "c12aa81afd2abacd0af6b03baa5c9de26b153993",
+    "branch": "main",
+    "documentationRun": 46191451765,
+    "documentationJob": 141122921411,
+    "result": "success",
+    "documents": 46,
+    "node": "24.22.1",
+    "pnpm": "11.25.0"
+  },
+  "candidates": [
+    {
+      "repository": "agent-teams-ai/.github",
+      "base": "f18bc15cc5fc649e4a1ca32780de82ab907f7d70",
+      "commit": "ca5340eec26b7825e0195fad13a9706f880aebb6",
+      "tree": "dbf17e99042298fdf2dc9ed06edc7c0e3a42d676",
+      "branch": "docs/decade-scale-follow-through-2026-11-28",
+      "files": [
+        "AGENTS.md",
+        "docs/architecture/evolution-readiness.md",
+        "docs/engineering-quality-standard.md"
+      ],
+      "directMain": "rejected_by_native_github_rules",
+      "error": "GithubGraphQLAPIError: [{'type': 'UNPROCESSABLE', 'path': ['updateRefs'], 'locations': [{'line': 3, 'column': 5}], 'message': 'Branch \\'refs/heads/main\\' is protected: 5 of 5 required status checks are expected. Required status check \"commit-author-identity\" is expected. Changes must be made through a pull request..'}]",
+      "remoteReadback": "ca5340eec26b7825e0195fad13a9706f880aebb6\trefs/heads/docs/decade-scale-follow-through-2026-11-28\nf18bc15cc5fc649e4a1ca32780de82ab907f7d70\trefs/heads/main\n",
+      "branchRuns": []
+    },
+    {
+      "repository": "agent-teams-ai/agent-teams-orchestrator",
+      "base": "2034493ec6d294e267b7bb3e7fa4d5d5d32ec4d2",
+      "commit": "278e3d2b77a27e1afece0c85f7842a0be9e4c5b4",
+      "tree": "539571f60c2576af3ba427d8220923bc592f5637",
+      "branch": "docs/decade-scale-follow-through-2026-11-28",
+      "files": [
+        "docs/open-decisions/OD-016-public-error-model.md",
+        "docs/open-decisions/OD-027-configurable-work-lifecycle.md",
+        "docs/open-decisions/OD-029-data-retention-and-erasure-policy.md",
+        "docs/architecture/repository-tooling.md",
+        "docs/architecture/security-architecture.md",
+        "docs/architecture/evolution-quality-attributes.md"
+      ],
+      "directMain": "rejected_by_native_github_rules",
+      "error": "GithubGraphQLAPIError: [{'type': 'UNPROCESSABLE', 'path': ['updateRefs'], 'locations': [{'line': 3, 'column': 5}], 'message': 'Branch \\'refs/heads/main\\' is protected: Required status check \"commit-author-identity\" is expected. 3 of 3 required status checks are expected. Changes must be made through a pull request..'}]",
+      "remoteReadback": "278e3d2b77a27e1afece0c85f7842a0be9e4c5b4\trefs/heads/docs/decade-scale-follow-through-2026-11-28\n2034493ec6d294e267b7bb3e7fa4d5d5d32ec4d2\trefs/heads/main\n",
+      "branchRuns": [
+        {
+          "id": 46191651958,
+          "status": "completed",
+          "conclusion": "skipped",
+          "name": "Documentation Protocol"
+        }
+      ]
+    },
+    {
+      "repository": "agent-teams-ai/agent-teams-platform",
+      "base": "9e3526faf18a9a0ca9dab0e666c86d3107ebec4f",
+      "commit": "2be0947051e811d40320a92565bd7d7c1d63fec1",
+      "tree": "4458615643c221c618acd91c5a5d17c50cbfa0ab",
+      "branch": "docs/decade-scale-follow-through-2026-11-28",
+      "files": [
+        "docs/architecture/shared-research-integration-plan.md",
+        "docs/domain/contexts/deployment-management/README.md",
+        "docs/domain/contexts/project-management/README.md"
+      ],
+      "directMain": "rejected_by_native_github_rules",
+      "error": "GithubGraphQLAPIError: [{'type': 'UNPROCESSABLE', 'path': ['updateRefs'], 'locations': [{'line': 3, 'column': 5}], 'message': 'Branch \\'refs/heads/main\\' is protected: Required status check \"commit-author-identity\" is expected..'}]",
+      "remoteReadback": "2be0947051e811d40320a92565bd7d7c1d63fec1\trefs/heads/docs/decade-scale-follow-through-2026-11-28\n9e3526faf18a9a0ca9dab0e666c86d3107ebec4f\trefs/heads/main\n",
+      "branchRuns": [
+        {
+          "id": 46191653734,
+          "status": "completed",
+          "conclusion": "skipped",
+          "name": "Documentation Protocol"
+        }
+      ]
+    },
+    {
+      "repository": "agent-teams-ai/agent-runtime",
+      "base": "9655a4d5ccd97f1dee823fe7bc1660f72a58648c",
+      "commit": "0dffae5597206fa1dc29f30df3fdeabaf920677d",
+      "tree": "aa357eee0fbb68a0c32cf796a7cebed6a0728d54",
+      "branch": "docs/decade-scale-follow-through-2026-11-28",
+      "files": [
+        "docs/README.md",
+        "docs/architecture/agent-runtime-architecture-program-s3-s5-features-host.md",
+        "docs/architecture/agent-runtime-greenfield-foundation-plan.md"
+      ],
+      "directMain": "rejected_by_native_github_rules",
+      "error": "GithubGraphQLAPIError: [{'type': 'UNPROCESSABLE', 'path': ['updateRefs'], 'locations': [{'line': 3, 'column': 5}], 'message': 'Branch \\'refs/heads/main\\' is protected: Required status check \"commit-author-identity\" is expected. 4 of 4 required status checks are expected. Changes must be made through a pull request..'}]",
+      "remoteReadback": "0dffae5597206fa1dc29f30df3fdeabaf920677d\trefs/heads/docs/decade-scale-follow-through-2026-11-28\n9655a4d5ccd97f1dee823fe7bc1660f72a58648c\trefs/heads/main\n",
+      "branchRuns": [
+        {
+          "id": 46191655390,
+          "status": "completed",
+          "conclusion": "skipped",
+          "name": "Documentation Protocol"
+        }
+      ]
+    }
+  ],
+  "pullRequestsCreated": 0,
+  "protectionChanges": 0,
+  "checkpointValidation": {
+    "initialStudyLocalCheck": {
+      "command": "pnpm check",
+      "node": "24.22.3",
+      "exitCode": 0,
+      "publishedStudyCommit": "a0140f3392a2bcfb2f853f08118f172d935f6741"
+    },
+    "checkpointWrapper": {
+      "command": "pnpm check",
+      "exitCode": 137,
+      "result": "killed_before_catalog_result",
+      "cause": "not_established"
+    },
+    "checkpointDirectCli": {
+      "command": "node --max-old-space-size=128 node_modules/@agent-teams/docs-protocol/dist/cli.js check",
+      "tool": "@agent-teams/docs-protocol@0.6.2",
+      "node": "24.22.3",
+      "exitCode": 0,
+      "documents": 46,
+      "adoption": "valid"
+    },
+    "productE2EExecuted": false
+  }
+}

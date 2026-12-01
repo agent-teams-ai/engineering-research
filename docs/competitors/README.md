@@ -26,6 +26,11 @@ Grouped by research purpose.
 - [Technical Comparison](technical-comparison.md) — Thirty-criterion evidence matrix and explicitly scoped architecture comparison views.
 - [Paperclip targeted triage — 2026-11-18](paperclip-2026-11-18-triage.md) — Incremental cursor and queue implementation changes, reported simulated-load results, owner-plan and watchlist reconciliation; historical scores remain untouched.
 - [Competitor Watchlist](competitor-watchlist.md) — Relevant product, framework and infrastructure cohorts with honest audit status.
+- [AgentField targeted source audit — 2026-11-30](competitor-watchlist.md#agentfield-targeted-source-audit-2026-11-30) — Pinned control-plane and harness patterns, failure modes, acceptance cases and owner routes; no executed competitor tests or new adoption.
+- [AgentField deeper verification — 2026-11-30](competitor-watchlist.md#agentfield-deeper-verification-2026-11-30) — Eight executed isolated probes, exact replay/routing/security/approval findings, further owner-local acceptance research.
+- [AgentField evidence reconciliation and owner gap review](competitor-watchlist.md#agentfield-evidence-reconciliation-and-owner-gap-review-2026-11-30) — Current owner evidence and residual experiments.
+- [AgentField further verification and final research scope](competitor-watchlist.md#agentfield-durable-relay-and-webhook-delivery-verification-2026-11-30) — Durable relay and webhook results, exact release identity, retained 53 isolated cases, and limits on further adoption claims.
+- [AgentField released-server verification](competitor-watchlist.md#agentfield-released-server-verification-2026-11-30) — Verified upstream release binary, five actual local HTTP and crash-recovery scenario groups; exact evidence archive and residual qualification.
 
 ### Specialist review mechanisms
 

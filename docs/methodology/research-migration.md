@@ -12,6 +12,10 @@ Status: **central corpus and reciprocal product routes published and verified in
 
 The machine-readable [migration inventory](../../data/source-inventory.json) records the original repository/path/commit, original stable ID where present, original SHA-256 and size, disposition, central destination and actual transfer status. The [source inventory guide](source-inventory.md) explains its scope. It is not a manifest of files already removed from source repositories.
 
+## Later publication disposition — observed 2026-12-01
+
+The previously open product research integration PRs [Runtime #248](https://github.com/agent-teams-ai/agent-runtime/pull/248) and [Platform #59](https://github.com/agent-teams-ai/agent-teams-platform/pull/59) both merged on 2026-11-25 UTC, as [`d75e4f85`](https://github.com/agent-teams-ai/agent-runtime/commit/d75e4f85b4848e086f35e5e1fe5f5135c54a18c5) and [`76fc9734`](https://github.com/agent-teams-ai/agent-teams-platform/commit/76fc9734f6128b78c7a8b1bc858859fb1cbe835a) respectively. The November 25 observation below predates those merges and remains historical. Orchestrator #94 was superseded by merged #106; Extension Foundation #55 merged. This refresh records publication status only, not product adoption or deployment qualification. See the [dated status ledger](../../data/publication-status.json).
+
 ## Later publication disposition — observed 2026-11-25
 
 Central [#1](https://github.com/agent-teams-ai/engineering-research/pull/1) was merged 2026-11-05 as [`86bbdd81`](https://github.com/agent-teams-ai/engineering-research/commit/86bbdd819a3ecc85730f3cf2f45a5842b86294f1); this review starts from [main `c99f1983`](https://github.com/agent-teams-ai/engineering-research/tree/c99f19835ca3e80c5a7268f8bf42f089418e1cf0).

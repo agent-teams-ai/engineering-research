@@ -1,0 +1,697 @@
+﻿2026-11-29T00:34:11.8194083Z Current runner version: '2.338.2'
+2026-11-29T00:34:11.8218150Z ##[group]Runner Image Provisioner
+2026-11-29T00:34:11.8219118Z Hosted Compute Agent
+2026-11-29T00:34:11.8219703Z Version: 20261111.635
+2026-11-29T00:34:11.8220431Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T00:34:11.8221186Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T00:34:11.8221857Z Worker ID: {380c089a-c9f0-4d3c-aafb-772c23cdb005}
+2026-11-29T00:34:11.8222520Z Region: westus2
+2026-11-29T00:34:11.8223091Z Cloud: Azure
+2026-11-29T00:34:11.8223614Z ##[endgroup]
+2026-11-29T00:34:11.8224930Z ##[group]Operating System
+2026-11-29T00:34:11.8225516Z Ubuntu
+2026-11-29T00:34:11.8226216Z 24.04.5
+2026-11-29T00:34:11.8226779Z LTS
+2026-11-29T00:34:11.8227298Z ##[endgroup]
+2026-11-29T00:34:11.8227836Z ##[group]Runner Image
+2026-11-29T00:34:11.8228408Z Image: ubuntu-24.04
+2026-11-29T00:34:11.8228945Z Version: 20261122.23.1
+2026-11-29T00:34:11.8230172Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-29T00:34:11.8231692Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-29T00:34:11.8232628Z ##[endgroup]
+2026-11-29T00:34:11.8233707Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T00:34:11.8235642Z Contents: read
+2026-11-29T00:34:11.8236462Z Metadata: read
+2026-11-29T00:34:11.8237077Z ##[endgroup]
+2026-11-29T00:34:11.8239382Z Secret source: Actions
+2026-11-29T00:34:11.8240283Z Cache mode: write
+2026-11-29T00:34:11.8240971Z Prepare workflow directory
+2026-11-29T00:34:11.8623227Z Prepare all required actions
+2026-11-29T00:34:11.8691929Z Getting action download info
+2026-11-29T00:34:12.2109855Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-11-29T00:34:12.3410064Z Download action repository 'actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38' (SHA:249970729cb0ef3589644e2896645e5dc5ba9c38)
+2026-11-29T00:34:12.5133209Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+2026-11-29T00:34:12.6914242Z Uses: agent-teams-ai/agent-runtime/.github/workflows/ci-lane.yml@refs/heads/main (be8a55df3f5cf177a08fe7e2c5492c957872cbaf)
+2026-11-29T00:34:12.6919544Z ##[group] Inputs
+2026-11-29T00:34:12.6920493Z   regressions: false
+2026-11-29T00:34:12.6921081Z   base-revision: 
+2026-11-29T00:34:12.6921589Z   script: check:ci:docs
+2026-11-29T00:34:12.6922251Z   revision: be8a55df3f5cf177a08fe7e2c5492c957872cbaf
+2026-11-29T00:34:12.6922935Z   artifact: docs
+2026-11-29T00:34:12.6923446Z   arm: production
+2026-11-29T00:34:12.6924040Z ##[endgroup]
+2026-11-29T00:34:12.6924536Z Complete job name: docs / lane
+2026-11-29T00:34:12.7783882Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-11-29T00:34:12.7784932Z with:
+2026-11-29T00:34:12.7785514Z   ref: be8a55df3f5cf177a08fe7e2c5492c957872cbaf
+2026-11-29T00:34:12.7786449Z   persist-credentials: false
+2026-11-29T00:34:12.7787102Z   fetch-depth: 0
+2026-11-29T00:34:12.7787687Z   repository: agent-teams-ai/agent-runtime
+2026-11-29T00:34:12.7791547Z   token: ***
+2026-11-29T00:34:12.7792057Z   ssh-strict: true
+2026-11-29T00:34:12.7792536Z   ssh-user: git
+2026-11-29T00:34:12.7793046Z   clean: true
+2026-11-29T00:34:12.7793561Z   sparse-checkout-cone-mode: true
+2026-11-29T00:34:12.7794190Z   fetch-tags: false
+2026-11-29T00:34:12.7794931Z   show-progress: true
+2026-11-29T00:34:12.7795417Z   lfs: false
+2026-11-29T00:34:12.7796042Z   submodules: false
+2026-11-29T00:34:12.7796581Z   set-safe-directory: true
+2026-11-29T00:34:12.7797161Z   allow-unsafe-pr-checkout: false
+2026-11-29T00:34:12.7797969Z env:
+2026-11-29T00:34:12.7798570Z   GIT_AUTHOR_NAME: iliya
+2026-11-29T00:34:12.7799138Z   GIT_AUTHOR_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:12.7799772Z   GIT_COMMITTER_NAME: iliya
+2026-11-29T00:34:12.7800393Z   GIT_COMMITTER_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:12.7801020Z ##[endgroup]
+2026-11-29T00:34:13.1047780Z Syncing repository: agent-teams-ai/agent-runtime
+2026-11-29T00:34:13.1049845Z ##[group]Getting Git version info
+2026-11-29T00:34:13.1050666Z Working directory is '/home/runner/work/agent-runtime/agent-runtime'
+2026-11-29T00:34:13.1051795Z [command]/usr/bin/git version
+2026-11-29T00:34:13.1995334Z git version 2.56.1
+2026-11-29T00:34:13.2017485Z ##[endgroup]
+2026-11-29T00:34:13.2031987Z Temporarily overriding HOME='/home/runner/work/_temp/6114bc46-cfd5-423c-8674-bbd5cba48f53' before making global git config changes
+2026-11-29T00:34:13.2034006Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T00:34:13.2038785Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/agent-runtime/agent-runtime
+2026-11-29T00:34:13.2094987Z Deleting the contents of '/home/runner/work/agent-runtime/agent-runtime'
+2026-11-29T00:34:13.2099149Z ##[group]Determining repository object format
+2026-11-29T00:34:13.2100882Z ##[endgroup]
+2026-11-29T00:34:13.2101836Z ##[group]Initializing the repository
+2026-11-29T00:34:13.2105117Z [command]/usr/bin/git init /home/runner/work/agent-runtime/agent-runtime
+2026-11-29T00:34:13.2251256Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T00:34:13.2252357Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T00:34:13.2253430Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T00:34:13.2254245Z hint: call:
+2026-11-29T00:34:13.2254793Z hint:
+2026-11-29T00:34:13.2255463Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T00:34:13.2256323Z hint:
+2026-11-29T00:34:13.2257020Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T00:34:13.2258025Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T00:34:13.2258813Z hint:
+2026-11-29T00:34:13.2259314Z hint: 	git branch -m <name>
+2026-11-29T00:34:13.2259845Z hint:
+2026-11-29T00:34:13.2260502Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T00:34:13.2262045Z Initialized empty Git repository in /home/runner/work/agent-runtime/agent-runtime/.git/
+2026-11-29T00:34:13.2271384Z [command]/usr/bin/git remote add origin https://github.com/agent-teams-ai/agent-runtime
+2026-11-29T00:34:13.2330528Z ##[endgroup]
+2026-11-29T00:34:13.2331726Z ##[group]Disabling automatic garbage collection
+2026-11-29T00:34:13.2335051Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T00:34:13.2374478Z ##[endgroup]
+2026-11-29T00:34:13.2375353Z ##[group]Setting up auth
+2026-11-29T00:34:13.2376342Z Removing SSH command configuration
+2026-11-29T00:34:13.2383342Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T00:34:13.2423843Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T00:34:13.2781230Z Removing HTTP extra header
+2026-11-29T00:34:13.2789877Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T00:34:13.2823374Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T00:34:13.3007685Z Removing includeIf entries pointing to credentials config files
+2026-11-29T00:34:13.3013551Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T00:34:13.3047063Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T00:34:13.3239632Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T00:34:13.3277727Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/agent-runtime/agent-runtime/.git.path /home/runner/work/_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config
+2026-11-29T00:34:13.3312809Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/agent-runtime/agent-runtime/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config
+2026-11-29T00:34:13.3350241Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config
+2026-11-29T00:34:13.3384711Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config
+2026-11-29T00:34:13.3414701Z ##[endgroup]
+2026-11-29T00:34:13.3416211Z ##[group]Fetching the repository
+2026-11-29T00:34:13.3423939Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-11-29T00:34:17.8628100Z From https://github.com/agent-teams-ai/agent-runtime
+2026-11-29T00:34:17.8637516Z  * [new branch]        chore/classify-native-helper-test -> origin/chore/classify-native-helper-test
+2026-11-29T00:34:17.8639227Z  * [new branch]        chore/node26-compat-runtime -> origin/chore/node26-compat-runtime
+2026-11-29T00:34:17.8640530Z  * [new branch]        cursor/fms-ae-pg-port-7d17 -> origin/cursor/fms-ae-pg-port-7d17
+2026-11-29T00:34:17.8641842Z  * [new branch]        cursor/fms-curated-exports-7d17 -> origin/cursor/fms-curated-exports-7d17
+2026-11-29T00:34:17.8643132Z  * [new branch]        cursor/fms-darwin-deploy-7d17 -> origin/cursor/fms-darwin-deploy-7d17
+2026-11-29T00:34:17.8644357Z  * [new branch]        cursor/fms-darwin-deployment-7d17 -> origin/cursor/fms-darwin-deployment-7d17
+2026-11-29T00:34:17.8646139Z  * [new branch]        cursor/fms-darwin-gha-capture-117-7d17 -> origin/cursor/fms-darwin-gha-capture-117-7d17
+2026-11-29T00:34:17.8647945Z  * [new branch]        cursor/fms-darwin-gha-capture-125-7d17 -> origin/cursor/fms-darwin-gha-capture-125-7d17
+2026-11-29T00:34:17.8649955Z  * [new branch]        cursor/fms-darwin-gha-capture-7d17 -> origin/cursor/fms-darwin-gha-capture-7d17
+2026-11-29T00:34:17.8651929Z  * [new branch]        cursor/fms-darwin-gha-capture-arch-load-7d17 -> origin/cursor/fms-darwin-gha-capture-arch-load-7d17
+2026-11-29T00:34:17.8654182Z  * [new branch]        cursor/fms-darwin-gha-capture-arch-load-restack-7d17 -> origin/cursor/fms-darwin-gha-capture-arch-load-restack-7d17
+2026-11-29T00:34:17.8657145Z  * [new branch]        cursor/fms-darwin-gha-capture-host-activation-7d17 -> origin/cursor/fms-darwin-gha-capture-host-activation-7d17
+2026-11-29T00:34:17.8659486Z  * [new branch]        cursor/fms-darwin-gha-capture-host-assembly-grammar-7d17 -> origin/cursor/fms-darwin-gha-capture-host-assembly-grammar-7d17
+2026-11-29T00:34:17.8662099Z  * [new branch]        cursor/fms-darwin-gha-capture-host-assembly-grammar-edges-7d17 -> origin/cursor/fms-darwin-gha-capture-host-assembly-grammar-edges-7d17
+2026-11-29T00:34:17.8664578Z  * [new branch]        cursor/fms-darwin-gha-capture-host-assembly-ref-7d17 -> origin/cursor/fms-darwin-gha-capture-host-assembly-ref-7d17
+2026-11-29T00:34:17.8667419Z  * [new branch]        cursor/fms-darwin-gha-capture-host-feature-tests-7d17 -> origin/cursor/fms-darwin-gha-capture-host-feature-tests-7d17
+2026-11-29T00:34:17.8670127Z  * [new branch]        cursor/fms-darwin-gha-capture-host-leftover-main-7d17 -> origin/cursor/fms-darwin-gha-capture-host-leftover-main-7d17
+2026-11-29T00:34:17.8672205Z  * [new branch]        cursor/fms-darwin-gha-capture-host-live-admin-7d17 -> origin/cursor/fms-darwin-gha-capture-host-live-admin-7d17
+2026-11-29T00:34:17.8674321Z  * [new branch]        cursor/fms-darwin-gha-capture-host-live-admin-setup-7d17 -> origin/cursor/fms-darwin-gha-capture-host-live-admin-setup-7d17
+2026-11-29T00:34:17.8676724Z  * [new branch]        cursor/fms-darwin-gha-capture-host-live-bootstrap-7d17 -> origin/cursor/fms-darwin-gha-capture-host-live-bootstrap-7d17
+2026-11-29T00:34:17.8679303Z  * [new branch]        cursor/fms-darwin-gha-capture-host-live-canary-7d17 -> origin/cursor/fms-darwin-gha-capture-host-live-canary-7d17
+2026-11-29T00:34:17.8682576Z  * [new branch]        cursor/fms-darwin-gha-capture-host-live-darwin-activation-7d17 -> origin/cursor/fms-darwin-gha-capture-host-live-darwin-activation-7d17
+2026-11-29T00:34:17.8685997Z  * [new branch]        cursor/fms-darwin-gha-capture-host-live-darwin-infra-7d17 -> origin/cursor/fms-darwin-gha-capture-host-live-darwin-infra-7d17
+2026-11-29T00:34:17.8689366Z  * [new branch]        cursor/fms-darwin-gha-capture-host-live-darwin-launcher-7d17 -> origin/cursor/fms-darwin-gha-capture-host-live-darwin-launcher-7d17
+2026-11-29T00:34:17.8692897Z  * [new branch]        cursor/fms-darwin-gha-capture-host-live-darwin-verification-7d17 -> origin/cursor/fms-darwin-gha-capture-host-live-darwin-verification-7d17
+2026-11-29T00:34:17.8696448Z  * [new branch]        cursor/fms-darwin-gha-capture-host-live-mac-pa-auth-7d17 -> origin/cursor/fms-darwin-gha-capture-host-live-mac-pa-auth-7d17
+2026-11-29T00:34:17.8699582Z  * [new branch]        cursor/fms-darwin-gha-capture-host-live-selection-7d17 -> origin/cursor/fms-darwin-gha-capture-host-live-selection-7d17
+2026-11-29T00:34:17.8702719Z  * [new branch]        cursor/fms-darwin-gha-capture-host-mixed-package-7d17 -> origin/cursor/fms-darwin-gha-capture-host-mixed-package-7d17
+2026-11-29T00:34:17.8706037Z  * [new branch]        cursor/fms-darwin-gha-capture-host-multi-package-7d17 -> origin/cursor/fms-darwin-gha-capture-host-multi-package-7d17
+2026-11-29T00:34:17.8708872Z  * [new branch]        cursor/fms-darwin-gha-capture-host-package-external-ae-features-remainder-7d17 -> origin/cursor/fms-darwin-gha-capture-host-package-external-ae-features-remainder-7d17
+2026-11-29T00:34:17.8711797Z  * [new branch]        cursor/fms-darwin-gha-capture-host-package-external-ae-features-support-7d17 -> origin/cursor/fms-darwin-gha-capture-host-package-external-ae-features-support-7d17
+2026-11-29T00:34:17.8714635Z  * [new branch]        cursor/fms-darwin-gha-capture-host-package-external-ae-fixtures-7d17 -> origin/cursor/fms-darwin-gha-capture-host-package-external-ae-fixtures-7d17
+2026-11-29T00:34:17.8718224Z  * [new branch]        cursor/fms-darwin-gha-capture-host-package-external-ae-top-7d17 -> origin/cursor/fms-darwin-gha-capture-host-package-external-ae-top-7d17
+2026-11-29T00:34:17.8720855Z  * [new branch]        cursor/fms-darwin-gha-capture-host-package-external-pa-rs-7d17 -> origin/cursor/fms-darwin-gha-capture-host-package-external-pa-rs-7d17
+2026-11-29T00:34:17.8723390Z  * [new branch]        cursor/fms-darwin-gha-capture-host-package-fixtures-7d17 -> origin/cursor/fms-darwin-gha-capture-host-package-fixtures-7d17
+2026-11-29T00:34:17.8725492Z  * [new branch]        cursor/fms-darwin-gha-capture-host-package-helpers-7d17 -> origin/cursor/fms-darwin-gha-capture-host-package-helpers-7d17
+2026-11-29T00:34:17.8727967Z  * [new branch]        cursor/fms-darwin-gha-capture-host-package-support-7d17 -> origin/cursor/fms-darwin-gha-capture-host-package-support-7d17
+2026-11-29T00:34:17.8730387Z  * [new branch]        cursor/fms-darwin-gha-capture-host-package-tests-7d17 -> origin/cursor/fms-darwin-gha-capture-host-package-tests-7d17
+2026-11-29T00:34:17.8733477Z  * [new branch]        cursor/fms-darwin-gha-capture-host-packed-consumer-7d17 -> origin/cursor/fms-darwin-gha-capture-host-packed-consumer-7d17
+2026-11-29T00:34:17.8736671Z  * [new branch]        cursor/fms-darwin-gha-capture-host-readmes-7d17 -> origin/cursor/fms-darwin-gha-capture-host-readmes-7d17
+2026-11-29T00:34:17.8745494Z  * [new branch]        cursor/fms-darwin-gha-capture-host-recipe-owners-7d17 -> origin/cursor/fms-darwin-gha-capture-host-recipe-owners-7d17
+2026-11-29T00:34:17.8749517Z  * [new branch]        cursor/fms-darwin-gha-capture-host-root-tests-7d17 -> origin/cursor/fms-darwin-gha-capture-host-root-tests-7d17
+2026-11-29T00:34:17.8753415Z  * [new branch]        cursor/fms-darwin-gha-capture-host-rsa-package-7d17 -> origin/cursor/fms-darwin-gha-capture-host-rsa-package-7d17
+2026-11-29T00:34:17.8757365Z  * [new branch]        cursor/fms-darwin-gha-capture-leftover-7d17 -> origin/cursor/fms-darwin-gha-capture-leftover-7d17
+2026-11-29T00:34:17.8760270Z  * [new branch]        cursor/fms-darwin-gha-capture-linux-7d17 -> origin/cursor/fms-darwin-gha-capture-linux-7d17
+2026-11-29T00:34:17.8763246Z  * [new branch]        cursor/fms-darwin-gha-capture-rc-activation-7d17 -> origin/cursor/fms-darwin-gha-capture-rc-activation-7d17
+2026-11-29T00:34:17.8766671Z  * [new branch]        cursor/fms-darwin-gha-capture-rc-ar2-7d17 -> origin/cursor/fms-darwin-gha-capture-rc-ar2-7d17
+2026-11-29T00:34:17.8769866Z  * [new branch]        cursor/fms-darwin-gha-capture-rc-layer-7d17 -> origin/cursor/fms-darwin-gha-capture-rc-layer-7d17
+2026-11-29T00:34:17.8773345Z  * [new branch]        cursor/fms-darwin-gha-capture-rc-layer-linux-7d17 -> origin/cursor/fms-darwin-gha-capture-rc-layer-linux-7d17
+2026-11-29T00:34:17.8776935Z  * [new branch]        cursor/fms-darwin-gha-capture-remainder-7d17 -> origin/cursor/fms-darwin-gha-capture-remainder-7d17
+2026-11-29T00:34:17.8780423Z  * [new branch]        cursor/fms-darwin-gha-capture-rs-activation-7d17 -> origin/cursor/fms-darwin-gha-capture-rs-activation-7d17
+2026-11-29T00:34:17.8784001Z  * [new branch]        cursor/fms-darwin-gha-capture-rs-barrels-7d17 -> origin/cursor/fms-darwin-gha-capture-rs-barrels-7d17
+2026-11-29T00:34:17.8788212Z  * [new branch]        cursor/fms-darwin-gha-capture-rs-oxlint-7d17 -> origin/cursor/fms-darwin-gha-capture-rs-oxlint-7d17
+2026-11-29T00:34:17.8791637Z  * [new branch]        cursor/fms-darwin-gha-capture-rs-rebase-7d17 -> origin/cursor/fms-darwin-gha-capture-rs-rebase-7d17
+2026-11-29T00:34:17.8794926Z  * [new branch]        cursor/fms-darwin-gha-capture-runtime-access-7d17 -> origin/cursor/fms-darwin-gha-capture-runtime-access-7d17
+2026-11-29T00:34:17.8798496Z  * [new branch]        cursor/fms-darwin-gha-capture-setup-views-7d17 -> origin/cursor/fms-darwin-gha-capture-setup-views-7d17
+2026-11-29T00:34:17.8802182Z  * [new branch]        cursor/fms-darwin-gha-capture-support-7d17 -> origin/cursor/fms-darwin-gha-capture-support-7d17
+2026-11-29T00:34:17.8804833Z  * [new branch]        cursor/fms-host-egress-7d17 -> origin/cursor/fms-host-egress-7d17
+2026-11-29T00:34:17.8807208Z  * [new branch]        cursor/fms-host-pa-rs-7d17 -> origin/cursor/fms-host-pa-rs-7d17
+2026-11-29T00:34:17.8809435Z  * [new branch]        cursor/fms-host-remainder-7d17 -> origin/cursor/fms-host-remainder-7d17
+2026-11-29T00:34:17.8811844Z  * [new branch]        cursor/fms-host-remainder-slice-7d17 -> origin/cursor/fms-host-remainder-slice-7d17
+2026-11-29T00:34:17.8814705Z  * [new branch]        cursor/fms-host-route-gates-7d17 -> origin/cursor/fms-host-route-gates-7d17
+2026-11-29T00:34:17.8817168Z  * [new branch]        cursor/fms-host-support-7d17 -> origin/cursor/fms-host-support-7d17
+2026-11-29T00:34:17.8819615Z  * [new branch]        cursor/fms-host-trusted-scope-7d17 -> origin/cursor/fms-host-trusted-scope-7d17
+2026-11-29T00:34:17.8822212Z  * [new branch]        cursor/fms-host-validation-7d17 -> origin/cursor/fms-host-validation-7d17
+2026-11-29T00:34:17.8824634Z  * [new branch]        cursor/fms-linux-deployment-7d17 -> origin/cursor/fms-linux-deployment-7d17
+2026-11-29T00:34:17.8827355Z  * [new branch]        cursor/fms-linux-recipe-7d17 -> origin/cursor/fms-linux-recipe-7d17
+2026-11-29T00:34:17.8829663Z  * [new branch]        cursor/fms-support-slice-7d17 -> origin/cursor/fms-support-slice-7d17
+2026-11-29T00:34:17.8832304Z  * [new branch]        dependabot/npm_and_yarn/smol-toml-1.9.0 -> origin/dependabot/npm_and_yarn/smol-toml-1.9.0
+2026-11-29T00:34:17.8835017Z  * [new branch]        dependabot/npm_and_yarn/zod-4.6.6 -> origin/dependabot/npm_and_yarn/zod-4.6.6
+2026-11-29T00:34:17.8837524Z  * [new branch]        docs/architecture-foundation -> origin/docs/architecture-foundation
+2026-11-29T00:34:17.8840352Z  * [new branch]        docs/architecture-program-v3 -> origin/docs/architecture-program-v3
+2026-11-29T00:34:17.8843229Z  * [new branch]        feat/async-assembly-adapter-real -> origin/feat/async-assembly-adapter-real
+2026-11-29T00:34:17.8847320Z  * [new branch]        feat/contained-turn-v1-integration -> origin/feat/contained-turn-v1-integration
+2026-11-29T00:34:17.8850165Z  * [new branch]        feat/h1-receiver-current-authority -> origin/feat/h1-receiver-current-authority
+2026-11-29T00:34:17.8852957Z  * [new branch]        feat/provider-access-public-api-closure -> origin/feat/provider-access-public-api-closure
+2026-11-29T00:34:17.8855579Z  * [new branch]        feat/provider-host-contracts -> origin/feat/provider-host-contracts
+2026-11-29T00:34:17.8858297Z  * [new branch]        feat/provider-workspace-library -> origin/feat/provider-workspace-library
+2026-11-29T00:34:17.8860375Z  * [new branch]        feat/session-control-capacity -> origin/feat/session-control-capacity
+2026-11-29T00:34:17.8862599Z  * [new branch]        fix/ci-proof-bootstrap-portability -> origin/fix/ci-proof-bootstrap-portability
+2026-11-29T00:34:17.8864824Z  * [new branch]        fix/contained-agent-turn-final -> origin/fix/contained-agent-turn-final
+2026-11-29T00:34:17.8867915Z  * [new branch]        fix/host-http-mandatory-broker-ports-s20-20261107 -> origin/fix/host-http-mandatory-broker-ports-s20-20261107
+2026-11-29T00:34:17.8871038Z  * [new branch]        fix/reviewrouter-session-epoch5 -> origin/fix/reviewrouter-session-epoch5
+2026-11-29T00:34:17.8873562Z  * [new branch]        fix/runtime-host-capability-closure -> origin/fix/runtime-host-capability-closure
+2026-11-29T00:34:17.8875575Z  * [new branch]        main                    -> origin/main
+2026-11-29T00:34:17.8877858Z  * [new branch]        refactor/fms-host-access-invariants -> origin/refactor/fms-host-access-invariants
+2026-11-29T00:34:17.8880557Z  * [new branch]        refactor/fms-host-darwin-deployment -> origin/refactor/fms-host-darwin-deployment
+2026-11-29T00:34:17.8883091Z  * [new branch]        refactor/fms-host-http-egress -> origin/refactor/fms-host-http-egress
+2026-11-29T00:34:17.8885163Z  * [new branch]        refactor/fms-host-pa-rs -> origin/refactor/fms-host-pa-rs
+2026-11-29T00:34:17.8888219Z  * [new branch]        refactor/fms-host-runtime-validation -> origin/refactor/fms-host-runtime-validation
+2026-11-29T00:34:17.8891324Z  * [new branch]        refactor/fms-restore-historical-l0-bytes -> origin/refactor/fms-restore-historical-l0-bytes
+2026-11-29T00:34:17.8894087Z  * [new branch]        test/get-modular-abort-cleanup -> origin/test/get-modular-abort-cleanup
+2026-11-29T00:34:17.8896759Z  * [new branch]        test/get-modular-capture-review -> origin/test/get-modular-capture-review
+2026-11-29T00:34:17.8900117Z  * [new branch]        test/host-http-cross-boot-replay-red-s20-20261108 -> origin/test/host-http-cross-boot-replay-red-s20-20261108
+2026-11-29T00:34:17.8903687Z  * [new branch]        test/host-http-three-owners-postgres-e2e-20261107 -> origin/test/host-http-three-owners-postgres-e2e-20261107
+2026-11-29T00:34:17.8907033Z  * [new branch]        test/runner-worker-signal-diagnostic -> origin/test/runner-worker-signal-diagnostic
+2026-11-29T00:34:17.8909447Z  * [new tag]           ci-benchmark-20261004-5ac0d00316c1 -> ci-benchmark-20261004-5ac0d00316c1
+2026-11-29T00:34:17.8913088Z [command]/usr/bin/git rev-parse --verify --quiet be8a55df3f5cf177a08fe7e2c5492c957872cbaf^{object}
+2026-11-29T00:34:17.8914759Z be8a55df3f5cf177a08fe7e2c5492c957872cbaf
+2026-11-29T00:34:17.8917159Z ##[endgroup]
+2026-11-29T00:34:17.8918170Z ##[group]Determining the checkout info
+2026-11-29T00:34:17.8919427Z ##[endgroup]
+2026-11-29T00:34:17.8920075Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T00:34:17.8922281Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T00:34:17.8924834Z ##[group]Checking out the ref
+2026-11-29T00:34:17.8926419Z [command]/usr/bin/git checkout --progress --force be8a55df3f5cf177a08fe7e2c5492c957872cbaf
+2026-11-29T00:34:18.1038771Z Note: switching to 'be8a55df3f5cf177a08fe7e2c5492c957872cbaf'.
+2026-11-29T00:34:18.1040648Z 
+2026-11-29T00:34:18.1041885Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T00:34:18.1044735Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T00:34:18.1047833Z state without impacting any branches by switching back to a branch.
+2026-11-29T00:34:18.1049607Z 
+2026-11-29T00:34:18.1050866Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T00:34:18.1053487Z do so (now or later) by using -c with the switch command. Example:
+2026-11-29T00:34:18.1055034Z 
+2026-11-29T00:34:18.1055633Z   git switch -c <new-branch-name>
+2026-11-29T00:34:18.1056947Z 
+2026-11-29T00:34:18.1057556Z Or undo this operation with:
+2026-11-29T00:34:18.1058521Z 
+2026-11-29T00:34:18.1059047Z   git switch -
+2026-11-29T00:34:18.1059574Z 
+2026-11-29T00:34:18.1060451Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T00:34:18.1061703Z 
+2026-11-29T00:34:18.1062985Z HEAD is now at be8a55df docs(architecture): specify configuration and recovery readback evidence (#268)
+2026-11-29T00:34:18.1067894Z ##[endgroup]
+2026-11-29T00:34:18.1121070Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T00:34:18.1151350Z be8a55df3f5cf177a08fe7e2c5492c957872cbaf
+2026-11-29T00:34:18.1161853Z ##[group]Removing auth
+2026-11-29T00:34:18.1167306Z Removing SSH command configuration
+2026-11-29T00:34:18.1169184Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T00:34:18.1213363Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T00:34:18.1432881Z Removing HTTP extra header
+2026-11-29T00:34:18.1437415Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T00:34:18.1476158Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T00:34:18.1669922Z Removing includeIf entries pointing to credentials config files
+2026-11-29T00:34:18.1672993Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T00:34:18.1702892Z includeif.gitdir:/home/runner/work/agent-runtime/agent-runtime/.git.path
+2026-11-29T00:34:18.1706981Z includeif.gitdir:/home/runner/work/agent-runtime/agent-runtime/.git/worktrees/*.path
+2026-11-29T00:34:18.1710225Z includeif.gitdir:/github/workspace/.git.path
+2026-11-29T00:34:18.1713401Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T00:34:18.1720168Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/agent-runtime/agent-runtime/.git.path
+2026-11-29T00:34:18.1744757Z /home/runner/work/_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config
+2026-11-29T00:34:18.1756339Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/agent-runtime/agent-runtime/.git.path /home/runner/work/_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config
+2026-11-29T00:34:18.1793770Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/agent-runtime/agent-runtime/.git/worktrees/*.path
+2026-11-29T00:34:18.1816378Z /home/runner/work/_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config
+2026-11-29T00:34:18.1838045Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/agent-runtime/agent-runtime/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config
+2026-11-29T00:34:18.1868003Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-29T00:34:18.1893124Z /github/runner_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config
+2026-11-29T00:34:18.1901302Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config
+2026-11-29T00:34:18.2073820Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T00:34:18.2099065Z /github/runner_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config
+2026-11-29T00:34:18.2107600Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config
+2026-11-29T00:34:18.2145122Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T00:34:18.2338663Z Removing credentials config '/home/runner/work/_temp/git-credentials-ce57fb83-36d2-4dfd-aa7a-3901ec64089a.config'
+2026-11-29T00:34:18.2348138Z ##[endgroup]
+2026-11-29T00:34:18.2593481Z ##[group]Run test "$(git rev-parse HEAD)" = "$EXPECTED_REVISION"
+2026-11-29T00:34:18.2595486Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_REVISION"[0m
+2026-11-29T00:34:18.2597513Z [36;1mif [ "$BENCHMARK_ARM" != production ]; then[0m
+2026-11-29T00:34:18.2599117Z [36;1m  test "$EXPECTED_REVISION" = "$GITHUB_WORKFLOW_SHA"[0m
+2026-11-29T00:34:18.2600501Z [36;1mfi[0m
+2026-11-29T00:34:18.2635422Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T00:34:18.2637011Z env:
+2026-11-29T00:34:18.2637924Z   GIT_AUTHOR_NAME: iliya
+2026-11-29T00:34:18.2638979Z   GIT_AUTHOR_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:18.2640202Z   GIT_COMMITTER_NAME: iliya
+2026-11-29T00:34:18.2641375Z   GIT_COMMITTER_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:18.2642874Z   EXPECTED_REVISION: be8a55df3f5cf177a08fe7e2c5492c957872cbaf
+2026-11-29T00:34:18.2644361Z   BENCHMARK_ARM: production
+2026-11-29T00:34:18.2645348Z ##[endgroup]
+2026-11-29T00:34:18.2823217Z ##[group]Run set -euo pipefail
+2026-11-29T00:34:18.2824343Z [36;1mset -euo pipefail[0m
+2026-11-29T00:34:18.2825583Z [36;1mobject=8e5e859d10981e1623d0617e933afc68a9e8770c[0m
+2026-11-29T00:34:18.2827353Z [36;1mif ! git cat-file -e "$object^{commit}"; then[0m
+2026-11-29T00:34:18.2828726Z [36;1m  git fetch --no-tags origin "$object"[0m
+2026-11-29T00:34:18.2829942Z [36;1mfi[0m
+2026-11-29T00:34:18.2831077Z [36;1mtest "$(git rev-parse "$object^{commit}")" = "$object"[0m
+2026-11-29T00:34:18.2832734Z [36;1mgit fsck --connectivity-only --no-reflogs "$object"[0m
+2026-11-29T00:34:18.2861543Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T00:34:18.2863077Z env:
+2026-11-29T00:34:18.2864002Z   GIT_AUTHOR_NAME: iliya
+2026-11-29T00:34:18.2865227Z   GIT_AUTHOR_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:18.2866730Z   GIT_COMMITTER_NAME: iliya
+2026-11-29T00:34:18.2867978Z   GIT_COMMITTER_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:18.2869395Z ##[endgroup]
+2026-11-29T00:34:18.3667334Z dangling commit fb0482de66d66bfcbd8cfe155c2a044f5e7577f9
+2026-11-29T00:34:18.3669224Z dangling commit 300588cc2e7cd8d17710c7b4ba396b0a47438839
+2026-11-29T00:34:18.3670921Z dangling commit f707f807f06fa48d15013f9e56bf2d06419ba221
+2026-11-29T00:34:18.3672736Z dangling commit 490debf3837c648f5979d5927b2d5623b522ca8a
+2026-11-29T00:34:18.3674478Z dangling commit a80d89f44952e80d1f1961707dc65c238443a6fc
+2026-11-29T00:34:18.3676289Z dangling commit d60d18909605d3f2cbf4d5e92113cc029569c972
+2026-11-29T00:34:18.3677813Z dangling commit e8106316f5107ba582d0d061c293b8ade675ec00
+2026-11-29T00:34:18.3679399Z dangling commit 5a13780a1790bb15e09c9e44ae3eb6710ccc434d
+2026-11-29T00:34:18.3680931Z dangling commit bd1e68752d2fc4f9829bee8f6abf909a199775b4
+2026-11-29T00:34:18.3682470Z dangling commit fc23ffe5413f8114a61bebf5b4e547d4a696dbba
+2026-11-29T00:34:18.3684084Z dangling commit d32cd44fafcae0a8acabbb799bef419802eb5be1
+2026-11-29T00:34:18.3685660Z dangling commit 3632b422c5a4a8ef5e758e7a588f026be39ac5bc
+2026-11-29T00:34:18.3687393Z dangling commit 4e37051ed390da84842eb27535c8e9b07a0364b7
+2026-11-29T00:34:18.3689405Z dangling commit 8a40905d70f1ac4dcaf2d21a42d385eb0ccc56c9
+2026-11-29T00:34:18.3691471Z dangling commit c6428bf0e51f2f7f5c65391ff60b664435df77d0
+2026-11-29T00:34:18.3694037Z dangling commit 35476f21b29f2b2f8ca033e0e506d90bd287999b
+2026-11-29T00:34:18.3695791Z dangling commit 3848d3631eccf7dea822da5e593749446cb1258a
+2026-11-29T00:34:18.3697553Z dangling commit 8f489c7e4f7783c133e7c37635bead4fa13b0d48
+2026-11-29T00:34:18.3699118Z dangling commit 614b9ef3160dc858b31224ab6cae445830e5e8aa
+2026-11-29T00:34:18.3700718Z dangling commit 034e85ae12cd78ed7ef369709a8b413676f9bfe7
+2026-11-29T00:34:18.3702274Z dangling commit 5e596b2bed795eaac8b5554741cc9d0e5105a122
+2026-11-29T00:34:18.3703847Z dangling commit 1e5d0d082e2e83777278dcd252f4bb942b2500e2
+2026-11-29T00:34:18.3705423Z dangling commit 6d5d908d7b02655088945d094b20c25ff05447a1
+2026-11-29T00:34:18.3707160Z dangling commit b560e9cfc3b7211efec3bec99a77133e42afe2e2
+2026-11-29T00:34:18.3708726Z dangling commit 9f64002e9d850ad50c24b2aacd60e35bbcbb4d2c
+2026-11-29T00:34:18.3710312Z dangling commit 2c6bdc8dd34c0d369a067b71db8713fea0787640
+2026-11-29T00:34:18.3711872Z dangling commit 276ef2fdbdf9893cd040c32a8a887046bed8cc05
+2026-11-29T00:34:18.3713400Z dangling commit 097cb2ef9caf012a583670c758f27fa6beb594c7
+2026-11-29T00:34:18.3714972Z dangling commit 0f8199c43ac0c922acb423f7804f627466553d6b
+2026-11-29T00:34:18.3716719Z dangling commit be8a55df3f5cf177a08fe7e2c5492c957872cbaf
+2026-11-29T00:34:18.3718275Z dangling commit 3d8c68ea82c6e5a0ec47627f25718082052c66c5
+2026-11-29T00:34:18.3720288Z dangling commit e08f348960b3e13c041fecaf174d05ef04642282
+2026-11-29T00:34:18.3721839Z dangling commit 1490d08913e9be09e9fd161e033d705c8fd0652c
+2026-11-29T00:34:18.3723352Z dangling commit 659a216cabdce0d8a26f77124dcae195743ea13f
+2026-11-29T00:34:18.3724932Z dangling commit 0f9dfe3fa45d548c4560999b30981ebb8e342009
+2026-11-29T00:34:18.3726985Z dangling commit 8ea05ada1ab39664bbc495aa690d5b652e561cbe
+2026-11-29T00:34:18.3728614Z dangling commit 7fa1723619e2c7bad97c42c6bf69b685b459d4ae
+2026-11-29T00:34:18.3730135Z dangling commit 65a44c132b4c0a8c9d71f4ca2c9b19281c3c1bec
+2026-11-29T00:34:18.3731627Z dangling commit 99a8a8cd1997c63a580e628f6ce180229bb2e117
+2026-11-29T00:34:18.3733209Z dangling commit c7a89f48a32ee22deb670c82b900bf5a485a43bd
+2026-11-29T00:34:18.3734733Z dangling commit b8aacb5230d318456ca4ed261fb727571574fe8e
+2026-11-29T00:34:18.3736420Z dangling commit 1baf51e2c97b311bbb12a34d34ba0c8d9a529b33
+2026-11-29T00:34:18.3737965Z dangling commit 5fb04b225f9f67b59debb48e31e793983cd6a157
+2026-11-29T00:34:18.3739491Z dangling commit bfb7a22ca65a20b938276c170ed7302e1d561877
+2026-11-29T00:34:18.3741075Z dangling commit 3eb99a63118225ebe6d47ba891c02e7ba51edfdc
+2026-11-29T00:34:18.3742569Z dangling commit 6eb9328370a339f27969b0ac51fe481f10c09754
+2026-11-29T00:34:18.3744084Z dangling commit f4b9fc0877375b335c3700fde14dbf8d63371198
+2026-11-29T00:34:18.3745663Z dangling commit fbbbbaec53ec059c5923f8ff6fce249132684eef
+2026-11-29T00:34:18.3747510Z dangling commit 1fbdc415f58e39443a9f27d7d0344b37707b018b
+2026-11-29T00:34:18.3749086Z dangling commit abc13cda8eb95f15d1670fb4b24d359b2b43f750
+2026-11-29T00:34:18.3750624Z dangling commit b8c630aa4fe27198eeeb5f8b6b8b3972ff12e9f0
+2026-11-29T00:34:18.3752142Z dangling commit f3c89d557a2cba7f78cf70bf493e33a5fcb9fb9c
+2026-11-29T00:34:18.3753738Z dangling commit b8cbda338b63cac5b22c909b603ebce413f48015
+2026-11-29T00:34:18.3755237Z dangling commit 7fd0904c5002a978b38640b66234811d87c7db55
+2026-11-29T00:34:18.3757001Z dangling commit 60d12e6814dbc608018bcfa44e4c5219b9cc3147
+2026-11-29T00:34:18.3758515Z dangling commit 06d69329ae6e9d531f1a00a11fc64de49dc2fc67
+2026-11-29T00:34:18.3760003Z dangling commit 0ad9087a43565d6ee776df7630b33bc5ba17eee5
+2026-11-29T00:34:18.3761535Z dangling commit 42df2b2da6cb772e9f6708f77bf5d12feac60843
+2026-11-29T00:34:18.3763095Z dangling commit cee4daf39fab7a52e57ad76ad8602c03fca58c90
+2026-11-29T00:34:18.3764683Z dangling commit 4ce8bb03152931e8b8470f9553b8fc5106a2637a
+2026-11-29T00:34:18.3766483Z dangling commit 14ea8768fea33064b506f5ff537302f6ed13c2ed
+2026-11-29T00:34:18.3768189Z dangling commit 78ed9166d02cd85c78cdea10fcaf972ab3fcbf98
+2026-11-29T00:34:18.3769741Z dangling commit 8bf18306741dedaad0e0af2645a597c814ed4d70
+2026-11-29T00:34:18.3771257Z dangling commit c1f43a2f2e5041541ae39e8bfbae2cba109c45fa
+2026-11-29T00:34:18.3772816Z dangling commit 1bf52bf0710cb888ea98f41e6308e90ea43aecc1
+2026-11-29T00:34:18.3774351Z dangling commit c4fb4c917578715113a16f9dba4dc79e1e73d27b
+2026-11-29T00:34:18.3776055Z dangling commit ddfd726829bbf0dc03c7bca23ec3e5b1fe144c17
+2026-11-29T00:34:18.3971057Z ##[group]Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+2026-11-29T00:34:18.3972532Z with:
+2026-11-29T00:34:18.3973406Z   node-version: 24.21.0
+2026-11-29T00:34:18.3974389Z   package-manager-cache: false
+2026-11-29T00:34:18.3975420Z   check-latest: false
+2026-11-29T00:34:18.3983546Z   token: ***
+2026-11-29T00:34:18.3984375Z env:
+2026-11-29T00:34:18.3985776Z   GIT_AUTHOR_NAME: iliya
+2026-11-29T00:34:18.3986979Z   GIT_AUTHOR_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:18.3988162Z   GIT_COMMITTER_NAME: iliya
+2026-11-29T00:34:18.3989279Z   GIT_COMMITTER_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:18.3990420Z ##[endgroup]
+2026-11-29T00:34:18.5413426Z Attempting to download 24.21.0...
+2026-11-29T00:34:19.0840973Z Acquiring 24.21.0 - x64 from https://github.com/actions/node-versions/releases/download/24.21.0-34304089047/node-24.21.0-linux-x64.tar.gz
+2026-11-29T00:34:19.4843938Z Extracting ...
+2026-11-29T00:34:19.4952197Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/7944aa91-7e6e-45f2-9ee6-a6852dfb235d -f /home/runner/work/_temp/a9f22ada-e830-42d4-9973-35b042f153d5
+2026-11-29T00:34:20.8551718Z Adding to the cache ...
+2026-11-29T00:34:22.8538936Z ##[group]Environment details
+2026-11-29T00:34:23.0999082Z node: v24.21.0
+2026-11-29T00:34:23.0999553Z npm: 11.19.0
+2026-11-29T00:34:23.1000243Z yarn: 1.22.22
+2026-11-29T00:34:23.1001040Z ##[endgroup]
+2026-11-29T00:34:23.1203704Z ##[group]Run set -euo pipefail
+2026-11-29T00:34:23.1204150Z [36;1mset -euo pipefail[0m
+2026-11-29T00:34:23.1204560Z [36;1mtest "$(node -p 'process.version')" = v24.21.0[0m
+2026-11-29T00:34:23.1205172Z [36;1mprintf 'NODE24_TEST_EXECUTABLE=%s\n' "$(node -p 'process.execPath')" >> "$GITHUB_ENV"[0m
+2026-11-29T00:34:23.1238884Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T00:34:23.1239405Z env:
+2026-11-29T00:34:23.1239862Z   GIT_AUTHOR_NAME: iliya
+2026-11-29T00:34:23.1240223Z   GIT_AUTHOR_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:23.1240608Z   GIT_COMMITTER_NAME: iliya
+2026-11-29T00:34:23.1240983Z   GIT_COMMITTER_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:23.1241364Z ##[endgroup]
+2026-11-29T00:34:23.1993421Z ##[group]Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+2026-11-29T00:34:23.1993950Z with:
+2026-11-29T00:34:23.1994274Z   node-version-file: .node-version
+2026-11-29T00:34:23.1994629Z   check-latest: false
+2026-11-29T00:34:23.1997227Z   token: ***
+2026-11-29T00:34:23.1997602Z   package-manager-cache: true
+2026-11-29T00:34:23.1997984Z env:
+2026-11-29T00:34:23.1998292Z   GIT_AUTHOR_NAME: iliya
+2026-11-29T00:34:23.1998641Z   GIT_AUTHOR_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:23.1999067Z   GIT_COMMITTER_NAME: iliya
+2026-11-29T00:34:23.1999487Z   GIT_COMMITTER_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:23.1999943Z   NODE24_TEST_EXECUTABLE: /opt/hostedtoolcache/node/24.21.0/x64/bin/node
+2026-11-29T00:34:23.2000421Z ##[endgroup]
+2026-11-29T00:34:23.3354319Z Node version file is not JSON file
+2026-11-29T00:34:23.3355122Z Resolved .node-version as 26.11.1
+2026-11-29T00:34:23.3365065Z Attempting to download 26.11.1...
+2026-11-29T00:34:23.8053814Z Acquiring 26.11.1 - x64 from https://github.com/actions/node-versions/releases/download/26.11.1-37718106145/node-26.11.1-linux-x64.tar.gz
+2026-11-29T00:34:24.4028399Z Extracting ...
+2026-11-29T00:34:24.4140351Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/cd9e535f-ca60-4d01-a041-867c8029df3b -f /home/runner/work/_temp/df7b0f98-069b-4afd-bcd5-3f60b3b37d54
+2026-11-29T00:34:25.8922413Z Adding to the cache ...
+2026-11-29T00:34:28.0761910Z ##[group]Environment details
+2026-11-29T00:34:28.2862441Z node: v26.11.1
+2026-11-29T00:34:28.2863180Z npm: 11.20.0
+2026-11-29T00:34:28.2863927Z yarn: 1.22.22
+2026-11-29T00:34:28.2865056Z ##[endgroup]
+2026-11-29T00:34:28.3016794Z ##[group]Run node scripts/ci/gate.ts revision
+2026-11-29T00:34:28.3017296Z [36;1mnode scripts/ci/gate.ts revision[0m
+2026-11-29T00:34:28.3046918Z shell: /usr/bin/bash -e {0}
+2026-11-29T00:34:28.3047279Z env:
+2026-11-29T00:34:28.3047647Z   GIT_AUTHOR_NAME: iliya
+2026-11-29T00:34:28.3048027Z   GIT_AUTHOR_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:28.3048387Z   GIT_COMMITTER_NAME: iliya
+2026-11-29T00:34:28.3048793Z   GIT_COMMITTER_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:28.3049265Z   NODE24_TEST_EXECUTABLE: /opt/hostedtoolcache/node/24.21.0/x64/bin/node
+2026-11-29T00:34:28.3049797Z   EXPECTED_REVISION: be8a55df3f5cf177a08fe7e2c5492c957872cbaf
+2026-11-29T00:34:28.3050275Z   BENCHMARK_ARM: production
+2026-11-29T00:34:28.3050598Z ##[endgroup]
+2026-11-29T00:34:28.4019298Z ##[group]Run selectedNode="$(node -p 'process.execPath')"
+2026-11-29T00:34:28.4020109Z [36;1mselectedNode="$(node -p 'process.execPath')"[0m
+2026-11-29T00:34:28.4021361Z [36;1mcorepackJs="$RUNNER_TOOL_CACHE/node/24.21.0/$(node -p 'process.arch')/lib/node_modules/corepack/dist/corepack.js"[0m
+2026-11-29T00:34:28.4022242Z [36;1mtest -f "$corepackJs"[0m
+2026-11-29T00:34:28.4022841Z [36;1mexport COREPACK_HOME="$RUNNER_TEMP/node-toolchain/corepack"[0m
+2026-11-29T00:34:28.4023536Z [36;1mmkdir -p "$RUNNER_TEMP/node-toolchain/bin" "$COREPACK_HOME"[0m
+2026-11-29T00:34:28.4024398Z [36;1mprintf '#!/bin/sh\nexec "%s" "%s" pnpm "$@"\n' "$selectedNode" "$corepackJs" > "$RUNNER_TEMP/node-toolchain/bin/pnpm"[0m
+2026-11-29T00:34:28.4026655Z [36;1mchmod 755 "$RUNNER_TEMP/node-toolchain/bin/pnpm"[0m
+2026-11-29T00:34:28.4027657Z [36;1mprintf '%s\n' "$RUNNER_TEMP/node-toolchain/bin" >> "$GITHUB_PATH"[0m
+2026-11-29T00:34:28.4029058Z [36;1mprintf 'COREPACK_HOME=%s\n' "$COREPACK_HOME" >> "$GITHUB_ENV"[0m
+2026-11-29T00:34:28.4029865Z [36;1m"$selectedNode" "$corepackJs" pnpm --version[0m
+2026-11-29T00:34:28.4068972Z shell: /usr/bin/bash -e {0}
+2026-11-29T00:34:28.4069423Z env:
+2026-11-29T00:34:28.4070192Z   GIT_AUTHOR_NAME: iliya
+2026-11-29T00:34:28.4070817Z   GIT_AUTHOR_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:28.4071569Z   GIT_COMMITTER_NAME: iliya
+2026-11-29T00:34:28.4072232Z   GIT_COMMITTER_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:28.4073024Z   NODE24_TEST_EXECUTABLE: /opt/hostedtoolcache/node/24.21.0/x64/bin/node
+2026-11-29T00:34:28.4074464Z ##[endgroup]
+2026-11-29T00:34:29.8838075Z 11.18.0
+2026-11-29T00:34:29.8970803Z ##[group]Run pnpm install --frozen-lockfile
+2026-11-29T00:34:29.8971243Z [36;1mpnpm install --frozen-lockfile[0m
+2026-11-29T00:34:29.8999854Z shell: /usr/bin/bash -e {0}
+2026-11-29T00:34:29.9000223Z env:
+2026-11-29T00:34:29.9000616Z   GIT_AUTHOR_NAME: iliya
+2026-11-29T00:34:29.9001011Z   GIT_AUTHOR_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:29.9001429Z   GIT_COMMITTER_NAME: iliya
+2026-11-29T00:34:29.9001789Z   GIT_COMMITTER_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:29.9002244Z   NODE24_TEST_EXECUTABLE: /opt/hostedtoolcache/node/24.21.0/x64/bin/node
+2026-11-29T00:34:29.9002797Z   COREPACK_HOME: /home/runner/work/_temp/node-toolchain/corepack
+2026-11-29T00:34:29.9003211Z ##[endgroup]
+2026-11-29T00:34:30.3322808Z Scope: all 8 workspace projects
+2026-11-29T00:34:30.4199492Z ? Verifying lockfile against supply-chain policies (352 entries)...
+2026-11-29T00:34:30.4243009Z Lockfile is up to date, resolution step is skipped
+2026-11-29T00:34:30.4280304Z ✓ Lockfile passes supply-chain policies (352 entries in 8ms)
+2026-11-29T00:34:30.4648140Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-11-29T00:34:30.4890707Z Packages: +231
+2026-11-29T00:34:30.4907521Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-11-29T00:34:31.0691624Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-11-29T00:34:31.0718204Z   Content-addressable store is at: /home/runner/.local/share/pnpm/store/v11
+2026-11-29T00:34:31.0748337Z   Virtual store is at:             node_modules/.pnpm
+2026-11-29T00:34:31.4928617Z Progress: resolved 231, reused 0, downloaded 47, added 4
+2026-11-29T00:34:32.4978113Z Progress: resolved 231, reused 0, downloaded 106, added 8
+2026-11-29T00:34:33.4967559Z Progress: resolved 231, reused 0, downloaded 159, added 12
+2026-11-29T00:34:34.4961124Z Progress: resolved 231, reused 0, downloaded 181, added 12
+2026-11-29T00:34:35.4987445Z Progress: resolved 231, reused 0, downloaded 203, added 16
+2026-11-29T00:34:36.4965743Z Progress: resolved 231, reused 0, downloaded 226, added 74
+2026-11-29T00:34:37.4261072Z Progress: resolved 231, reused 0, downloaded 228, added 231, done
+2026-11-29T00:34:37.5202807Z .../node_modules/opencode-ai postinstall$ node ./postinstall.mjs
+2026-11-29T00:34:37.5210763Z .../node_modules/opencode-ai postinstall$ node ./postinstall.mjs
+2026-11-29T00:34:38.3426399Z .../node_modules/opencode-ai postinstall: Done
+2026-11-29T00:34:38.3466300Z .../node_modules/opencode-ai postinstall: Done
+2026-11-29T00:34:40.7060862Z 
+2026-11-29T00:34:40.7061918Z dependencies:
+2026-11-29T00:34:40.7062693Z + zod 4.4.3
+2026-11-29T00:34:40.7062937Z 
+2026-11-29T00:34:40.7063103Z devDependencies:
+2026-11-29T00:34:40.7063786Z + @agent-teams/agent-execution 0.0.0 <- packages/contexts/agent-execution
+2026-11-29T00:34:40.7064347Z + @agent-teams/ci-input-proof 0.1.0-rc.0
+2026-11-29T00:34:40.7064767Z + @agent-teams/docs-protocol 0.6.2
+2026-11-29T00:34:40.7065217Z + @agent-teams/docs-protocol-agent-teams 0.3.2
+2026-11-29T00:34:40.7065947Z + @agent-teams/embedded-runtime 0.0.0 <- packages/apps/embedded-runtime
+2026-11-29T00:34:40.7066595Z + @agent-teams/engineering-foundation 1.7.2
+2026-11-29T00:34:40.7067030Z + @agentclientprotocol/sdk 1.3.0
+2026-11-29T00:34:40.7067422Z + @opencode-ai/plugin 1.18.5
+2026-11-29T00:34:40.7067792Z + @types/node 24.13.3
+2026-11-29T00:34:40.7068117Z + @xstate/graph 3.0.4
+2026-11-29T00:34:40.7068600Z + ajv 8.20.0
+2026-11-29T00:34:40.7068983Z + fast-check 4.9.0
+2026-11-29T00:34:40.7069546Z + json-schema-to-typescript 15.0.4
+2026-11-29T00:34:40.7070084Z + jsonc-parser 3.3.1
+2026-11-29T00:34:40.7070515Z + opencode-ai 1.18.5
+2026-11-29T00:34:40.7070906Z + opencode-previous <- opencode-ai 1.17.20
+2026-11-29T00:34:40.7071318Z + oxc-parser 0.147.0
+2026-11-29T00:34:40.7071660Z + oxlint 1.83.0
+2026-11-29T00:34:40.7072103Z + oxlint-tsgolint 7.0.2001
+2026-11-29T00:34:40.7072611Z + typescript 7.0.2
+2026-11-29T00:34:40.7072898Z + xstate 5.32.5
+2026-11-29T00:34:40.7073217Z + yaml 2.9.0
+2026-11-29T00:34:40.7073663Z 
+2026-11-29T00:34:42.0913715Z Done in 12.1s using pnpm v11.18.0
+2026-11-29T00:34:42.1855018Z ##[group]Run node scripts/ci/measure.ts check:ci:docs
+2026-11-29T00:34:42.1855509Z [36;1mnode scripts/ci/measure.ts check:ci:docs[0m
+2026-11-29T00:34:42.1884516Z shell: /usr/bin/bash -e {0}
+2026-11-29T00:34:42.1884874Z env:
+2026-11-29T00:34:42.1885237Z   GIT_AUTHOR_NAME: iliya
+2026-11-29T00:34:42.1885619Z   GIT_AUTHOR_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:42.1886080Z   GIT_COMMITTER_NAME: iliya
+2026-11-29T00:34:42.1886480Z   GIT_COMMITTER_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:34:42.1886956Z   NODE24_TEST_EXECUTABLE: /opt/hostedtoolcache/node/24.21.0/x64/bin/node
+2026-11-29T00:34:42.1887544Z   COREPACK_HOME: /home/runner/work/_temp/node-toolchain/corepack
+2026-11-29T00:34:42.1888065Z   EXPECTED_REVISION: be8a55df3f5cf177a08fe7e2c5492c957872cbaf
+2026-11-29T00:34:42.1888470Z   BENCHMARK_ARM: production
+2026-11-29T00:34:42.1888887Z   CI_EVIDENCE_DIR: /home/runner/work/_temp/ci-evidence
+2026-11-29T00:34:42.1889479Z   LEGACY_TEST_NODE_EXECUTABLE: /opt/hostedtoolcache/node/24.21.0/x64/bin/node
+2026-11-29T00:34:42.1889993Z ##[endgroup]
+2026-11-29T00:34:43.2152315Z ##[group]pnpm docs:protocol:check
+2026-11-29T00:34:43.6336760Z $ pnpm docs:check && pnpm docs:governance
+2026-11-29T00:34:44.0395214Z $ agent-teams-docs check --consumer . --profile architecture/foundation/docs-protocol.yaml
+2026-11-29T00:34:49.2811741Z docs.check: success
+2026-11-29T00:34:49.2817459Z Project: agent-runtime
+2026-11-29T00:34:49.2818777Z Catalog: complete (112 documents)
+2026-11-29T00:34:49.2819545Z Adoption: valid
+2026-11-29T00:34:49.7015767Z $ node --test scripts/docs/verify-frozen-document-bytes.test.mjs
+2026-11-29T00:34:49.7916410Z ✔ committed frozen authority preserves all evidence bytes (8.233748ms)
+2026-11-29T00:34:49.7932405Z ✔ every accepted scope decision is reachable from both canonical documentation indexes (1.963799ms)
+2026-11-29T00:34:49.7971744Z ✔ catalog authority has the reviewed type and lifecycle census (3.997593ms)
+2026-11-29T00:34:49.7972867Z ✔ frozen authority rejects an incomplete path set (0.598107ms)
+2026-11-29T00:34:49.8073391Z ✔ frozen verification fails closed after byte drift in a disposable fixture (10.084398ms)
+2026-11-29T00:34:49.8152235Z ℹ tests 5
+2026-11-29T00:34:49.8152954Z ℹ suites 0
+2026-11-29T00:34:49.8155018Z ℹ pass 5
+2026-11-29T00:34:49.8155413Z ℹ fail 0
+2026-11-29T00:34:49.8156541Z ℹ cancelled 0
+2026-11-29T00:34:49.8157073Z ℹ skipped 0
+2026-11-29T00:34:49.8157518Z ℹ todo 0
+2026-11-29T00:34:49.8158062Z ℹ duration_ms 80.618123
+2026-11-29T00:34:49.8416917Z ##[endgroup]
+2026-11-29T00:34:49.8425076Z ##[group]pnpm docs:qualification
+2026-11-29T00:34:50.2582748Z $ pnpm docs:qualification:typecheck && pnpm docs:qualification:serial && pnpm docs:qualification:portable
+2026-11-29T00:34:50.6656844Z $ tsc --project tsconfig.docs-qualification.json --noEmit --pretty false
+2026-11-29T00:34:51.6081515Z $ node --test --test-concurrency=1 scripts/docs/docs-protocol-adoption.test.mjs scripts/docs/consumer-migration.test.mjs scripts/docs/managed-target-contract.test.mjs scripts/docs/managed-installed-target.test.mjs scripts/docs/portable-authoring-policy.test.mts
+2026-11-29T00:34:51.8248287Z ✔ portable v3 preserves strict Authoring v3 authority and both semantic validators (18.474209ms)
+2026-11-29T00:34:51.8324447Z ✔ projected direct tooling pins and disabled release-age waiting preserve the package manager (11.829808ms)
+2026-11-29T00:34:51.8366570Z ✔ managed Skill remains byte-exact with the selected installed Cohort and semantic gate (2.132864ms)
+2026-11-29T00:34:51.8908574Z ✔ Source Dependencies uses schema v3 with root package and every workspace package (55.527158ms)
+2026-11-29T00:34:51.9419807Z ✔ stable31 managed bytes stay exact and the current Foundation source policy retains reviewed scope (50.953204ms)
+2026-11-29T00:34:51.9879966Z ✔ scoped source policy retains both historic edges and its committed amendment (45.604648ms)
+2026-11-29T00:34:52.2886181Z ✔ canonical qualification v2 covers every Runtime authorable type exactly once (7.347713ms)
+2026-11-29T00:34:52.2910218Z ✔ keeps semantic governance and separate qualification in every full repository gate (2.332374ms)
+2026-11-29T00:34:52.2923127Z ✔ uses owner catalog authority and keeps blocked_by as read compatibility (1.311439ms)
+2026-11-29T00:34:56.9629904Z ✔ fails closed for an unknown owner (4670.571446ms)
+2026-11-29T00:35:01.6763323Z ✔ fails closed for an unresolved relation (4712.493092ms)
+2026-11-29T00:35:06.3739721Z ✔ fails closed for a stale required code anchor (4698.195335ms)
+2026-11-29T00:35:06.6922407Z (node:2883) Warning: node:test run() is being called recursively within a test file. skipping running files.
+2026-11-29T00:35:06.6923418Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-11-29T00:35:06.6984979Z ✔ synthetic TEST-only installed managed target runs through the Node 24.21.0 launcher (56.865953ms)
+2026-11-29T00:35:06.8095205Z ✔ managed projection is exact registry dev-only tooling with immutable scenario 2 (53.075874ms)
+2026-11-29T00:35:07.0267663Z ✔ retained target binding rejects missing, transplanted and changed evidence (217.078467ms)
+2026-11-29T00:35:07.0364120Z ✔ canonical retained-root and complete exclusion authority are mandatory (9.844564ms)
+2026-11-29T00:35:07.0395047Z ✔ reviewer malformed and non-regular capture regressions fail closed (3.142232ms)
+2026-11-29T00:35:07.0458999Z ✔ capture byte budget is enforced before allocation and at the read boundary (6.21329ms)
+2026-11-29T00:35:07.0493446Z ✔ descriptor custody rejects replace-before-open and closes the handle (3.574263ms)
+2026-11-29T00:35:07.0524489Z ✔ descriptor custody rejects ancestor-before-open and closes the handle (3.061534ms)
+2026-11-29T00:35:07.0574521Z ✔ descriptor custody rejects hardlink-during-read and closes the handle (4.845685ms)
+2026-11-29T00:35:07.0610252Z ✔ descriptor custody rejects replace-during-read and closes the handle (3.287278ms)
+2026-11-29T00:35:07.0644203Z ✔ descriptor custody rejects ancestor-during-read and closes the handle (3.58811ms)
+2026-11-29T00:35:07.0675654Z ✔ descriptor custody rejects grow-during-read and closes the handle (3.163183ms)
+2026-11-29T00:35:07.0714533Z ✔ descriptor custody rejects cleanup-during-read and closes the handle (3.795212ms)
+2026-11-29T00:35:07.3779277Z ✔ portable gate refuses omitted, duplicated, no-op and unbounded command selections (2.05582ms)
+2026-11-29T00:35:07.3781317Z ✔ portable inventory refuses missing, duplicate, nonpassing and overlapping writable evidence (7.41322ms)
+2026-11-29T00:35:08.4267396Z ✔ actual Node reporter refuses an empty entry and a passing test without real qualification evidence (1050.981572ms)
+2026-11-29T00:35:09.1018777Z ✔ actual Node children refuse previous-run scope replay and foreign current-run entry evidence (673.999137ms)
+2026-11-29T00:35:09.1089585Z ✔ portable cleanup refuses a retained SDK allocation before broad consumer cleanup (8.460435ms)
+2026-11-29T00:35:09.1202110Z ℹ tests 30
+2026-11-29T00:35:09.1203298Z ℹ suites 0
+2026-11-29T00:35:09.1204030Z ℹ pass 30
+2026-11-29T00:35:09.1204688Z ℹ fail 0
+2026-11-29T00:35:09.1205417Z ℹ cancelled 0
+2026-11-29T00:35:09.1206312Z ℹ skipped 0
+2026-11-29T00:35:09.1207032Z ℹ todo 0
+2026-11-29T00:35:09.1207713Z ℹ duration_ms 17478.489028
+2026-11-29T00:35:09.5540944Z $ node --import=./scripts/docs/portable-authoring-policy.mts --test --test-concurrency=2 --test-reporter=tap --test-reporter=./scripts/docs/portable-authoring-reporter.mts --test-reporter-destination=stdout --test-reporter-destination=stderr scripts/docs/portable-authoring-index.test.mts scripts/docs/portable-authoring-architecture.test.mts scripts/docs/portable-authoring-adr.test.mts scripts/docs/portable-authoring-evidence.test.mts scripts/docs/portable-authoring-qualification-plan.test.mts
+2026-11-29T00:35:09.7108342Z DOCS_RUN {"runId":"dddcb985-7176-45b9-939f-183f0d8a407b","entryRoot":"/home/runner/work/agent-runtime/agent-runtime"}
+2026-11-29T00:35:09.7109695Z TAP version 13
+2026-11-29T00:38:41.6163777Z # DOCS_SCOPE {"id":"runtime-adr","pid":3025,"runId":"dddcb985-7176-45b9-939f-183f0d8a407b","entryFile":"/home/runner/work/agent-runtime/agent-runtime/scripts/docs/portable-authoring-adr.test.mts","start":1795912510124,"end":1795912721611,"scope":"/tmp/dq-SjbmWR","outer":"/tmp/dq-SjbmWR/t/atd-r-wC4TDl","inner":"/tmp/dq-SjbmWR/t/atd-q-LIetsG/consumer","cwd":"/tmp/dq-SjbmWR/t/atd-r-wC4TDl","home":"/tmp/dq-SjbmWR/h","cache":"/tmp/dq-SjbmWR/c","temp":"/tmp/dq-SjbmWR/t","cleaned":true}
+2026-11-29T00:38:41.6219329Z # Subtest: portable authoring preserves runtime-adr
+2026-11-29T00:38:41.6223030Z ok 1 - portable authoring preserves runtime-adr
+2026-11-29T00:38:41.6223724Z   ---
+2026-11-29T00:38:41.6224324Z   duration_ms: 211499.194208
+2026-11-29T00:38:41.6225558Z   type: 'test'
+2026-11-29T00:38:41.6226193Z   ...
+2026-11-29T00:38:44.0756399Z # DOCS_SCOPE {"id":"runtime-architecture","pid":3026,"runId":"dddcb985-7176-45b9-939f-183f0d8a407b","entryFile":"/home/runner/work/agent-runtime/agent-runtime/scripts/docs/portable-authoring-architecture.test.mts","start":1795912510122,"end":1795912724072,"scope":"/tmp/dq-QlPjN8","outer":"/tmp/dq-QlPjN8/t/atd-r-97pUSd","inner":"/tmp/dq-QlPjN8/t/atd-q-wLxirR/consumer","cwd":"/tmp/dq-QlPjN8/t/atd-r-97pUSd","home":"/tmp/dq-QlPjN8/h","cache":"/tmp/dq-QlPjN8/c","temp":"/tmp/dq-QlPjN8/t","cleaned":true}
+2026-11-29T00:38:44.0805067Z # Subtest: portable authoring preserves runtime-architecture
+2026-11-29T00:38:44.0806552Z ok 2 - portable authoring preserves runtime-architecture
+2026-11-29T00:38:44.0807344Z   ---
+2026-11-29T00:38:44.0808063Z   duration_ms: 213963.182447
+2026-11-29T00:38:44.0808669Z   type: 'test'
+2026-11-29T00:38:44.0809228Z   ...
+2026-11-29T00:42:12.2215058Z # DOCS_SCOPE {"id":"runtime-evidence","pid":3248,"runId":"dddcb985-7176-45b9-939f-183f0d8a407b","entryFile":"/home/runner/work/agent-runtime/agent-runtime/scripts/docs/portable-authoring-evidence.test.mts","start":1795912722049,"end":1795912932218,"scope":"/tmp/dq-1Kyx4B","outer":"/tmp/dq-1Kyx4B/t/atd-r-jyKPLN","inner":"/tmp/dq-1Kyx4B/t/atd-q-hatSPA/consumer","cwd":"/tmp/dq-1Kyx4B/t/atd-r-jyKPLN","home":"/tmp/dq-1Kyx4B/h","cache":"/tmp/dq-1Kyx4B/c","temp":"/tmp/dq-1Kyx4B/t","cleaned":true}
+2026-11-29T00:42:12.2255080Z # Subtest: portable authoring preserves runtime-evidence
+2026-11-29T00:42:12.2257187Z ok 3 - portable authoring preserves runtime-evidence
+2026-11-29T00:42:12.2261114Z   ---
+2026-11-29T00:42:12.2261690Z   duration_ms: 210183.478082
+2026-11-29T00:42:12.2262314Z   type: 'test'
+2026-11-29T00:42:12.2262877Z   ...
+2026-11-29T00:42:19.9601148Z # DOCS_SCOPE {"id":"runtime-index","pid":3273,"runId":"dddcb985-7176-45b9-939f-183f0d8a407b","entryFile":"/home/runner/work/agent-runtime/agent-runtime/scripts/docs/portable-authoring-index.test.mts","start":1795912724484,"end":1795912939956,"scope":"/tmp/dq-bHy86O","outer":"/tmp/dq-bHy86O/t/atd-r-KpaiKH","inner":"/tmp/dq-bHy86O/t/atd-q-swsfcH/consumer","cwd":"/tmp/dq-bHy86O/t/atd-r-KpaiKH","home":"/tmp/dq-bHy86O/h","cache":"/tmp/dq-bHy86O/c","temp":"/tmp/dq-bHy86O/t","cleaned":true}
+2026-11-29T00:42:19.9623160Z # Subtest: portable authoring preserves runtime-index
+2026-11-29T00:42:19.9626150Z ok 4 - portable authoring preserves runtime-index
+2026-11-29T00:42:19.9628394Z   ---
+2026-11-29T00:42:19.9629308Z   duration_ms: 215482.628053
+2026-11-29T00:42:19.9630177Z   type: 'test'
+2026-11-29T00:42:19.9630877Z   ...
+2026-11-29T00:45:04.3442547Z # DOCS_SCOPE {"id":"runtime-qualification-plan","pid":3505,"runId":"dddcb985-7176-45b9-939f-183f0d8a407b","entryFile":"/home/runner/work/agent-runtime/agent-runtime/scripts/docs/portable-authoring-qualification-plan.test.mts","start":1795912932632,"end":1795913104341,"scope":"/tmp/dq-x2327s","outer":"/tmp/dq-x2327s/t/atd-r-eJNgGO","inner":"/tmp/dq-x2327s/t/atd-q-uZR17F/consumer","cwd":"/tmp/dq-x2327s/t/atd-r-eJNgGO","home":"/tmp/dq-x2327s/h","cache":"/tmp/dq-x2327s/c","temp":"/tmp/dq-x2327s/t","cleaned":true}
+2026-11-29T00:45:04.3469482Z # Subtest: portable authoring preserves runtime-qualification-plan
+2026-11-29T00:45:04.3470888Z ok 5 - portable authoring preserves runtime-qualification-plan
+2026-11-29T00:45:04.3473377Z   ---
+2026-11-29T00:45:04.3474289Z   duration_ms: 171719.93839
+2026-11-29T00:45:04.3474798Z   type: 'test'
+2026-11-29T00:45:04.3475277Z   ...
+2026-11-29T00:45:04.3874626Z 1..5
+2026-11-29T00:45:04.3875278Z # tests 5
+2026-11-29T00:45:04.3875784Z # suites 0
+2026-11-29T00:45:04.3876380Z # pass 5
+2026-11-29T00:45:04.3878394Z # fail 0
+2026-11-29T00:45:04.3879224Z # cancelled 0
+2026-11-29T00:45:04.3879982Z # skipped 0
+2026-11-29T00:45:04.3880410Z # todo 0
+2026-11-29T00:45:04.3883247Z # duration_ms 594796.099639
+2026-11-29T00:45:04.4178167Z ##[endgroup]
+2026-11-29T00:45:04.4488788Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+2026-11-29T00:45:04.4489182Z with:
+2026-11-29T00:45:04.4489392Z   name: full-ci-docs-1
+2026-11-29T00:45:04.4489654Z   path: /home/runner/work/_temp/ci-evidence/*.json
+2026-11-29T00:45:04.4489956Z   if-no-files-found: error
+2026-11-29T00:45:04.4490193Z   retention-days: 14
+2026-11-29T00:45:04.4490412Z   compression-level: 6
+2026-11-29T00:45:04.4490633Z   overwrite: false
+2026-11-29T00:45:04.4490849Z   include-hidden-files: false
+2026-11-29T00:45:04.4491088Z   archive: true
+2026-11-29T00:45:04.4491284Z env:
+2026-11-29T00:45:04.4491482Z   GIT_AUTHOR_NAME: iliya
+2026-11-29T00:45:04.4491732Z   GIT_AUTHOR_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:45:04.4492149Z   GIT_COMMITTER_NAME: iliya
+2026-11-29T00:45:04.4492410Z   GIT_COMMITTER_EMAIL: iliyazelenkog@gmail.com
+2026-11-29T00:45:04.4492788Z   NODE24_TEST_EXECUTABLE: /opt/hostedtoolcache/node/24.21.0/x64/bin/node
+2026-11-29T00:45:04.4493274Z   COREPACK_HOME: /home/runner/work/_temp/node-toolchain/corepack
+2026-11-29T00:45:04.4493603Z ##[endgroup]
+2026-11-29T00:45:04.5964344Z With the provided path, there will be 1 file uploaded
+2026-11-29T00:45:04.5966029Z Artifact name is valid!
+2026-11-29T00:45:04.5966508Z Root directory input is valid!
+2026-11-29T00:45:04.9899632Z Uploading artifact: full-ci-docs-1.zip
+2026-11-29T00:45:04.9935446Z Beginning upload of artifact content to blob storage
+2026-11-29T00:45:05.3348084Z Uploaded bytes 4584
+2026-11-29T00:45:05.4124831Z Finished uploading artifact content to blob storage!
+2026-11-29T00:45:05.4125773Z SHA256 digest of uploaded artifact is 7dcd3f49953c68b473e1d9c135826efde803ccaa3a5cbf0cdf4827ae995284de
+2026-11-29T00:45:05.4126759Z Finalizing artifact upload
+2026-11-29T00:45:05.9490593Z Artifact full-ci-docs-1 successfully finalized. Artifact ID 15288622172
+2026-11-29T00:45:05.9491462Z Artifact full-ci-docs-1 has been successfully uploaded! Final size is 4584 bytes. Artifact ID is 15288622172
+2026-11-29T00:45:05.9494162Z Artifact download URL: https://github.com/agent-teams-ai/agent-runtime/actions/runs/46207004468/artifacts/15288622172
+2026-11-29T00:45:05.9664022Z Post job cleanup.
+2026-11-29T00:45:06.1106984Z Post job cleanup.
+2026-11-29T00:45:06.2553893Z Post job cleanup.
+2026-11-29T00:45:06.3567339Z [command]/usr/bin/git version
+2026-11-29T00:45:06.3605524Z git version 2.56.1
+2026-11-29T00:45:06.3644915Z Temporarily overriding HOME='/home/runner/work/_temp/d149c9c1-16d3-420a-b1a4-c41aeb70117c' before making global git config changes
+2026-11-29T00:45:06.3646740Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T00:45:06.3651159Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/agent-runtime/agent-runtime
+2026-11-29T00:45:06.3687653Z Removing SSH command configuration
+2026-11-29T00:45:06.3694877Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T00:45:06.3732840Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T00:45:06.3968153Z Removing HTTP extra header
+2026-11-29T00:45:06.3973968Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T00:45:06.4023562Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T00:45:06.4254507Z Removing includeIf entries pointing to credentials config files
+2026-11-29T00:45:06.4263327Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T00:45:06.4298350Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T00:45:06.4688035Z Cleaning up orphan processes

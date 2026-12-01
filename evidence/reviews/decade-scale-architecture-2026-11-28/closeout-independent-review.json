@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "recordType": "architecture-closeout-independent-reviews",
+  "reviewedPublicationCommit": "15b6925a2700f0e0b2debd422fcb005a4d7602f7",
+  "navigationReview": {
+    "schemaVersion": 1,
+    "recordType": "independent-research-handoff-navigation-supplement",
+    "reviewer": "orchestrator_docs",
+    "verdict": "APPROVED",
+    "reviewedAtUtc": "2026-11-29T01:37:11Z",
+    "repository": "agent-teams-ai/engineering-research",
+    "candidate": {
+      "commit": "e83fc041b3e29ae045666b98db2145b7148944f3",
+      "tree": "221b7d78aa010240bd64c8589150d36453da0bd9",
+      "parent": "8937d728340ce79a5aa374bf5be3f021c9ea7fc9"
+    },
+    "path": "docs/studies/decade-scale-architecture-follow-through-2026-11-28.md",
+    "priorApproval": {
+      "recordType": "independent-research-handoff-review",
+      "reviewedAtUtc": "2026-11-29T01:18:11Z",
+      "verdict": "APPROVED",
+      "gitBlob": "3414f99c865201d46e1fbb61627497fe341f69d0",
+      "sha256": "1475afa4fca0b74c09947b74bf04cd5b5745ecb165feb03a224faf1611d00f62",
+      "bytes": 35220,
+      "receiptPreservedWithoutReplacement": true
+    },
+    "reviewedFile": {
+      "gitBlob": "dd7ec04107fe0f6267fb4e659b16b414826d5dcc",
+      "sha256": "ee47d4f8ae5c1c4bf69edc153dc7b6f4403da9d9f1d0fb509771044cdb53d7d4",
+      "bytes": 35394
+    },
+    "delta": {
+      "insertedBytes": 174,
+      "insertedLines": 3,
+      "insertion": "The [closeout record](../../evidence/reviews/decade-scale-architecture-2026-11-28/closeout.md)\nretains the owner audits, exact reviews and subsequent delivery observations.\n\n",
+      "position": "Immediately before ### Inspected source identities",
+      "exactInsertionOccursOnce": true,
+      "removalRecoversPreviouslyApprovedGitBlobAndSha256": true,
+      "remainingContentAndFrontmatterUnchanged": true
+    },
+    "link": {
+      "target": "evidence/reviews/decade-scale-architecture-2026-11-28/closeout.md",
+      "relativePath": "../../evidence/reviews/decade-scale-architecture-2026-11-28/closeout.md",
+      "targetExistsInCandidateTree": true,
+      "targetGitBlob": "92efa887c653503f9ad9ae689237313906035da0"
+    },
+    "blockingFindings": [],
+    "scope": {
+      "approvalCoversOnlyThisNavigationDelta": true,
+      "priorOwnerStatusActivationAndContractReviewRemainsUnchanged": true,
+      "closeoutReportAndOtherEvidenceContentsRequireSeparateReview": true,
+      "noCiSuccessOrPublicationStatusInferredFromNavigation": true,
+      "noNewNormativeOwnerBacklogContractOrAuthority": true
+    },
+    "method": {
+      "retrievedExactCommitTreeAndStudyThroughReadOnlyGitHubConnector": true,
+      "gitBlobAndSha256ComputedFromRetrievedUtf8Bytes": true,
+      "historicalLocalWorkspaceNotRequired": true,
+      "remoteMutations": 0,
+      "testReruns": 0,
+      "candidateEdits": 0,
+      "finalReviewUsesNoLocalFilesystemAccess": true,
+      "receiptDelivery": "JSON returned to parent for preservation; no new local receipt was saved."
+    }
+  },
+  "publicationReview": {
+    "recordType": "independent-closeout-publication-review",
+    "reviewer": "/root/platform_docs",
+    "decision": "APPROVED",
+    "reviewedAt": "2026-11-29T01:42:59.420Z",
+    "repository": "agent-teams-ai/engineering-research",
+    "candidate": "15b6925a2700f0e0b2debd422fcb005a4d7602f7",
+    "tree": "c6b8c0c9f626b2d16cf2a3b80f588679074c86dd",
+    "parent": "e83fc041b3e29ae045666b98db2145b7148944f3",
+    "publicationBase": "8937d728340ce79a5aa374bf5be3f021c9ea7fc9",
+    "reviewedFiles": [
+      {
+        "path": "evidence/reviews/decade-scale-architecture-2026-11-28/closeout.md",
+        "gitBlob": "a9951e66ad9cef66bf50fe4139e13ec94b3e6d5c"
+      },
+      {
+        "path": "evidence/reviews/decade-scale-architecture-2026-11-28/closeout.json",
+        "gitBlob": "3c66f6dbfcd6eccfe5dc46bb67929df81a1641a8"
+      }
+    ],
+    "study": {
+      "path": "docs/studies/decade-scale-architecture-follow-through-2026-11-28.md",
+      "gitBlob": "dd7ec04107fe0f6267fb4e659b16b414826d5dcc",
+      "reviewScope": "Unchanged from independently approved Orchestrator supplemental-navigation review; that separate receipt must accompany this one."
+    },
+    "findings": [],
+    "sourceChecks": {
+      "publicationParentChangesOnlyThreeDeclaredFiles": true,
+      "childChangesOnlyAlreadyStartedToAlreadyCreated": true,
+      "olderEvidenceFilesUntouched": true,
+      "platformAuditIdentityRetained": "99ef5423647c8a571619702b64d000cb5b58f7f941372eed4148d639d1cdee3e",
+      "centralContentReviewIdentityRetained": "1dc809abba824d2918019485a91ad6838d1fac74d3ba9cc7c86fcc9fd920fb79"
+    },
+    "nativeEvidence": {
+      "basis": "Compared report and JSON against this reviewer's previously downloaded source, run, job and full log readbacks; no re-download or rerun.",
+      "mismatches": [],
+      "sourceHead": "29b33cb7c68d93e5f860900696f7f937f8193f4f",
+      "syntheticMerge": "6d44d4efdd16e551784eefc100727bb98f505e79",
+      "actualMain": "1abb3d62e359b93920360b664bbcc43975954ca1",
+      "approvedTree": "b28a3308e175a608d5d6a281e2dc6d633975d110",
+      "prRuns": [
+        46210426165,
+        46210426166
+      ],
+      "mainRuns": [
+        46211208617,
+        46211208559
+      ],
+      "actualFullPnpmCheckPerLane": true,
+      "testTotalsPerLane": [
+        5912,
+        9
+      ],
+      "failCancelSkipTodoPerLane": 0
+    },
+    "scopeChecks": {
+      "nativePassSeparateFromV4Failures": true,
+      "noAllCiGreenClaim": true,
+      "ruleSuite403Disclosed": true,
+      "noFreshPracticalBypassQualificationClaim": true,
+      "localResearchCheckBoundToPreNavigationBlob": "3414f99c865201d46e1fbb61627497fe341f69d0",
+      "finalHostedResearchValidationStillRequired": true,
+      "plannedProductAcceptanceNotQualifiedByMarkdownOrExistingCi": true,
+      "existingOwnerAndAcceptedDecisionsPreserved": true
+    },
+    "v4ReviewLimit": "Terminal failure statements and exact error/timing distinctions agree with the embedded root job readbacks/excerpts and parent reports; this reviewer did not redundantly download V4 logs.",
+    "allowedPublicationDelta": {
+      "requiredAncestor": "15b6925a2700f0e0b2debd422fcb005a4d7602f7",
+      "onlyAdditionalPath": "evidence/reviews/decade-scale-architecture-2026-11-28/closeout-independent-review.json",
+      "condition": "Add the combined independent-review receipt with this receipt and the separately approved Orchestrator receipt retained unchanged; keep all existing candidate files byte-identical."
+    },
+    "reviewerRemoteMutations": 0,
+    "reviewerTestReruns": 0
+  }
+}
