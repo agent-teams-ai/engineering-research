@@ -1652,27 +1652,36 @@ the resulting main revisions; do not treat this handoff as acceptance.
 
 ### Current delivery handoff — 2026-12-01
 
-The preceding handoff is retained as historical evidence. The three
-documentation-only owner deliveries now have different exact reviewed heads:
+The preceding handoff is retained as historical evidence. Four
+documentation-only owner deliveries now have distinct exact reviewed heads:
 
 | Owner delivery | Exact head | Native result and remaining acceptance |
 | --- | --- | --- |
 | [Platform #70](https://github.com/agent-teams-ai/agent-teams-platform/pull/70) | `d90d5875ed8d5139bf60d7f0dc534fb2e8ada182` | [Architecture](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46530901425) and [Node compatibility](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46530901317) passed; managed Docs and independent approval remain incomplete. |
+| [Extension Foundation #76](https://github.com/agent-teams-ai/extension-foundation/pull/76) | `7f8db00785affdec1633a62aa381e937bf890438` | [Native CI](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46480456879) and commit identity [46480450857](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46480450857) passed. Trusted Docs [46480457039](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46480457039) failed before consumer validation on the Central repository-4 generation/qualification mismatch. Self-review [6123462377](https://github.com/agent-teams-ai/extension-foundation/pull/76#pullrequestreview-6123462377) found no actionable in-scope defect; independent review remains pending and the PR is Draft. |
 | [Orchestrator #117](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/117) | `48a51175fe4afba51fa9d5851bc90a41bbdde121` | [Architecture and host control](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/46530960262), including macOS and Windows, and documentation/dependency review passed; managed Docs and independent approval remain incomplete. |
 | [Runtime #269](https://github.com/agent-teams-ai/agent-runtime/pull/269) | `77502ada0236f2547dd96661dfff56c6a6024906` | [Native CI](https://github.com/agent-teams-ai/agent-runtime/actions/runs/46531028648) and [compatibility](https://github.com/agent-teams-ai/agent-runtime/actions/runs/46531028553) passed; managed Docs and independent approval remain incomplete. |
 
-All three are still open. The previously cancelled macOS attempts are
-historical, not a current test failure on Orchestrator #117. The five current
-consumer Docs failures (including Platform #72 and Orchestrator #111) have
-the same upstream policy rejection before consumer code executes. See
-[Central #477](https://github.com/agent-teams-ai/.github/issues/477).
+All four are still open. The previously cancelled macOS attempts are
+historical, not a current test failure on Orchestrator #117. The current
+consumer Docs failures (including Platform #72, Extension Foundation #76
+and Orchestrator #111) have the same upstream policy rejection before
+consumer validation. See [Central #477](https://github.com/agent-teams-ai/.github/issues/477).
 Do not interpret native checks as managed admission.
 
+The common contract-first authoring rule was delivered separately by
+[Central #499](https://github.com/agent-teams-ai/.github/pull/499), ordinarily
+merged at `6621fe57f25f4fbb44afb81733b6edaba2495832`. EF #76 retains the
+product-specific composition/admission proposal; it does not amend an ADR,
+publish a public SPI or authorize implementation.
+
 The selected strategic boundary and proposed owner-local acceptance cases
-are unchanged. The [latest research revision](https://github.com/agent-teams-ai/engineering-research/commit/f157ab61365fe7d66650c52a50079082ef4acdd6)
+are unchanged. The preceding Research revision
+[`09a17fa8`](https://github.com/agent-teams-ai/engineering-research/commit/09a17fa8cb3c9c301f7ca61d6d1abea875115aff)
 passed six CI jobs. Its successor-adoption/disposition model was reproduced
 again in Python 3.13.5: five of ten conflicting orders for identity-only
-acceptance and none for guarded acceptance. This remains an abstract model.
+acceptance and none for guarded acceptance. This remains an abstract model;
+the new handoff edit requires its own hosted validation.
 
 The [Platform cohort candidate #500](https://github.com/agent-teams-ai/.github/pull/500)
 and [host test #72](https://github.com/agent-teams-ai/agent-teams-platform/pull/72)
