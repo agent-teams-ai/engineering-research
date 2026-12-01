@@ -36,6 +36,14 @@ Read the current [working handoff](task-verification-handoff-2026-11-22.md) firs
 - [ReviewRouter Task Verification: PR UX and Freshness — 2026-11-10](reviewrouter-task-verification-ux-2026-11-10.md) — Original advisory opt-in, mutable-criteria freshness and rollout boundary.
 - [Task Verification: Audit, Experiments and E2E Qualification — 2026-11-10](task-verification-evaluation-plan-2026-11-10.md) — Historical audit and experiment proposal; use the current handoff for any next action.
 
+#### Historical Task Verification research — 2026-11-11–13
+
+The following follow-up studies preserve the dated architecture comparisons, bounded model-free experiments and raw receipts. The [working handoff](task-verification-handoff-2026-11-22.md) records the later owner-selected direction and current work boundary. Do not treat the historical Stage A/B proposal as an active instruction, reopen completed experiments, or use archived measurements as current qualification.
+
+- [Task Verification: Five Practical Implementation Options — 2026-11-11](task-verification-five-practical-options-2026-11-11.md) — Original comparable strategies, dated source evidence, estimates and counterexamples.
+- [Task Verification Architecture and Routing Follow-up — 2026-11-12](task-verification-architecture-and-routing-follow-up-2026-11-12.md) — Bounded model-free probes, OCR capability limits and historical routing proposal.
+- [Task Verification: Critical Architecture and Evidence Audit — 2026-11-13](task-verification-critical-architecture-and-evidence-audit-2026-11-13.md) — Later native managed OCR probes, comparator semantics and retained evidence; no live provider or production qualification.
+
 ### Agent Runtime: architecture, execution and durability
 
 - [Agent Runtime Industry Architecture Research](agent-runtime-industry-architecture-research.md) — Dated industry evidence migrated from Runtime with original source identities and limits.
