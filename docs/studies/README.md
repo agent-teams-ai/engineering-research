@@ -19,6 +19,10 @@ Grouped by research topic.
 - [Agent Memory for Multi-Agent Systems — 2026-11-30](agent-memory-multi-agent-architecture-2026-11-30.md) — Source-pinned comparison and bounded recommendation for shared real-time memory, authority, freshness, provenance, deletion and concurrent agents; no final architecture selected.
 - [Review Router Memory SDK Extraction](review-router-memory-sdk-extraction.md) — Existing portable provider contracts, product-owned authority mechanisms, generalization gaps and reuse boundaries.
 
+### Agent collaboration and evaluation
+
+- [Agent Collaboration and Enterprise Agent Benchmarks — 2026-12-01](agent-collaboration-and-enterprise-agent-benchmarks-2026-12-01.md) — Source-pinned survey of Colleague-bench, the τ-bench family, WorkArena++, τ^τ-bench and AgentBench; compares scope and limitations and identifies gaps for a future Agent Teams team/system benchmark without adopting a new product gate.
+
 ### Task verification, review and feedback
 
 - [Task Verification: working handoff](task-verification-handoff-2026-11-22.md) — D3 closeout, prospective team-task pilot proposal, evidence and historical research links. Start here for work with Hassan.
