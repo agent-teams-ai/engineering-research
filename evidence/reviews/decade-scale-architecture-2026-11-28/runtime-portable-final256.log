@@ -1,0 +1,82 @@
+$ node --import=./scripts/docs/portable-authoring-policy.mts --test --test-concurrency=2 --test-reporter=tap --test-reporter=./scripts/docs/portable-authoring-reporter.mts --test-reporter-destination=stdout --test-reporter-destination=stderr scripts/docs/portable-authoring-index.test.mts scripts/docs/portable-authoring-architecture.test.mts scripts/docs/portable-authoring-adr.test.mts scripts/docs/portable-authoring-evidence.test.mts scripts/docs/portable-authoring-qualification-plan.test.mts
+TAP version 13
+DOCS_RUN {"runId":"b5b09050-7239-446d-84dc-bb0d76243559","entryRoot":"/workspace/scratch/23d1c55ffd03/delivery/20261128-followup/runtime/worktree"}
+# DOCS_SCOPE {"id":"runtime-adr","pid":26,"runId":"b5b09050-7239-446d-84dc-bb0d76243559","entryFile":"/workspace/scratch/23d1c55ffd03/delivery/20261128-followup/runtime/worktree/scripts/docs/portable-authoring-adr.test.mts","start":1795902895624,"end":1795903188656,"scope":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-5raLKo","outer":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-5raLKo/t/atd-r-DLnnX7","inner":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-5raLKo/t/atd-q-m7YPgv/consumer","cwd":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-5raLKo/t/atd-r-DLnnX7","home":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-5raLKo/h","cache":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-5raLKo/c","temp":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-5raLKo/t","cleaned":true}
+# Subtest: portable authoring preserves runtime-adr
+ok 1 - portable authoring preserves runtime-adr
+  ---
+  duration_ms: 293045.230652
+  type: 'test'
+  ...
+# DOCS_SCOPE {"id":"runtime-architecture","pid":27,"runId":"b5b09050-7239-446d-84dc-bb0d76243559","entryFile":"/workspace/scratch/23d1c55ffd03/delivery/20261128-followup/runtime/worktree/scripts/docs/portable-authoring-architecture.test.mts","start":1795902895627,"end":1795903188961,"scope":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-N4IJed","outer":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-N4IJed/t/atd-r-gXqQ0V","inner":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-N4IJed/t/atd-q-girU1E/consumer","cwd":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-N4IJed/t/atd-r-gXqQ0V","home":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-N4IJed/h","cache":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-N4IJed/c","temp":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-N4IJed/t","cleaned":true}
+# Subtest: portable authoring preserves runtime-architecture
+ok 2 - portable authoring preserves runtime-architecture
+  ---
+  duration_ms: 293349.655829
+  type: 'test'
+  ...
+# DOCS_SCOPE {"id":"runtime-evidence","pid":194,"runId":"b5b09050-7239-446d-84dc-bb0d76243559","entryFile":"/workspace/scratch/23d1c55ffd03/delivery/20261128-followup/runtime/worktree/scripts/docs/portable-authoring-evidence.test.mts","start":1795903189395,"end":1795903497937,"scope":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-Y26zba","outer":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-Y26zba/t/atd-r-yPKiTl","inner":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-Y26zba/t/atd-q-iWT3SZ/consumer","cwd":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-Y26zba/t/atd-r-yPKiTl","home":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-Y26zba/h","cache":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-Y26zba/c","temp":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-Y26zba/t","cleaned":true}
+# Subtest: portable authoring preserves runtime-evidence
+ok 3 - portable authoring preserves runtime-evidence
+  ---
+  duration_ms: 308560.098211
+  type: 'test'
+  ...
+# Subtest: portable authoring preserves runtime-index
+not ok 4 - portable authoring preserves runtime-index
+  ---
+  duration_ms: 275331.941873
+  type: 'test'
+  location: '/workspace/scratch/23d1c55ffd03/delivery/20261128-followup/runtime/worktree/scripts/docs/portable-authoring-index.test.mts:4:1'
+  failureType: 'testCodeFailure'
+  error: 'Docs Protocol did not return JSON. stderr: '
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    docs (file:///workspace/scratch/23d1c55ffd03/delivery/20261128-followup/runtime/worktree/scripts/docs/portable-authoring-test-support.mts:143:12)
+    disposableRepository.attachTooling (file:///workspace/scratch/23d1c55ffd03/delivery/20261128-followup/runtime/worktree/scripts/docs/portable-authoring-test-support.mts:241:23)
+    async disposableRepository (file:///workspace/scratch/23d1c55ffd03/delivery/20261128-followup/runtime/worktree/scripts/docs/portable-authoring-test-support.mts:118:5)
+    async runPortableAuthoringScenario (file:///workspace/scratch/23d1c55ffd03/delivery/20261128-followup/runtime/worktree/scripts/docs/portable-authoring-test-support.mts:170:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# DOCS_SCOPE {"id":"runtime-qualification-plan","pid":326,"runId":"b5b09050-7239-446d-84dc-bb0d76243559","entryFile":"/workspace/scratch/23d1c55ffd03/delivery/20261128-followup/runtime/worktree/scripts/docs/portable-authoring-qualification-plan.test.mts","start":1795903466105,"end":1795903727645,"scope":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-vigyqT","outer":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-vigyqT/t/atd-r-SwQJ5D","inner":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-vigyqT/t/atd-q-7npZid/consumer","cwd":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-vigyqT/t/atd-r-SwQJ5D","home":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-vigyqT/h","cache":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-vigyqT/c","temp":"/tmp/runtime-portable-256-8aw1cgj3/fixtures/dq-vigyqT/t","cleaned":true}
+# Subtest: portable authoring preserves runtime-qualification-plan
+ok 5 - portable authoring preserves runtime-qualification-plan
+  ---
+  duration_ms: 261562.639494
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 832572.144225
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+AssertionError [ERR_ASSERTION]: nonpassing portable test: portable authoring preserves runtime-index
+    at assertPortableResults (file:///workspace/scratch/23d1c55ffd03/delivery/20261128-followup/runtime/worktree/scripts/docs/portable-authoring-policy.mts:29:41)
+    at reporter (file:///workspace/scratch/23d1c55ffd03/delivery/20261128-followup/runtime/worktree/scripts/docs/portable-authoring-reporter.mts:39:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async nextAsync (node:internal/streams/from:193:33)
+Emitted 'error' event on Duplex instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.11.1
+[ELIFECYCLE] Command failed with exit code 1.

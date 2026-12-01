@@ -272,3 +272,19 @@ These PR/main links are navigation to current owner state; the exact snapshots
 above remain the evidence for this review. Research cannot close their decisions,
 accept an ADR or authorize implementation. The current assignment remains
 Markdown documentation and review.
+
+### Publication disposition — observed 2026-12-01
+
+The November 26 review and its archived source pins remain historical; no claim
+is made that the later merged implementation has been independently requalified.
+The companion planning documents have since been merged: [Identity #1](https://github.com/agent-teams-ai/identity/pull/1)
+(2026-11-27, [6cf83fc5](https://github.com/agent-teams-ai/identity/commit/6cf83fc591b8fb0942fff0f840bc4a57c419b5d3)),
+[Review Router #1010](https://github.com/777genius/review-router-ai/pull/1010)
+(2026-11-27, [935202f3](https://github.com/777genius/review-router-ai/commit/935202f39136c8848b1f174a1758d1dfadb43f5e)),
+and [Platform #64](https://github.com/agent-teams-ai/agent-teams-platform/pull/64)
+(2026-11-28, [9e3526fa](https://github.com/agent-teams-ai/agent-teams-platform/commit/9e3526faf18a9a0ca9dab0e666c86d3107ebec4f)).
+[Orchestrator #111](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/111)
+remains open and in Draft at observed head `ac6784212d9714b6d0572c8e7112b37b573a06ab`.
+This is GitHub publication evidence only. Product-owner records, not this
+research or the merge of a planning PR, determine the current selection and
+qualification of account, session and provider contracts.

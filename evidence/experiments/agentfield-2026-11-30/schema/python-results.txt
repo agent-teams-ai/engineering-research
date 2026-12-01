@@ -1,0 +1,11 @@
+test_direct_parse_preserves_string (__main__.SchemaProbe.test_direct_parse_preserves_string) ... ok
+test_plain_dict_enum_extra (__main__.SchemaProbe.test_plain_dict_enum_extra) ... ok
+test_plain_dict_missing_required (__main__.SchemaProbe.test_plain_dict_missing_required) ... ok
+test_repair_changes_string (__main__.SchemaProbe.test_repair_changes_string) ... ok
+test_strict_parser_rejects (__main__.SchemaProbe.test_strict_parser_rejects) ... ok
+test_truncation_repaired (__main__.SchemaProbe.test_truncation_repaired) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

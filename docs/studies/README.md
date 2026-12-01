@@ -14,11 +14,19 @@ Imported studies retain original dates, versions and limitations. Historical pro
 
 Grouped by research topic.
 
+### Agent Memory & Knowledge
+
+- [Agent Memory for Multi-Agent Systems — 2026-11-30](agent-memory-multi-agent-architecture-2026-11-30.md) — Source-pinned comparison and bounded recommendation for shared real-time memory, authority, freshness, provenance, deletion and concurrent agents; no final architecture selected.
+- [Review Router Memory SDK Extraction](review-router-memory-sdk-extraction.md) — Existing portable provider contracts, product-owned authority mechanisms, generalization gaps and reuse boundaries.
+
+### Agent collaboration and evaluation
+
+- [Agent Collaboration and Enterprise Agent Benchmarks — 2026-12-01](agent-collaboration-and-enterprise-agent-benchmarks-2026-12-01.md) — Source-pinned survey of Colleague-bench, the τ-bench family, WorkArena++, τ^τ-bench and AgentBench; compares scope and limitations and identifies gaps for a future Agent Teams team/system benchmark without adopting a new product gate.
+
 ### Task verification, review and feedback
 
 - [Task Verification: working handoff](task-verification-handoff-2026-11-22.md) — D3 closeout, prospective team-task pilot proposal, evidence and historical research links. Start here for work with Hassan.
 - [Evidence-Based Feedback and Rework 2026-11-09](evidence-based-feedback-and-rework-2026-11-09.md) — Dated source audit of reviewer reuse, evidence freshness, controlled rework and existing Orchestrator authority; future gateway choice remains open.
-- [Review Router Memory SDK Extraction](review-router-memory-sdk-extraction.md) — Existing portable memory mechanisms, generalization gaps and scoped extraction alternatives.
 
 ### Agent Runtime: architecture, execution and durability
 
@@ -38,9 +46,11 @@ Grouped by research topic.
 - [Composition and Scale Evidence](composition-and-scale-evidence.md) — Reusable module-composition and scale lessons separated from consumer framework pins.
 - [Persistence Tooling Evidence](persistence-tooling-evidence.md) — Reusable persistence-tooling comparisons preserving dated evidence and current storage owners.
 - [Plugin System Research Index](plugin-system-research-index.md) — Pinned discovery of the published Extension Foundation research corpus and historical evidence.
+- [Headless Modules, Plugin Systems and Extension Architecture — 145 Research Passes in six campaigns, 2026-11-30](headless-plugin-and-module-architecture-2026-11-30.md) — Source-led synthesis of framework-neutral behavior, headless UI, custom UI isolation, extension contracts, lifecycle, supply chain, tenant security, version skew, reconciliation, marketplace governance and 145 research lenses across six campaigns, including plugin dependency resolution, package-management reuse non-fork extension composition, contract package authoring and ecosystem-scale failure modes. The [active register](headless-plugin-and-module-architecture-2026-11-30.md#maintained-evidence-and-priority-register-2026-11-30) distinguishes priorities, decisions, evidence, next tests and conditional triggers.
 
 ### Cross-product architecture and historical comparisons
 
+- [Decade Scale Architecture Follow Through 2026-11-28](decade-scale-architecture-follow-through-2026-11-28.md) — Current-source audit of costly-to-change contracts, existing coverage, first acceptance scenarios and bounded product-owner follow-through; includes agent start route and primary literature.
 - [One Agent Through Enterprise Execution](one-agent-through-enterprise-execution.md) — Industry mechanisms, native Temporal parity and qualification of both the minimum useful deployment and sustainable large-fleet execution, reviewed 2026-11-05.
 - [Architecture Follow Through from AutoGPT and Memory](architecture-follow-through-from-autogpt-and-memory.md) — Proposed owner-specific clarifications, already-covered requirements and rejected expansion.
 - [Initial Paperclip Comparison](initial-paperclip-comparison.md) — Historical prospective scores from the preceding comparison under its original five-group rubric.

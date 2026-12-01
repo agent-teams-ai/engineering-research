@@ -1,0 +1,23 @@
+=== RUN   TestOriginalSignature
+--- PASS: TestOriginalSignature (0.00s)
+=== RUN   TestSignedSubjectMutationRejected
+--- PASS: TestSignedSubjectMutationRejected (0.00s)
+=== RUN   TestWrongResolvedKeyRejected
+--- PASS: TestWrongResolvedKeyRejected (0.00s)
+=== RUN   TestProofCreatedNotInSignedPreimage
+    vc_test.go:131: signature alone does not authenticate proof.created
+--- PASS: TestProofCreatedNotInSignedPreimage (0.00s)
+=== RUN   TestProofMethodNotInSignedPreimage
+    vc_test.go:132: signature alone uses the supplied resolved key, not the proof method
+--- PASS: TestProofMethodNotInSignedPreimage (0.00s)
+=== RUN   TestProofTypeNotInSignedPreimage
+    vc_test.go:133: signature alone does not authenticate proof.type
+--- PASS: TestProofTypeNotInSignedPreimage (0.00s)
+=== RUN   TestUnknownRawClaimNotCoveredByTypedDecode
+    vc_test.go:134: unrecognized outer claim disappears before typed verification; not a verified claim
+--- PASS: TestUnknownRawClaimNotCoveredByTypedDecode (0.00s)
+=== RUN   TestDeclaredProofPurposeCheckedSeparately
+    vc_test.go:135: signature primitive accepts changed purpose; actual VerifyVC applies separate assertionMethod guard
+--- PASS: TestDeclaredProofPurposeCheckedSeparately (0.00s)
+PASS
+ok  	_/mnt/data/agentfield-vc-probe	0.007s

@@ -8,21 +8,341 @@ summary: Concrete alternatives and priorities inside existing Runtime, Orchestra
 
 # Preimplementation Decisions
 
-These decisions are bounded refinements inside existing product plans. They are proposed research follow-through, not a new cross-product release gate or a request to reopen accepted choices. The evidence is the [Paperclip dossier](../competitors/paperclip.md); the three local draft PRs retain applicability and acceptance ownership.
+These decisions are bounded refinements inside existing product plans. They are proposed research follow-through, not a new cross-product release gate or a request to reopen accepted choices. Evidence is maintained in the [Paperclip dossier](../competitors/paperclip.md) and [composition and scale study](../studies/composition-and-scale-evidence.md); each product retains applicability and acceptance ownership.
 
 ## Priorities before the affected implementation
 
-| Priority | Concrete work | Existing owner and smallest useful output |
-| --- | --- | --- |
-| P0: preserve authority | Freeze the actual runtime capability/outcome, identity/revocation and aggregate/transaction meanings needed by the selected feature | OD-004, OD-006, OD-012 and OD-032; one explicit owner contract and rejecting trace, not a universal abstraction |
-| P0: define the workload | State active executions, Runs, tenants, pools, provider limits, pending bytes, output/history and cleanup debt | Runtime C0 and existing deployment profiles; one large tenant and equivalent multi-tenant distribution |
-| P0: preserve consumption semantics | Separate durable usage facts, rating/views and authoritative hard reservations; state estimates, periods and permitted overshoot | Accepted ADR-0045 and open OD-024; D1 below |
-| P1: make queue and storage work bounded | Identify current claim/append transaction work, shared counters and actual source ordering | Runtime C1/C2/S2; D2/D3 below; measurements at the existing seam |
-| P1: prove safety under load | Exercise cancellation/renewal/cleanup while ordinary output, storage and provider work are saturated | Existing C2/C3 and native custody owners; retain identity and honest unknown outcomes |
-| P1: integrate a real slice | Use actual accepted role/process/store boundaries and one real harness/consumer | Existing S1–S5 and product feature owners; no wholesale framework build |
-| P2: qualify the complete profile | Run the actual Fully Local, self-hosted and managed compositions against their declared workload and failures | Existing profile/C3 owners; publish only the measured envelope |
+Current consolidation: **2026-11-27**, from the source-backed D/E cards and
+[A9/A10 follow-through](#second-campaign-discriminate-the-remaining-design-decisions)
+at [research checkpoint 9f5c0cbc](https://github.com/agent-teams-ai/engineering-research/tree/9f5c0cbc7581d74c28a331f33bc6a1b14d1956ee).
+This is the short action index; the linked records retain alternatives and evidence.
+P0 means before offering the affected guarantee, not before every unrelated delivery.
 
-Do not make every unresolved product decision block every library. Resolve the contract required by the current slice, preserve separate ordinary-runtime progress, and reconcile proposed cases with existing coverage before adding work. The central research itself creates no implementation approval ritual.
+| Priority and boundary | Existing baseline | Remaining bounded action and owner |
+| --- | --- | --- |
+| P0: effect authority and recovery | Execution generations, unknown outcomes and one canonical writer already have owners. | Runtime/provider and Orchestrator OD-032 owners name the actual receiver fence and supported failure profile; retain original command ID/receipt through lost ACK, restore and stale-writer attempts. A lease-only provider cannot advertise receiver-enforced safety. See E2/E5 and A10. |
+| P0: hard admission and physical release | C0-C3 already owns atomic grants, bounded fairness, control capacity and reclaim debt; Consumption Governance owns money. | Inventory each quota scope, transaction or finite share, physical resource and release receipt. Cover lease expiry while the process lives. When the selected scope spans independently admitted partitions, cover two partitions spending the last shared slot. Reuse C0-C3/D2; commercial reservations remain D1/OD-024. |
+| P0: causal activation and bounded data | OD-033 and output/event owners already describe causal budgets, durable waits, replay and backpressure. | Choose the dependent wait/wake protocol; cover self-wake without progress, explicit user stop, unknown effect and stale replay. Name count/byte/time limits and real DB/RPC/provider resources reserved for cancel/renew/reclaim. Owners: OD-033/026/027, output owners and Runtime S2/C0-C3; D3/A10. |
+| P0 when extending live-update profiles | The finite cooperative LMU profile is retained; streams, self-handover and recyclable realms are separate extensions. | LMU and the EF loader/Host owner select the relevant A9 mode. Specify lifetime through actual stream consumption, detached self-update intent, original cleanup and cumulative evaluation budgets. Logical retirement does not promise Node ESM unloading. |
+| P0 before selective replacement | GM owns composition facts; LMU owns the replacement plan. The finite whole-composition profile does not require minimal-subgraph replacement. | The LMU planner compares old/new dependencies, bindings, resource owners and compatibility. Preserve unrelated/shared owners; include affected dependants outside one root closure. Use A10's A/B/C/D case; no second graph compiler. |
+| P0 before durable plugin/state contracts | Artifact identity, installation permission, runtime authority and versioned state are separate; owner invariants remain authoritative. | State and extension owners define the compatibility horizon, old readers/writers, replay/cleanup paths and allowed migration. Rollback uses fresh authority. Name actual containment for an untrusted profile; a signature or Worker alone is insufficient. Use E6, EF OD-003 and Orchestrator OD-043. |
+| P0 before hosted partition/routing schemas | ADR-0079/0048/0065 retain placement, logical transfer and successor ownership. | Orchestration Scope retains project-to-runtime binding authority. Record stable logical identity, initial placement scope and hot-tenant workload before physical keys. A future cross-cell move separately preserves receipts, deduplication, custody and pending obligations; no implicit active-Run relocation. Owners: deployment/OD-038/039, Platform installation and AR C0; A9. |
+
+### Nov 28: smallest early owner decisions for useful plugin and fleet behavior
+
+[Operational competitor/source comparison](../technologies/modularity-and-extension-contracts.md#operational-plugin-parity-and-friction--source-follow-up-2026-11-28)
+adds evidence from OpenClaw, VS Code, Grafana, JetBrains, OSGi, Temporal,
+Envoy and a source-pinned Kubernetes Agent Sandbox warm-pool controller.
+This is a **research routing update**, not accepted product API, SDK,
+new admission, plugin permission policy or extra organization release gate.
+Use the existing owner plan, identify what it already covers, and accept only
+the smallest missing dependent design contract **before its implementation**.
+
+| When to decide | Already specified; do not redesign | Remaining first useful choice or rejecting witness |
+| --- | --- | --- |
+| Before a product publishes install/enable/disable APIs or a plugin catalog | EF E4/E5 separates installed artifact, enablement, grants, active generation, canonical data and cleanup. Product/receiver owns effects. | Name which owner persists the request and consent to **newly declared capabilities**; refusal must leave old useful work untouched. Identify cold metadata vs actual active/useful state and actionable reason before fixing any public UI or SDK shape. |
+| Before exposing a selective live replacement UX | GM owns immutable plans; LMU F4/F5 already requires old/new affected closure, shared resource retention and bounded retirement. | Decide whether a specific Host needs read-only update-impact reporting (changed/retained consumers, authority delta, held work, expected stop/restart and unknown result). A stale preview is not a permission grant or successful publication. Do not create a generic preview manager for ordinary static helpers. |
+| Before agents are allowed to update a plugin that their current turn uses | LMU F4/F5 already forbids self-wait and owns separate management intent; Orchestrator and Host own conversation continuation. | For the selected product, end/settle the holding turn, delegate the same update request and resume only from the actual applied/failed/unknown receipt under current authority. Test the old-turn/self-cleanup deadlock and duplicate resume. This is **product** E2E, not a new LMU generic conversation API. |
+| Before retaining or deleting installed plugin code and companion assets | EF E5 and LMU F4/F5 already separate generation, artifact, old clients, cleanup debt and physical release. | Include references held by delayed hooks, MCP/provider registrations, streams, and captured companion files as applicable; a reported uninstall must not erase bytes still needed by a live holder. Test unrelated plugin B remains useful during A's failed replacement. Preserve existing artifact-retention owner. |
+| Before a hosted warm sandbox pool becomes an admission resource | AR C0-C3 already owns quota, identity, fair dispatch, physical custody and observed capacity; no new scheduler is authorized. | At the chosen adapter, distinguish desired pool, informer-observed members, in-flight creates/deletes, truly Ready/claimable members and already-claimed resources. Under sustained arrival and stale cache, refuse double allocation, replenish without starvation and keep control progress; measure indexed/paced/jittered alternatives only if that profile is selected. |
+| Before large-scale observation/rollout schemas | Platform owns staged/accepted/observed installation; AR limits metric cardinality, queue bytes and control budget; Orchestrator owns causal replay. | Prove useful behavior after apply, not ACK or healthy-looking snapshot alone. Pin native worker versions through retained work, bound per-agent metric labels, and restore pending command/receipt IDs through version skew. Do not expose global scans or a synchronous Platform lookup on every agent step. |
+| Before claiming an industry-leading plugin author experience | EF E6 and shared LMU authoring route already require one external headless plugin, useful call and errors; optional UI remains optional. | Measure exact author steps, packed imports, cold startup, first useful result and refusal diagnosis for one independent Host. If a small typed adapter suffices, **stop**; do not invent a universal renderer, plugin DSL, separate registry, mandatory Wasm runtime or another lifecycle library. |
+
+**Priority rule:** these are P0 only before the *affected* public contract,
+Host adapter, schema or claimed profile is implemented. They do not block
+ordinary static Get Modular modules, Fully Local startup, unrelated product
+work or ongoing native foundation qualification. Qualify one positive and
+one deliberately rejecting case with the real owner. Record the selected
+variant, excluded guarantees, source/fixture identity and an exact link in
+the owning plan; close a row by pointing to existing equivalent coverage.
+No new universal readiness score or checklist per file.
+
+### Implementation decision and sizing packet (2026-11-28)
+
+Status: recommended engineering sequence for owner review, **not adoption of
+Q1-Q7, a new required gate, an implementation assignment or an approved public
+contract**. It refines the preceding early decisions and their existing owner
+plans, without counting their prior estimates a second time. The objective is
+competitive useful plugin behavior and narrow failure scope, not feature count
+or a claim that our current code outperforms OpenClaw.
+
+#### Source inventory and practical baseline
+
+| Exact inspected source | Reusable now | Remaining gap |
+| --- | --- | --- |
+| [LMU `da34ba61`](https://github.com/agent-teams-ai/live-module-updates/tree/da34ba61c0998acf526465ba047b4f5eab44d85b/src) | 1,529 physical TS lines in 15 production/export files (1,409 nonblank); one finite cooperative coordinator, invocation reservation, generations, compatibility, prepare, publish/lookup, useful adoption probe and original cleanup | Explicit stream lifetime, affected coherent cohorts beyond the single selected update domain, durable Host custody/restart and longer-lived execution profiles |
+| [EF candidate `de323977`](https://github.com/agent-teams-ai/extension-foundation/tree/de323977f1320280496d2d7f4d894b4a7beaef20/packages), [PR #70](https://github.com/agent-teams-ai/extension-foundation/pull/70) | 787 physical TS lines in 13 package source files (731 nonblank); typed contribution matching, inert bounded carrier, actual verified artifact adapter and admitted evaluation | Package admission/managed-toolchain delivery remains open. E4-E6 installation/state/grants, independent product integration, supported native containment and release are not yet supplied by these packages. |
+| [GM `e5bed69b`](https://github.com/agent-teams-ai/get-modular/tree/e5bed69b096949346b9c2ffeed24850f86abd406) | Public Core/Assembly 0.8.0 contracts, Resources, Observation, optional Effect, compiler diagnostics and explicit composition | No need for a second compiler, container or private lifecycle-kernel import; use public composition facts and qualify only an actual missing capability. |
+| [Runtime Stage K](https://github.com/agent-teams-ai/agent-runtime/blob/e8c12c5b3d659f6530d6e17c9242c180f3410ffe/docs/spikes/stage-k-capacity-fairness-results.md) | Accepted PostgreSQL 18.4 model: 32 concurrent claims for 8 slots, 10/10/10 equal-tenant grants, replay and reclaim controls, 300-grant soak | No agent/provider/worker launched in Stage K. Production C1-C3 allocator, real control capacity, multi-controller/native custody and fleet evidence remain distinct. |
+| [OpenClaw `de4d1cc8` manifest](https://github.com/openclaw/openclaw/blob/de4d1cc8c1d9361da01eae3f29ef347e3631fe4c/docs/plugins/manifest.md#generation-overlap), [handover eligibility](https://github.com/openclaw/openclaw/blob/de4d1cc8c1d9361da01eae3f29ef347e3631fe4c/src/plugins/plugin-turn-handover-eligibility.ts), [tool handoff](https://github.com/openclaw/openclaw/blob/de4d1cc8c1d9361da01eae3f29ef347e3631fe4c/src/agents/tools/session-tool-handoff.ts) | Explicit author opt-in to overlapping generations; serialized replacement otherwise; eligible model-step handover and detached terminal management intent | Transfer the useful principles, not its registry or Gateway authority. Overlap and handover are not equivalent; a process-wide reload stop is not the desired default for independent product areas. |
+
+The physical-line counts exclude fixtures/test API, package admission scripts,
+locks, configuration and documentation. These are source measurements, not
+release receipts or estimates of the entire repository. The exact candidate
+heads may move; use current owner evidence at implementation time.
+
+#### Recommended mechanism choices and alternatives
+
+R = achievable reliability within the explicitly stated profile, U =
+confidence in the recommendation from available source evidence, C =
+conceptual/operational complexity (10 is highest). These are engineering
+judgments, not measured availability. P/T are estimated **incremental
+handwritten production/integration TS and test/fixture lines**; alternatives
+within a question are not additive. A cheaper alternative with a weaker
+guarantee is not rated as if it satisfies the stronger guarantee.
+
+| Decision / alternative | R / U / C | P / T lines | Disposition |
+| --- | --- | --- | --- |
+| Q2: whole-Host drain and restart | 8 / 9 / 3 | 100-250 / 250-600 | Valid baseline and fallback; does not preserve independent useful work during restart. |
+| Q2: smallest coherent affected cohort using old/new GM plans and one owner CAS | 9 / 8 / 6 | 650-1,300 / 900-1,800 | **Recommended.** Separate update domains only where shared owners and state permit. Borrow compatible dependencies; replace or coordinate the actual affected closure. |
+| Q2: every module has an independently mutable generation and resolver | 5 / 6 / 8 | 1,500-3,500 / 2,000-4,000 | Reject as default. Cross-module authority/lifetime, reentrancy and shared resource costs; no need for a second resolver. |
+| Q5: retain admitted work through explicit finite operation/stream custody | 9 / 8 / 5 | 350-750 / 600-1,200 | **Recommended first profile extension.** Use current LMU lifetime owner and native Resources/Effect when selected. |
+| Q5: versioned safe-step agent handover within a continuing turn | 8 / 6 / 7 | 500-1,100 / 900-1,700 | Select only for a provider with a genuine checkpoint, after H1's basic authority/receipt contracts. Not arbitrary JS-stack or provider-session migration. |
+| Q5: automatic cancel/restart or replay of old work on update | 5 / 8 / 4 | 200-450 / 400-800 | Only explicit interruption with known safe restart semantics; unknown effects cannot be retried automatically. |
+| Q1/realm: finite trusted in-process evaluation budget, controlled restart | 8 / 9 / 3 | 180-400 / 300-650 | **Initial baseline.** Counter includes failed execution/validation; never claim ESM unload. |
+| Q1/realm: recyclable subprocess per compatible trust/resource cohort | 8 / 7 / 7 | 700-1,500 / 1,000-2,000 | Preferred later native experiment for continuous updates; process placement alone is not hostile-code isolation. |
+| Q1: existing qualified native executor for one Linux hostile-code profile | 8 / 5 / 8 | 900-2,000 / 1,400-3,000 | Preferred investigation where untrusted Node-compatible code is required. Reuse actual containment, receiver grants and custody; no isolation claim from a subprocess alone. |
+| Q1: Wasm/WIT adapter for one constrained capability ABI | 8 / 5 / 8 | 700-1,600 / 1,000-2,500 | Alternative experiment, assuming an existing maintained sandbox-capable runtime. Cannot replace arbitrary Node plugins. Qualify host imports, quotas, stop and actual isolation. |
+| Q1: JS Worker as the sole hostile-code boundary | 3 / 9 / 3 | 150-400 / 300-700 for trusted-worker plumbing only | Reject for hostile code; that cost cannot purchase the claimed security guarantee. No mandatory isolation runtime for ordinary modules. |
+| Durable install: existing Host-owned PostgreSQL state/receipt adapter plus reusable EF contracts | 9 / 8 / 6 | 1,200-2,400 / 1,700-3,200 | **Recommended initial test Host**; no second product authority, no implicit production adoption. |
+| Durable install: one generic global EF catalog/authority database | 5 / 8 / 8 | 2,500-5,000 / 3,000-6,000 | Reject conflicting authority. A catalog can be a derived discovery view, not the grant or active-head writer. |
+| Durable install: local file snapshot only | 7 / 8 / 3 | 250-600 / 400-900 | Can fit a narrower restart-only, single-writer fixture; cannot prove concurrent durable grant/effect and installation recovery. |
+
+For Q3, keep canonical business data with its owner, compatible reconstruction
+and explicit migrations; do not snapshot arbitrary plugin heap. For Q4, confirm
+actual useful new-generation work at the next eligible request/view boundary.
+For Q6, rollback is a fresh authorized compatible transition; otherwise use
+explicit recovery, compensation or fix-forward. For Q7, name the finite retained
+client/asset/receipt horizon in the selected profile. Never choose an arbitrary
+global retention duration or pretend to support indefinite offline clients.
+A product can stop waiting at a deadline, but cannot declare physical disposal
+or erase pending obligations because a deadline elapsed.
+
+#### Incremental delivery estimate (one complete trusted reference profile)
+
+These rows partition new work by semantic owner; existing GM/EF/LMU code,
+earlier spikes and toolchain PRs are not included. Use actual E4 state/receipt
+ports and their independent owner implementation first. The first Host may be
+a disposable qualification Host with real PostgreSQL and actual signed OCI;
+the second independently wired Host tests public packages, not a second stable
+SPI implementation. P and T are conditional estimates, not targets to fill;
+a proven existing implementation can reduce any row to zero.
+
+| Slice / existing owner | P lines | T lines | Engineer-days | R / U / C |
+| --- | ---: | ---: | ---: | --- |
+| A. Small typed author path, metadata and actionable first-use errors / EF E6 and existing GM builder | 200-450 | 350-700 | 3-6 | 8 / 8 / 3 |
+| B. Durable installation, enable/disable/remove, grant delta, expected revision, actual state and receipt adapter / EF E4-E5 and selected Host | 1,200-2,400 | 1,700-3,200 | 10-18 | 9 / 7 / 6 |
+| C. Coherent affected update groups, read-only impact, actual revalidation and unrelated-work continuity / LMU F4 and GM public facts | 650-1,300 | 900-1,800 | 6-12 | 9 / 8 / 6 |
+| D. Explicit stream custody, cancellation, old-generation drain / LMU F4/F5 | 350-750 | 600-1,200 | 4-8 | 9 / 8 / 5 |
+| E. Bounded cumulative evaluation, companion retention and controlled restart / EF loader, LMU and execution owner | 180-400 | 300-650 | 2-5 | 8 / 9 / 3 |
+| F. Joint installed/packed signed artifact journey and cross-owner fault cases not already counted in A-E / existing shared reference | 120-300 | 700-1,400 | 4-7 | 9 / 8 / 5 |
+| **Total A-F (conditional)** | **2,700-5,600** | **4,550-8,950** | **29-56** | 8 / 6 / 6 |
+
+Total handwritten P+T is 7,250-14,550 lines; review/fix and native qualification
+time is included in engineer-days, not calendar/CI queue time. Exclude upstream
+toolchain/admission completion, broad product implementation, production UI,
+cross-OS hostile isolation, marketplace, multiserver ownership and real fleet
+qualification. Allow approximately 150-400 additional SQL migration lines and 150-300
+configuration/documentation lines for the one fixture if required; their effort
+is already included in the B/F day ranges, not their TS totals. Estimates assume existing artifact
+verification, GM public composition/resources and LMU operation are usable.
+
+Optional, separately selected delivery increments (do not add them merely to
+complete a feature list):
+
+| Profile / existing owner | P lines | T lines | Engineer-days | R / U / C |
+| --- | ---: | ---: | ---: | --- |
+| G. One recyclable Node subprocess cohort, typed IPC and actual exit observation, not hostile-code containment / LMU + selected executor | 700-1,500 | 1,000-2,000 | 7-15 | 8 / 7 / 7 |
+| H1. Agent self-update intent, settlement of the holding turn, same-session receipt/resume and offered-tool identity / actual Run/Agent owner + Runtime | 600-1,300 | 1,000-2,000 | 6-12 | 8 / 7 / 6 |
+| H2. Safe model-step handover inside a continuing turn, only if the provider offers a qualified checkpoint / Runtime and Run owner, incremental beyond H1 | 500-1,100 | 900-1,700 | 5-10 | 8 / 6 / 7 |
+| I. One selected Linux hostile-code containment adapter and receiver/custody proof, assuming existing admitted executor primitives / Runtime Security and physical execution owner | 900-2,000 | 1,400-3,000 | 10-20 | 8 / 5 / 8 |
+| J. One Host-native management UI using the actual read-only explanation and current grants / product presentation | 350-800 | 500-1,000 | 4-8 | 8 / 7 / 4 |
+
+G and I are different guarantees. If the same native transport/lifetime code
+serves both, count it once after inventory. H1/H2 assume a real existing
+continuation authority, not building all Run Orchestration. H1 ends the old
+turn and resumes the same conversation; H2 preserves a selected continuing
+turn at a provider-supported checkpoint. These are not interchangeable.
+J excludes a universal UI schema and full marketplace.
+A-F + G + H1 + J is the conditional trusted interactive target: 4,350-9,200
+production/integration TS, 7,050-13,950 test/fixture lines and 46-91 engineer-days,
+including the one disposable reference, one recyclable cohort, one product
+handoff adapter and one management surface. It excludes H2/I, general product
+foundation, release and cross-platform work. This is an implementation budget,
+not a claim of comparative superiority; re-estimate at each selected seam. No credible cost estimate for all
+target runtimes/OSes or stable public SPI before their contracts are selected.
+
+#### Product contracts and fleet sequence before dependent implementation
+
+Use the existing [Runtime capacity plan](https://github.com/agent-teams-ai/agent-runtime/blob/main/docs/architecture/capacity-admission-delivery-plan.md),
+[Orchestrator OD-033](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-033-ooda-convergence-and-context-activation.md),
+[OD-043](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md)
+and [Platform integration plan](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/architecture/shared-research-integration-plan.md).
+Do not invent another shared scheduler, saga engine, cell directory or grant
+ledger. Treat these as earlier contracts for existing delivery owners.
+
+| C0-C3 or selected follow-up | Recommended first shape and invariant | P / T lines | Days; R / U / C |
+| --- | --- | --- | --- |
+| C0 | Name actual quota scopes, resource vectors, grant-opportunity bound, durable identities, data/control budgets, owner ports and support horizon before production schema. Reuse Stage K. | 0 production; existing model not recounted | 2-4; 9 / 8 / 4 |
+| C1 | Owner-local indexed PostgreSQL queue and reservation CAS, exact replay/expiry/cancel/accounting; bound pending bytes and receipts. Broker wake is not authority. | 1,000-2,000 / 1,500-3,000 | 8-15; 9 / 7 / 6 |
+| C2 | Bounded fair dispatcher, physical lease/fence/reclaim integration and actually reserved control capacity at downstream resources; real concurrent owners. | 1,500-3,000 / 2,000-4,000 | 12-22; 9 / 6 / 8 |
+| C3 | Typed observation, bounded hosted worker/cancel/restart and overload proof under the selected profile; current worker version through retained work. | 600-1,300 / 900-1,800 | 5-8; 8 / 6 / 6 |
+| Optional hosted warm pool | Desired vs observed vs in-flight vs claimable capacity, bounded indexed replenishment, sustained arrivals and cache lag, use real selected executor/adapter. | 500-1,100 / 700-1,500 | 5-10; 8 / 7 / 6 |
+
+C0-C3 subtotal: 3,100-6,300 production/integration TS, 4,400-8,800 test/fixture
+lines and 27-49 engineer-days, conditional on reuse of admitted ordinary
+execution/custody. Confidence in sizing is low (4/10) until C0 inventories
+the actual adapters; exclude new executor, business orchestration, multi-cell
+implementation and any fleet/host resource costs. Existing Stage K model is
+not production implementation. Warm pool and larger deployment are not in this
+subtotal.
+
+For a hard cap shared across independently admitted pools, start with one
+quota owner and measure contention. Conditional **increment beyond C1-C3**:
+
+| Alternative for one named shared quota | R / U / C | P / T lines; days |
+| --- | --- | --- |
+| One authoritative quota transaction serving two pools | 9 / 8 / 5 | 250-600 / 500-1,000; 4-8 |
+| Explicitly conserved finite shares, reclaim and rebalancing | 9 / 6 / 8 | 900-1,800 / 1,500-3,000; 10-18 |
+| Independent per-replica counters without conservation | 4 / 9 / 3 | 0 additional shared-cap code; reject for the shared-cap guarantee |
+
+The first two estimates assume the C1-C3 store, receipt and worker seams
+already exist, and cover only one quota/owner and two pools, not arbitrary
+cross-cell migration. Choose finite shares only when measurement justifies
+the added stranded-capacity, recovery and operational cost. See D2. Re-estimate
+on the selected topology; do not count ordinary C1-C3 twice.
+
+Before a product exposes model-step hot handover, Runtime/Run/Agent Context
+must bind the exact offered tool contract/version and selected implementation
+to the pending invocation and receipt. Do not validate old arguments against a
+new same-name tool or silently invoke another provider. At an admitted safe
+checkpoint, re-resolve compatible tools under current receiver grants and
+retain original command/effect identity. If the provider cannot expose this
+checkpoint, keep the admitted work pinned or report the explicit supported
+interruption; do not fake continuation. These are H1/H2 product-specific contracts,
+not a new shared LMU protocol or work added to the finite Host fixture.
+
+For physical cells, retain stable logical identities, a single placement/
+authority owner and exact effect/receipt identities now. Do not promise
+automatic cross-cell Run moves, global throughput or a 300k fleet from a single
+pool. A later hosted two-cell boundary requires actual source fencing,
+destination custody, migration/recovery and a named load envelope; production
+sizing remains open until placement/store/provider seams exist. Benchmark
+useful throughput, p95/p99 admission and control latency, memory, queue bytes,
+storage contention, cleanup debt and per-tenant fairness before changing
+physical topology. Use several cells only when workload/failure/tenancy
+requires them, preserving a real one-agent local profile.
+
+#### End-to-end implementation and review sequence
+
+1. Finish existing EF #70 and LMU #12 and their selected admission/toolchain
+   dependencies; do not add these new profiles to either current PR. Record
+   exact source and actual package availability/admission.
+2. Start A/B and C in existing semantic owners once their applicable contracts
+   are selected; keep pure authoring/static composition independent. Use real
+   typed plugin A/B with independent useful effects and actual signed artifacts.
+3. Verify rejected capability expansion and stale preview cannot change grants
+   or active generation. Install, invoke, update, disable, uninstall and
+   restart with canonical data preserved. Inject lost publish ACK, crash
+   between durable write and local route installation, conflicting request,
+   late callback and failed preparation. Preserve the exact original receipt.
+   A Host must refuse admission when its local routing view cannot establish
+   the selected authoritative revision. LMU currently reads a synchronous
+   inert owner snapshot while publication may settle asynchronously. The
+   durable Host adapter must define a bounded affected-domain admission
+   barrier across commit, local visibility, lookup and recovery; a stale local
+   projection cannot authorize new work. Verify crash on either side of the
+   commit and reconstruction on cold start. Do not treat an asynchronous
+   database commit and an in-memory assignment as one atomic operation.
+4. Test continuous unrelated work while replacing an affected cohort. A shared
+   mutable owner cannot be updated independently by two cohorts. Hold old work
+   and companion bytes until real settlement; reject excess retention, verify
+   actual release, repeat within measured budgets, and demonstrate fresh useful
+   B rather than just successful activation. Add D stream cancellation and
+   independent original cleanup. E does not claim unlimited in-process reload.
+5. Run F through the exact packed public surface in independent test Hosts,
+   retain source/artifact/environment receipts, native positive and deliberately
+   rejecting controls. Only later select G/H1/H2/I/J through their existing
+   owner paths and actual product integration. Proof of H1 includes the holding
+   turn ending, duplicate resume rejection, original unknown effect retained
+   and no unrelated interruption. No claim that a fixture is a product release.
+6. In parallel do C0 then the selected C1-C3. Reproduce the actual Stage K
+   counterexamples at PostgreSQL/worker/receiver seams; compare indexed claims
+   at sustained traffic and protect cancellation/reclaim under saturation.
+   Preserve the existing native engine selection and local delivery route.
+   Scale measured disposable workloads before selecting a new cell topology.
+
+Open choices requiring owner policy, not speculative code: the first actual
+untrusted execution/OS boundary (Q1), promised continuity versus explicitly
+allowed downtime for a given capability (Q5), and the compatibility/retention
+window for old clients (Q7). The bounded trusted reference can be planned and
+qualified independently. When a product requires a stronger profile, report
+its exact alternatives, denied guarantees, measured evidence and refreshed
+P/T/effort; do not silently upgrade the trust or availability promise. No
+additional broad architecture review gate is created.
+
+### Owner follow-through for competitive plugins
+
+The owner's expanded request on 2026-11-27 requires competitive modularity,
+plugins and live updates as target outcomes. The [plan-level comparison](../technologies/modularity-and-extension-contracts.md#plan-level-plugin-parity-target-2026-11-27)
+acknowledges competitors' substantial lifecycle designs and distinguishes
+target architecture from executed guarantees. The following existing owner
+records hold the concrete acceptance refinements; publication state remains
+visible in each linked commit or PR.
+
+| Owner and publication record | Existing document and required follow-through |
+| --- | --- |
+| [Get Modular #260](https://github.com/agent-teams-ai/get-modular/pull/260) | Compiler engineer handbook: selected-root closure versus affected old/new replacement, exact bindings and retained shared resources. |
+| [Extension Foundation #71](https://github.com/agent-teams-ai/extension-foundation/pull/71), [clarification #72](https://github.com/agent-teams-ai/extension-foundation/pull/72) | OD-003: complete installed-plugin journey, trust profiles, versioned headless/UI contracts and authoring proof. |
+| [LMU f38f2e63](https://github.com/agent-teams-ai/live-module-updates/commit/f38f2e634e7b9e28e4294f1ea8f7ead909e35ab9) | Foundation delivery plan: required continuous-update outcomes, applicable replacement modes, real stream lifetime, independent self-update and cumulative realm budgets. |
+| [Agent Runtime #264](https://github.com/agent-teams-ai/agent-runtime/pull/264) | Capacity delivery plan: quota scope and release receipt, actual downstream control reserves, receiver enforcement and unresolved physical custody. |
+| [Orchestrator #112](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/112) | OD-033 and OD-043: causal wait/wake and budgets, existing placement ownership, useful product lifecycle and compatible state/recovery. |
+| [Platform #66](https://github.com/agent-teams-ai/agent-teams-platform/pull/66) | Shared research integration plan: mixed-version rollout, distinct authority dimensions, qualified future moves and bounded offline/revocation behavior. |
+| [Engineering Foundation #489](https://github.com/agent-teams-ai/engineering-foundation/pull/489) | Executable capabilities, Deferred work: optional development-time conformance extraction with owner-supplied semantics and real-store/provider evidence. |
+
+These reviewed owner updates add a net **374 Markdown lines across eight existing
+documents**, separately from this research corpus and its review corrections.
+They add **0 production/integration LOC and 0 new test LOC**. The full journey
+is a required target; accepted finite envelopes and each owner's implementation,
+public-contract, isolation and release qualification remain distinct.
+Use these owner records for implementation sequencing and new estimates.
+
+### Smallest documentation handoff
+
+Close an item by linking existing owner coverage when it already specifies the
+law and rejecting scenario. Add only a missing decision, parameter, supported
+profile or counterexample to the existing plan/OD; preserve accepted ADR bytes.
+Research records a proposal and cannot accept a new runtime, isolation policy,
+public SPI, distributed topology or product capability.
+
+For each applicable item, leave one owner-local record with: selected scope;
+accepted invariant versus open mechanism; canonical owner; negative scenario;
+implementation trigger; and a link back to D/E or A9/A10. A current source
+inventory comes before any implementation estimate. Stop an extraction when
+the existing primitive and conformance already cover the case.
+
+**Initial minimal handoff estimate, before the expanded owner request:** about
+40-65 changed/added Markdown lines for this
+compact entrypoint, then roughly 150-250 lines across existing owner plans
+for minimal routes and missing acceptance details after checking coverage.
+The combined planning envelope is about 200-320 lines, not a requirement to
+fill that many lines. Confidence is 6/10; editorial complexity is 3/10.
+This excludes fully designing a new streaming, realm, transfer or quota profile.
+Such a decision keeps its own contract, alternatives and estimate with its owner.
+
+**Current code delta: 0 production/integration LOC and 0 new test LOC.**
+Finite-profile iterator/self-wait probes, ESM retention and GM root-closure
+semantics are not newly demonstrated defects of a supported consumer profile.
+Do not add completed EF/LMU work or the existing S1-S5/C0-C3 programs to this
+research as new implementation cost. D1-D3 implementation sizing remains
+unestimated (confidence 2/10); overlapping alternatives are not summed.
+
+P1 follow-through is a simple author-facing SPI and narrowly reusable
+conformance after checking existing coverage. Reuse GM Resources/Observation,
+Effect and the selected durable engine before proposing another shared runtime,
+stream library, scheduler, analyzer or global lifecycle state machine.
+Preserve the real one-agent local profile; qualify only the claimed workload.
+The current index creates no new release gate and does not block unrelated work.
 
 ## Three bounded implementation questions within existing owner decisions
 
@@ -307,6 +627,52 @@ existing release/compatibility and LMU mechanisms; no second update controller,
 universal migration language or permanent support for all past versions is
 proposed.
 
+
+## Fleet-scale follow-through — 2026-11-27
+
+The owner raised the long-term aggregate active-execution target to hundreds
+of thousands, while retaining one-agent Fully Local and Foundation-first,
+modularity, SOLID, Clean/Hexagonal Architecture, DDD, DRY and LMU direction.
+The [pinned source follow-up](../studies/composition-and-scale-evidence.md#fleet-scale-foundation-first-follow-up--2026-11-27)
+records the evidence, counterexamples, historical issues, capacity arithmetic
+and explicit limits. The [technology screen](../technologies/agent-execution-and-sandboxes.md#fleet-infrastructure-candidate-screen--2026-11-27)
+records ready mechanisms and what they cannot replace.
+
+The target differs from the accepted deployment document's tens of thousands.
+Reconcile through the owner-local documents and review; do not silently edit
+accepted ADR bytes, change a release gate or label the target measured.
+The current C0–C3, D1–D3, E1–E6, existing implementation readiness gates and
+ordinary Runtime S1–S5 remain separate. The following are **delta questions**
+inside those owners, not a new program that blocks every module.
+
+| When / priority | Owner route | Smallest useful reviewed output |
+| --- | --- | --- |
+| Before freezing cross-owner routing and persistence identities (P0) | Orchestrator deployment profile and OD-038/039; Platform placement/managed installation; Runtime C0 | One target workload + explicit placement/partition scope, route generation, authoritative mutation owner and handoff contract. Compare one-cell baseline, tenant-affine cells and concentrated-tenant split. Include failover and restore rejection traces. Do not build a multi-region control plane yet. |
+| Before attention-to-activation and scheduled retries (P0) | Orchestrator OD-033/026/027, existing asynchronous-question study, Runtime operation port | Durable cause, progress discriminator, wait predicate, retry budget and bounded reconciliation. Include Paperclip's documented no-progress continuation loop and stale wait projection as rejecting cases. No new universal workflow engine. |
+| Before cross-cell protected admission (P0) | E5, OD-012/031/032, Platform and Runtime security | Receiver enforcement of current route/execution/credential authority and approved freshness/cutoff; fail closed on stale evidence, partition and restore. OpenClaw's trust boundary is not a multi-tenant substitute. |
+| Before choosing durable state and extension SPI (P0) | E1/E6, Extension, Get Modular and LMU owners; product contracts and state migrations | A versioned feature-owned invocation boundary, compatible old-generation custody, migration/rollback/retirement obligations and trust profiles. Use existing GM/LMU fixtures and representative independent Hosts; no distributed hot replacement claim from a cooperative in-process pass. |
+| Before committing output and journal physical schema (P0) | OD-009/018/024/030, D3, AR S2/C0 | Workload-bytes and retention matrix, cursor scope, bounded batches/replay, payload reference, canonical-versus-projected output, connection budget and isolated control path. Prove lost cursor, large payload, slow subscriber and replay after retention. |
+| Before capacity policy implementation (P0) | D1/D2, OD-024, AR C0–C3 | Distinguish commercial reservation, technical multi-resource admission, provider quota and custody. Compare Kueue-style usage fairness and existing Stage K policy, cross-pool escrow vs centrally serialized hard limit, progress and stop under saturation. |
+| Before each qualified capacity increment (P1) | Existing reliability and deployment gates, EF conformance and AR/Orchestrator owners | Report a one-agent local profile and separate synthetic/real worker/real provider levels; concentrated tenant, multi-tenant, restart, reconnect, slow storage, partial rollout and provider failures. Publish observed envelope only, never extrapolate linear scaling. |
+
+**Recommended execution order:** first resolve placement, durable identifiers
+and authority contracts required by the initial slice; in parallel qualify
+LMU/GM/Extension boundary mechanisms and deterministic rejecting fixtures;
+then design the bounded owner-local storage, replay and causal admission
+contracts; finally qualify progressively larger actual deployments using
+their existing gates. Earlier ordinary module development may proceed wherever
+its accepted owner contracts are unaffected. Platform, AR and Orchestrator
+each retain independent authority. No standalone dependence on Platform is
+introduced.
+
+The next owner review should choose the actual placement scope and movement
+policy, traffic/retention and failure assumptions, version compatibility
+horizon, and relevant external service limits. Do not estimate implementation
+LOC for an unselected topology or repeat previous D/E card estimates as
+fleet capacity evidence. Review source observations and alternatives with
+independent critics before owner acceptance; this follow-up has not received
+independent review or executed load tests.
+
 ## Product-specific follow-through
 
 | Owner/repository | Already required or accepted | Proposed future delta and activation scope | Remaining owner decision |
@@ -326,3 +692,234 @@ All three drafts should link one shared research record and keep their decision 
 - **A3 — Orchestrator transport and runtime boundaries:** [`eventing-and-reliability.md`](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/981dd836ca3d35b764561bdc11dc2e0544d83416/docs/architecture/eventing-and-reliability.md), [`runtime-boundary.md`](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/981dd836ca3d35b764561bdc11dc2e0544d83416/docs/architecture/runtime-boundary.md), [`deployment-profiles.md`](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/981dd836ca3d35b764561bdc11dc2e0544d83416/docs/architecture/deployment-profiles.md).
 - **A4 — Platform boundary/profile ownership:** [`platform-orchestrator-boundary.md`](https://github.com/agent-teams-ai/agent-teams-platform/blob/7f6eb3746c07dc01751c29a8dbc62e50b5f7ad6d/docs/architecture/platform-orchestrator-boundary.md), [`ADR-0010 fully local V1`](https://github.com/agent-teams-ai/agent-teams-platform/blob/7f6eb3746c07dc01751c29a8dbc62e50b5f7ad6d/docs/decisions/0010-fully-local-v1-and-shared-backend-profiles.md).
 - **A5 — existing runtime append and source contracts:** [`S2 operations contracts`](https://github.com/agent-teams-ai/agent-runtime/blob/4bdc93a43b58469f60ca10c0dca512824650c8ac/docs/architecture/agent-runtime-architecture-program-s2-operations-storage.md#L230-L281), [`S3–S5 source/replay distinctions`](https://github.com/agent-teams-ai/agent-runtime/blob/4bdc93a43b58469f60ca10c0dca512824650c8ac/docs/architecture/agent-runtime-architecture-program-s3-s5-features-host.md#L241-L247), [`foundation output/cursor semantics`](https://github.com/agent-teams-ai/agent-runtime/blob/4bdc93a43b58469f60ca10c0dca512824650c8ac/docs/architecture/agent-runtime-greenfield-foundation-plan.md#L250-L259).
+
+## Pass 9: owner-specific deep follow-through and foundation extraction — 2026-11-27
+
+This is a candidate delta to the existing docket, not accepted product
+implementation. The [deep source/incident study](../studies/composition-and-scale-evidence.md#deep-follow-up-live-plugin-custody-and-openclaw-failure-history--2026-11-27)
+and [extension](../technologies/modularity-and-extension-contracts.md#deep-extension-lifecycle-candidate-screen--2026-11-27)
+and [execution](../technologies/agent-execution-and-sandboxes.md#pass-8-additional-fleet-and-recovery-candidate-discrimination--2026-11-27)
+catalog screens supply evidence. No source observation implies our existing
+design is deficient. The earlier baseline already covers most fundamentals;
+this pass prioritizes specific decisions and adverse cases that could change
+an expensive implementation boundary.
+
+### Product and foundation decisions to settle first
+
+| Priority / owner | Existing direction, precise delta and rejecting evidence |
+| --- | --- |
+| P0 — Orchestrator OD-033, OD-038/039 and Platform/AR placement owners | [OD-033](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/3dccf2c53bf11f3939a19734a58f5e64d96673d0/docs/open-decisions/OD-033-ooda-convergence-and-context-activation.md#L246-L255) already separates placement from stable identity, causal quotas and current writer. Before choosing schemas/routing keys, select the actual semantic partition and authority directory, the minimum transferable group and how a large tenant spans partitions without splitting one Run/aggregate. Compare tenant-affine cells, tenant+owned-group placement and one initial cell. Specify migration/restore before and after authority transfer; source loss, delayed old writes, partial copy, conflicting rehome and stale directory, plus inability to reach global Platform. Reject global hot-path lock or Platform lookup for every operation. |
+| P0 — Orchestrator OD-033, OD-032, OD-024 | Existing classification, no-op fingerprints, causal bounds and safety lanes are strong. Add Paperclip-derived fixtures for unknown error codes, SQL selector versus domain decision disagreement (if SQL prefilters), user-owned stops, wake from a self-authored message, stop/approve race, and external acceptance uncertain. Persist original wait reason and cause/budget; sleeping child/parent do not spawn unbounded wakeups or mint quota. Keep stable business identity, operation attempt and effect identity separate. |
+| P0 — Agent Runtime [generation model](https://github.com/agent-teams-ai/agent-runtime/blob/cae4d350c947cd9f74bc04130531527c9a36baeb/docs/architecture/execution-generation-model.md), [capacity plan](https://github.com/agent-teams-ai/agent-runtime/blob/cae4d350c947cd9f74bc04130531527c9a36baeb/docs/architecture/capacity-admission-delivery-plan.md#L118-L210), C0–C3 | Already specifies atomic grant/accounting, tombstones, bounded fairness, control reserve and physical reclaim. Add comparison of storage fence vs lease-only provider, actual receiver stale-write rejection, cold resume of approved tool input, logical operation distinct from physical process/workspace, exact resource-specific receipts. Test a hot tenant, sustained arrival while warm pool replenishes, throttling at provider/API, stop after a new owner admitted, grant vs cancellation and old observer vs new session. Use exact provider capability/profile admission instead of one deceptive uniform guarantee. |
+| P0 — Platform [managed installation](https://github.com/agent-teams-ai/agent-teams-platform/blob/76fc9734f6128b78c7a8b1bc858859fb1cbe835a/docs/architecture/managed-installation-control.md#L22-L156) | Already separates eight authority dimensions, signed plan, desired/accepted/observed state and offline/restore rules. Preserve those. Explicitly evaluate placement directory ownership, partition-move receipt and authority anchor, gradual per-cell version rollout, stale grant/revocation freshness, budget distribution and lost Platform connectivity. Preserve local/self-hosted independence. Use hierarchical allowance only with exact conservation and reconciliation; temporary grant expiration alone never frees still-occupied physical capacity. |
+| P0 — Extension Foundation | Add conformance case inventory to existing admitted host safety/profile gates: verified import closure including native assets; disallow unknown executable ingress; grants bound to instance and effect target; explicit same-process trusted vs disposable worker vs hostile isolated host profiles; stable digest is not authorization. Cold catalog/installed vs actual active vs useful capability must not collapse. Test late lazy import, premature GC and accumulated artifact quota, selective plugin update and remote UI bridge access. Do not require hot reload for pure/built-in modules. |
+| P0 — LMU | Existing Programme C and operation contract already address most of these laws. Add specific negative fixtures: independent Hosts with same plugin ID; unaffected plugin remains live; old callback cannot delete successor resource; explicit borrowed dependency; handover/self-update during active call; retained lazy import; event-loop stall and original disposal completion; failed prepare plus subsequent replacement; repeated updates exhaust retiring bytes and reject admission safely. Distinguish API response, actual useful new generation and physical old-code reclamation. Apply in existing C1–C7 scope where supported, not a new all-product gate. |
+| P1 — Get Modular and Engineering Foundation | GM owns deterministic closure/bindings and qualified resource mechanisms. For large graph, test incremental affected-set correctness against full recomputation before optimizing; avoid global resolution/state. Engineering Foundation remains development-only: qualify authoring restrictions and negative runtime contracts with existing executable capability/evidence routes, not a second runtime checker. Use meaningful installed consumer tests and mutation cases, not folder counts. |
+
+### Fleet envelope and decision criteria
+
+The target is now hundreds of thousands of *actually admitted concurrent
+executions* across independent Runs, not idle identities or merely queued work.
+Retain the existing Orchestrator V1 distinction: per-Run capacity and local
+one-agent qualification are separate. An illustrative 300k active execution
+scenario with a 30s heartbeat creates 10k heartbeat observations/s; with 1
+event/s and 1 KiB each it yields 300k events/s and about 26.54 decimal TB/day
+before replication/indexes. Changing event rate by 10x changes raw bytes
+by 10x. This is arithmetic, not measurement or an assumption that every
+profile uses per-agent heartbeat. Avoid per-agent connection/subscription/sidecar.
+Separate control, domain commands, journal, token/output streaming, artifacts
+and metrics. Define work rates, resident worker/agent memory, provider quota,
+backpressure, largest tenant and Run, retention and hardware explicitly.
+
+**Choice sequence:** establish semantic owner partition and directory/revision
+contract now; use one logical cell and owner-local transactions first; prove
+duplicate, unknown result, restore and handoff via controlled fixtures before
+real multi-cell deployment; then scale through 1, 1k, 10k, 100k and 300k+ in
+existing qualification plans. These are proposed experimental increments, not
+extra global release prerequisites. Do not split a Run or weaken semantic
+invariants to meet a capacity number. Define negative proof (stale writer,
+one hot partition, slow store, reconnect storm, quota exhaustion, cold recovery,
+partial rollout) before choosing implementation. Real provider runs, simulated
+sessions, scheduler fixtures and end-to-end concurrent agents remain separate.
+
+### Potential reusable libraries — no speculative repository creation
+
+The following are candidates for a mechanism with named intended consumers,
+not a new umbrella Foundation runtime. Follow the organization's existing
+library-first extraction/admission rule. Estimates are incremental design,
+adapter and fixture effort for a *small discriminating slice* reusing existing
+primitives, excluding production fleet delivery, generated code and vendor
+code. Value / complexity / confidence (1–10) are ordinal judgments. A
+reliability gain is expected only after qualification; no new code exists here.
+
+| Candidate seam | Intended consumer / existing owner | Value / complexity / confidence | Proposed discriminating slice / decision |
+| --- | --- | --- | --- |
+| Resumable subscription application contract | AR output, Orchestrator SDK, ReviewRouter/client streams; existing Centrifugo, GM/Effect | 9 / 5 / 8 | 100–350 TS adapter + 250–700 fixture LOC. Separate transport position from committed application state, atomic snapshot+watermark, replay overlap, slow apply, cancel/resnapshot and stale tenant/generation. Compare existing SDK recovery first; extract narrow owner-neutral reducer/cursor law only if distinct consumers fit. |
+| Durable operation receipt and reconciliation helpers | LMU updates, Platform installation, AR provider effects; domain owners retain state and policy | 9 / 7 / 7 | 150–450 adapter + 300–900 fixture LOC for one unknown-commit case. Reuse existing storage CAS/outbox/workflow engine; generic receipt lookup/retry classification only if semantics genuinely common. Do not share domain enums, add a canonical ledger or create another durable engine. |
+| Bounded work/control and resource-limit laws | AR admission, Orchestrator dispatch, background jobs and gateway; existing Effect and AR | 9 / 7 / 7 | 100–350 adapter + 300–800 fixture LOC. Compare native semaphore/queue/rate limiter with typed count/bytes/resource-vector budget and reserved control path. Local primitive cannot implement global fairness or financial quota; initially share contracts and tests, not a universal allocator. |
+| Generation-aware rollout / resource custody | LMU, GM Resources, EF artifact admission, Platform/AR native custody | 10 / 8 / 9 | Existing projects already own it. No new library. Add selective replacement, old callback, retained artifact, observed stop and cleanup debt tests inside the proper owner. |
+| Contract/failure-model fixture kit | Engineering Foundation dev-only, EF/GM/LMU conformance and product owners | 9 / 5 / 8 | 100–300 harness + 300–800 fixtures LOC for one deterministic clock/scheduling/replay scenario. Reuse fast-check/native runner/Testcontainers/Toxiproxy; allow independent model/oracle, seed, real adapter evidence and negative mutation. No runtime import or mandatory DSL. |
+| Typed API evolution / compatibility | Engineering Foundation, product-owned SDK/ports | 8 / 4 / 8 | Existing Buf/JSON-schema/API compatibility capabilities first. Reuse only exact available checks; no additional schema registry or global DTO library. |
+| Credential/authorization and metering mechanisms | Existing identity/account gateway, Payments SDK, Platform and Orchestrator owners | 8 / 8 / 6 | No new universal IAM/billing library. Existing qualified owners, policy-specific authorization and exact quantities; compare a narrow adapter only when real duplication exists. |
+
+### Pass 10: critical counter-review and stop conditions
+
+This is an author counter-review (not independent reviewer approval). The
+counterarguments narrow the proposals, and remain part of the record:
+
+- **Overengineering critic:** a cell router, workflow engine, dynamic module
+  host and resource scheduler for every local feature would sacrifice small
+  profile usability. Keep static composition and one logical cell; only
+  replaceable/independently owned capabilities need the applicable boundaries.
+- **DRY critic:** sharing a generic Run/Task/Generation state machine creates
+  cross-product ownership coupling. Keep semantic domain models independent;
+  reuse tested technical operations and conformance laws. No second lifecycle,
+  scheduler or authorization authority.
+- **Security critic:** cooperative local scope, signed artifact, process-local
+  refcount or successful lease check cannot prove tenant isolation, receiver
+  fencing or external effect safety. Use exact profile evidence, durable
+  receiver enforcement and fail-closed unsupported operations.
+- **Performance critic:** per-agent objects, global sequencing, fanout and
+  unbounded caches can hide cost in a modular design. Measure per-hot-key
+  work, serialized transaction latency, queue bytes, control progress and
+  retention; bound the affected graph, avoid blanket recomposition.
+- **Evidence critic:** historical issues do not prove current defects; source
+  tests were inspected, not executed. Source excerpts identify mechanisms and
+  hypotheses, not comprehensive competitor correctness. No independent review,
+  production benchmark, license verification or installed compatibility was
+  performed. Do not refresh ranked competitor scores from these unequal
+  scenarios. Recheck exact sources before owner acceptance.
+- **Delivery critic:** existing C0–C3, D/E, S1–S5, OD and Foundation plans
+  already own the important work. Route discriminating additions into those
+  plans only after owner review. Stop an extraction/adoption experiment when
+  the existing primitive already covers the law, the second consumer does not
+  fit, or complexity/operating cost exceeds demonstrated benefit.
+
+The next action is owner review of the concrete delta and existing fixture
+coverage, prioritizing partition/authority, LMU generation/retention, and
+bounded execution. No accepted ADR, production code, runtime dependencies,
+release gate, or existing qualification receipt was modified by this research.
+
+## Second campaign: discriminate the remaining design decisions
+
+Follow the [new evidence and local probes](../studies/composition-and-scale-evidence.md#second-deep-campaign-executable-lmu-boundary-and-competitor-implementation-review--2026-11-27).
+These A9/A10 follow-throughs narrow earlier recommendations, not create a
+new approval gate. The finite cooperative profile, owner ADRs and qualified
+artifacts remain valid. The experimental results concern exact slices and
+abstract models, not production qualification.
+
+### A9 — Select mechanisms per actual capability and boundary
+
+**P0: before approving a continuous or distributed LMU profile.**
+Keep finite typed request/response as the first low-risk profile.
+Do not promise hot replacement of every module: distinguish four alternatives
+for already admitted work, chosen by the capability owner before implementation.
+
+| Mode | Exact applicability and retirement condition | Rejection boundary |
+| --- | --- | --- |
+| Pin and drain | Finite/cooperative calls; existing generation affinity, original close/retire receipts; new admissions route to published successor. | Indefinite stream, unregistered spawned work or self-retirement wait without separately owned lifetime. |
+| Explicit safe-boundary handover | Step/turn has a versioned checkpoint, pending-write/effect/approval IDs, resumable protocol; all affected dependencies support transfer. | Arbitrary JS continuation/iterator, partially executed opaque tool, unproven compatibility, unknown irreversible external effect. |
+| Quiesced exclusive-resource transfer | Old generation stops admitting, receiver revocation and resource disposition observed, then successor receives ownership. | Overlap while old external writer or exclusive resource remains authoritative. |
+| Retire a recyclable realm | Typed RPC/worker/process boundary, stable facade, exact realm/incarnation and resource owner; observe stop plus separate remote obligations. | Assuming ESM unloading from deleting a cache entry, treating worker exit as cleanup of all descendants/external effects, or equating worker thread with hostile-code isolation. |
+
+The measured EF evaluation retention and LMU finite identity budget make
+unbounded in-process cache-busting a rejected default for indefinite service.
+Retain cumulative realm evaluation/byte budgets in the actual loader owner,
+not only a count of live generations. Compare bounded in-process restart
+versus recyclable shared-trust cohort realm; use separate isolation for
+untrusted providers. A coherent realm may host multiple modules; a business
+agent need not own a separate Node process or composition graph.
+For long-lived stream/callbacks define open/next/close/cancel, owner and
+generation/epoch, bounded buffer and replay position. Compare native
+Effect scoped streams and GM Resources first. Borrowed observation is not
+an event ledger. Do not add a second lifetime library.
+
+Self-update uses a separately owned management executor and request lifetime.
+A capability may observe acceptance of a typed request; it cannot wait for its
+own retirement. The executor owns completion independently of the caller;
+preflight detects known reentry cycles.
+The existing Host management/invocation boundary should remain narrow.
+For old-work saturation, retain current LMU semantics (adoption observation
+may be refused); evaluate bounded reserved control/observation capacity or
+explicit deferred observation before claiming availability of new-generation
+work. Do not bypass the configured work limit just to report healthy.
+
+**P0: before hosted partition and migration choices.** 
+Separate topology assignment from product authority and technical custody.
+The accepted [ADR-0079](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/3dccf2c53bf11f3939a19734a58f5e64d96673d0/docs/decisions/0079-runtime-authority-binding-cutoff-and-disposition.md#L84-L205)
+owns the boundaries; do not add a second binding writer. Prefer stable
+owner-local keys with one authoritative aggregate writer and independent
+execution/observation lanes. Begin with single logical placement and no
+automatic movement of active Runs. A future cell rebalancing capability
+needs a separately selected transfer policy, authoritative barrier and
+monotonic generation, exact transferred obligations/receipts, receiver
+fencing, recovery and rollback as forward revision. The physical partition
+key is not automatically identical to tenant, project, Run or agent ID.
+Compare tenant/project affinity and partitioned execution under the
+largest tenant/hot-key stress; retain one aggregate transaction boundary.
+Re-use [ADR-0048](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/3dccf2c53bf11f3939a19734a58f5e64d96673d0/docs/decisions/0048-single-persistence-authority-and-logical-transfer.md)
+logical transfer and [ADR-0065](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/3dccf2c53bf11f3939a19734a58f5e64d96673d0/docs/decisions/0065-immutable-run-plan-and-work-placement.md)
+staged successor/quiesced fallback instead of reopening them. A transport
+route directory is rebuildable; authority cannot be reconstructed from
+routing cache or ordinary observation.
+
+**P0: before distributed admission.** 
+The DBOS source and four bounded models identify discriminating tests:
+per-row locks do not serialize a shared hard limit across disjoint
+partitions; time expiry is not physical release; retry after move requires
+receipt continuity. Keep Runtime's existing capacity plan (C0-C3) and
+Orchestrator's OD-033 causal budgets. Compare a single scoped atomic
+budget, fixed per-cell quotas and bounded escrow grants with conservation
+and epoch; the second/third are useful only if the atomic shared scope
+is measured as a bottleneck. Keep technical concurrency, resource custody
+and money separate. Fencing is enforced by the actual technical receiver;
+an Orchestrator binding revision is opaque correlation to AR. Preserve
+debt and uncertain receipts across interruption and reactivation.
+
+**P1: rolling deployment.** 
+Reuse existing EF/LMU, Platform managed-installation and Orchestrator
+OD-043 decisions. Desired state, verified staged artifact/plan, accepted
+installation, active generation, authority observed, useful work, original
+retirement and physical release are distinct. Validate old/new contract
+versions at the receiver; pin stateful work until a supported transfer.
+No old authority revival on rollback, no incompatible schema change while
+old readers/writers are retained. Compare initial finite whole-Host
+restart with scoped rolling deployment; canary per actual capability
+and fault domain only when the hosted profile needs it.
+
+### A10 — Adversarial acceptance docket, reuse, and decision reversibility
+
+| Proposed test / owner | Concrete oracle and failure injection | Smallest next deliverable |
+| --- | --- | --- |
+| LMU / EF: indefinite stream, self-update and partial preparation | old/new result identity; original close once; rejected self-wait or detached intent; preflight failure leaves previous active; close escaped iterator or explicitly fence it; new-work refusal does not fake adoption | extend existing finite tests only for in-scope behavior; separately qualify new streaming/realm profile through actual owner gate |
+| EF / GM: retention vs logical retirement | repeated exact digest and different versions; measured cumulative eval/heap/ArrayBuffers and live instances; failed export validation may have executed top-level; late owned cleanup; terminate selected realm; no claim of all memory freed from exit alone | bounded native Node24/26 test of one real consumer capability, compare fresh isolated realm vs finite cooperative restart |
+| GM: root closure vs affected closure | A->B->C and A->D; replace/remove A, mutate binding/ordered-many and compare old/new plan; D cannot be missed just because root C excludes it; unchanged shared resource not blindly recreated | use existing public plan and LMU planner, benchmark full pipeline vs incremental only if required |
+| Orchestrator / AR / Platform: stale authority and lost ACK | after committed dispatch before receipt, after source freeze/copy/transfer, stale route, restore old database, expired lease, duplicate original ID and conflicting digest; actual receiver refuses stale mutation; no implicit Run relocation | cross-owner conformance experiment for selected topology; one authoritative writer in each existing boundary; no global epoch authority for all domains |
+| AR: quota/custody under hot shard and partition | two distinct partitions simultaneously consume last slot; expire without stopping process; cancellation/fan-out/renewal and unknown settlement; no over-allocation under the promised hard cap; control lane progresses at saturated data capacity | real bounded PostgreSQL/native-provider test in existing capacity/contained-turn qualification; compare indexed/batched vs scanning adapters |
+| Orchestrator: durable activity and replay | late old result, duplicate task/event, persisted receipt and pending writes before snapshot/restore; old command ID/digest is recovered or explicitly unresolved; old writer cannot restart on stale observation | route to OD-033 and OD-005 tests under accepted ADR-0116; OD-035's engine selection is resolved. Use the existing delivery boundary and selected native Temporal engine |
+| Platform: installation rollout mixed versions | stale controller, reconnect with previous configuration, ACK/NACK, old worker still draining, invalid artifact, rollback to compatible content with new authority; observed state cannot grant permissions | owner-specific conformance in managed-installation control; no replacement of actual admission receipts by deployment status |
+
+Counter-review conclusions:
+- Keep GM static graph bounded; kernel tests and local measurements do not
+  justify incremental compiler infrastructure or composition per agent.
+- Keep existing GM Resources, Observation and Effect integration. Apply the
+  existing [Foundation extraction invariant](https://github.com/agent-teams-ai/engineering-foundation/blob/2a70fe1ccc6f223c2da1a9ec0324ac5d071662b6/docs/architecture/executable-capabilities.md#extraction-admission-invariant)
+  to a shared technical law: name intended reuse, verify common semantics and
+  existing coverage, and qualify with disposable fixtures and at least one
+  real consumer. Current consumer count is not an admission gate. Shared
+  lifecycle fixtures are more promising than another runtime dependency.
+- Compare shared budget locking versus escrow by measured serialized
+  transaction rate, oldest eligible age, reconciliation debt and idle
+  stranded capacity. A safe but permanently blocked model is not sufficient.
+- A multi-cell move is not necessary for the initial supported deployment;
+  prioritize a real one-agent local and one bounded hosted profile, then
+  instrument hot keys, memory and physical ownership and increase workload.
+- No exact fleet capacity claim, independent critic signoff, product change,
+  package pin/release adoption or external license/security approval follows
+  from these passes. No new implementation gate is imposed on unrelated
+  PRs. Reassess the candidate against its owner and stop if existing
+  conformance already proves the law.
+
+The A1-A10 sequence was a single-agent research and self-critique campaign.
+The local bounded probes, upstream source excerpts and prior repository
+qualification receipts are deliberately distinct evidence classes.
