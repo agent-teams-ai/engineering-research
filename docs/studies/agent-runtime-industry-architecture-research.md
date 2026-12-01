@@ -3,7 +3,7 @@ id: research.studies.runtime-industry
 type: study
 status: active
 owner: research/maintainers
-summary: Dated industry evidence migrated from Runtime with original source identities and limits.
+summary: Preserved Runtime industry evidence and maintained Agent Continuity research on harness switching, independently evolving contracts, authority and state.
 ---
 
 # Agent Runtime Industry Architecture Research
@@ -1272,6 +1272,8 @@ is limited to the synthetic exploration and repository readback.
 
 Read the [critical implementation review](#14-critical-implementation-review-checkpoint-freshness-causal-context-and-switching-boundaries) before closing D2–D5 or CONT-0: it adds checkpoint freshness, native identifier/branch distinctions, accepted queue disposition and preparation-effect constraints from actual source and counterexamples.
 
+For changes during continuation, next read [independent evolution and joined acceptance](#15-continuity-while-work-behavior-composition-and-authority-evolve). It connects this handoff to existing LMU H1/H2, owner concurrency and last-mile authority contracts. Start with the owner/status table and six scenarios; the source ledger and critical review explain the limits. These are refinements of CONT-0–6, not a second implementation plan.
+
 Owner direction, 2026-12-01: plan the product capability for seamless,
 maintainable continuation of one agent's work across compatible models,
 harnesses and runtime sessions. The owner supports this direction and
@@ -1309,10 +1311,11 @@ Current inspected owner revisions:
   versioned Published Languages, feature-owned ports and composition.
 
 Evidence classes: pinned file/source inspection, rolling primary docs dated
-2026-12-01, inspected tests, synthetic model executed here, design inference,
-unknown. Source and test presence are not qualification. No native provider,
-real account, production workspace, local Docs Protocol, product E2E or
-independent reviewer ran for this handoff.
+2026-12-01, inspected tests, previously executed synthetic models, design
+inference and unknown. Source and test presence are not qualification.
+Earlier rounds' execution and review statements remain dated to those rounds;
+section 15 records the additional research and review scope. No native
+provider or product E2E qualification follows from this handoff.
 
 ### 1. Concrete product behavior and boundaries of the promise
 
@@ -2274,3 +2277,524 @@ Previous findings retained. Local Docs Protocol, independent review, actual
 provider/PG/custody E2E and successful CI not claimed. Executed new evidence
 is only the abstract 48/24-state exploration; source inspections identify
 qualification questions rather than confirmed product regressions.
+
+### 15. Continuity while work, behavior, composition and authority evolve
+
+Research follow-up, **2026-12-01**. The question is broader than moving a
+transcript from harness A to B: while an agent continues, requirements,
+other agents' results, tool implementations, dependency selection, persistent
+state and permissions can change independently. Correct continuation must
+preserve the meaning and outcome of accepted work while admitting later
+actions against the facts and authority their actual owners require.
+
+This section refines D2–D6, T0–T7 and CONT-0–6. It does not accept OD-032 or
+OD-033, change an ADR, introduce a new execution engine, require universal
+live updates, or assign implementation to unrelated repositories. Runtime
+v3 remains greenfield: existing source is an oracle/donor and evidence of
+specific contracts, not a mandate to retrofit all legacy code. Product
+owners retain their plans and qualification. Findings below are inspected
+primary sources and engineering inferences; no new native product E2E,
+database race experiment, hosted deployment or capacity benchmark was run.
+
+#### 15.1. Separate the facts that change and keep their owners
+
+The following seven axes are a review aid, not seven new aggregates, a fixed
+public DTO, a global version vector or a central compatibility service.
+An operation carries only the existing owner references needed to justify
+its own decision. Package/API, wire, durable-format and qualification-profile
+identities also remain separate where they cross a real boundary.
+
+| Axis | Existing semantic owner and question | What must not be inferred |
+| --- | --- | --- |
+| Work | Work Coordination: which requirements, material dependencies and effect-equivalence rules govern this result? | A changed assignee or unrelated Task does not automatically invalidate this Work. A new technical operation ID does not make an old business effect new. |
+| Context | Agent Context, source owners and workspace owner: which authorized facts were selected, considered and actually applied? | Highest message ordinal, native transcript presence or a summary is not current coverage, source access or proof of model understanding. |
+| Behavior | Relevant feature/Agent definition, provider/configuration and tool-contract owners: which promised semantics was this request admitted under? | Same name, schema, model label or package version does not establish identical defaults, scope, failure behavior or effects. |
+| Composition | Where the modular/plugin profile selects them, Host consumes Get Modular's plan, Extension Foundation's exact artifact closure and product extension selection; ordinary static/plain-import composition remains valid | Separately valid plan/lock/config observations need not describe the same usable selection. Dependency presence does not confer permission. |
+| Activation | Run owns product target association; Runtime owns session/operation generation and technical dispatch/custody; LMU owns module replacement | A module generation is not a Run authority generation. A selected or prepared target is not an active or physically contained executor. |
+| Authority | Configured product authority, Run, PA/RS and actual resource/effect owners enforce their scopes | A retained authority-basis snapshot, old approval, valid bearer token or pinned implementation is not indefinite permission. |
+| State | Each feature owns its durable truth, invariant, conflict set, migration and receipt | Individually current rows, a client projection or a local draft do not prove a cross-object invariant or remote command acceptance. |
+
+Current source observations, separate from adoption:
+
+| Owner route | Pinned observation | Status relevant to this refinement |
+| --- | --- | --- |
+| Orchestrator [ADR-0050][evo-orch-concurrency], [ADR-0078][evo-orch-federated], [ADR-0079][continuity-r5], [ADR-0114][evo-orch-pg] | `88e3d6081055b3d16b0369197729adab2fa2867d` | Accepted ownership/concurrency decisions. ADR-0114 applies native PostgreSQL to Fully Local as well as hosted; ADR-0050's earlier SQLite context is historical. |
+| Orchestrator [OD-032][evo-od32], [OD-033][evo-od33], [OD-006][handoff-od6], [Work dossier][evo-work] | Same Orchestrator revision | Open tactical questions and maintained domain guidance. Candidate permits/state diagrams are not implemented public APIs. |
+| Runtime [F01–F18/S1–S5][handoff-runtime-plan], [ADR-0091][continuity-r1], [interactive owner][critical-ar-owner] | `be8a55df3f5cf177a08fe7e2c5492c957872cbaf` | Accepted bounded interactive contract, planned v3 guarantees and inspected source are different evidence. Native continuation remains profile-specific. |
+| LMU [H1/H2.1/H2.2 and coherent replacement basis][evo-lmu] | `60a409c3605a39c27d42fab5ad93d6bbf459eccb` | Active owner plan. Its documented step-loop candidate is not an already qualified production harness. |
+| [Behavior Revisions contract][evo-revisions] | Application Primitives `97edd4076ff3d48e2b3206f79bfef2f7c8ec9fc8` | Implemented private TEST evidence comparator; no production/browser adoption or compatibility authority inferred. |
+| [Composition contract][evo-gm], [offline client contract][evo-sync], [Platform boundary][evo-platform] | GM `e5bed69b096949346b9c2ffeed24850f86abd406`; Sync `1c26fae5b8bd5872e60faf433131d0a479a1068e`; Platform `3a5316bfa2949ab87b00406b08e4738d9f175568` | Existing independent owner seams. Sync reference contracts do not grant execution authority; Platform is not the continuity owner. Exact proposed boundary DTOs remain proposed. |
+
+Use the [existing module/plugin research register][evo-plugin-research] for
+package-closure, authoring and composition evidence. Do not duplicate it
+here or promote an unmerged producer candidate by mentioning its design.
+
+The decision basis is purpose-specific. Each owner says which changes are
+material, how to compare its revision, what absence/unknown means, and when
+to revalidate. Unrelated UI metadata should not cause a fleet-wide restart.
+An unchanged revision is useful only within its owner's contract; it does
+not prove that the owner never reused a revision incorrectly. A digest binds
+bytes relative to a trusted reference; a verified signature can attest a
+signer under the selected trust contract. Neither alone proves semantic
+compatibility, authorization or a coherent simultaneous snapshot across
+independent services.
+
+#### 15.2. Industry mechanisms and the boundaries of the analogy
+
+These are targeted primary-source observations, not a benchmark, defect
+ranking, technology selection or complete audit of these projects. The
+source ledger below fixes editions/commits or identifies rolling docs.
+
+| Reference and observed mechanism | Useful consequence for Agent Teams | Limit that changes the design |
+| --- | --- | --- |
+| [Temporal Worker Versioning][evo-temporal-versioning]: pinned and auto-upgrade Workflow behavior; independent Activities and cross-deployment children have separate routing | State exactly which execution/dependencies the selected profile pins | Pinning a parent does not freeze every later provider dependency. A version pin cannot freeze external SaaS behavior. |
+| [Temporal Continue-as-New][evo-temporal-can]: explicit new execution/history with passed state; handlers must be settled | Use a named boundary and explicit disposition of accepted inputs | It is not arbitrary native-stack migration. [Upgrade on Continue-as-New][evo-temporal-can-upgrade] is a separate preview option, not the default meaning of Continue-as-New. |
+| [Temporal shutdown][evo-temporal-shutdown] and [sunset][evo-temporal-sunset]: cancellation, shutdown and version retirement have different conditions | Keep cutoff, completion, containment, recovery obligations and reclamation separate | A timeout does not prove physical drain; old query/recovery support can outlive active workflow work. |
+| [OSGi Core 8 wiring][evo-osgi-wiring] retains old package wiring; [services][evo-osgi-service] unregister on bundle stop | Preserve the required execution domain and resource lifetime, not only old bytes/references | Retained class wiring does not imply a live service. Stale service-object use has no defined behavior; Java classloading is not JavaScript unload or remote fencing. |
+| [Erlang/OTP 29.1.3 loading][evo-erlang-code] has explicit current/old code transitions; [release handling][evo-erlang-release] separately handles state conversion | Give coexistence, state conversion and retirement bounded contracts | Do not copy a fixed two-version limit, universal state converter or distributed atomic upgrade claim. |
+| [MCP 2026-07-28 tools][evo-mcp-tools], [caching][evo-mcp-cache] and [multi round-trip requests][evo-mcp-mrtr] separate discovery, invocation and continuation | Preserve original offered binding and business command identity through late responses/retries | A changed-list notification, catalog hash, cache TTL or new JSON-RPC ID proves neither the old binding nor a new business effect. |
+| [AIP-180][evo-aip180] distinguishes source, wire and semantic compatibility | Test old independently built consumers and their behavioral expectations | Identical schemas and successful compilation can miss a changed default or effect. Its public-API commitments are not automatically our internal/MVP policy. |
+| [PostgreSQL 18 isolation][evo-pg-isolation], [application consistency][evo-pg-app] and [retry guidance][evo-pg-retry] | Name the invariant and conflict set; choose the existing owner's sufficient transaction/reservation mechanism | Several successful row CAS operations can still violate a shared invariant. Serializable does not transact an external effect or bypass retry/unknown-commit handling. |
+| [Kubernetes API concepts][evo-k8s-api] and [version skew][evo-k8s-skew] | Give revisions a scope, handle expired cursors, test supported intermediate rollout combinations | Current resourceVersion ordering is scoped to API group/resource type, with extension caveats; it is not an ecosystem clock. Kubernetes's exact skew windows are not our support policy. |
+| [Zanzibar][evo-zanzibar], [OpenFGA immutable models][evo-openfga-models]/[consistency][evo-openfga-consistency] and [SpiceDB consistency][evo-spicedb] | Distinguish policy model, relationship freshness and content/permission causality | A policy-model pin is not a grant snapshot. A fresh check does not make a later remote effect atomic with revocation. SpiceDB is comparative evidence, not a replacement for selected authority providers. |
+| [GitLab migration guidance][evo-gitlab-migrations] and [post-deploy migrations][evo-gitlab-post] | Define which old/new readers and writers may coexist before destructive cleanup | Deploying old code is not a general rollback of persistent state. GitLab's Rails helpers/release counts are not portable mechanisms to import. |
+| [GitHub merge queues][evo-github-queue] validate a combined candidate with current base and earlier queued changes | Bind evidence to the actual combined inputs admitted | Independently green producer and consumer commits do not prove the deployed combination; a merge queue alone does not qualify runtime behavior. No queue installation is proposed here. |
+
+The positive lesson is explicit scope and transition evidence. The stronger
+systems do not eliminate incompatibility or uncertainty; they identify
+where these remain and define the supported response. Import those
+distinctions into existing owner contracts, not their entire architecture.
+
+#### 15.3. Bind the offered action without pretending to freeze the world
+
+Apply [LMU H2.1][evo-lmu-offer] as the existing owner route. Distinguish:
+(a) what the model was offered; (b) which semantic command and payload were
+accepted; (c) which implementation/closure was selected; (d) what authority
+the actual receiver requires now; and (e) what actually happened. These
+facts can share references without becoming one universal manifest.
+
+Example: a model saw `publish_report` whose current mode creates a draft.
+While it is thinking, a configuration changes the default to send to an
+external audience. The schema and display name remain identical. Routing
+the old returned call through the newest catalog would change its effect.
+The same error is possible when a dependency, account route or extension
+order changes without editing the top-level tool declaration.
+
+The narrow owner behavior is:
+
+1. Before the action-capable model request, retain the closed offer actually
+   made after filtering, aliasing and provider adaptation: scoped
+   request/operation correlation, owner capability/contract,
+   schema identity and relevant selected implementation/configuration
+   references under the qualified profile. Keep provider IDs scoped to
+   that request. Do not store credentials or private provider reasoning.
+2. When the completed call arrives, resolve its original offer. Validate
+   the original payload and effect scope, then the current owner grants,
+   target conditions and fences. Acquire/reserve the supported execution
+   domain atomically against its owner's retirement/cutoff decision: an
+   admitted retained handle or a typed refusal. A lookup followed by an
+   unprotected later acquisition is insufficient. Retain required resources
+   through the promised settlement boundary; this prevents planned reclaim,
+   not authority changes or external dependency failures. Use the existing
+   owner admission protocol, not a database transaction held across
+   model/provider IO.
+3. If original execution is still available and permitted, complete the
+   admitted action under that contract. If it is unavailable, withdrawn,
+   incompatible or unprovable, return the owning typed refusal/hold. A new
+   B offer is a new properly bound request, not a rewrite of an old receipt.
+   A healthy claimed operation continues through its original owner path;
+   an ambiguous handoff/outcome requires reconciliation. Neither goes back
+   into the model as permission to repeat the effect merely because a
+   generation changed.
+4. Record the actual result against the original command. Release retained
+   resources only under the existing lifecycle/replay-horizon rules.
+   Retaining explainable historical offer facts does not authorize new
+   execution on an old generation.
+
+**Discovery is weaker than admission.** MCP's paginated list can change
+between pages; TTL is a hint, and cross-page consistency is not promised.
+A deterministic hash of all returned pages proves what was received, not
+that the combined selection existed at one moment. Prefer the narrow
+selected dependency closure and a qualified owner coherence witness.
+Bounded revalidation can detect observed drift; it cannot create coherence
+or invocation-binding guarantees absent from the remote contract. Proceed
+only within an explicitly qualified limited profile, otherwise use the
+owning refusal/hold. Repeated full relisting cannot manufacture an atomic
+snapshot during perpetual change.
+
+**Local pinning is weaker than end-to-end behavioral pinning.** An immutable
+adapter can still call a changing remote service. A future owner-qualified
+successor could honor the original public contract without retaining the
+original physical implementation, but this requires explicit compatibility
+and effect semantics. It is not supplied by SemVer, a schema comparator or
+this research. H2.1's current original-binding requirement is not relaxed.
+
+**Transport retry is weaker than business retry authorization.** MCP's
+multi round-trip pattern can require a new JSON-RPC ID while continuing
+the prior request; its continuation state is not automatically single-use.
+Use existing owner command/receipt and effect-equivalence contracts. Do not
+invent a global replay ledger or derive business identity from transport IDs.
+Temporal's [Activity contract][evo-temporal-activity] illustrates the same
+gap: an external effect may precede a lost completion report. Durable replay
+does not remove the need for the receiver's actual idempotency/outcome contract.
+
+#### 15.4. Current authority needs an exact enforcement boundary
+
+The concise rule "pin behavior, check current permission" needs a declared
+linearization/enforcement point. There are at least three different risks:
+
+| Risk | Required owner question | Sufficient evidence is not |
+| --- | --- | --- |
+| Stale authorization observation | Which authoritative state and consistency/projection boundary was checked? | A cached allow, unchanged policy model or historical grant receipt |
+| Revocation after the check but before the effect | Does the target enforce the relevant authority/precondition at its action boundary? What is the supported weaker outcome if it cannot? | Rechecking immediately before network send or using a short TTL alone |
+| Effect already accepted before revocation/cancel | What can be cancelled, reconciled or compensated, and who owns that decision? | A new harness, expired lease, cancelled local Promise or UI status |
+
+[OD-032][evo-od32] already states the check/send limitation. Preserve it.
+Do not strengthen a fresh preflight into a guarantee of no post-revocation
+effect. The concrete target protocol must bind authority/preconditions to
+the operation it accepts. Plain idempotency prevents some duplicates but
+does not itself test a newly revoked grant. Where enforcement is absent,
+classify the possible effect honestly and use the admitted reconciliation,
+cancellation, compensation or manual-resolution path. Do not retry merely
+because the response disappeared. [Chubby's sequencer discussion][evo-chubby]
+is a useful historical example of receiver-side stale-owner rejection;
+it is not proof of per-action ACL freshness in our system.
+
+Policy model and live grants must also stay distinct. OpenFGA recommends
+explicit immutable authorization-model IDs; with decision caching enabled,
+its consistency choice affects whether new relationship writes are seen.
+Pinning the model does not freeze relationships. Zanzibar's causal
+authorization and SpiceDB's freshness tokens illustrate content/permission
+ordering, while SpiceDB explicitly bounds a fully consistent check to its
+read snapshot. None eliminates a later check/effect race. Do not copy
+SpiceDB tokens into the selected OpenFGA interface or assume an unimplemented
+token API. Product-source to authorization-projection lag is a separate
+owner obligation from the provider's own cache consistency.
+
+**Exclusion scope requires alignment before broader delivery.** ADR-0079
+distinguishes RunParticipant bindings, Run authority and target inventory;
+OD-006 retains exact participant/session cardinality. LMU H2.2 currently
+uses the broader phrase about two action-capable runtime generations for
+one Run authority generation. For this handoff the intended safety problem
+is competing predecessor/successor activations of the selected continuity
+target. Record the exact key and reconcile the wording through D2 and the
+LMU owner before qualifying a multi-participant case. This text does not
+silently redefine either contract. Work allows multiple executors; it does
+not acquire a global one-executor mutex from a session-switch rule.
+
+The positive witness matters: participant P switches A→B without conflicting
+overlap, while permitted participant Q continues useful work. Preserve
+existing Agent occupancy, resource restrictions and shared-target conflicts;
+"unrelated" must follow the owners' actual conflict sets, not a different
+display name or process ID.
+
+#### 15.5. Business state, context freshness and offline work
+
+**Material changes are owner-defined.** A completed result can remain valid
+after an unrelated configuration edit and become invalid after a small
+requirement change. Work's dossier explicitly distinguishes executor
+assignment from material plan dependencies. Agent Context supplies current
+required facts and provenance; Work decides whether those facts change
+acceptance. Retain the original result as history when it cannot satisfy
+the updated Work. Do not silently relabel an old result as completion of
+new requirements, or force every observation to restart the whole agent.
+
+**CAS protects its declared object, not every predicate.** Two agents can
+read one remaining shared capacity unit, update distinct reservation rows
+under correct row revisions and still over-reserve. Use ADR-0050 to name
+the invariant, conflicting commands and smallest sufficient constraint,
+conditional update, lock or Serializable owner transaction. Retry the
+complete idempotent owner Unit of Work under its bounded policy; lost
+commit acknowledgment is receipt reconciliation. Do not run plugins,
+model calls or external effects inside a retried database transaction.
+For a cross-context invariant, ADR-0078 requires one authoritative owner
+and explicit commands/reservations/process coordination, not a distributed
+mutex or a transaction spanning bounded-context stores.
+
+**Offline intent remains intent.** Sync's reference client contract keeps
+projection, local draft, submitted command and remote observation separate.
+A command queued under old target/grants must retain its original request
+identity, payload and expected revision on reconnect. The server admits
+it against the current owning contract or returns conflict/denial; the
+client does not silently mint a new ID or retarget the old command to B.
+A newer draft survives an older receipt. An expired source cursor needs
+the source's resynchronization protocol, not guessed event replay. A
+recovered read model is not an execution permit, and merely clearing the
+offline queue is not reconciliation of a possibly accepted command.
+
+**Behavior Revisions stays a comparator.** Its A1 contract distinguishes
+known optional absence, missing required evidence and explicit unknown;
+it validates a closed owner-declared set and reports evidence changes.
+It cannot infer compatibility, provenance, grants or whether a key should
+have changed. Partial discovery must not masquerade as a complete set.
+Use this private TEST implementation only through its eventual admitted
+consumer path; this document adds no runtime dependency. The owner chooses
+what an observed change means and whether it requires hold, reassembly,
+new admission or no action.
+
+#### 15.6. Upgrade, rollback and reclamation are separate transitions
+
+A successful replacement can mean artifact publication, composition
+selection, desired activation, effective activation or useful new behavior.
+Report the actual stage. Qualification for producer P2 and consumer C2 in
+isolation does not establish C1→P2, C2→P1, an intermediate deployment, or
+rollback after P2 has written new state. Test only the combinations and
+recovery directions the owner promises; do not create a mandatory Cartesian
+product of every historical release.
+
+Temporal's [pinned Workflow recovery guidance][evo-temporal-recovery]
+separates stopping new traffic to a bad version from recovering executions
+already on it. A reset is not automatically idempotent. This supports the
+distinction; it does not adopt Temporal reset semantics for native sessions.
+
+GitLab's staged schema changes show why persistent-state compatibility must
+outlive code rollout: an old process can retain a schema/default assumption,
+and destructive removal cannot be undone merely by deploying old code.
+Use existing feature migration and compatibility windows, or a qualified
+quiescent replacement. Do not copy Rails mechanisms, require universal
+dual-writing, or keep every old format forever.
+
+Rollback is a fresh current transition. It may select older implementation
+bytes while still requiring current Work facts, permissions, state-reader
+compatibility and predecessor barriers. It does not decrement authority,
+resurrect a cut operation, undo remote effects or erase unknown outcomes.
+Test the rollback request's own idempotency and result as well. When old
+code cannot read the current retained state, prefer explicit refusal or
+the owner's supported forward repair over a fictional reversible switch.
+
+Keep these observable obligations separate in existing Runtime/LMU records:
+
+- new admissions stopped;
+- admitted operations settled or explicitly uncertain;
+- old action capability contained to the promised scope;
+- required output consumed/accounted for;
+- remaining query, recovery, receipt and cleanup obligations retained;
+- resources actually released and eligible artifacts reclaimed.
+
+The Temporal SDK shutdown counterexample is direct: timeout/cancel does not
+necessarily mean the Activity ceased. OSGi separately illustrates a retained
+reference with a stopped service. Therefore an old generation's deletion
+depends on its real obligations, not a timer or zero current UI turns alone.
+Conversely, retaining a compatible history reader or cleanup path does not
+authorize arbitrary new work on withdrawn code. Preserve Runtime F05–F07,
+F12–F14 and LMU retention/renewal semantics with finite count/byte/time
+budgets and honest debt; on exhaustion, hold/refuse the next optional
+activation or use the selected restart profile instead of hiding unfinished
+work. Exhaustion cannot postpone stop/revocation or permit new actions on
+withdrawn code.
+
+#### 15.7. A small implementation route and three stale-offer options
+
+Keep the selected first scope: manual after-turn continuation, one selected
+participant, same admitted direct Conversation/Work/workspace and no
+ambiguous accepted old queue. CONT-0 first records existing owner decisions
+and the actual gap; CONT-2 proves fresh portable continuation; CONT-3 adds
+qualified native affinity. LMU H1 is a terminal/turn continuation boundary.
+H2 is conditional on a real supported application-controlled step loop;
+tool notifications or an apparently idle stream do not establish it.
+
+One still-useful D5/LMU profile question is which disposition to support
+when an update can retire the original tool binding while a model request
+is pending, **before effect admission**, with no earlier ambiguous effect.
+Choose any retention policy before releasing the usable old domain. If
+that domain is already unavailable, option 2 cannot resurrect it; only
+option 1 or a separately admitted option 3 applies. The options share the
+promise of no silent reinterpretation; their availability and lifecycle
+envelopes differ. They are not competing ecosystem architectures.
+
+| Option and conditional recommendation | Principal tradeoff and falsifying case | Incremental P / T LOC; engineer-days | U / N / C |
+| --- | --- | --- | --- |
+| 1. Explicit refusal/hold, then a newly admitted offer/request when permitted. Baseline where old binding cannot be retained. | Smallest surface; useful progress waits. Reject before effect, preserve original occurrence/receipt and draft; a claimed/unknown old effect cannot enter this path. | P 200–600; T 400–1,000; 3–6 days | 9 / 8 / 3 |
+| 2. Reserve the original usable execution domain and retention budget before retirement, then drain under current authority. Use where the existing LMU/Runtime profile actually supports it. | Better continuity; resource/state dependencies must remain usable. No late resurrection after release and no continuation through withdrawn authority. Counterexample: retained function exists but its service/connection is closed. | P 600–1,600; T 900–2,200; 7–16 days | 8 / 8 / 6 |
+| 3. Explicit owner-qualified compatible successor honoring the original contract. Conditional future profile only after owner admission. | Can reduce retained generations; semantic/state/effect proof is harder. Old independently built consumer with changed defaults exposes false compatibility. No generic argument rewriter. | P 1,200–3,000; T 1,600–3,800; 14–30 days | 5 / 7 / 8 |
+
+These are planning judgments for one existing feature/Host seam with admitted
+prerequisites, not measured reliability or a total feature estimate. P is
+handwritten production/integration code; T is tests/fixtures. Excluded:
+new harness/step loop, native adapters, packaging/release changes, migration
+platforms, UI redesign, generated/vendor code and this documentation.
+U is confidence in fit, N expected reliability within the row's limited
+promise, C implementation/maintenance complexity (higher is worse), all
+1–10. Estimate confidence is **3/10** until the actual owner gap audit.
+Do not add overlapping alternatives to section 11's historical estimate.
+If the existing profile already supplies a required mechanism, its additional
+production-code cost can be zero; first measure the actual missing seam.
+Retention also costs resources and delays reclamation, independently of LOC.
+The N scores do not rank availability or prove one scope safer than another.
+This research update itself changes documentation only: production/test LOC
+added for the proposed capability is zero.
+Options 1 and 2 complement the current H2.1 rule; option 3 must not be
+smuggled in as an interpretation of it. No production option is selected
+by merging this research.
+
+#### 15.8. Six joined scenarios inside existing acceptance
+
+These scenarios add discriminating subcases to AC01–AC24, CONT-0–6 and
+existing owner fixtures. They are not six new global gates or a product
+rollout assignment. Each row describes separate controlled subcases, not one
+test with every fault at once. First prove a useful completion of the affected
+operation under the same supported profile with satisfied prerequisites,
+then introduce each relevant fault at its named boundary. An always-refuse
+implementation does not pass. Check absence of the specific forbidden effect.
+Use deterministic barriers/failpoints and actual owner ports, not sleeps or
+a Boolean-only simulated success. Combine faults only to test a concrete
+remaining interaction.
+
+Apply only subcases belonging to the selected admitted profile. In the
+first bounded scope, sibling progress can be independently admitted work
+or another Run; same-Run multi-participant coverage requires the D2/OD-006/
+LMU alignment above. Offline sync, plugin replacement and schema evolution
+are conditional owner integrations, not prerequisites for every CONT-2
+portable switch.
+
+| Scenario and existing route | Controlled change/fault points | Observable positive and rejecting result |
+| --- | --- | --- |
+| **Work/context change during A→B** — AC01/06/14/22; D2/D4; CONT-2; Work, Context, Run/OD-033 | Change a pinned material requirement after context assembly, leave an unrelated edit as control; deliver old completion late; allow independent participant Q | Material mismatch reconciles before the affected action/acceptance; old result remains attributed history. Unrelated edit does not invalidate useful work. P has no conflicting predecessor/successor overlap; Q progresses under its own valid constraints. |
+| **Plugin/tool update while a model response is pending** — AC07/10/14/23; D5; LMU H1/H2.1/H2.2 | Same-name/same-schema behavior change; change dependency/config; mix catalog pages; race admission/acquisition with retirement; withdraw A; close retained service; lose effect ACK | Original offer/payload/receipt retained. Only qualified permitted original execution or explicit refusal; no silent routing to B or resurrection after release. Unknown effect remains unknown. A newly admitted B request performs useful work after required settlement. |
+| **Offline command after generation/state advance** — AC06/07/09/19/24; Run/Communication and Sync owner | Queue original command, advance target and relevant state/authority, expire feed cursor, reconnect, duplicate delivery, edit a newer local draft | Stable original command outcome or typed stale/denied conflict. No auto-retarget/new ID; unknown commit reconciles. Current projection resynchronizes; older receipt does not erase newer draft; authorized unaffected commands still work. |
+| **Switch combined with revocation** — AC07/16/17/18; D2/D5; PA/RS, Run and OD-032 effect owner | Revoke before admission; separately after final check but before target acceptance; separately after target acceptance with lost ACK; delay old send/callback; repeat cancel | Actual receiver rejects when its profile can enforce the condition. Possible/accepted-before-revoke effects retain truthful confirmed/unknown outcomes and the admitted resolution, never false prevention or automatic re-execution. Receipt readback follows its own current authorization. Scoped control and unrelated permitted work remain usable. |
+| **Concurrent producer/consumer/state evolution** — AC14/21/23; EF/GM/Host, public contract and invariant owners | Run independently built C1 against P2, supported mixed versions, changed default and distinct-row concurrent reservations; separately force confirmed serialization abort and lost commit ACK | Promised combinations work on exact artifacts/config; incompatible combinations refuse before execution. Real PostgreSQL preserves the invariant: confirmed retryable abort re-reads the changed predicate in the full bounded idempotent UoW with the same command ID; uncertain commit resolves its original receipt before retry decisions. Separate green builds are insufficient. |
+| **Rollback after state/effects/rights changed** — AC02/20/21/22; D3/D5; CONT-3; Runtime F13/F14 and state owner | B writes new state and performs an effect; revoke grant; request A; expire checkpoint; retain old reader/cleanup obligation; advance optional updates to the configured retention limit, then settle/release the final obligation; repeat rollback | A resumes only on supported state/current authority, otherwise explicit supported repair/refusal. No resurrected permission, repeated effect or erased uncertainty. Budget exhaustion bounds optional activation while preserving permitted useful work and control/recovery; eligible resources are reclaimed after release. Completion is not inferred from timeout. |
+
+Evidence records use the owning fixture's exact source/artifact/profile,
+configuration and original command/effect correlations. For database races,
+use real concurrent PostgreSQL and force the conflicting interleaving.
+For native continuation, qualify the actual SDK/CLI, account route and
+custody/receiver capability in disposable authorized environments. Packed
+consumer conformance, native provider behavior and hosted production
+qualification remain separate claims. Do not generate the expected answer
+from the same resolver or policy function being checked.
+
+#### 15.9. Scaling the same semantics without global invalidation
+
+One agent should not require a new always-on coordination service. Ten
+thousand active agents should not require serializing every change through
+one global revision or rebuilding every context on every notification.
+Those are design constraints, not capacity demonstrated here. Reuse the
+owners' existing partitioning, queues, reservations, change feeds and
+bounded selection; introduce an index only when the actual query requires
+it and its authority/rebuild semantics are known.
+
+For CONT-6 and Runtime C0–C3, measure the selected workload's useful
+completions, invalidation fanout, context reassembly/retry count, oldest
+pending transition, retained generations/bytes, uncertain outcomes, cleanup
+debt and control latency under churn. Distinguish active model executions,
+admitted/queued work, controller fixtures and dormant identities. A 10k
+identity demo or large module graph is not a 10k-active-agent result.
+
+Bound the real amplification: a changed shared tool can invalidate many
+pending offers; delayed operations retain old generations; retries and
+descendant work consume existing causal/resource budgets. Only an owner's
+coalescible state-head notifications may collapse into the latest state.
+Accepted commands, stop/revocation obligations and uncertain effects cannot
+be discarded by debounce. A hot tenant or perpetual editor must not starve
+control, recovery or unrelated useful work. Use the existing OD-033
+progress/wait/retry policy; no new universal scheduler or autonomous
+replanning loop follows from this section. Under stable relevant inputs and
+available permitted dependencies, a held transition must resume or reach its
+owner's bounded terminal outcome. Perpetual material churn may prevent that
+particular transition from succeeding; it does not justify lost control or
+starvation of unrelated permitted work.
+
+#### 15.10. Critical review, decision handoff and stopping point
+
+Three independent research/critique agents covered (1) durable execution,
+database consistency and distributed rollout, (2) tool/plugin contracts,
+runtime upgrade and native session semantics, and (3) current internal
+ownership and evidence status. The author separately checked authority
+freshness, migration/combined-input evidence and integrated the findings.
+This is independent review of bounded topics, not three independently
+executed product test suites or an approval authority.
+
+The first pass changed the recommendation in concrete ways:
+
+| Challenged simplification | Correction retained in this handoff |
+| --- | --- |
+| A pinned execution keeps all dependencies unchanged | Name the pin domain; independent Activities, remote providers and configuration can evolve separately. |
+| An old reference is enough to drain old work | Preserve usable services/resources and actual terminal/containment evidence; bound retirement obligations. |
+| Recheck permission immediately before send | Specify the actual receiver guarantee and the remaining check/effect race; idempotency alone is not revocation enforcement. |
+| One active generation per Run | Reconcile the exact target/participant exclusion key with ADR-0079/OD-006 and LMU; prove sibling progress. |
+| An unchanged schema or complete list hash proves compatibility | Test behavior; establish relevant coherent basis; do not infer snapshot coherence from pagination/hash. |
+| CAS or a global revision solves concurrent updates | Name the material dependency/invariant/conflict set and use its owner's existing sufficient mechanism. |
+| Rollback restores the previous world | Treat it as a new authorized transition preserving present state, effects and recovery obligations. |
+
+All three agents then reviewed the integrated section in a second pass.
+The author applied the substantive corrections: retention must precede
+resource release; healthy claimed work stays on its execution path;
+generation acquisition must race safely with retirement; relisting cannot
+create missing remote coherence; digest and signer provenance differ; and
+GM/EF remain conditional composition choices. The acceptance matrix now
+separates confirmed database abort from unknown commit, includes effect
+acceptance before revocation/lost ACK, forces retention exhaustion and
+eventual reclamation, and requires a useful positive control for the affected
+operation. Same-Run sibling coverage is conditional on owner alignment.
+These review fixes do not settle the open product decisions or qualify an
+implementation.
+
+Next durable handoff, **inside CONT-0**, is a short owner-local record of:
+the selected target/exclusion key (D2), checkpoint profile and capture basis
+(D3), current material context/source requirements (D4), exact offered-tool
+and target enforcement profile (D5), and user-visible pending/refusal/recovery
+outcomes (D6). Link the relevant row of section 15.8 and keep accepted/open/
+implemented/qualified/adopted status separate. Refresh live owner sources
+before taking the next implementation step. Cross-repository readers should
+follow the existing owning record; this research is not a second authority.
+
+Stop expanding research when the unresolved item no longer changes an
+owner contract, the selected first slice or a falsifying test. Do not add
+a universal continuity DTO/service, compatibility oracle, global epoch,
+authorization cache, generic state converter, distributed transaction,
+second plugin resolver or all-products release train. A concrete unresolved
+owner decision can remain open without blocking independent S1–S5 work.
+
+#### 15.11. Additional source identities and evidence limits
+
+Internal links below are immutable observations. External MCP/AIP/OTP
+source links are pinned; OSGi and PostgreSQL use explicit editions. Other
+primary documentation was read on 2026-12-01 and may change. New upstream
+features do not migrate any frozen Agent Teams protocol or release profile.
+The Chubby and Zanzibar papers are historical primary literature, not an
+audit of the services' current implementations. Sources establish their
+documented boundaries; proposed Agent Teams consequences are inferences.
+
+[evo-orch-concurrency]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/decisions/0050-capability-owned-hosted-concurrency.md
+[evo-orch-federated]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/decisions/0078-federated-consistency-evidence-gate.md
+[evo-orch-pg]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/decisions/0114-canonical-backend-stack-and-distributed-role-adoption.md
+[evo-od32]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/open-decisions/OD-032-last-mile-side-effect-safety.md#candidate-execution-semantics
+[evo-od33]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/open-decisions/OD-033-ooda-convergence-and-context-activation.md
+[evo-work]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/domain/contexts/work-coordination/README.md
+[evo-lmu]: https://github.com/agent-teams-ai/live-module-updates/blob/60a409c3605a39c27d42fab5ad93d6bbf459eccb/docs/plans/competitive-extension-implementation-plan.md
+[evo-lmu-offer]: https://github.com/agent-teams-ai/live-module-updates/blob/60a409c3605a39c27d42fab5ad93d6bbf459eccb/docs/plans/competitive-extension-implementation-plan.md#h21--offered-tool-contract-and-actual-admission-boundary
+[evo-revisions]: https://github.com/agent-teams-ai/application-primitives/blob/97edd4076ff3d48e2b3206f79bfef2f7c8ec9fc8/docs/architecture/package-contracts.md#a-behavior-revisions--reference-set-evidence
+[evo-gm]: https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/docs/architecture/current-contract.md
+[evo-sync]: https://github.com/agent-teams-ai/sync-foundation/blob/1c26fae5b8bd5872e60faf433131d0a479a1068e/docs/integration/offline-client-contracts.md
+[evo-platform]: https://github.com/agent-teams-ai/agent-teams-platform/blob/3a5316bfa2949ab87b00406b08e4738d9f175568/docs/architecture/platform-orchestrator-boundary.md
+[evo-plugin-research]: https://github.com/agent-teams-ai/engineering-research/blob/4ab90d4cbf4a8e458892378dd7731d9fe98db882/docs/studies/headless-plugin-and-module-architecture-2026-11-30.md#maintained-evidence-and-priority-register-2026-11-30
+[evo-temporal-versioning]: https://docs.temporal.io/worker-versioning
+[evo-temporal-can]: https://docs.temporal.io/develop/typescript/workflows/continue-as-new
+[evo-temporal-can-upgrade]: https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning/upgrade-on-continue-as-new
+[evo-temporal-activity]: https://docs.temporal.io/activity-definition
+[evo-temporal-recovery]: https://docs.temporal.io/production-deployment/worker-deployments/recover-pinned-workflows
+[evo-temporal-shutdown]: https://docs.temporal.io/encyclopedia/workers/worker-shutdown
+[evo-temporal-sunset]: https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning/sunset-and-gc
+[evo-osgi-wiring]: https://docs.osgi.org/specification/osgi.core/8.0.0/framework.wiring.html
+[evo-osgi-service]: https://docs.osgi.org/specification/osgi.core/8.0.0/framework.service.html
+[evo-erlang-code]: https://github.com/erlang/otp/blob/7b8fb15471dbd48099aef8ab676d0784cf6d9291/system/doc/reference_manual/code_loading.md
+[evo-erlang-release]: https://github.com/erlang/otp/blob/7b8fb15471dbd48099aef8ab676d0784cf6d9291/system/doc/design_principles/release_handling.md
+[evo-mcp-tools]: https://github.com/modelcontextprotocol/modelcontextprotocol/blob/fc5ae9668276a3acec47edcc16ef80f2e522c0f9/docs/specification/2026-07-28/server/tools.mdx
+[evo-mcp-cache]: https://github.com/modelcontextprotocol/modelcontextprotocol/blob/fc5ae9668276a3acec47edcc16ef80f2e522c0f9/docs/specification/2026-07-28/server/utilities/caching.mdx
+[evo-mcp-mrtr]: https://github.com/modelcontextprotocol/modelcontextprotocol/blob/fc5ae9668276a3acec47edcc16ef80f2e522c0f9/docs/specification/2026-07-28/basic/patterns/mrtr.mdx
+[evo-aip180]: https://github.com/aip-dev/google.aip.dev/blob/82b472734ab1ef75716ce35cdbeffe03506a6f81/aip/general/0180.md
+[evo-pg-isolation]: https://www.postgresql.org/docs/18/transaction-iso.html
+[evo-pg-app]: https://www.postgresql.org/docs/18/applevel-consistency.html
+[evo-pg-retry]: https://www.postgresql.org/docs/18/mvcc-serialization-failure-handling.html
+[evo-k8s-api]: https://kubernetes.io/docs/reference/using-api/api-concepts/
+[evo-k8s-skew]: https://kubernetes.io/releases/version-skew-policy/
+[evo-zanzibar]: https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/
+[evo-openfga-models]: https://openfga.dev/docs/getting-started/immutable-models
+[evo-openfga-consistency]: https://openfga.dev/docs/interacting/consistency
+[evo-spicedb]: https://authzed.com/docs/spicedb/concepts/consistency
+[evo-chubby]: https://www.usenix.org/legacy/event/osdi06/tech/full_papers/burrows/burrows.pdf
+[evo-gitlab-migrations]: https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/
+[evo-gitlab-post]: https://docs.gitlab.com/development/database/post_deployment_migrations/
+[evo-github-queue]: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue

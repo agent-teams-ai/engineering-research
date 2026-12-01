@@ -22,6 +22,7 @@ This map routes readers and agents by task. The repository separates shared sour
 
 | Need | Start here |
 | --- | --- |
+| Agent Continuity and independently changing tools, work and rights | [Current implementation research](studies/agent-runtime-industry-architecture-research.md#agent-start-here) — harness switching, source freshness, original offered-tool contracts, current authority, concurrent state and rollback; [joined scenarios and owner routes](studies/agent-runtime-industry-architecture-research.md#158-six-joined-scenarios-inside-existing-acceptance). |
 | Agent Memory & shared knowledge | [2026-11-30 study](studies/agent-memory-multi-agent-architecture-2026-11-30.md) — current shortlist, source-audited risks, authority/freshness requirements and reproducible prototype plan; no final architecture selected. |
 | Task Verification collaboration | [Current handoff](studies/task-verification-handoff-2026-11-22.md#agent-start-here) — agent reading route, active checkpoint, permitted next steps and decision criteria; raw attempts remain in the experiment repository. [Historical research](studies/README.md#historical-task-verification-research--2026-11-10) preserves the original proposals. |
 | Typed LLM outputs and evidence-testing libraries | [Technology record](technologies/observability-and-prompts.md#structured-output-and-evidence-testing--2026-11-23) — reuse candidates, not adoption. |
