@@ -1,0 +1,5 @@
+PASS versioned-only GetAgent selects lexicographically first, even inactive and lower weight
+PASS zero persists through storage update; query still selects first version
+PASS projected registration upsert can replace explicit zero with default 100
+PASS explicit unversioned preference and missing-node controls
+Python 3.13.5, SQLite 3.46.1; 4 cases passed

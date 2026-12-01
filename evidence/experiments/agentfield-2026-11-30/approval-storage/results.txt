@@ -1,0 +1,14 @@
+SQLite 3.46.1
+test_cancelled_transition_guard_control (__main__.ApprovalStorageProbe.test_cancelled_transition_guard_control) ... ok
+test_concurrent_new_requests_overwrite_pending_round (__main__.ApprovalStorageProbe.test_concurrent_new_requests_overwrite_pending_round) ... ok
+test_conflicting_decisions_approve_then_reject (__main__.ApprovalStorageProbe.test_conflicting_decisions_approve_then_reject) ... ok
+test_fresh_duplicate_control (__main__.ApprovalStorageProbe.test_fresh_duplicate_control) ... ok
+test_overlapping_same_decision_is_not_single_consumption (__main__.ApprovalStorageProbe.test_overlapping_same_decision_is_not_single_consumption) ... ok
+test_separate_commits_interrupted_between_records (__main__.ApprovalStorageProbe.test_separate_commits_interrupted_between_records) ... ok
+test_stale_round_after_successor_requested (__main__.ApprovalStorageProbe.test_stale_round_after_successor_requested) ... ok
+test_terminal_guard_reject_then_approve_control (__main__.ApprovalStorageProbe.test_terminal_guard_reject_then_approve_control) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.090s
+
+OK

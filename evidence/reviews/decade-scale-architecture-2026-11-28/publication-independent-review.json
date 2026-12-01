@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "recordType": "independent-publication-review",
+  "reviewer": "orchestrator_docs",
+  "reviewerRole": "Independent agent content/evidence review; not a GitHub human approval or managed-admission receipt.",
+  "verdict": "APPROVED",
+  "observedAtUtc": "2026-11-29T00:52:59Z",
+  "repository": "agent-teams-ai/engineering-research",
+  "reviewedCommit": "093370b6d023567d0cd7e664d32afd5fcf93c990",
+  "reviewedTree": "c3f64563059636da4f97e39fb9080f9256dcd850",
+  "baseCommit": "dc758c5eb99d719184dd8e1bd3e7b475222be738",
+  "expectedPublicationShape": "Preserve this exact six-file commit as an ancestor; add this unmodified review receipt as the seventh evidence-only file before the authorized main CAS.",
+  "files": [
+    {
+      "path": "docs/studies/decade-scale-architecture-follow-through-2026-11-28.md",
+      "mode": "100644",
+      "gitBlob": "8dd2e0fe0d94f68a70e1c4ec3031c24b468871db",
+      "beforeGitBlob": "89a0ad6c518a97e3b68b98e5e7175fc58f0d9973"
+    },
+    {
+      "path": "evidence/reviews/decade-scale-architecture-2026-11-28/follow-up.md",
+      "mode": "100644",
+      "gitBlob": "d6effba4f49156de211d9c556e828970beb6ae2c",
+      "beforeGitBlob": "0e227c82e899bf732e5302ecfac1608761dfc001"
+    },
+    {
+      "path": "evidence/reviews/decade-scale-architecture-2026-11-28/publication.json",
+      "mode": "100644",
+      "gitBlob": "0a256e9f7c0f1c5dc99adc11f1ca76e4c50f8234",
+      "beforeGitBlob": null
+    },
+    {
+      "path": "evidence/reviews/decade-scale-architecture-2026-11-28/publication.md",
+      "mode": "100644",
+      "gitBlob": "89a45352e80e0d1b21ead76a47e98b5157b16cf9",
+      "beforeGitBlob": null
+    },
+    {
+      "path": "evidence/reviews/decade-scale-architecture-2026-11-28/runtime-main-hosted-docs.log",
+      "mode": "100644",
+      "gitBlob": "43799b5437d651879eea57c9eec152f39e3c0540",
+      "beforeGitBlob": null
+    },
+    {
+      "path": "evidence/reviews/decade-scale-architecture-2026-11-28/runtime-pr-hosted-docs.log",
+      "mode": "100644",
+      "gitBlob": "70658b7c956585cb825a366891620402d8d4e389",
+      "beforeGitBlob": null
+    }
+  ],
+  "blockingFindings": [],
+  "verification": {
+    "candidate": {
+      "completeTreesCompared": true,
+      "treeReadsTruncated": false,
+      "changedFiles": 6,
+      "deletedFiles": 0,
+      "authorityImplementationDependencyWorkflowSchemaChanges": 0,
+      "soleParentMatchesBase": true,
+      "mainStillAtBaseWhenReviewed": true
+    },
+    "navigation": {
+      "studyFrontmatterUnchanged": true,
+      "studyPriorBodyPreservedWithInsertionOnly": true,
+      "priorFollowupPreservedWithInsertionOnly": true,
+      "relativeMarkdownLinksChecked": 18,
+      "missingTargets": 0,
+      "historicalFailureFilesUnchanged": true
+    },
+    "merges": {
+      "repositories": 4,
+      "publishedChangedFiles": 15,
+      "independentSourceAndMergeGitReads": true,
+      "eachCompleteSourceTreeEqualsMergeTree": true,
+      "eachMergeHasExactSoleBaseParent": true,
+      "eachChangedBlobMatchesReceipt": true,
+      "canonicalSourceAuthorAndCommitter": true,
+      "canonicalMergeAuthorAndGitHubCommitter": true
+    },
+    "actualMainEvidence": {
+      "workflowRuns": 12,
+      "checkRunRecords": 51,
+      "allHeadEventAttemptStatusConclusionsMatchFreshGitHubReads": true,
+      "nativeRunsSuccess": 9,
+      "managedDocsRunsFailure": 3,
+      "entireCiFleetGreen": false
+    },
+    "runtimePortable": {
+      "exactOriginalCommandMatchesMainPackageScript": true,
+      "concurrency": 2,
+      "reporters": [
+        "tap",
+        "./scripts/docs/portable-authoring-reporter.mts"
+      ],
+      "pr": {
+        "head": "0dffae5597206fa1dc29f30df3fdeabaf920677d",
+        "run": 46205944588,
+        "job": 141168540138,
+        "retainedLogExactlyMatchesFreshDownload": true,
+        "characters": 66129,
+        "runId": "80989cd1-1a25-489f-ac0f-0f984de65a86",
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "durationMs": 413984.551139
+      },
+      "main": {
+        "head": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+        "run": 46207004468,
+        "job": 141171891667,
+        "retainedLogExactlyMatchesFreshDownload": true,
+        "characters": 64834,
+        "runId": "dddcb985-7176-45b9-939f-183f0d8a407b",
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "durationMs": 594796.099639
+      },
+      "bothRuns": {
+        "independentlyParsedScopesEqualEmbeddedRecords": true,
+        "distinctScopes": 5,
+        "distinctProcessIds": 5,
+        "allScopesBoundToCurrentRun": true,
+        "allCleaned": true,
+        "cases": [
+          "runtime-adr",
+          "runtime-architecture",
+          "runtime-evidence",
+          "runtime-index",
+          "runtime-qualification-plan"
+        ]
+      },
+      "earlierLocalFailuresRemainUnchanged": true,
+      "earlierLocalFailureCauseResolved": false,
+      "managedDocsAdmissionPassed": false
+    },
+    "orchestratorPostgreSql": {
+      "merge": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "run": 46206647221,
+      "jobs": [
+        141170775839,
+        141170775603
+      ],
+      "bothRetainedExcerptsMatchIndependentlyReadFullLogs": true,
+      "passingExistingE2eCasesPerLane": 2,
+      "agentContextTestsPerLane": 9,
+      "agentContextFailuresPerLane": 0,
+      "agentContextSkipsPerLane": 0
+    },
+    "platform": {
+      "mainNativeRun": 46206568410,
+      "jobs": [
+        141170533523,
+        141170533777
+      ],
+      "embeddedCommandExcerptsMatchFreshFullLogs": true,
+      "literalPnpmCheck": true,
+      "catalogDocuments": 42,
+      "markdownFiles": 47,
+      "markdownIssues": 0,
+      "node26ManagedQualificationRemains": "NOT_QUALIFIED"
+    },
+    "managedDocs": {
+      "allThreeActualMainFailuresVerified": true,
+      "frozenWorkflow": "b30455e32cf5d54ade6d8301637701347e4ce57c",
+      "policyRepositoryIndex": 4,
+      "policyRepository": "agent-teams-ai/agent-teams-orchestrator",
+      "sourceExcerptsVerifiedAgainstInspectedImmutableFiles": 5,
+      "policyOnlyRollbackCannotFixFollowingWholeRegistryRejection": true,
+      "followingRegistryFailureIsSourceInferenceNotObservedSecondFailure": true,
+      "registryImmutabilityPreserved": true,
+      "noRecoveryAuthorityOrConsumerAdoptionClaimed": true,
+      "existingWorkOwnerClaimsRetainDraftAndUnboundLimits": true
+    },
+    "reviews": {
+      "centralPlatformRuntimeCompleteNoFindingsReportsFreshRead": true,
+      "orchestratorIncompleteZeroOfSixNotClaimedAsApproval": true,
+      "independentContentApprovalSeparateFromHostedReview": true
+    },
+    "localCandidateValidation": {
+      "performedBy": "root",
+      "reportedAfterExecutorRecovery": true,
+      "exactSixLocalGitBlobsMatchUnpublishedCandidate": true,
+      "node": "24.22.3",
+      "docsProtocol": "0.6.2",
+      "command": "node --max-old-space-size=128 node_modules/@agent-teams/docs-protocol/dist/cli.js check",
+      "exitCode": 0,
+      "catalogDocuments": 46,
+      "adoption": "valid",
+      "gitDiffCheckExitCode": 0,
+      "independentReviewerDidNotRerun": true
+    }
+  },
+  "claimBoundaries": [
+    "Publication completion means the four reviewed documentation/rules changes reached main.",
+    "Passing consumer-native CI and existing E2Es is distinct from the still-failed managed Docs authorization in all three products.",
+    "Hosted Runtime 5/5 passes add positive candidate/main evidence without explaining or overwriting historical local failures.",
+    "The subsequent frozen registry incompatibility is a source-based inference; actual failed authorizers stop earlier at policy validation.",
+    "No newly planned product behavior, production deployment, C0-C3 or decade-scale capacity, global migration, or complete legacy compiler-floor conformance is qualified.",
+    "Research's final actual-published-commit CI result is pending publication and must be checked afterward."
+  ],
+  "actions": {
+    "readOnlyRepositoryAndHostedEvidence": true,
+    "testsExecutedByReviewer": 0,
+    "ciReruns": 0,
+    "remoteMutations": 0,
+    "sourceOrGateEdits": 0
+  }
+}

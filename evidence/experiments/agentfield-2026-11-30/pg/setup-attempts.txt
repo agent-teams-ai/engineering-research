@@ -1,0 +1,12 @@
+# Run 46505441007 / job 142154323145
+2026-11-30T20:22:55.0581604Z pg_ctl: could not start server
+2026-11-30T20:22:55.0582198Z Examine the log output.
+2026-11-30T20:22:55.0701925Z ##[error]Process completed with exit code 1.
+
+# Run 46505643398 / job 142155032721
+2026-11-30T20:23:57.2322253Z 2026/11/30 20:23:57 Failed to create AgentField server: failed to initialize postgres storage: failed to create postgres storage schema: failed to ensure postgres vector schema: ERROR: extension "vector" is not available (SQLSTATE 0A000)
+2026-11-30T20:23:57.7265008Z ##[error]Process completed with exit code 1.
+
+# Run 46505943551 / job 142156077398
+2026-11-30T20:26:03.4407394Z 2026/11/30 20:26:03 Failed to create AgentField server: failed to initialize postgres storage: failed to create postgres storage schema: auto migrate schema: failed to auto-migrate schema: simple protocol queries must be run with client_encoding=UTF8
+2026-11-30T20:26:03.8334486Z ##[error]Process completed with exit code 1.

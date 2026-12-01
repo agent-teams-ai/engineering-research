@@ -1,0 +1,14 @@
+=== RUN   TestLatePreviousRound
+    approval_test.go:76: prior round callback resolves the current round through execution fallback
+--- PASS: TestLatePreviousRound (0.00s)
+=== RUN   TestExplicitRequestExecutionMismatch
+    approval_test.go:83: explicit request ID match alone does not verify the execution ID
+--- PASS: TestExplicitRequestExecutionMismatch (0.00s)
+=== RUN   TestExactRoundAndDuplicateControl
+    approval_test.go:90: correct round succeeds; duplicate without a successor is ignored
+--- PASS: TestExactRoundAndDuplicateControl (0.00s)
+=== RUN   TestMissingRequestIdLegacyControl
+    approval_test.go:96: missing request ID legacy fallback resolves the sole current waiter
+--- PASS: TestMissingRequestIdLegacyControl (0.00s)
+PASS
+ok  	_/mnt/data/agentfield-followup	0.004s

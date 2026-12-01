@@ -1,0 +1,1762 @@
+{
+  "recordType": "architecture-documentation-closeout",
+  "recordedAt": "2026-11-29 01:34:58 UTC",
+  "scope": {
+    "productionLoc": 0,
+    "newTestLoc": 0,
+    "productRepositoriesChanged": [],
+    "centralChangedFile": "GOVERNANCE.md",
+    "researchBase": "8937d728340ce79a5aa374bf5be3f021c9ea7fc9",
+    "entireCiFleetGreen": false,
+    "managedDocsIncidentRepaired": false,
+    "newProductAcceptanceQualified": false
+  },
+  "central": {
+    "source": {
+      "sha": "29b33cb7c68d93e5f860900696f7f937f8193f4f",
+      "tree": "b28a3308e175a608d5d6a281e2dc6d633975d110",
+      "parent": "f6562287041042bd347f8b6cd1356416d05726a7",
+      "file": "GOVERNANCE.md",
+      "blob": "60c432c49ef5f71fbc6216ba4e47cb4c28d69910",
+      "sha256": "2d31a1e77c1e4e6513b5024231663c5198ea1aa3f4adde245a141487790e168a"
+    },
+    "merge": {
+      "pr": 488,
+      "sha": "1abb3d62e359b93920360b664bbcc43975954ca1",
+      "mergedAt": "2026-11-29T01:26:35Z",
+      "actor": "777genius",
+      "tree": "b28a3308e175a608d5d6a281e2dc6d633975d110",
+      "parents": [
+        "f6562287041042bd347f8b6cd1356416d05726a7"
+      ],
+      "rawAuthor": {
+        "name": "Илия",
+        "email": "iliyazelenkog@gmail.com",
+        "date": "2026-11-29T01:26:34Z"
+      },
+      "rawCommitter": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-29T01:26:34Z"
+      },
+      "authorAccount": "777genius",
+      "committerAccount": "web-flow",
+      "message": "docs: reconcile installed owner documentation delivery route (#488)\n\nCorrect the stale deferred-grant paragraph using the maintained owner route, dated installation evidence and fresh owner-full ruleset reads. Preserve the historical snapshot, fresh identity/source/review checks and the prohibition on direct pushes to protected main.\n\nThe exact one-file change passed independent review and complete native Node 24/26 checks. Deliver through the existing installed owner PR-only route; no protection, permission, policy data, controller or required check changes. Pending source-control checks are not reported as success, and actual-main verification remains separate. The shared managed Docs incident #477 remains open.",
+      "exactRawContentReadback": {
+        "sha": "60c432c49ef5f71fbc6216ba4e47cb4c28d69910",
+        "exactSame": true
+      }
+    },
+    "route": {
+      "used": "existing owner PR-only route via ordinary expected-head synchronous squash",
+      "freshActor": {
+        "login": "777genius",
+        "id": 13103045
+      },
+      "rulesets": [
+        {
+          "id": 19979783,
+          "name": "Protect main",
+          "target": "branch",
+          "source_type": "Repository",
+          "source": "agent-teams-ai/.github",
+          "enforcement": "active",
+          "conditions": {
+            "ref_name": {
+              "exclude": [],
+              "include": [
+                "~DEFAULT_BRANCH"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "type": "deletion"
+            },
+            {
+              "type": "non_fast_forward"
+            },
+            {
+              "type": "required_linear_history"
+            },
+            {
+              "type": "required_status_checks",
+              "parameters": {
+                "strict_required_status_checks_policy": true,
+                "do_not_enforce_on_create": false,
+                "required_status_checks": [
+                  {
+                    "context": "check",
+                    "integration_id": 15368
+                  },
+                  {
+                    "context": "trusted-admission-evidence",
+                    "integration_id": 15368
+                  },
+                  {
+                    "context": "trusted-validation",
+                    "integration_id": 15368
+                  },
+                  {
+                    "context": "trusted-admission-authority-evolution-v1",
+                    "integration_id": 15368
+                  },
+                  {
+                    "context": "runtime-admission-source-successor-v4",
+                    "integration_id": 15368
+                  }
+                ]
+              }
+            },
+            {
+              "type": "pull_request",
+              "parameters": {
+                "required_approving_review_count": 0,
+                "dismiss_stale_reviews_on_push": true,
+                "required_reviewers": [],
+                "require_code_owner_review": false,
+                "dismissal_restriction": {
+                  "enabled": false,
+                  "allowed_actors": []
+                },
+                "require_last_push_approval": false,
+                "required_review_thread_resolution": true,
+                "require_extra_approval_for_unattributed_changes": true,
+                "allowed_merge_methods": [
+                  "squash"
+                ]
+              }
+            }
+          ],
+          "node_id": "RRS_lACqUmVwb3NpdG9yec5OdEoNzgEw3gc",
+          "created_at": "2026-07-29T18:09:16.022+03:00",
+          "updated_at": "2026-11-29T00:13:01.118+02:00",
+          "bypass_actors": [
+            {
+              "actor_id": 13103045,
+              "actor_type": "User",
+              "bypass_mode": "pull_request"
+            }
+          ],
+          "current_user_can_bypass": "pull_requests_only",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/agent-teams-ai/.github/rulesets/19979783"
+            },
+            "html": {
+              "href": "https://github.com/agent-teams-ai/.github/rules/19979783"
+            }
+          }
+        },
+        {
+          "id": 24363205,
+          "name": "Commit author identity",
+          "target": "branch",
+          "source_type": "Repository",
+          "source": "agent-teams-ai/.github",
+          "enforcement": "active",
+          "conditions": {
+            "ref_name": {
+              "exclude": [],
+              "include": [
+                "~DEFAULT_BRANCH"
+              ]
+            }
+          },
+          "rules": [
+            {
+              "type": "required_status_checks",
+              "parameters": {
+                "strict_required_status_checks_policy": true,
+                "do_not_enforce_on_create": false,
+                "required_status_checks": [
+                  {
+                    "context": "commit-author-identity",
+                    "integration_id": 15368
+                  }
+                ]
+              }
+            }
+          ],
+          "node_id": "RRS_lACqUmVwb3NpdG9yec5OdEoNzgFzwMU",
+          "created_at": "2026-10-02T15:23:08.317+03:00",
+          "updated_at": "2026-11-26T17:12:56.738+02:00",
+          "bypass_actors": [
+            {
+              "actor_id": 13103045,
+              "actor_type": "User",
+              "bypass_mode": "pull_request"
+            }
+          ],
+          "current_user_can_bypass": "pull_requests_only",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/agent-teams-ai/.github/rulesets/24363205"
+            },
+            "html": {
+              "href": "https://github.com/agent-teams-ai/.github/rules/24363205"
+            }
+          }
+        }
+      ],
+      "headStatusAtMerge": [
+        {
+          "context": "commit-author-identity",
+          "state": "success"
+        },
+        {
+          "context": "docs-quality-source-successor-v3",
+          "state": "failure"
+        },
+        {
+          "context": "docs-quality-source-successor-v2",
+          "state": "failure"
+        },
+        {
+          "context": "runtime-admission-source-successor-v2",
+          "state": "failure"
+        }
+      ],
+      "ruleSuiteRead": {
+        "error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/repos/rule-suites#list-repository-rule-suites\",\"status\":\"403\"}",
+        "error_code": "FORBIDDEN",
+        "error_data": {
+          "message": "Resource not accessible by integration",
+          "documentation_url": "https://docs.github.com/rest/repos/rule-suites#list-repository-rule-suites",
+          "status": "403"
+        }
+      },
+      "freshActualBypassQualificationClaimed": false
+    },
+    "native": {
+      "prRuns": [
+        {
+          "id": 46210426165,
+          "url": "https://github.com/agent-teams-ai/.github/actions/runs/46210426165",
+          "head": "29b33cb7c68d93e5f860900696f7f937f8193f4f",
+          "event": "pull_request",
+          "branch": "docs/owner-delivery-guidance-closeout-20261129",
+          "status": "completed",
+          "conclusion": "success",
+          "attempt": 1,
+          "updatedAt": "2026-11-29T01:21:27Z"
+        },
+        {
+          "id": 46210426166,
+          "url": "https://github.com/agent-teams-ai/.github/actions/runs/46210426166",
+          "head": "29b33cb7c68d93e5f860900696f7f937f8193f4f",
+          "event": "pull_request",
+          "branch": "docs/owner-delivery-guidance-closeout-20261129",
+          "status": "completed",
+          "conclusion": "success",
+          "attempt": 1,
+          "updatedAt": "2026-11-29T01:20:15Z"
+        }
+      ],
+      "testedMerge": {
+        "sha": "6d44d4efdd16e551784eefc100727bb98f505e79",
+        "tree": "b28a3308e175a608d5d6a281e2dc6d633975d110",
+        "parents": [
+          "f6562287041042bd347f8b6cd1356416d05726a7",
+          "29b33cb7c68d93e5f860900696f7f937f8193f4f"
+        ]
+      },
+      "mainReviewer": "/root/platform_docs",
+      "mainEvidence": {
+        "repository": "agent-teams-ai/.github",
+        "pullRequest": 488,
+        "mainSha": "1abb3d62e359b93920360b664bbcc43975954ca1",
+        "tree": "b28a3308e175a608d5d6a281e2dc6d633975d110",
+        "soleParent": "f6562287041042bd347f8b6cd1356416d05726a7",
+        "onlyChangedFile": "GOVERNANCE.md",
+        "fileBlob": "60c432c49ef5f71fbc6216ba4e47cb4c28d69910",
+        "approvedFileSha256": "2d31a1e77c1e4e6513b5024231663c5198ea1aa3f4adde245a141487790e168a",
+        "authorLogin": "777genius",
+        "committerLogin": "web-flow",
+        "checks": [
+          {
+            "runId": 46211208617,
+            "jobId": 141185103699,
+            "url": "https://github.com/agent-teams-ai/.github/actions/runs/46211208617/job/141185103699",
+            "event": "push",
+            "branch": "main",
+            "headSha": "1abb3d62e359b93920360b664bbcc43975954ca1",
+            "actualCheckoutSha": "1abb3d62e359b93920360b664bbcc43975954ca1",
+            "node": "26.11.1",
+            "runConclusion": "success",
+            "jobConclusion": "success",
+            "completedAt": "2026-11-29T01:29:15Z",
+            "pnpmCheckStartedAt": "2026-11-29T01:27:06Z",
+            "pnpmCheckCompletedAt": "2026-11-29T01:29:10Z",
+            "logReadAt": "2026-11-29T01:29:39.577Z",
+            "decodedLogCharacters": 3098080
+          },
+          {
+            "runId": 46211208559,
+            "jobId": 141185103714,
+            "url": "https://github.com/agent-teams-ai/.github/actions/runs/46211208559/job/141185103714",
+            "event": "push",
+            "branch": "main",
+            "headSha": "1abb3d62e359b93920360b664bbcc43975954ca1",
+            "actualCheckoutSha": "1abb3d62e359b93920360b664bbcc43975954ca1",
+            "node": "24.21.0",
+            "runConclusion": "success",
+            "jobConclusion": "success",
+            "completedAt": "2026-11-29T01:29:20Z",
+            "pnpmCheckStartedAt": "2026-11-29T01:27:07Z",
+            "pnpmCheckCompletedAt": "2026-11-29T01:29:18Z",
+            "logReadAt": "2026-11-29T01:29:39.396Z",
+            "decodedLogCharacters": 3098441
+          }
+        ],
+        "commonCommand": "pnpm check",
+        "actualExpansion": "pnpm quality:lint && pnpm quality:boundaries && pnpm quality:typecheck && pnpm format:check && pnpm renovate:validate && pnpm governance:validate && pnpm governance:cohorts:append-only && node scripts/check-community-files.mjs && node scripts/check-reviewrouter-workflow.mjs && pnpm test:critical && pnpm test",
+        "testSummariesPerLane": [
+          {
+            "tests": 5912,
+            "pass": 5912,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          {
+            "tests": 9,
+            "pass": 9,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        ],
+        "fullLogHashCalculated": false,
+        "scope": "Both native main workflows passed. No all-CI-green, V4-success or fresh actual-bypass-qualification claim. No reruns or remote mutations by reviewer."
+      },
+      "mainRunReadbacks": [
+        {
+          "id": 46211208617,
+          "url": "https://github.com/agent-teams-ai/.github/actions/runs/46211208617",
+          "head": "1abb3d62e359b93920360b664bbcc43975954ca1",
+          "event": "push",
+          "branch": "main",
+          "status": "completed",
+          "conclusion": "success",
+          "attempt": 1,
+          "updatedAt": "2026-11-29T01:29:16Z"
+        },
+        {
+          "id": 46211208559,
+          "url": "https://github.com/agent-teams-ai/.github/actions/runs/46211208559",
+          "head": "1abb3d62e359b93920360b664bbcc43975954ca1",
+          "event": "push",
+          "branch": "main",
+          "status": "completed",
+          "conclusion": "success",
+          "attempt": 1,
+          "updatedAt": "2026-11-29T01:29:20Z"
+        }
+      ]
+    },
+    "reviews": {
+      "submitted": [],
+      "inlineComments": [],
+      "reviewRouter": [
+        {
+          "id": 7248693468,
+          "url": "https://github.com/agent-teams-ai/.github/pull/488#issuecomment-7248693468",
+          "author": "review-router-ai[bot]",
+          "body": "\n\n<!-- review-router-live-progress-source run-id=46210454294 run-attempt=1 -->\n## ReviewRouter\n\n**Phase:** Complete\n\nFiles fully reviewed: 1 of 1\nFiles not assigned to any part: 0\nFiles skipped (unavailable or excluded): 0\n\nStarted: 2026-11-29 01:18:04 UTC\nLast update: 2026-11-29 01:19:39 UTC\n\n<details>\n<summary>How progress is measured</summary>\n\nThe comment shows the review phase; a percentage appears only when the review is split into two or more parts.\nUpdates are best effort, so this comment can lag a little behind the review.\n\n</details>\n\n<!-- review-router-live-progress -->"
+        },
+        {
+          "id": 7248708812,
+          "url": "https://github.com/agent-teams-ai/.github/pull/488#issuecomment-7248708812",
+          "author": "review-router-ai[bot]",
+          "body": "<!-- reviewrouter:review-status:complete -->\n<!-- reviewrouter:summary-locale:en -->\n<!-- reviewrouter:summary-status -->\n## No findings\n\n<picture>\n<source media=\"(max-width: 600px)\" srcset=\"https://reviewrouter.org/review-banner/v1.svg?state=complete&amp;variant=first&amp;critical=0&amp;major=0&amp;minor=0&amp;info=0&amp;reviewed=1&amp;total=1&amp;verified=0&amp;not_verified=0&amp;confirmed_open=0&amp;theme=auto&amp;layout=compact\">\n<img src=\"https://reviewrouter.org/review-banner/v1.svg?state=complete&amp;variant=first&amp;critical=0&amp;major=0&amp;minor=0&amp;info=0&amp;reviewed=1&amp;total=1&amp;verified=0&amp;not_verified=0&amp;confirmed_open=0&amp;theme=auto&amp;layout=wide\" alt=\"Review complete\" width=\"100%\">\n</picture>\n\n<details>\n<summary>Review details</summary>\n\n### Review Scope\n\n| Metric | Value |\n|---|---:|\n| Files reviewed | 1/1 |\n| Not reviewed | 0 |\n| Review mode | full |\n\n### Performance Metrics\n\n| Metric | Value |\n|---|---:|\n| Providers | 1/1 |\n| Billing | Not reported |\n\n</details>\n\n0 previous findings confirmed open; 0 unverified. 0 fixes verified. Closure status as of projection: no verified fix candidates.\n\n<!-- reviewrouter:summary:v2:0c4f81eb46ddcba2e0e21c44963e83f479fee52dbfff171f56e44e48d363997c -->"
+        }
+      ]
+    },
+    "v4AfterMerge": {
+      "firstRun": 46210426631,
+      "firstJobs": [
+        {
+          "id": 141182673192,
+          "name": "source / qualify",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T01:21:24Z",
+          "completedAt": "2026-11-29T01:26:02Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-29T01:21:25Z",
+              "completed_at": "2026-11-29T01:21:26Z"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-29T01:21:26Z",
+              "completed_at": "2026-11-29T01:21:28Z"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-29T01:21:28Z",
+              "completed_at": "2026-11-29T01:21:33Z"
+            },
+            {
+              "name": "Prove source and ambient hook inputs without starting a package manager",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-29T01:21:33Z",
+              "completed_at": "2026-11-29T01:21:33Z"
+            },
+            {
+              "name": "Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-29T01:21:33Z",
+              "completed_at": "2026-11-29T01:21:36Z"
+            },
+            {
+              "name": "Prove immutable hook-free bootstrap inputs before package-manager execution",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-29T01:21:36Z",
+              "completed_at": "2026-11-29T01:21:42Z"
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-29T01:21:42Z",
+              "completed_at": "2026-11-29T01:21:45Z"
+            },
+            {
+              "name": "Install the isolated Node 24 Renovate tool without lifecycle scripts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-29T01:21:45Z",
+              "completed_at": "2026-11-29T01:21:50Z"
+            },
+            {
+              "name": "Build the allowed native validator dependency with managed Node 24",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-29T01:21:50Z",
+              "completed_at": "2026-11-29T01:21:52Z"
+            },
+            {
+              "name": "Check the dedicated strict TypeScript project",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-29T01:21:52Z",
+              "completed_at": "2026-11-29T01:21:54Z"
+            },
+            {
+              "name": "Lint all new source and test files",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-29T01:21:54Z",
+              "completed_at": "2026-11-29T01:21:56Z"
+            },
+            {
+              "name": "Exercise accepting and rejecting source successor cases",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-11-29T01:21:56Z",
+              "completed_at": "2026-11-29T01:22:18Z"
+            },
+            {
+              "name": "Run the full pinned central quality suite",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-29T01:22:18Z",
+              "completed_at": "2026-11-29T01:25:51Z"
+            },
+            {
+              "name": "Bind the real defining source, target, run and protections",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-29T01:25:51Z",
+              "completed_at": "2026-11-29T01:25:58Z"
+            },
+            {
+              "name": "Post Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26,
+              "started_at": "2026-11-29T01:25:58Z",
+              "completed_at": "2026-11-29T01:25:58Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27,
+              "started_at": "2026-11-29T01:25:58Z",
+              "completed_at": "2026-11-29T01:25:58Z"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28,
+              "started_at": "2026-11-29T01:25:58Z",
+              "completed_at": "2026-11-29T01:25:59Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29,
+              "started_at": "2026-11-29T01:25:59Z",
+              "completed_at": "2026-11-29T01:25:59Z"
+            }
+          ]
+        },
+        {
+          "id": 141184960648,
+          "name": "source / source",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T01:26:05Z",
+          "completedAt": "2026-11-29T01:26:32Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-29T01:26:05Z",
+              "completed_at": "2026-11-29T01:26:06Z"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-29T01:26:06Z",
+              "completed_at": "2026-11-29T01:26:08Z"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-29T01:26:08Z",
+              "completed_at": "2026-11-29T01:26:13Z"
+            },
+            {
+              "name": "Prove source and ambient hook inputs without starting a package manager",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-29T01:26:13Z",
+              "completed_at": "2026-11-29T01:26:13Z"
+            },
+            {
+              "name": "Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-29T01:26:13Z",
+              "completed_at": "2026-11-29T01:26:15Z"
+            },
+            {
+              "name": "Prove immutable hook-free bootstrap inputs before package-manager execution",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-29T01:26:15Z",
+              "completed_at": "2026-11-29T01:26:20Z"
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-29T01:26:20Z",
+              "completed_at": "2026-11-29T01:26:22Z"
+            },
+            {
+              "name": "Verify actual protected source semantics",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-29T01:26:22Z",
+              "completed_at": "2026-11-29T01:26:30Z"
+            },
+            {
+              "name": "Post Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-29T01:26:30Z",
+              "completed_at": "2026-11-29T01:26:30Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-29T01:26:30Z",
+              "completed_at": "2026-11-29T01:26:30Z"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16,
+              "started_at": "2026-11-29T01:26:30Z",
+              "completed_at": "2026-11-29T01:26:30Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17,
+              "started_at": "2026-11-29T01:26:30Z",
+              "completed_at": "2026-11-29T01:26:30Z"
+            }
+          ]
+        },
+        {
+          "id": 141185076979,
+          "name": "source / publish",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-11-29T01:26:34Z",
+          "completedAt": "2026-11-29T01:26:45Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-29T01:26:35Z",
+              "completed_at": "2026-11-29T01:26:35Z"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-29T01:26:35Z",
+              "completed_at": "2026-11-29T01:26:37Z"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-29T01:26:37Z",
+              "completed_at": "2026-11-29T01:26:42Z"
+            },
+            {
+              "name": "Verify current jobs and reread authority before publishing the new context",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 4,
+              "started_at": "2026-11-29T01:26:42Z",
+              "completed_at": "2026-11-29T01:26:43Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7,
+              "started_at": "2026-11-29T01:26:43Z",
+              "completed_at": "2026-11-29T01:26:43Z"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-29T01:26:43Z",
+              "completed_at": "2026-11-29T01:26:43Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-29T01:26:43Z",
+              "completed_at": "2026-11-29T01:26:43Z"
+            }
+          ]
+        }
+      ],
+      "firstPublisherExcerpt": [
+        "2026-11-29T01:26:43.7445757Z AssertionError [ERR_ASSERTION]: Invalid live source PR metadata",
+        "2026-11-29T01:26:43.7446618Z     at targetPullSnapshot (file:///home/runner/work/.github/.github/scripts/runtime-admission-source-successor-v4.ts:1112:10)",
+        "2026-11-29T01:26:43.7447377Z     at publishSourceSuccessor (file:///home/runner/work/.github/.github/scripts/runtime-admission-source-successor-v4.ts:2107:5)",
+        "2026-11-29T01:26:43.7505614Z ##[error]Process completed with exit code 1."
+      ],
+      "secondRun": {
+        "id": 46210452994,
+        "url": "https://github.com/agent-teams-ai/.github/actions/runs/46210452994",
+        "head": "29b33cb7c68d93e5f860900696f7f937f8193f4f",
+        "event": "pull_request_target",
+        "branch": "docs/owner-delivery-guidance-closeout-20261129",
+        "status": "completed",
+        "conclusion": "failure",
+        "attempt": 1,
+        "updatedAt": "2026-11-29T01:30:58Z"
+      },
+      "secondJobs": [
+        {
+          "id": 141182761341,
+          "name": "source / qualify",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-11-29T01:26:48Z",
+          "completedAt": "2026-11-29T01:30:41Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-29T01:26:49Z",
+              "completed_at": "2026-11-29T01:26:50Z"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-29T01:26:50Z",
+              "completed_at": "2026-11-29T01:26:52Z"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-29T01:26:52Z",
+              "completed_at": "2026-11-29T01:26:58Z"
+            },
+            {
+              "name": "Prove source and ambient hook inputs without starting a package manager",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-29T01:26:58Z",
+              "completed_at": "2026-11-29T01:26:58Z"
+            },
+            {
+              "name": "Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-29T01:26:58Z",
+              "completed_at": "2026-11-29T01:27:01Z"
+            },
+            {
+              "name": "Prove immutable hook-free bootstrap inputs before package-manager execution",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-29T01:27:01Z",
+              "completed_at": "2026-11-29T01:27:07Z"
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-29T01:27:07Z",
+              "completed_at": "2026-11-29T01:27:09Z"
+            },
+            {
+              "name": "Install the isolated Node 24 Renovate tool without lifecycle scripts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-29T01:27:09Z",
+              "completed_at": "2026-11-29T01:27:14Z"
+            },
+            {
+              "name": "Build the allowed native validator dependency with managed Node 24",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-29T01:27:14Z",
+              "completed_at": "2026-11-29T01:27:16Z"
+            },
+            {
+              "name": "Check the dedicated strict TypeScript project",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-29T01:27:16Z",
+              "completed_at": "2026-11-29T01:27:17Z"
+            },
+            {
+              "name": "Lint all new source and test files",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-29T01:27:17Z",
+              "completed_at": "2026-11-29T01:27:19Z"
+            },
+            {
+              "name": "Exercise accepting and rejecting source successor cases",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-11-29T01:27:19Z",
+              "completed_at": "2026-11-29T01:27:38Z"
+            },
+            {
+              "name": "Run the full pinned central quality suite",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-29T01:27:38Z",
+              "completed_at": "2026-11-29T01:30:36Z"
+            },
+            {
+              "name": "Bind the real defining source, target, run and protections",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 14,
+              "started_at": "2026-11-29T01:30:36Z",
+              "completed_at": "2026-11-29T01:30:37Z"
+            },
+            {
+              "name": "Post Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26,
+              "started_at": "2026-11-29T01:30:37Z",
+              "completed_at": "2026-11-29T01:30:37Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 27,
+              "started_at": "2026-11-29T01:30:37Z",
+              "completed_at": "2026-11-29T01:30:37Z"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28,
+              "started_at": "2026-11-29T01:30:37Z",
+              "completed_at": "2026-11-29T01:30:38Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29,
+              "started_at": "2026-11-29T01:30:38Z",
+              "completed_at": "2026-11-29T01:30:38Z"
+            }
+          ]
+        },
+        {
+          "id": 141186066960,
+          "name": "source / publish",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-11-29T01:30:44Z",
+          "completedAt": "2026-11-29T01:30:57Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-29T01:30:45Z",
+              "completed_at": "2026-11-29T01:30:46Z"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-29T01:30:46Z",
+              "completed_at": "2026-11-29T01:30:48Z"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-29T01:30:48Z",
+              "completed_at": "2026-11-29T01:30:53Z"
+            },
+            {
+              "name": "Verify current jobs and reread authority before publishing the new context",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 4,
+              "started_at": "2026-11-29T01:30:53Z",
+              "completed_at": "2026-11-29T01:30:54Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7,
+              "started_at": "2026-11-29T01:30:54Z",
+              "completed_at": "2026-11-29T01:30:54Z"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-29T01:30:54Z",
+              "completed_at": "2026-11-29T01:30:55Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-29T01:30:55Z",
+              "completed_at": "2026-11-29T01:30:55Z"
+            }
+          ]
+        },
+        {
+          "id": 141186068503,
+          "name": "source / source",
+          "status": "completed",
+          "conclusion": "skipped",
+          "startedAt": "2026-11-29T01:30:41Z",
+          "completedAt": "2026-11-29T01:30:41Z",
+          "steps": []
+        }
+      ],
+      "secondFailures": [
+        {
+          "jobId": 141182761341,
+          "decodedLogCharacters": 3131411,
+          "excerpts": [
+            "2026-11-29T01:30:37.7306846Z AssertionError [ERR_ASSERTION]: Live protected main moved",
+            "2026-11-29T01:30:37.7375841Z ##[error]Process completed with exit code 1."
+          ]
+        },
+        {
+          "jobId": 141186066960,
+          "decodedLogCharacters": 35958,
+          "excerpts": [
+            "2026-11-29T01:30:54.8631285Z AssertionError [ERR_ASSERTION]: Invalid live source PR metadata",
+            "2026-11-29T01:30:54.8632119Z     at targetPullSnapshot (file:///home/runner/work/.github/.github/scripts/runtime-admission-source-successor-v4.ts:1112:10)",
+            "2026-11-29T01:30:54.8633184Z     at publishSourceSuccessor (file:///home/runner/work/.github/.github/scripts/runtime-admission-source-successor-v4.ts:2107:5)",
+            "2026-11-29T01:30:54.8700598Z ##[error]Process completed with exit code 1."
+          ]
+        }
+      ],
+      "manuallyRerun": false,
+      "reclassifiedAsPass": false
+    }
+  },
+  "ownerAudits": [
+    {
+      "path": "orchestrator/audit.json",
+      "bytes": 8115,
+      "sha256": "8f7aa28bbd612fe47b7da7c10e4d8502fe62f19c100735199b8557a500202592",
+      "data": {
+        "schemaVersion": 1,
+        "recordType": "orchestrator-follow-through-trackability-audit",
+        "repository": "agent-teams-ai/agent-teams-orchestrator",
+        "main": "88e3d6081055b3d16b0369197729adab2fa2867d",
+        "tree": "539571f60c2576af3ba427d8220923bc592f5637",
+        "verdict": "NO_CHANGE_RECOMMENDED",
+        "reason": "All six follow-through findings already have canonical owners, explicit activation/stage boundaries, dependencies and useful positive/rejecting acceptance. Existing open decisions and qualified implementation boundaries must not be replaced by a duplicate ledger.",
+        "rows": [
+          {
+            "finding": "DS-01",
+            "owner": "engineering/tooling; central governance for the shared reader incident",
+            "status": "Accepted locality/coverage constraints; representative-change evidence and separately owned migration remain incomplete",
+            "trigger": "First materialized product feature; before Stage 5 promotion or graph/cache semantics change",
+            "source": "docs/architecture/repository-tooling.md#change-feedback-and-dependency-locality",
+            "dependencies": [
+              "Existing package graph and quality commands",
+              "Complete source/configuration/shared-policy/lock inputs",
+              "Existing protected source and managed cohort owners"
+            ],
+            "positive": "Private implementation change stays within explained affected scope while mandatory global gates remain.",
+            "rejecting": "Invalid private change is caught; a real contract consumer cannot be omitted.",
+            "existingIssue": "https://github.com/agent-teams-ai/.github/issues/477"
+          },
+          {
+            "finding": "DS-02",
+            "owner": "architecture/security through OD-029; coordinating product surface remains an explicit open choice",
+            "status": "OD-029 open; archive/import/continuation not qualified",
+            "trigger": "Before freezing a persisted surface limiting export; before advertising archive/import/continuation",
+            "source": "docs/open-decisions/OD-029-data-retention-and-erasure-policy.md#project-archive-and-transfer-questions",
+            "dependencies": [
+              "Owning data schemas and provenance",
+              "Current authorization/disclosure/retention/deletion epochs",
+              "ADR-0085 diagnostic disclosure and ADR-0116 engine limits"
+            ],
+            "positive": "Completed Work, retained artifact and permitted history remain readable in a clean installation without the source provider/extension.",
+            "rejecting": "Missing/unsupported parts are explicit; archive credentials never authorize execution; imported data cannot resurrect erased content."
+          },
+          {
+            "finding": "DS-03",
+            "owner": "work-coordination",
+            "status": "OD-027 open; precedence and migration semantics remain unaccepted",
+            "trigger": "Before freezing the first workflow-settings API or UI",
+            "source": "docs/open-decisions/OD-027-configurable-work-lifecycle.md#effective-settings-and-upgrade-behavior",
+            "dependencies": [
+              "ADR-0020 typed updates and expected revisions",
+              "OD-019 for additional scopes",
+              "Explicit definition/extension/migration availability"
+            ],
+            "positive": "Existing Work stays pinned, new Work uses the resolved binding, reset/absence/explicit-default/clear keep documented distinctions.",
+            "rejecting": "Stale preview/apply cannot report one lifecycle and create another; missing dependencies cannot silently select a fallback lifecycle."
+          },
+          {
+            "finding": "DS-04",
+            "owner": "platform/control-api for common profile; each feature for its errors and typed details",
+            "status": "OD-016 open; exact codes/detail schema/UI remain open",
+            "trigger": "First public error slice, within existing first-slice public SDK readiness gate",
+            "source": "docs/open-decisions/OD-016-public-error-model.md#first-recovery-contract-evidence",
+            "dependencies": [
+              "OD-032 effect recovery",
+              "OD-033 explanation boundary",
+              "Current authority, expected resource revision and retained command identity"
+            ],
+            "positive": "Authorized current recovery exposes stable reason/action/references safely; older SDK retains common code/action.",
+            "rejecting": "Unknown external effect cannot be retried under a new command identity; stale recovery suggestion cannot authorize after revocation."
+          },
+          {
+            "finding": "DS-05",
+            "owner": "engineering/tooling",
+            "status": "Feedback budgets require measured baseline; a CI timeout or passing native suite is not that measurement",
+            "trigger": "First representative private/contract change pair; rerun before Stage 5/cache-graph changes",
+            "source": "docs/architecture/repository-tooling.md#change-feedback-and-dependency-locality",
+            "dependencies": [
+              "Exact revision/environment/commands/changed packages/consumers/cache state",
+              "Cold versus warm and queue versus execution separation",
+              "Full-gate coverage comparison"
+            ],
+            "positive": "Report measured save-to-local-diagnostic and commit-to-required-CI result with reproducible context.",
+            "rejecting": "Apparent speed from omitted real dependency inputs does not qualify promotion; a missed consumer blocks Stage 5."
+          },
+          {
+            "finding": "DS-06",
+            "owner": "architecture/security and the existing diagnostic-payload owner",
+            "status": "Existing algorithm/key/context seam retained; second algorithm profile is conditional and unselected",
+            "trigger": "Preserve identity in first storage format; qualify transition before introducing a second profile",
+            "source": "docs/architecture/security-architecture.md#protected-payload-algorithm-evolution",
+            "dependencies": [
+              "ADR-0085 manifest identity/key/context",
+              "Trusted adapter policy",
+              "Current deletion/disclosure and key availability"
+            ],
+            "positive": "Qualify supported reader/writer versions and interrupted/resumed migration for the selected profile.",
+            "rejecting": "Unsupported profile must not trigger plaintext, weaker or unverified fallback; a payload cannot authorize an arbitrary algorithm."
+          }
+        ],
+        "navigation": {
+          "agentRoute": "AGENTS.md -> docs/README.md#navigate-by-task -> evolution-quality-attributes / existing owner documents",
+          "readiness": "Existing broad gates remain in review; scoped ADR-0103 admission is preserved.",
+          "acceptedStatusIsNotImplementationEvidence": true
+        },
+        "discovery": {
+          "installedDocsProtocol": "0.6.2",
+          "node": "24.22.3",
+          "commands": [
+            "info --consumer . --profile architecture/foundation/docs-protocol.yaml",
+            "find --consumer . --profile architecture/foundation/docs-protocol.yaml --text evolution"
+          ],
+          "bothExitCode": 0,
+          "findMatches": 31,
+          "localInstructionAndOwnerFilesMatchingFreshMain": 13,
+          "infoOutputTruncated": true,
+          "invocation": "Exact installed read-only script-body equivalents selected explicitly to avoid pnpm wrapper installation; no apply/recovery or tests."
+        },
+        "existingWork": {
+          "orchestrator111": {
+            "state": "open",
+            "draft": true,
+            "head": "c01efb6813f0c048497caeefbb8235cead480cb2",
+            "base": "3dccf2c53bf11f3939a19734a58f5e64d96673d0",
+            "updatedAt": "2026-11-27T23:13:21Z",
+            "scope": "Physical managed migration and final integrated/main/CANARY gates; preserve later main documentation when reconciling."
+          },
+          "centralIssue477": {
+            "state": "open",
+            "title": "Docs: preserve bound generation-2 consumers during generation-3 policy rollout",
+            "scope": "Preserve bound generation-2 consumers; acceptance explicitly covers other consumers still on B304."
+          },
+          "central486": {
+            "state": "open",
+            "draft": true,
+            "head": "b6222fe7edd972354d97d2d4be291ef0dd007112",
+            "updatedAt": "2026-11-29T01:02:51Z",
+            "scope": "Runtime/Token finite transition source; not an Orchestrator repair or completed consumer adoption."
+          }
+        },
+        "orphanedCriticalObligations": [],
+        "proposedProductPatch": null,
+        "remoteMutations": 0,
+        "testsRun": 0,
+        "sourceDependencyGateChanges": 0
+      }
+    },
+    {
+      "path": "orchestrator/source-manifest.json",
+      "bytes": 2185,
+      "sha256": "a0d60e4a420c1b9926fc716ea4214db22101f6fc4d71dc88360cf9329ec6ac17",
+      "data": {
+        "repository": "agent-teams-ai/agent-teams-orchestrator",
+        "revision": "88e3d6081055b3d16b0369197729adab2fa2867d",
+        "tree": "539571f60c2576af3ba427d8220923bc592f5637",
+        "files": [
+          {
+            "path": ".agents/skills/docs-authoring/SKILL.md",
+            "gitBlob": "7deb4b42a1d374f22d59bb2f9c31ac444e0923ec",
+            "mode": "100644"
+          },
+          {
+            "path": "AGENTS.md",
+            "gitBlob": "f26d47f48696b7d9332e5ab5bf5436fda2114a1f",
+            "mode": "100644"
+          },
+          {
+            "path": "docs/README.md",
+            "gitBlob": "afcb3a7296ce3907db707b440e2b0da8bf60893b",
+            "mode": "100644"
+          },
+          {
+            "path": "docs/architecture/evolution-quality-attributes.md",
+            "gitBlob": "2177422189f7e048abcded88e245a12e37bfa962",
+            "mode": "100644"
+          },
+          {
+            "path": "docs/architecture/implementation-readiness-gates.md",
+            "gitBlob": "4091760a91b8a9f2852275c6f28de2c790a9d16c",
+            "mode": "100644"
+          },
+          {
+            "path": "docs/architecture/overview.md",
+            "gitBlob": "7bbf294ea81f956b1b09298023aacb1b4e899941",
+            "mode": "100644"
+          },
+          {
+            "path": "docs/architecture/repository-tooling.md",
+            "gitBlob": "f8a5cf65a3ca7f51ae051718739154021f18e206",
+            "mode": "100644"
+          },
+          {
+            "path": "docs/architecture/security-architecture.md",
+            "gitBlob": "23f242a8054f59c5295e75b35c905becfabb3bfd",
+            "mode": "100644"
+          },
+          {
+            "path": "docs/open-decisions/OD-016-public-error-model.md",
+            "gitBlob": "932716ae5a5cb9fca738023e4ae4a554b7e6e29d",
+            "mode": "100644"
+          },
+          {
+            "path": "docs/open-decisions/OD-027-configurable-work-lifecycle.md",
+            "gitBlob": "673ca182c7c77695878324cfbb0e8d00eea69d91",
+            "mode": "100644"
+          },
+          {
+            "path": "docs/open-decisions/OD-029-data-retention-and-erasure-policy.md",
+            "gitBlob": "29118388754dc586cb47939d9856c3576c3f534d",
+            "mode": "100644"
+          },
+          {
+            "path": "docs/open-decisions/README.md",
+            "gitBlob": "9a5e2738c1dadeeb20830ee2a62467538a822263",
+            "mode": "100644"
+          },
+          {
+            "path": "docs/standards/documentation.md",
+            "gitBlob": "aba7f079bf8392b1f167a34c4ea5c14c40ee8a37",
+            "mode": "100644"
+          }
+        ]
+      }
+    },
+    {
+      "path": "platform/audit.json",
+      "bytes": 7820,
+      "sha256": "99ef5423647c8a571619702b64d000cb5b58f7f941372eed4148d639d1cdee3e",
+      "data": {
+        "decision": "NO_CHANGE_RECOMMENDED",
+        "repository": "agent-teams-ai/agent-teams-platform",
+        "head": "7b3b271ed33c6c477470d4358797af64fd1e4a57",
+        "tree": "4458615643c221c618acd91c5a5d17c50cbfa0ab",
+        "mainRead": {
+          "url": "https://api.github.com/repos/agent-teams-ai/agent-teams-platform/git/ref/heads/main",
+          "observedAt": "2026-11-29T01:10:17.889Z"
+        },
+        "reviewedAt": "2026-11-29T01:14:49.188102+00:00",
+        "reviewer": "/root/platform_docs",
+        "scope": "DS-02/03/04 follow-through: planned status, owner, trigger/stage, dependencies, positive and negative acceptance; no product implementation",
+        "sources": [
+          {
+            "path": "AGENTS.md",
+            "url": "https://raw.githubusercontent.com/agent-teams-ai/agent-teams-platform/7b3b271ed33c6c477470d4358797af64fd1e4a57/AGENTS.md",
+            "observedAt": "2026-11-29T01:11:06.247Z",
+            "sha256": "310f267fb5e62ff3df554a5943c410027eb2ec5dd8f8f6940cc283f63219f25f",
+            "gitBlob": "e74807465db7f933661d819c54eae5214963eec4",
+            "bytes": 6076
+          },
+          {
+            "path": ".agents/skills/docs-authoring/SKILL.md",
+            "url": "https://raw.githubusercontent.com/agent-teams-ai/agent-teams-platform/7b3b271ed33c6c477470d4358797af64fd1e4a57/.agents/skills/docs-authoring/SKILL.md",
+            "observedAt": "2026-11-29T01:11:06.324Z",
+            "sha256": "a86d8c9b990124f11b50b1c6703e1aeb5e3b981d51f7e8f5c163c4f5b987d7c5",
+            "gitBlob": "7deb4b42a1d374f22d59bb2f9c31ac444e0923ec",
+            "bytes": 2094
+          },
+          {
+            "path": "docs/architecture/shared-research-integration-plan.md",
+            "url": "https://raw.githubusercontent.com/agent-teams-ai/agent-teams-platform/7b3b271ed33c6c477470d4358797af64fd1e4a57/docs/architecture/shared-research-integration-plan.md",
+            "observedAt": "2026-11-29T01:11:06.216Z",
+            "sha256": "b8ffa85bd92f552db88449ae3703fef2cc80375fc5d5b333cb061c5ff2408fa9",
+            "gitBlob": "9f22aed664f008e566e3736abfbfdb0b61e683fe",
+            "bytes": 18036
+          },
+          {
+            "path": "docs/domain/contexts/project-management/README.md",
+            "url": "https://raw.githubusercontent.com/agent-teams-ai/agent-teams-platform/7b3b271ed33c6c477470d4358797af64fd1e4a57/docs/domain/contexts/project-management/README.md",
+            "observedAt": "2026-11-29T01:11:06.208Z",
+            "sha256": "039414f6fa3c695080d048e3742e644e8341f0300f7c5006b67a28aabe29a7ca",
+            "gitBlob": "fd4f729a587153e34117f53803cd5aaa58f8749d",
+            "bytes": 20038
+          },
+          {
+            "path": "docs/domain/contexts/deployment-management/README.md",
+            "url": "https://raw.githubusercontent.com/agent-teams-ai/agent-teams-platform/7b3b271ed33c6c477470d4358797af64fd1e4a57/docs/domain/contexts/deployment-management/README.md",
+            "observedAt": "2026-11-29T01:11:06.195Z",
+            "sha256": "ad935819779b6e42573b738529c8189aa0e5659c87a242e4bf524caab616c527",
+            "gitBlob": "336b7710e7053486fc0ad28c93899bb6e4c4eda1",
+            "bytes": 12951
+          },
+          {
+            "path": "docs/owners.yaml",
+            "url": "https://raw.githubusercontent.com/agent-teams-ai/agent-teams-platform/7b3b271ed33c6c477470d4358797af64fd1e4a57/docs/owners.yaml",
+            "observedAt": "2026-11-29T01:11:06.240Z",
+            "sha256": "d3f5f09ab9ce0abad292d2744c0a6b45a528cc21a7679023bcd215d0288423eb",
+            "gitBlob": "34fabbbbb85124f1c7703a195778b82cbd8a81aa",
+            "bytes": 805
+          },
+          {
+            "path": "architecture/foundation/docs-protocol.yaml",
+            "url": "https://raw.githubusercontent.com/agent-teams-ai/agent-teams-platform/7b3b271ed33c6c477470d4358797af64fd1e4a57/architecture/foundation/docs-protocol.yaml",
+            "observedAt": "2026-11-29T01:11:06.183Z",
+            "sha256": "9901b6edd37098b50ba1a2ecd688bdc2b4c4ed0ff082ffb0ce60397b32d61e33",
+            "gitBlob": "81daa0ccde2d9075374f70ac7f8281f751e9e4c0",
+            "bytes": 401
+          },
+          {
+            "path": "package.json",
+            "url": "https://raw.githubusercontent.com/agent-teams-ai/agent-teams-platform/7b3b271ed33c6c477470d4358797af64fd1e4a57/package.json",
+            "observedAt": "2026-11-29T01:11:06.256Z",
+            "sha256": "94122384b57cb9af7f4bbdb73ea05673256c746ad81f577d6c6b5a4708556260",
+            "gitBlob": "710de8cea58d269e6f593ffba1ca42dcdd09cbf4",
+            "bytes": 6879
+          }
+        ],
+        "finding": "No orphaned criterion identified. Existing shared integration route points to the owning proposed sections, which already bind acceptance to the first selected surface. No additional tracker or repeated normative requirements are needed.",
+        "coverage": {
+          "DS-02": {
+            "owner": "product/project-management",
+            "route": "docs/domain/contexts/project-management/README.md#proposed-portable-record-boundary",
+            "status": "Proposed acceptance; expressly no existing exporter or executed qualification claim. Accepted dossier status does not accept every proposed refinement.",
+            "trigger": "Before promising Project export/import; independently selected capability, not the PostgreSQL persistence increment.",
+            "dependencies": "ADR-0004 separate authorization and retirement; owner schema/version/retention/identity mapping; downstream contributions retain existing ownership.",
+            "positive": "Read one permitted owner-local record plus an opaque external reference on a clean reader without the originating service; report absent content accurately.",
+            "negative": "If import is promised, reject retired-target reopening, stale lifecycle epochs and unauthorized foreign-tenant mutation; never dispatch historical commands."
+          },
+          "DS-03": {
+            "owner": "product/deployment-management",
+            "route": "docs/domain/contexts/deployment-management/README.md#proposed-effective-setting-contract",
+            "status": "Proposed first-surface acceptance, explicitly not implemented or qualified.",
+            "trigger": "First operator-editable placement/release setting; owning first-slice ADR and materialization gate remain prerequisites.",
+            "dependencies": "Selected fields and reset/apply semantics; managed-installation desired/accepted/observed model; existing customer acceptance, writer fencing and authority.",
+            "positive": "Honor a valid submitted revision; inherited/explicit-default/clear values retain selected meanings and provenance through upgrade.",
+            "negative": "Reject or resolve stale previews; never claim unaccepted/unobserved desired value active or extend revoked authority."
+          },
+          "DS-04": {
+            "owner": "product/project-management",
+            "route": "docs/domain/contexts/project-management/README.md#proposed-client-facing-outcome-contract",
+            "status": "Proposed additional cases, explicitly not executed external-adapter E2E. Existing domain/application fixtures are distinct evidence.",
+            "trigger": "Before the first transport, SDK or UI exposes the feature externally; independent persistence increment remains unblocked.",
+            "dependencies": "Owner-scoped selected public representation and compatibility; Access and Authority decision semantics; existing readiness, command/Operation/receipt and resume contracts.",
+            "positive": "Changing language or validation prose preserves machine classification and corrective field selection.",
+            "negative": "Unknown variants do not imply success or replay; tenant/secret disclosures reject; stale action authority rejects; lost acknowledgement preserves original identity."
+          }
+        },
+        "remainingChoices": "Exact archive/import format and guarantees, setting fields/reset semantics, public codes/parameters/diagnostic visibility and compatibility window stay with the first selected owning decision. No new selection or implementation assignment was made.",
+        "tests": "No tests rerun: current main and applicable documents match the already accepted and natively validated tree; this is a read-only plan audit.",
+        "mutations": {
+          "productRepository": false,
+          "remote": false,
+          "newTracker": false
+        }
+      }
+    },
+    {
+      "path": "runtime/audit.json",
+      "bytes": 7502,
+      "sha256": "0af360634245d5b722ba9f3ed378472babed6cfde09343a0152c7a78c55bce76",
+      "data": {
+        "observedAt": "2026-11-29 01:16:26 UTC",
+        "repository": "agent-teams-ai/agent-runtime",
+        "base": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+        "disposition": "NO_CHANGE",
+        "scope": "Bounded review of tracking and acceptance for the already-merged architecture documentation; not v3 implementation or qualification",
+        "reasons": "Existing authoritative plans already name applicable stage/owner/trigger and concrete positive/rejecting evidence; no competing ledger or extra CI churn is justified.",
+        "mappings": [
+          {
+            "concern": "Change locality and feedback",
+            "stage": "First applicable S1/S2/S5 qualification",
+            "owner": "Existing selected slice owner in program slice cards",
+            "trigger": "Retain a real private-leaf change and a public-contract change with actual consumers in that slice's evidence",
+            "positive": "Explain affected owners/packages/contracts and repeatable feedback timings, separating CI wait from execution",
+            "rejecting": "Record unrelated-owner coupling and budget exceedance causes rather than hiding work or dropping checks",
+            "source": "docs/architecture/agent-runtime-greenfield-foundation-plan.md",
+            "section": "3.2 Рост большой кодовой базы",
+            "url": "https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/architecture/agent-runtime-greenfield-foundation-plan.md"
+          },
+          {
+            "concern": "Configuration explanation",
+            "stage": "S5-API existing qualification",
+            "owner": "Host/API owner, reusing S2 readback and S5-RELEASE selection",
+            "trigger": "One bounded public-consumer example delivered with S5-API",
+            "positive": "Distinguish observed sources, recorded selection and next-applied change with source/profile provenance",
+            "rejecting": "observed-files-only / not-evaluated / unqualified cannot become effective provider configuration evidence",
+            "source": "docs/architecture/agent-runtime-architecture-program-s3-s5-features-host.md",
+            "section": "S5 caller explanation acceptance",
+            "url": "https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/architecture/agent-runtime-architecture-program-s3-s5-features-host.md"
+          },
+          {
+            "concern": "Recovery explanation",
+            "stage": "S5-API existing qualification",
+            "owner": "Host/API owner; underlying AE/PA/RS owner oracles remain authoritative",
+            "trigger": "Same bounded public-consumer example, current safe command boundary",
+            "positive": "Typed reason plus confirmed revision/evidence explains an authorized observation or recovery route",
+            "rejecting": "Lost ACK/stale view/cancel accepted cannot authorize resubmission or claim physical stop/cleanup; no cross-scope disclosure",
+            "source": "docs/architecture/agent-runtime-architecture-program-s3-s5-features-host.md",
+            "section": "S5 caller explanation acceptance",
+            "url": "https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/architecture/agent-runtime-architecture-program-s3-s5-features-host.md"
+          },
+          {
+            "concern": "Product archive",
+            "stage": "First selected product archive containing Runtime data; not an automatic S1-S5/C0-C3 deliverable",
+            "owner": "Product owner for archive; existing Runtime owners for selected public data",
+            "trigger": "Product selects the archive slice",
+            "positive": "Read supported retained results with Runtime/provider unavailable and show gaps/unsupported parts honestly",
+            "rejecting": "Import cannot recreate grants/credentials, replay effects, clear uncertainty or promise native/provider resume",
+            "source": "docs/architecture/agent-runtime-greenfield-foundation-plan.md",
+            "section": "Product archive boundary",
+            "url": "https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/architecture/agent-runtime-greenfield-foundation-plan.md"
+          },
+          {
+            "concern": "Real native v3 activation",
+            "stage": "S1-NATIVE / selected S3-S5 integration before activation",
+            "owner": "Runtime adapter/Host integrator and separately owned native protocol/client/keeper/init",
+            "trigger": "Actual pinned artifacts and scoped authority/credential/receipt successors are ready",
+            "positive": "Complete exact-tuple Linux+Docker chain, including unrelated-resource preservation",
+            "rejecting": "Fixture/old Darwin/current product tests cannot substitute for that selected new tuple",
+            "source": "docs/architecture/agent-runtime-architecture-program-plan.md",
+            "section": "1. Goal, scope and completion; 6. Slice cards and waves",
+            "url": "https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/architecture/agent-runtime-architecture-program-plan.md"
+          },
+          {
+            "concern": "Status and fleet/offline boundary",
+            "stage": "Existing greenfield G1-G5, S1-S5 and separate C0-C3",
+            "owner": "Current readiness register, existing slice cards and product/deployment owners",
+            "trigger": "Each owner-defined cutover/qualification contract",
+            "positive": "Report planned, scoped qualified, implementation qualified and deployment qualified distinctly",
+            "rejecting": "Active Markdown, merged docs or successful current CI cannot establish greenfield implementation, fleet capacity or general offline execution sync",
+            "source": "docs/architecture/agent-runtime-greenfield-foundation-plan.md",
+            "section": "Purpose; 11. Verification и qualification; 12. Дорожная карта; 15. Evolution-ready seams",
+            "url": "https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/architecture/agent-runtime-greenfield-foundation-plan.md"
+          }
+        ],
+        "existingOwnerIssues": [
+          {
+            "number": 245,
+            "title": "architecture(storage): reconcile FMS feature ownership with S2 Postgres bundle",
+            "state": "open",
+            "updatedAt": "2026-11-26T00:11:06Z",
+            "url": "https://github.com/agent-teams-ai/agent-runtime/issues/245"
+          },
+          {
+            "number": 246,
+            "title": "architecture(local): align Runtime with accepted native PostgreSQL Fully Local profile",
+            "state": "open",
+            "updatedAt": "2026-11-02T17:12:18Z",
+            "url": "https://github.com/agent-teams-ai/agent-runtime/issues/246"
+          }
+        ],
+        "statusBoundary": {
+          "existingQualifiedScopePreserved": "readiness.md retains one exact implementation-qualified target docker-linux-codex-enforced-network-route; other targets and remaining gates retain their existing status.",
+          "greenfield": "No current CI/docs qualification result is transferred to a future v3 Host/native/profile or treated as completion of open owner decisions.",
+          "docsPortable": "The five passing portable-authoring scenarios qualify the existing Docs consumer/tooling envelope, not the new v3 runtime.",
+          "newAcceptanceClaims": false
+        },
+        "verification": {
+          "navigation": "docs:info, docs:find -- --text S5 and bounded docs-protocol context passed on existing exact toolchain; full receipts in docs-navigation-checks.json",
+          "newTestsRun": false,
+          "oldFailuresRelabeled": false,
+          "sourceChanges": 0,
+          "remoteChanges": 0
+        },
+        "publicationRecommendation": "Keep Runtime unchanged. Link these existing owners from root's research handoff; retain #245/#246 as open decision/adoption work."
+      }
+    }
+  ],
+  "exactContentReviews": [
+    {
+      "path": "platform/central-governance-review.json",
+      "bytes": 3783,
+      "sha256": "1dc809abba824d2918019485a91ad6838d1fac74d3ba9cc7c86fcc9fd920fb79",
+      "data": {
+        "decision": "APPROVED",
+        "reviewer": "/root/platform_docs",
+        "reviewedAt": "2026-11-29T01:16:34.864528+00:00",
+        "repository": "agent-teams-ai/.github",
+        "base": "f6562287041042bd347f8b6cd1356416d05726a7",
+        "file": "GOVERNANCE.md",
+        "sha256": "2d31a1e77c1e4e6513b5024231663c5198ea1aa3f4adde245a141487790e168a",
+        "gitBlob": "60c432c49ef5f71fbc6216ba4e47cb4c28d69910",
+        "baseGitBlob": "e5016ae0faa0898cc3ddfca5129221b1e9abf9a1",
+        "patchSha256": "59d4f3fcee66e4b2a192a813ffe2652844c1f4fbe08fd5b74fb4521310c7345e",
+        "numstat": "9\t8\tGOVERNANCE.md",
+        "sources": [
+          {
+            "path": "docs/engineering-quality.md",
+            "sha256": "b3880dbd42ea7b448e59c0fcf3315a244c3ead9ddff980e1f688e43a49186f9a",
+            "gitBlobAtBase": "b99083fb1a1ff660879a97d3dc788c33935272c8"
+          },
+          {
+            "path": "governance/evidence/docs-source-successor/native-owner-grants-20261126.md",
+            "sha256": "fb8f2555ba1d55c0e1b6a139fb9eb2f1bdfa557c3720e4fca429fb19ac6e7691",
+            "gitBlobAtBase": "6fa266a95ae72f35a03e1703eea19fbab2e042eb"
+          },
+          {
+            "path": "governance/evidence/docs-source-successor/runtime-admission-source-successor-v4-permanent-owner-delivery-20261126.md",
+            "sha256": "4f9ddb9f8f636446616e75a898121d3bdcd60b80a8be1013a7b206812af16f9d",
+            "gitBlobAtBase": "ec540c28b3116e69248b353df9e76073d1d57504"
+          }
+        ],
+        "liveRules": [
+          {
+            "id": 19979783,
+            "name": "Protect main",
+            "enforcement": "active",
+            "conditions": {
+              "ref_name": {
+                "exclude": [],
+                "include": [
+                  "~DEFAULT_BRANCH"
+                ]
+              }
+            },
+            "bypass_actors": [
+              {
+                "actor_id": 13103045,
+                "actor_type": "User",
+                "bypass_mode": "pull_request"
+              }
+            ],
+            "current_user_can_bypass": "pull_requests_only",
+            "updated_at": "2026-11-29T00:13:01.118+02:00",
+            "url": "https://api.github.com/repos/agent-teams-ai/.github/rulesets/19979783",
+            "observedAt": "2026-11-29T01:15:23.965Z"
+          },
+          {
+            "id": 24363205,
+            "name": "Commit author identity",
+            "enforcement": "active",
+            "conditions": {
+              "ref_name": {
+                "exclude": [],
+                "include": [
+                  "~DEFAULT_BRANCH"
+                ]
+              }
+            },
+            "bypass_actors": [
+              {
+                "actor_id": 13103045,
+                "actor_type": "User",
+                "bypass_mode": "pull_request"
+              }
+            ],
+            "current_user_can_bypass": "pull_requests_only",
+            "updated_at": "2026-11-26T17:12:56.738+02:00",
+            "url": "https://api.github.com/repos/agent-teams-ai/.github/rulesets/24363205",
+            "observedAt": "2026-11-29T01:15:23.966Z"
+          }
+        ],
+        "findings": [],
+        "reason": "Corrects an outdated current-state claim using the existing maintained owner route, dated ten-grant installation evidence and current owner-full Central readbacks. It preserves the earlier no-grant snapshot as history and limits practical early-merge qualification to Central.",
+        "scopeChecks": {
+          "onlyGovernanceMarkdownChanged": true,
+          "noNewPermissionOrBypass": true,
+          "noCrossRepositoryQualificationExpansion": true,
+          "noDirectProtectedMainPermission": true,
+          "freshActorRulesetSourceReviewStillRequired": true,
+          "existingOwnerOnlySourceReleaseAndTaskBoundariesPreserved": true,
+          "linkedEvidenceFilesExist": true,
+          "gitDiffCheckPassed": true
+        },
+        "limits": [
+          "This content review grants no permission and performs no repository mutation.",
+          "Live GETs cover Central rulesets19979783/24363205 only; the six-repository installation claim is explicitly dated evidence, not a new fleet-wide settings audit.",
+          "No full native test suite was rerun for this narrow documentation review.",
+          "Approval applies only to the exact file hash above."
+        ]
+      }
+    },
+    {
+      "path": "orchestrator/research-handoff-review.json",
+      "bytes": 6357,
+      "sha256": "e959f7030cbb87502b4ec916ffa9fd25aee6297724e1c24d429c149a0cc75931",
+      "data": {
+        "schemaVersion": 1,
+        "recordType": "independent-research-handoff-review",
+        "reviewer": "orchestrator_docs",
+        "verdict": "APPROVED",
+        "reviewedAtUtc": "2026-11-29T01:18:11Z",
+        "repository": "agent-teams-ai/engineering-research",
+        "baseCommit": "8937d728340ce79a5aa374bf5be3f021c9ea7fc9",
+        "path": "docs/studies/decade-scale-architecture-follow-through-2026-11-28.md",
+        "reviewedFile": {
+          "bytes": 35220,
+          "sha256": "1475afa4fca0b74c09947b74bf04cd5b5745ecb165feb03a224faf1611d00f62",
+          "gitBlob": "3414f99c865201d46e1fbb61627497fe341f69d0"
+        },
+        "blockingFindings": [],
+        "resolvedReviewFinding": {
+          "finding": "The initial DS-06 navigation could defer the first-storage-format algorithm/key/context seam until a second algorithm was selected.",
+          "resolution": "Final row preserves existing algorithm/key/context identities in the first storage format and makes only mixed-reader/interrupted-migration qualification conditional on selection of a second algorithm profile.",
+          "noNewCipherOrServiceSelected": true
+        },
+        "byteScope": {
+          "onlyExecutionHandoffAndTenReferenceDefinitionsAdded": true,
+          "reconstructedOriginalMatchesBaseByteForByte": true,
+          "frontmatterUnchanged": true,
+          "previousHistoryAndEvidenceUntouched": true
+        },
+        "ownerAndActivationReview": {
+          "ds01": "Existing Central issue #477 owns the shared reader/policy/registry incident; Orchestrator #111 retains its physical managed migration. Completion requires actual affected-consumer authorization and semantic results.",
+          "ds02": "OD-029 and Platform Project Management remain open/proposed owner contracts. Archive/import/continuation meaning is decided before exposing the selected contract.",
+          "ds03": "OD-027, Deployment Management and Runtime S3-S5 retain their distinct settings scopes, revision/application/reset semantics and observed-versus-verified application limits.",
+          "ds04": "OD-016 and Project Management retain public outcome ownership; safe fallback cannot create success, authority or blind replay.",
+          "ds05": "Existing tooling/greenfield slice milestones own representative private-change/public-contract feedback baselines before affected/cache optimizations; no universal threshold or new benchmark platform.",
+          "ds06": "Existing first-format identity seam is preserved now; second-profile transition qualification is conditional."
+        },
+        "liveOwnerState": {
+          "orchestrator111": {
+            "state": "open",
+            "draft": true,
+            "head": "c01efb6813f0c048497caeefbb8235cead480cb2",
+            "updatedAt": "2026-11-27T23:13:21Z"
+          },
+          "central477": {
+            "state": "open",
+            "title": "Docs: preserve bound generation-2 consumers during generation-3 policy rollout",
+            "otherBoundConsumersIncludedInAcceptance": true
+          },
+          "central486": {
+            "state": "open",
+            "draft": true,
+            "head": "b6222fe7edd972354d97d2d4be291ef0dd007112",
+            "updatedAt": "2026-11-29T01:02:51Z",
+            "productionTarget": "UNBOUND/null",
+            "productionTransitionSlots": "null",
+            "scope": "Runtime and Token only",
+            "notAnOrchestratorOrPlatformRepairByPublication": true
+          },
+          "central475": {
+            "state": "open",
+            "draft": true,
+            "head": "853b7097ca3f3556f423ab15e44e1bf51dedaa06",
+            "updatedAt": "2026-11-27T21:14:04Z",
+            "title": "docs: design offline-first and local-first synchronization foundation",
+            "doesNotSelectEngineOrQualifyConflictDeletion": true
+          }
+        },
+        "linkChecks": {
+          "newReferenceDefinitions": 10,
+          "missingTargets": 0,
+          "brokenAnchors": 0,
+          "details": [
+            {
+              "key": "current-archive",
+              "anchor": "project-archive-and-transfer-questions",
+              "targetExists": true,
+              "anchorExists": true
+            },
+            {
+              "key": "current-settings",
+              "anchor": "effective-settings-and-upgrade-behavior",
+              "targetExists": true,
+              "anchorExists": true
+            },
+            {
+              "key": "current-recovery",
+              "anchor": "first-recovery-contract-evidence",
+              "targetExists": true,
+              "anchorExists": true
+            },
+            {
+              "key": "current-feedback",
+              "anchor": "change-feedback-and-dependency-locality",
+              "targetExists": true,
+              "anchorExists": true
+            },
+            {
+              "key": "current-crypto",
+              "anchor": "protected-payload-algorithm-evolution",
+              "targetExists": true,
+              "anchorExists": true
+            },
+            {
+              "key": "current-project-records",
+              "anchor": "proposed-portable-record-boundary",
+              "targetExists": true,
+              "anchorExists": true
+            },
+            {
+              "key": "current-project-outcomes",
+              "anchor": "proposed-client-facing-outcome-contract",
+              "targetExists": true,
+              "anchorExists": true
+            },
+            {
+              "key": "current-deployment-settings",
+              "anchor": "proposed-effective-setting-contract",
+              "targetExists": true,
+              "anchorExists": true
+            },
+            {
+              "key": "current-runtime-explanation",
+              "anchor": "s5-caller-explanation-acceptance",
+              "targetExists": true,
+              "anchorExists": true
+            },
+            {
+              "key": "current-runtime-instructions",
+              "anchor": null,
+              "targetExists": true,
+              "anchorExists": true
+            }
+          ],
+          "existingRuntimeRoutePointsToGreenfieldPlan": true,
+          "centralPlanReferenceRemainsExistingPinnedSource": true
+        },
+        "claimBoundaries": {
+          "navigationNotNormativeBacklog": true,
+          "acceptedProductContractsAdded": 0,
+          "existingOwnersRemainSoleImplementationAndAcceptanceRecords": true,
+          "futureScenariosNotClaimedExecuted": true,
+          "compilationOrUnrelatedSuiteCannotCloseAcceptance": true,
+          "independentSlicesAreNotBlanketBlocked": true,
+          "runtimeExistingCodeRemainsHistoricalOracleNotGreenfieldV3Baseline": true,
+          "runtimeOrdinaryS1S5NotCapacityC0C3": true,
+          "policyOnlyRollbackStatementIsIncidentSpecificNotUniversalProhibition": true,
+          "managedDocsIncidentStillOpen": true,
+          "offlineDraftNotAccepted": true
+        },
+        "validation": {
+          "reviewerReranTests": false,
+          "reviewerRemoteMutations": 0,
+          "reviewerChangedCandidate": false,
+          "rootFinalExactContentNativeCheckIsSeparate": true,
+          "publishOnlyThisReviewedFileIdentity": true
+        },
+        "relatedLocalAudit": "delivery/20261129-closeout/orchestrator/audit.json"
+      }
+    }
+  ],
+  "research": {
+    "semanticReviewBlob": "3414f99c865201d46e1fbb61627497fe341f69d0",
+    "semanticReviewSha256": "1475afa4fca0b74c09947b74bf04cd5b5745ecb165feb03a224faf1611d00f62",
+    "finalStudyBlob": "dd7ec04107fe0f6267fb4e659b16b414826d5dcc",
+    "finalStudySha256": "ee47d4f8ae5c1c4bf69edc153dc7b6f4403da9d9f1d0fb509771044cdb53d7d4",
+    "lastDelta": "Three-line, 174-byte navigation insertion linking closeout.md; final publication review is separate.",
+    "localCheck": {
+      "command": "pnpm check",
+      "result": "success",
+      "catalog": "complete",
+      "documents": 46,
+      "adoption": "valid",
+      "node": "24.22.3",
+      "docsProtocol": "0.6.2",
+      "boundStudyBlob": "3414f99c865201d46e1fbb61627497fe341f69d0",
+      "limit": "Before final navigation link and publication artifacts; hosted checks must validate final published commit."
+    },
+    "finalHostedClaimAtAssembly": "Not yet published; verify actual final main workflows after publication."
+  },
+  "remainingOwners": {
+    "centralIncident": {
+      "number": 477,
+      "state": "open",
+      "url": "https://github.com/agent-teams-ai/.github/issues/477"
+    },
+    "runtimeIssues": [
+      {
+        "number": 245,
+        "state": "open",
+        "title": "architecture(storage): reconcile FMS feature ownership with S2 Postgres bundle",
+        "url": "https://github.com/agent-teams-ai/agent-runtime/issues/245",
+        "updatedAt": "2026-11-26T00:11:06Z"
+      },
+      {
+        "number": 246,
+        "state": "open",
+        "title": "architecture(local): align Runtime with accepted native PostgreSQL Fully Local profile",
+        "url": "https://github.com/agent-teams-ai/agent-runtime/issues/246",
+        "updatedAt": "2026-11-02T17:12:18Z"
+      }
+    ],
+    "orchestratorMigration": {
+      "number": 111,
+      "head": "c01efb6813f0c048497caeefbb8235cead480cb2",
+      "draft": true
+    },
+    "runtimeTokenTransition": {
+      "number": 486,
+      "head": "b6222fe7edd972354d97d2d4be291ef0dd007112",
+      "draft": true,
+      "productionTarget": "UNBOUND/null"
+    },
+    "offlineProposal": {
+      "number": 475,
+      "head": "853b7097ca3f3556f423ab15e44e1bf51dedaa06",
+      "draft": true,
+      "selectedByThisDelivery": false
+    }
+  }
+}

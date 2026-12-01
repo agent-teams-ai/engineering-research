@@ -1,0 +1,2524 @@
+{
+  "schemaVersion": 1,
+  "recordType": "architecture-planning-completion",
+  "scope": {
+    "assignedOutcome": "Coherent plans, owner routes and verified documentation publication",
+    "productionLoc": 0,
+    "testFixtureLoc": 0,
+    "newImplementationAssigned": false,
+    "newGateOrOwner": false,
+    "managedAdmissionIncidentClosed": false,
+    "newProductQualification": false
+  },
+  "sourceCheckpoint": {
+    "research": "846643e566c5ea93e74e3720d8dbf29f393df6ba",
+    "platform": "7b3b271ed33c6c477470d4358797af64fd1e4a57",
+    "orchestrator": "88e3d6081055b3d16b0369197729adab2fa2867d",
+    "runtime": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+    "central": "14a30449f4dc9736fd680b62aa3ea86567cc10e5",
+    "centralTransition": "9fe56c877016fa797c1979173d89c21ff4895fad"
+  },
+  "productPlanAudits": [
+    {
+      "repository": "agent-teams-ai/agent-teams-orchestrator",
+      "reviewer": "/root/orchestrator_docs",
+      "revision": "88e3d6081055b3d16b0369197729adab2fa2867d",
+      "necessaryEdits": false,
+      "result": "Owner/stage/dependency/acceptance complete for OD012, OD032, OD029; five existing owner links verified; Fully Local and connected synchronization remain distinct.",
+      "execution": false
+    },
+    {
+      "repository": "agent-teams-ai/agent-runtime",
+      "reviewer": "/root/runtime_docs",
+      "revision": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+      "necessaryEdits": false,
+      "result": "Current versus greenfield v3 evidence remains scoped; #245/#246 precede dependent code; S5-API and archive/feedback owner routes already exist. Two necessary Research wording/status corrections incorporated.",
+      "execution": false
+    }
+  ],
+  "platform": {
+    "manifest": {
+      "repository": "agent-teams-ai/agent-teams-platform",
+      "preparedAt": "2026-11-29T11:40:26.941675+00:00",
+      "base": "7b3b271ed33c6c477470d4358797af64fd1e4a57",
+      "baseTree": "4458615643c221c618acd91c5a5d17c50cbfa0ab",
+      "tree": "c82e9b2f2f7b33ebf9601ddb08adba888d6fc138",
+      "files": [
+        {
+          "path": "docs/architecture/shared-research-integration-plan.md",
+          "beforeGitBlob": "9f22aed664f008e566e3736abfbfdb0b61e683fe",
+          "afterGitBlob": "7217d57a7e7a0a6afb23f58ccfd0cde621d7b653",
+          "beforeSha256": "b8ffa85bd92f552db88449ae3703fef2cc80375fc5d5b333cb061c5ff2408fa9",
+          "afterSha256": "afff552ee1f36fe4f5743c7bc049840aadfcb59b67367ec977265deaca928601",
+          "frontmatterUnchanged": true
+        }
+      ],
+      "numstat": "42\t0\tdocs/architecture/shared-research-integration-plan.md",
+      "patchSha256": "25cdc42e10a705e22d72fae86bd17e3f2625bf681b323a9ced01dde369efe9c0",
+      "sourceReadbackSha256": "8bedc691b1d55e0c9d5dd2f8b85a7edd42519a36cab4143f3f205562a6b3ba9a",
+      "sourceManifest": [
+        {
+          "path": "AGENTS.md",
+          "gitBlob": "e74807465db7f933661d819c54eae5214963eec4",
+          "sha256": "310f267fb5e62ff3df554a5943c410027eb2ec5dd8f8f6940cc283f63219f25f"
+        },
+        {
+          "path": ".agents/skills/docs-authoring/SKILL.md",
+          "gitBlob": "7deb4b42a1d374f22d59bb2f9c31ac444e0923ec",
+          "sha256": "a86d8c9b990124f11b50b1c6703e1aeb5e3b981d51f7e8f5c163c4f5b987d7c5"
+        },
+        {
+          "path": "docs/owners.yaml",
+          "gitBlob": "34fabbbbb85124f1c7703a195778b82cbd8a81aa",
+          "sha256": "d3f5f09ab9ce0abad292d2744c0a6b45a528cc21a7679023bcd215d0288423eb"
+        },
+        {
+          "path": "architecture/foundation/docs-protocol.yaml",
+          "gitBlob": "81daa0ccde2d9075374f70ac7f8281f751e9e4c0",
+          "sha256": "9901b6edd37098b50ba1a2ecd688bdc2b4c4ed0ff082ffb0ce60397b32d61e33"
+        },
+        {
+          "path": ".github/workflows/docs-protocol.yml",
+          "gitBlob": "7ebfa3fdad403362a46bf0ad0968bf1304a560fa",
+          "sha256": "27d2ec2d28219b5d0a3aeaf2bf45480694ea317003799e9e43c04f8d3b73d8b7"
+        },
+        {
+          "path": "architecture/foundation/docs-protocol-managed-state.json",
+          "gitBlob": "ce075eca9023b4460dda6873588d51cdb2fd2840",
+          "sha256": "1051f02d08f259def227b1aec05a8eb374015c25d9f039f3900eb102e7cc1172"
+        },
+        {
+          "path": "docs/architecture/shared-research-integration-plan.md",
+          "gitBlob": "9f22aed664f008e566e3736abfbfdb0b61e683fe",
+          "sha256": "b8ffa85bd92f552db88449ae3703fef2cc80375fc5d5b333cb061c5ff2408fa9"
+        }
+      ],
+      "stableAnchor": "platform-managed-documentation-admission",
+      "productionLoc": 0,
+      "testLoc": 0,
+      "newOwnerOrTracker": false,
+      "remoteMutations": false,
+      "estimate": {
+        "docsLines": "approximately40",
+        "engineerDays": [
+          0.1,
+          0.25
+        ],
+        "complexity": 2,
+        "expectedReliabilityForPlanTraceability": 8,
+        "confidenceInFitness": 9,
+        "qualification": "Ordinal judgment for documentation scope only, not an operational guarantee."
+      },
+      "validation": {
+        "navigation": "Exact existing Docs Protocol 0.6.2 info/find/context: PASS; validation/navigation.json",
+        "catalog": "Exact existing Docs Protocol 0.6.2 check: PASS: 42 documents, adoption valid; validation/docs-check-reviewed.json",
+        "diffCheck": "PASS",
+        "fullConsumerGate": "Not run locally: no installed consumer dependency closure and constrained disk; separate hosted execution required.",
+        "managedAdmission": "Original failure retained; this plan supplies no repair, admission grant or qualification."
+      },
+      "independentReviewRevision": {
+        "reviewer": "/root/orchestrator_docs",
+        "finding": "Completion evidence must not be a prerequisite to beginning adoption.",
+        "resolution": "Only the introductory route sentence and the positive completion criterion were clarified.",
+        "precedingTree": "79c23556375d755b8e26e75fbef37a1594f5df55",
+        "precedingAfterSha256": "4b979067e0731985139ff2e1d51e152ff082ac15c2fbb8e23c4e614bc95954bc",
+        "exactRequestedDeltaOnly": true
+      }
+    },
+    "sourceCommit": "a57e3ba3cccd9586a05d11cfca552c54457253d1",
+    "pr": 69,
+    "localValidation": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/23d1c55ffd03/delivery/20261128-followup/research-worktree/node_modules/@agent-teams/docs-protocol/dist/cli.js",
+        "check",
+        "--consumer",
+        ".",
+        "--profile",
+        "architecture/foundation/docs-protocol.yaml"
+      ],
+      "cwd": "/workspace/scratch/23d1c55ffd03/delivery/20261129-plan-completion/platform/repo",
+      "exit": 0,
+      "seconds": 2.304,
+      "outputSha256": "d8769c4c42cff7ea8de9168f188dac176e7c581aa54c25c2b47ccb52f0be7278",
+      "candidateFileSha256": "afff552ee1f36fe4f5743c7bc049840aadfcb59b67367ec977265deaca928601",
+      "scope": "Exact Docs Protocol0.6.2 entrypoint only; no full consumer aggregate claim."
+    },
+    "independentReview": {
+      "schemaVersion": 1,
+      "recordType": "independent-platform-planning-completion-review",
+      "reviewer": "orchestrator_docs",
+      "verdict": "APPROVED",
+      "reviewedAtUtc": "2026-11-29T11:41:50.033389+00:00",
+      "repository": "agent-teams-ai/agent-teams-platform",
+      "baseCommit": "7b3b271ed33c6c477470d4358797af64fd1e4a57",
+      "baseTree": "4458615643c221c618acd91c5a5d17c50cbfa0ab",
+      "candidateTree": "c82e9b2f2f7b33ebf9601ddb08adba888d6fc138",
+      "files": [
+        {
+          "path": "docs/architecture/shared-research-integration-plan.md",
+          "beforeGitBlob": "9f22aed664f008e566e3736abfbfdb0b61e683fe",
+          "beforeSha256": "b8ffa85bd92f552db88449ae3703fef2cc80375fc5d5b333cb061c5ff2408fa9",
+          "gitBlob": "7217d57a7e7a0a6afb23f58ccfd0cde621d7b653",
+          "sha256": "afff552ee1f36fe4f5743c7bc049840aadfcb59b67367ec977265deaca928601",
+          "bytes": 21006
+        }
+      ],
+      "byteScope": {
+        "changedFiles": 1,
+        "addedLines": 42,
+        "removedLines": 0,
+        "frontmatterUnchanged": true,
+        "statusRemains": "proposed",
+        "ownerRemains": "architecture/integration",
+        "afterSnapshotEqualsWorkingFile": true,
+        "stagedPatchEqualsPublishedCandidatePatch": true,
+        "allSevenSourceManifestEntriesMatchBase": true,
+        "sourceAndWorkflowAndPolicyChanges": 0
+      },
+      "blockingFindings": [],
+      "resolvedFinding": {
+        "previousGitBlob": "e63e100e245dc1b68dfee431693cb7d4f822cd74",
+        "finding": "The original Before adoption lead-in could make post-adoption default-branch evidence a prerequisite to starting the transition.",
+        "resolution": "The final lead-in introduces the route and completion criteria; actual default-branch success is explicitly required before declaring adoption or recovery complete.",
+        "onlyTwoRequestedStatementsChangedSincePreviousCandidate": true,
+        "requiredEvidenceNotWeakened": true
+      },
+      "sourceVerification": {
+        "freshPlatformMain": "7b3b271ed33c6c477470d4358797af64fd1e4a57",
+        "existingIncident": {
+          "url": "https://github.com/agent-teams-ai/.github/issues/477",
+          "state": "open",
+          "existingAcceptanceIncludesOtherBoundConsumers": true
+        },
+        "finiteTransition": {
+          "url": "https://github.com/agent-teams-ai/.github/pull/486",
+          "state": "open",
+          "draft": false,
+          "head": "9fe56c877016fa797c1979173d89c21ff4895fad",
+          "sourceUrl": "https://github.com/agent-teams-ai/.github/blob/9fe56c877016fa797c1979173d89c21ff4895fad/scripts/docs-b304-policy-types.ts",
+          "exactPolicySlotMembers": [
+            "runtime",
+            "token",
+            "ef",
+            "orch"
+          ],
+          "platformIncluded": false,
+          "mergeNotClaimedToRepairPlatform": true
+        },
+        "platformBinding": {
+          "repositoryId": "1319378484",
+          "cohort": "docs-2026-10-03-stable31",
+          "generation": 2,
+          "caller": "b30455e32cf5d54ade6d8301637701347e4ce57c",
+          "managedStateAndCallerReadbackMatchBaseBytes": true
+        },
+        "originalFailure": {
+          "runId": 46206568625,
+          "attempt": 1,
+          "jobId": 141170533959,
+          "head": "7b3b271ed33c6c477470d4358797af64fd1e4a57",
+          "conclusion": "failure",
+          "logReadIndependently": true,
+          "error": "DOCS_GATE_POLICY_REJECTED",
+          "schemaPath": "/repositories/4",
+          "constantMismatches": 6,
+          "beforeConsumerChecks": true,
+          "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46206568625/job/141170533959"
+        },
+        "qualityStandardReadAtCentralCommit": "14a30449f4dc9736fd680b62aa3ea86567cc10e5",
+        "newSectionAnchor": "platform-managed-documentation-admission",
+        "newSectionAnchorOccurrences": 1,
+        "fiveAddedLinkTargetsInspected": true
+      },
+      "semanticReview": {
+        "existingPlatformOwnerRoutesEvidenceToExistingIncident": true,
+        "centralSourceAndAdmissionAuthorityPreserved": true,
+        "noNewGlobalTrackerOrPolicyCopy": true,
+        "planningCompletionDistinctFromFutureExecutionAndQualification": true,
+        "positiveAcceptanceRequiresActualPlatformDefaultBranchResults": true,
+        "rejectingCasesIncludeMalformedUnauthorizedWrongRepositoryAndStaleEvidence": true,
+        "otherConsumerSuccessDoesNotClosePlatform": true,
+        "noCohortOrPinOrGrantOrProtectionChange": true,
+        "knownManagedFailurePreserved": true,
+        "independentProductDesignAndExistingAdmissionsNotOverridden": true
+      },
+      "validationEvidence": {
+        "authorNavigationReceiptsInspected": [
+          "docs-info",
+          "docs-find",
+          "docs-context"
+        ],
+        "authorFinalDocsProtocolCheck": {
+          "version": "0.6.2",
+          "exit": 0,
+          "documents": 42,
+          "adoption": "valid",
+          "candidateSha256": "afff552ee1f36fe4f5743c7bc049840aadfcb59b67367ec977265deaca928601",
+          "receiptSha256": "4b84033e20b7a2e107417a6cd31f6e5b7a817bc0570b0ff6b52e0449d939b9bc",
+          "outputSha256": "d8769c4c42cff7ea8de9168f188dac176e7c581aa54c25c2b47ccb52f0be7278"
+        },
+        "reviewerProductOrDocumentationSuiteReruns": 0,
+        "reviewerRemoteMutations": 0,
+        "reviewerCandidateEdits": 0,
+        "fullConsumerGateNotClaimedPassed": true,
+        "hostedPublicationChecksRemainSeparate": true
+      },
+      "candidateEvidenceIdentities": {
+        "manifestSha256": "2f39ef17d39337104491a495dd89c43f64bc6d15f5bc3206e51af2933f43ff51",
+        "patchSha256": "25cdc42e10a705e22d72fae86bd17e3f2625bf681b323a9ced01dde369efe9c0",
+        "sourceReadbackSha256": "8bedc691b1d55e0c9d5dd2f8b85a7edd42519a36cab4143f3f205562a6b3ba9a"
+      }
+    },
+    "automatedReview": {
+      "run": 46258623200,
+      "job": 141332931954,
+      "decodedChars": 23410,
+      "errors": [
+        "2026-11-29T11:44:04.2740492Z ##[warning]Account gateway model transport: {\"stage\":\"upstream_headers\",\"responseReceived\":true,\"httpStatus\":502,\"errorCategory\":\"none\"}",
+        "2026-11-29T11:44:04.6100509Z [2026-11-29T11:44:04.609Z] WARN  Managed OCR failure {\"profileRef\":\"ocr-managed-v5\",\"reason\":\"gateway_effect_unknown\",\"process\":{\"closed\":true,\"exitCode\":1,\"signal\":null,\"spawnError\":false},\"gateway\":{\"code\":\"provider_quota_exhausted\",\"effect\":\"effect_unknown\"}}",
+        "2026-11-29T11:44:04.7406836Z [2026-11-29T11:44:04.740Z] WARN  Review provider attempt failed {\"attempt\":1,\"attemptBudget\":1,\"failureClass\":\"capacity_unavailable\",\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"ocr/ocr-managed-v5\",\"safeReason\":\"capacity_unavailable\",\"workSlotId\":\"5a3005ab66314250ebc76593500f31d7b3183023f5d843029f6f3769a114643c\"}",
+        "2026-11-29T11:44:05.8163045Z ##[warning]Gateway result: provider_quota_exhausted; effect: effect_unknown.",
+        "2026-11-29T11:44:05.8165385Z ##[warning]OpenRouter request quota exhausted (0 of 1000 requests remaining). Try again after 2026-11-30 00:00 UTC.",
+        "2026-11-29T11:44:05.8170594Z ##[error]provider_capacity_unavailable",
+        "2026-11-29T11:44:12.4850454Z ##[error]Process completed with exit code 1."
+      ],
+      "conclusion": "failure",
+      "reviewedFiles": 0,
+      "totalFiles": 1,
+      "independentExactContentReview": "APPROVED separately; automated review not claimed passed",
+      "rootCause": "provider_quota_exhausted -> provider_capacity_unavailable",
+      "nextAvailableAtReportedByGateway": "2026-11-30T00:00:00Z",
+      "noContentVerdict": true,
+      "retriesRequested": 0
+    },
+    "prValidation": {
+      "schemaVersion": 1,
+      "reviewer": "/root/platform_docs",
+      "observedAt": "2026-11-29T11:51:21.504Z",
+      "repository": "agent-teams-ai/agent-teams-platform",
+      "pullRequest": 69,
+      "pullRequestUrl": "https://github.com/agent-teams-ai/agent-teams-platform/pull/69",
+      "source": {
+        "head": "a57e3ba3cccd9586a05d11cfca552c54457253d1",
+        "base": "7b3b271ed33c6c477470d4358797af64fd1e4a57",
+        "approvedTree": "c82e9b2f2f7b33ebf9601ddb08adba888d6fc138",
+        "file": "docs/architecture/shared-research-integration-plan.md",
+        "fileBlob": "7217d57a7e7a0a6afb23f58ccfd0cde621d7b653",
+        "fileSha256": "afff552ee1f36fe4f5743c7bc049840aadfcb59b67367ec977265deaca928601",
+        "testedMerge": {
+          "sha": "ca011d0dcadfb682a5c5750dba555bc1a44c02a8",
+          "tree": "c82e9b2f2f7b33ebf9601ddb08adba888d6fc138",
+          "parents": [
+            "7b3b271ed33c6c477470d4358797af64fd1e4a57",
+            "a57e3ba3cccd9586a05d11cfca552c54457253d1"
+          ]
+        },
+        "scope": "Only reviewed documentation; no production implementation or permission change."
+      },
+      "runCensus": {
+        "observedAt": "2026-11-29T11:49:54.347Z",
+        "total": 7,
+        "runs": [
+          {
+            "id": 46258619603,
+            "name": "Commit author identity",
+            "event": "pull_request_target",
+            "head": "a57e3ba3cccd9586a05d11cfca552c54457253d1",
+            "branch": "docs/platform-planning-completion-20261129",
+            "status": "completed",
+            "conclusion": "success",
+            "attempt": 1,
+            "updatedAt": "2026-11-29T11:43:23Z",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258619603"
+          },
+          {
+            "id": 46258596517,
+            "name": "Commit author identity",
+            "event": "pull_request_target",
+            "head": "a57e3ba3cccd9586a05d11cfca552c54457253d1",
+            "branch": "docs/platform-planning-completion-20261129",
+            "status": "completed",
+            "conclusion": "success",
+            "attempt": 1,
+            "updatedAt": "2026-11-29T11:43:07Z",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596517"
+          },
+          {
+            "id": 46258596376,
+            "name": "Node 26 Compatibility",
+            "event": "pull_request",
+            "head": "a57e3ba3cccd9586a05d11cfca552c54457253d1",
+            "branch": "docs/platform-planning-completion-20261129",
+            "status": "completed",
+            "conclusion": "success",
+            "attempt": 1,
+            "updatedAt": "2026-11-29T11:43:19Z",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596376"
+          },
+          {
+            "id": 46258596544,
+            "name": "Documentation Protocol",
+            "event": "pull_request",
+            "head": "a57e3ba3cccd9586a05d11cfca552c54457253d1",
+            "branch": "docs/platform-planning-completion-20261129",
+            "status": "completed",
+            "conclusion": "failure",
+            "attempt": 1,
+            "updatedAt": "2026-11-29T11:43:50Z",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596544"
+          },
+          {
+            "id": 46258596291,
+            "name": "Architecture",
+            "event": "pull_request",
+            "head": "a57e3ba3cccd9586a05d11cfca552c54457253d1",
+            "branch": "docs/platform-planning-completion-20261129",
+            "status": "completed",
+            "conclusion": "success",
+            "attempt": 1,
+            "updatedAt": "2026-11-29T11:47:47Z",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596291"
+          },
+          {
+            "id": 46258594245,
+            "name": "PR #69",
+            "event": "dynamic",
+            "head": "a57e3ba3cccd9586a05d11cfca552c54457253d1",
+            "branch": "refs/pull/69/head",
+            "status": "completed",
+            "conclusion": "success",
+            "attempt": 1,
+            "updatedAt": "2026-11-29T11:44:10Z",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258594245"
+          },
+          {
+            "id": 46258574650,
+            "name": "Documentation Protocol",
+            "event": "push",
+            "head": "a57e3ba3cccd9586a05d11cfca552c54457253d1",
+            "branch": "docs/platform-planning-completion-20261129",
+            "status": "completed",
+            "conclusion": "skipped",
+            "attempt": 1,
+            "updatedAt": "2026-11-29T11:42:37Z",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258574650"
+          }
+        ]
+      },
+      "checks": {
+        "architecture": {
+          "observedAt": "2026-11-29T11:49:24.603Z",
+          "totalJobs": 2,
+          "jobs": [
+            {
+              "id": 141332843851,
+              "name": "architecture (26.11.1)",
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-29T11:42:54Z",
+              "completedAt": "2026-11-29T11:46:30Z",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596291/job/141332843851",
+              "pnpmCheck": {
+                "name": "Run pnpm check",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6,
+                "started_at": "2026-11-29T11:43:07Z",
+                "completed_at": "2026-11-29T11:46:27Z"
+              },
+              "nonSuccessSteps": [
+                {
+                  "name": "Protect published qualification records in the merge queue",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Protect published qualification records on push",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                }
+              ],
+              "log": {
+                "jobId": 141332843851,
+                "readAt": "2026-11-29T11:47:41.533Z",
+                "decodedLogCharacters": 85239,
+                "actualCheckout": "ca011d0dcadfb682a5c5750dba555bc1a44c02a8",
+                "reportedTestBlockCounts": [
+                  7,
+                  170,
+                  14,
+                  56,
+                  4,
+                  5,
+                  67,
+                  28,
+                  5
+                ],
+                "nonzeroFailureCancellationSkipTodo": [],
+                "excerpts": [
+                  "2026-11-29T11:42:56.9929334Z [command]/usr/bin/git log -1 --format=%H",
+                  "2026-11-29T11:42:56.9952461Z ca011d0dcadfb682a5c5750dba555bc1a44c02a8",
+                  "2026-11-29T11:43:04.9818688Z node: v26.11.1",
+                  "2026-11-29T11:43:07.1831165Z ##[group]Run pnpm check",
+                  "2026-11-29T11:43:07.5311133Z $ pnpm foundation:check && pnpm quality:scope && pnpm docs:protocol:check && pnpm architecture:features:check && pnpm architecture:check && pnpm architecture:immutability && pnpm architecture:test && pnpm compatibility:check && pnpm lint && pnpm lint:typed && pnpm typecheck && pnpm packages:check",
+                  "2026-11-29T11:43:16.5546183Z docs.check: success",
+                  "2026-11-29T11:43:16.5546843Z Catalog: complete (42 documents)",
+                  "2026-11-29T11:43:16.5547182Z Adoption: valid",
+                  "2026-11-29T11:43:17.0882357Z Linting: 47 files",
+                  "2026-11-29T11:43:17.5318321Z Summary: 0 issues in 0 files",
+                  "2026-11-29T11:43:18.3536084Z Deployment design references valid.",
+                  "2026-11-29T11:43:18.4246591Z Platform-Orchestrator review validation passed.",
+                  "2026-11-29T11:43:19.3078272Z Platform domain architecture validation passed.",
+                  "2026-11-29T11:43:26.9148579Z Deployment design references valid.",
+                  "2026-11-29T11:43:26.9860213Z Platform-Orchestrator review validation passed.",
+                  "2026-11-29T11:43:27.8510356Z Platform domain architecture validation passed.",
+                  "2026-11-29T11:46:26.9502421Z Clean-checkout executable specification gates passed."
+                ]
+              }
+            },
+            {
+              "id": 141332844072,
+              "name": "architecture (24.21.0)",
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-29T11:42:55Z",
+              "completedAt": "2026-11-29T11:47:46Z",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596291/job/141332844072",
+              "pnpmCheck": {
+                "name": "Run pnpm check",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6,
+                "started_at": "2026-11-29T11:43:08Z",
+                "completed_at": "2026-11-29T11:47:43Z"
+              },
+              "nonSuccessSteps": [
+                {
+                  "name": "Protect published qualification records in the merge queue",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Protect published qualification records on push",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                }
+              ],
+              "log": {
+                "jobId": 141332844072,
+                "readAt": "2026-11-29T11:49:54.805Z",
+                "decodedLogCharacters": 85263,
+                "actualCheckout": "ca011d0dcadfb682a5c5750dba555bc1a44c02a8",
+                "reportedTestBlockCounts": [
+                  7,
+                  170,
+                  14,
+                  56,
+                  4,
+                  5,
+                  67,
+                  28,
+                  5
+                ],
+                "nonzeroFailureCancellationSkipTodo": [],
+                "excerpts": [
+                  "2026-11-29T11:42:57.5500690Z [command]/usr/bin/git log -1 --format=%H",
+                  "2026-11-29T11:42:57.5522200Z ca011d0dcadfb682a5c5750dba555bc1a44c02a8",
+                  "2026-11-29T11:43:05.6686165Z node: v24.21.0",
+                  "2026-11-29T11:43:08.5123737Z ##[group]Run pnpm check",
+                  "2026-11-29T11:43:08.9779005Z $ pnpm foundation:check && pnpm quality:scope && pnpm docs:protocol:check && pnpm architecture:features:check && pnpm architecture:check && pnpm architecture:immutability && pnpm architecture:test && pnpm compatibility:check && pnpm lint && pnpm lint:typed && pnpm typecheck && pnpm packages:check",
+                  "2026-11-29T11:43:21.3280380Z docs.check: success",
+                  "2026-11-29T11:43:21.3281357Z Catalog: complete (42 documents)",
+                  "2026-11-29T11:43:21.3281706Z Adoption: valid",
+                  "2026-11-29T11:43:22.0501462Z Linting: 47 files",
+                  "2026-11-29T11:43:22.5951359Z Summary: 0 issues in 0 files",
+                  "2026-11-29T11:43:23.7031850Z Deployment design references valid.",
+                  "2026-11-29T11:43:23.7877442Z Platform-Orchestrator review validation passed.",
+                  "2026-11-29T11:43:24.9609167Z Platform domain architecture validation passed.",
+                  "2026-11-29T11:43:35.2092739Z Deployment design references valid.",
+                  "2026-11-29T11:43:35.2959373Z Platform-Orchestrator review validation passed.",
+                  "2026-11-29T11:43:36.4932666Z Platform domain architecture validation passed.",
+                  "2026-11-29T11:47:42.9030830Z Clean-checkout executable specification gates passed."
+                ]
+              }
+            }
+          ]
+        },
+        "compatibility": {
+          "observedAt": "2026-11-29T11:43:52.065Z",
+          "totalJobs": 2,
+          "jobs": [
+            {
+              "id": 141332844341,
+              "name": "node26-strict-install",
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-29T11:42:55Z",
+              "completedAt": "2026-11-29T11:43:19Z",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596376/job/141332844341",
+              "nonSuccessSteps": [],
+              "log": {
+                "jobId": 141332844341,
+                "readAt": "2026-11-29T11:43:53.506Z",
+                "decodedLogCharacters": 27704,
+                "actualCheckout": "ca011d0dcadfb682a5c5750dba555bc1a44c02a8",
+                "reportedTestBlockCounts": [],
+                "nonzeroFailureCancellationSkipTodo": [],
+                "excerpts": [
+                  "2026-11-29T11:43:02.3570294Z [command]/usr/bin/git log -1 --format=%H",
+                  "2026-11-29T11:43:02.3592634Z ca011d0dcadfb682a5c5750dba555bc1a44c02a8",
+                  "2026-11-29T11:43:14.9420876Z node: v26.11.1",
+                  "2026-11-29T11:43:14.9554916Z ##[group]Run test ! -d node_modules"
+                ]
+              }
+            },
+            {
+              "id": 141332844464,
+              "name": "node26-focused",
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-29T11:42:55Z",
+              "completedAt": "2026-11-29T11:43:19Z",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596376/job/141332844464",
+              "nonSuccessSteps": [],
+              "log": {
+                "jobId": 141332844464,
+                "readAt": "2026-11-29T11:43:53.457Z",
+                "decodedLogCharacters": 58581,
+                "actualCheckout": "ca011d0dcadfb682a5c5750dba555bc1a44c02a8",
+                "reportedTestBlockCounts": [
+                  14,
+                  56,
+                  4,
+                  5
+                ],
+                "nonzeroFailureCancellationSkipTodo": [],
+                "excerpts": [
+                  "2026-11-29T11:42:57.8543362Z [command]/usr/bin/git log -1 --format=%H",
+                  "2026-11-29T11:42:57.8578357Z ca011d0dcadfb682a5c5750dba555bc1a44c02a8",
+                  "2026-11-29T11:43:06.2267457Z node: v26.11.1",
+                  "2026-11-29T11:43:06.2826351Z ##[group]Run test ! -d node_modules",
+                  "2026-11-29T11:43:08.3175993Z ##[group]Run pnpm run check:node26",
+                  "2026-11-29T11:43:08.5878504Z $ node scripts/compatibility/assert-node26-toolchain.mjs && pnpm compatibility:check && pnpm --filter @agent-teams/platform-project-management run clean && pnpm --filter @agent-teams/platform-project-management run build && pnpm --filter @agent-teams/platform-project-management test && pnpm spec:property"
+                ]
+              }
+            }
+          ]
+        },
+        "docs": {
+          "observedAt": "2026-11-29T11:43:52.091Z",
+          "totalJobs": 4,
+          "jobs": [
+            {
+              "id": 141332844607,
+              "name": "docs-protocol / trusted-authorize",
+              "status": "completed",
+              "conclusion": "failure",
+              "startedAt": "2026-11-29T11:42:56Z",
+              "completedAt": "2026-11-29T11:43:31Z",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596544/job/141332844607",
+              "nonSuccessSteps": [
+                {
+                  "name": "Authorize exact consumer snapshot without executing consumer code",
+                  "status": "completed",
+                  "conclusion": "failure"
+                },
+                {
+                  "name": "Publish bounded structural authorization for the non-OIDC verifier",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Post Set up Node for trusted tooling",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                }
+              ],
+              "log": {
+                "jobId": 141332844607,
+                "readAt": "2026-11-29T11:44:19.591Z",
+                "decodedLogCharacters": 30593,
+                "actualCheckout": "b30455e32cf5d54ade6d8301637701347e4ce57c",
+                "reportedTestBlockCounts": [],
+                "nonzeroFailureCancellationSkipTodo": [],
+                "excerpts": [
+                  "2026-11-29T11:43:06.3749122Z [command]/usr/bin/git log -1 --format=%H",
+                  "2026-11-29T11:43:06.3770696Z b30455e32cf5d54ade6d8301637701347e4ce57c",
+                  "2026-11-29T11:43:18.8961809Z node: v24.21.0",
+                  "2026-11-29T11:43:27.9042598Z DOCS_GATE_POLICY_REJECTED: Central Docs policy schema validation failed: /repositories/4/desired_cohort_generation must be equal to constant; /repositories/4/v3_qualification_coordinates/profile_schema_version must be equal to constant; /repositories/4/v3_qualification_coordinates/cohort_schema_version must be equal to constant; /repositories/4/v3_qualification_coordinates/managed_state_schema_version must be equal to constant; /repositories/4/v3_qualification_coordinates/receipt_schema_version must be equal to constant; /repositories/4/v3_qualification_coordinates/evidence_class must be equal to constant"
+                ]
+              }
+            },
+            {
+              "id": 141333006330,
+              "name": "docs-protocol / trusted-qualification",
+              "status": "completed",
+              "conclusion": "failure",
+              "startedAt": "2026-11-29T11:43:34Z",
+              "completedAt": "2026-11-29T11:43:41Z",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596544/job/141333006330",
+              "nonSuccessSteps": [
+                {
+                  "name": "Require successful trusted structural authorization",
+                  "status": "completed",
+                  "conclusion": "failure"
+                },
+                {
+                  "name": "Initialize isolated qualification paths",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Check out exact Cohort-bound validator implementation",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Set up pnpm for legacy trusted qualification tooling",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Set up pnpm for Cohort v2 trusted qualification tooling",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Set up Node for trusted qualification tooling",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Install only base-owned qualification verifier dependencies",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Download exact authorization from the OIDC-only job",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Check out authorized immutable consumer snapshot",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Bind checkout bytes to central authorization",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Prepare fresh isolated exact Cohort installation",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Verify isolated exact lock before package installation",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Install isolated exact Cohort graph without lifecycle hooks",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Verify installed Cohort package identities before execution",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Run only the exact installed agent-teams-docs qualify CLI",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Run Cohort v2 qualification through the trusted base-owned runner",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Bind released-cohort receipt to exact checkout and installed Cohort",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Bind Cohort v2 authorized consumer receipt without asserting central CANARY",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Confirm current controller authority stayed stable through qualification",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                }
+              ],
+              "log": null
+            },
+            {
+              "id": 141333007495,
+              "name": "docs-protocol / trusted-structural",
+              "status": "completed",
+              "conclusion": "skipped",
+              "startedAt": "2026-11-29T11:43:31Z",
+              "completedAt": "2026-11-29T11:43:31Z",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596544/job/141333007495",
+              "nonSuccessSteps": [],
+              "log": null
+            },
+            {
+              "id": 141333050684,
+              "name": "docs-protocol / docs-protocol-check",
+              "status": "completed",
+              "conclusion": "failure",
+              "startedAt": "2026-11-29T11:43:44Z",
+              "completedAt": "2026-11-29T11:43:49Z",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596544/job/141333050684",
+              "nonSuccessSteps": [
+                {
+                  "name": "Require successful trusted qualification",
+                  "status": "completed",
+                  "conclusion": "failure"
+                },
+                {
+                  "name": "Check out consumer revision",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Set up pnpm for repository semantic gate",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Set up Node for repository semantic gate",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Install consumer dependencies in the untrusted context",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "name": "Run repository semantic documentation gate",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                }
+              ],
+              "log": null
+            }
+          ]
+        },
+        "codeql": {
+          "observedAt": "2026-11-29T11:45:36.629Z",
+          "totalJobs": 2,
+          "jobs": [
+            {
+              "id": 141332840143,
+              "name": "Analyze (javascript-typescript)",
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-29T11:42:54Z",
+              "completedAt": "2026-11-29T11:44:09Z",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258594245/job/141332840143",
+              "nonSuccessSteps": [],
+              "log": {
+                "jobId": 141332840143,
+                "readAt": "2026-11-29T11:46:11.367Z",
+                "decodedLogCharacters": 286497,
+                "actualCheckout": "a57e3ba3cccd9586a05d11cfca552c54457253d1",
+                "reportedTestBlockCounts": [],
+                "nonzeroFailureCancellationSkipTodo": [],
+                "excerpts": [
+                  "2026-11-29T11:42:57.3115524Z [command]/usr/bin/git log -1 --format=%H",
+                  "2026-11-29T11:42:57.3146698Z a57e3ba3cccd9586a05d11cfca552c54457253d1",
+                  "2026-11-29T11:44:00.2394564Z Successfully uploaded results",
+                  "2026-11-29T11:44:05.5227355Z Analysis upload status is complete."
+                ]
+              }
+            },
+            {
+              "id": 141332840370,
+              "name": "Analyze (actions)",
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-29T11:42:54Z",
+              "completedAt": "2026-11-29T11:43:33Z",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258594245/job/141332840370",
+              "nonSuccessSteps": [],
+              "log": {
+                "jobId": 141332840370,
+                "readAt": "2026-11-29T11:46:11.272Z",
+                "decodedLogCharacters": 73382,
+                "actualCheckout": "a57e3ba3cccd9586a05d11cfca552c54457253d1",
+                "reportedTestBlockCounts": [],
+                "nonzeroFailureCancellationSkipTodo": [],
+                "excerpts": [
+                  "2026-11-29T11:42:58.1996231Z [command]/usr/bin/git log -1 --format=%H",
+                  "2026-11-29T11:42:58.2017431Z a57e3ba3cccd9586a05d11cfca552c54457253d1",
+                  "2026-11-29T11:43:23.4033238Z Successfully uploaded results",
+                  "2026-11-29T11:43:28.7409209Z Analysis upload status is complete."
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "nativeFullCommand": "pnpm foundation:check && pnpm quality:scope && pnpm docs:protocol:check && pnpm architecture:features:check && pnpm architecture:check && pnpm architecture:immutability && pnpm architecture:test && pnpm compatibility:check && pnpm lint && pnpm lint:typed && pnpm typecheck && pnpm packages:check",
+      "identity": {
+        "observedAt": "2026-11-29T11:49:54.136Z",
+        "statuses": [
+          {
+            "context": "commit-author-identity",
+            "state": "success",
+            "updatedAt": "2026-11-29T11:43:20Z",
+            "target": null
+          }
+        ]
+      },
+      "latestCheckCensus": {
+        "observedAt": "2026-11-29T11:49:54.297Z",
+        "total": 18,
+        "checks": [
+          {
+            "id": 141333050684,
+            "name": "docs-protocol / docs-protocol-check",
+            "status": "completed",
+            "conclusion": "failure",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596544/job/141333050684"
+          },
+          {
+            "id": 141333007495,
+            "name": "docs-protocol / trusted-structural",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596544/job/141333007495"
+          },
+          {
+            "id": 141333006330,
+            "name": "docs-protocol / trusted-qualification",
+            "status": "completed",
+            "conclusion": "failure",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596544/job/141333006330"
+          },
+          {
+            "id": 141332969868,
+            "name": "CodeQL",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/runs/141332969868"
+          },
+          {
+            "id": 141332918289,
+            "name": "identity / identity",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258619603/job/141332918289"
+          },
+          {
+            "id": 141332858912,
+            "name": "cubic · AI code reviewer",
+            "status": "completed",
+            "conclusion": "neutral",
+            "url": "https://www.cubic.dev/pr/agent-teams-ai/agent-teams-platform/pull/69"
+          },
+          {
+            "id": 141332847324,
+            "name": "identity / identity",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596517/job/141332847324"
+          },
+          {
+            "id": 141332844607,
+            "name": "docs-protocol / trusted-authorize",
+            "status": "completed",
+            "conclusion": "failure",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596544/job/141332844607"
+          },
+          {
+            "id": 141332844464,
+            "name": "node26-focused",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596376/job/141332844464"
+          },
+          {
+            "id": 141332844341,
+            "name": "node26-strict-install",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596376/job/141332844341"
+          },
+          {
+            "id": 141332844072,
+            "name": "architecture (24.21.0)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596291/job/141332844072"
+          },
+          {
+            "id": 141332843851,
+            "name": "architecture (26.11.1)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258596291/job/141332843851"
+          },
+          {
+            "id": 141332840370,
+            "name": "Analyze (actions)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258594245/job/141332840370"
+          },
+          {
+            "id": 141332840143,
+            "name": "Analyze (javascript-typescript)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258594245/job/141332840143"
+          },
+          {
+            "id": 141332821214,
+            "name": "docs-protocol / docs-protocol-check",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258574650/job/141332821214"
+          },
+          {
+            "id": 141332807680,
+            "name": "docs-protocol / trusted-qualification",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258574650/job/141332807680"
+          },
+          {
+            "id": 141332779246,
+            "name": "docs-protocol / trusted-structural",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258574650/job/141332779246"
+          },
+          {
+            "id": 141332778936,
+            "name": "docs-protocol / trusted-authorize",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46258574650/job/141332778936"
+          }
+        ]
+      },
+      "classification": {
+        "architecture": "PASS: full native Node 26.11.1 and Node 24.21.0 checks on the exact candidate/base merge; complete 42-document catalog, valid adoption, Markdown 47 files / 0 issues, semantic/adoption/native/clean-checkout gates executed.",
+        "node26Compatibility": "PASS: strict install and focused execution.",
+        "codeql": "PASS: both analysis jobs and uploads on exact source head; no zero-alert assertion.",
+        "managedDocs": "FAILURE: same b304 Central mixed-generation schema rejection before consumer checks; qualification and aggregate failed prerequisites, structural skipped.",
+        "branchPushDocs": "SKIPPED: all four branch-push Docs jobs skipped, not a passing qualification.",
+        "automatedReview": "Root-observed provider failure before a file-complete verdict, separately retained below; independent exact-content review remains its own approval.",
+        "allCiGreen": false
+      },
+      "automatedReview": {
+        "source": "Root independently inspected terminal run/job; no rerun by this reviewer",
+        "runId": 46258623200,
+        "jobId": 141332931954,
+        "conclusion": "failure",
+        "contentVerdict": "incomplete; provider failure before file completion",
+        "reason": [
+          "provider_quota_exhausted",
+          "provider_capacity_unavailable"
+        ],
+        "quota": "OpenRouter 0/1000",
+        "nextWindow": "2026-11-30T00:00:00Z",
+        "independentExactContentReview": "APPROVED remains separate",
+        "workflowOrQuotaChanged": false
+      },
+      "limits": [
+        "PR jobs test the synthetic merge; actual-main workflows after root merge require a separate receipt.",
+        "No workflow rerun/cancel, local test or remote mutation by this reviewer.",
+        "Passing native docs does not repair Central #477 or qualify planned product behavior."
+      ]
+    },
+    "delivery": {
+      "pr": 69,
+      "url": "https://github.com/agent-teams-ai/agent-teams-platform/pull/69",
+      "mergeCommit": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+      "mergedAt": "2026-11-29T11:50:59Z",
+      "tree": "c82e9b2f2f7b33ebf9601ddb08adba888d6fc138",
+      "parents": [
+        "7b3b271ed33c6c477470d4358797af64fd1e4a57"
+      ],
+      "author": {
+        "login": "777genius",
+        "name": "Илия",
+        "email": "iliyazelenkog@gmail.com",
+        "date": "2026-11-29T11:50:58Z"
+      },
+      "committer": {
+        "login": "web-flow",
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-29T11:50:58Z"
+      },
+      "message": "docs: complete Platform managed documentation planning\n\nRecord Platform's consumer-specific route under the existing managed Docs incident, including current source dependencies and accepting/rejecting completion criteria.\n\nKeep the finite Central transition unchanged and separate coherent planning from future product implementation and managed admission qualification. Preserve the proposed owner plan, existing authority, and historical failed evidence.\n\nIndependent exact-content review approved the single-file documentation change. Production code, tests, dependencies, workflows, protection and accepted ADRs are unchanged.\n\nRelated: agent-teams-ai/.github#477 and agent-teams-ai/.github#486.",
+      "verification": {
+        "merged": true,
+        "main": true,
+        "tree": true,
+        "parent": true,
+        "author": true,
+        "message": true,
+        "file": true
+      },
+      "publishedContent": {
+        "sha": "7217d57a7e7a0a6afb23f58ccfd0cde621d7b653",
+        "exactMatch": true,
+        "anchorExists": true,
+        "actualMain": "3a5316bfa2949ab87b00406b08e4738d9f175568"
+      },
+      "rules": {
+        "id": 24363204,
+        "enforcement": "active",
+        "requiredContext": "commit-author-identity",
+        "requiredContextSuccessBeforeMerge": true,
+        "changedByThisTask": false
+      },
+      "knownNonSuccessesPreserved": true
+    },
+    "mainValidation": {
+      "schemaVersion": 1,
+      "reviewer": "/root/platform_docs",
+      "observedAt": "2026-11-29T11:58:58.608Z",
+      "repository": "agent-teams-ai/agent-teams-platform",
+      "pullRequest": 69,
+      "pullRequestUrl": "https://github.com/agent-teams-ai/agent-teams-platform/pull/69",
+      "scope": "Read-only verification of automatically started actual-main workflows after the reviewed documentation-only merge. No reruns, cancellation, repository mutation or product implementation.",
+      "source": {
+        "actualMainSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+        "tree": "c82e9b2f2f7b33ebf9601ddb08adba888d6fc138",
+        "parent": "7b3b271ed33c6c477470d4358797af64fd1e4a57",
+        "sourceHead": "a57e3ba3cccd9586a05d11cfca552c54457253d1",
+        "mergedAt": "2026-11-29T11:50:59Z",
+        "file": "docs/architecture/shared-research-integration-plan.md",
+        "fileBlob": "7217d57a7e7a0a6afb23f58ccfd0cde621d7b653",
+        "fileSha256": "afff552ee1f36fe4f5743c7bc049840aadfcb59b67367ec977265deaca928601",
+        "mergeMetadataProvenance": "Root independently read back merged PR, exact tree, sole parent, attribution, complete squash message and main file bytes.",
+        "independentlyVerifiedHere": "All four actual-main workflow API heads, and actual Git checkout hashes from six successful native/compatibility/CodeQL jobs."
+      },
+      "nativeFullCommand": "pnpm foundation:check && pnpm quality:scope && pnpm docs:protocol:check && pnpm architecture:features:check && pnpm architecture:check && pnpm architecture:immutability && pnpm architecture:test && pnpm compatibility:check && pnpm lint && pnpm lint:typed && pnpm typecheck && pnpm packages:check",
+      "checks": {
+        "architecture": {
+          "id": 46259260638,
+          "name": "Architecture",
+          "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260638",
+          "api": "https://api.github.com/repos/agent-teams-ai/agent-teams-platform/actions/runs/46259260638",
+          "observedAt": "2026-11-29T11:57:37.963Z",
+          "event": "push",
+          "headBranch": "main",
+          "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+          "status": "completed",
+          "conclusion": "success",
+          "runAttempt": 1,
+          "createdAt": "2026-11-29T11:51:02Z",
+          "startedAt": "2026-11-29T11:51:02Z",
+          "updatedAt": "2026-11-29T11:56:06Z",
+          "jobsObservedAt": "2026-11-29T11:57:37.653Z",
+          "jobsApi": "https://api.github.com/repos/agent-teams-ai/agent-teams-platform/actions/runs/46259260638/jobs?per_page=100",
+          "jobs": [
+            {
+              "id": 141334928476,
+              "name": "architecture (26.11.1)",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260638/job/141334928476",
+              "status": "completed",
+              "conclusion": "success",
+              "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+              "startedAt": "2026-11-29T11:51:05Z",
+              "completedAt": "2026-11-29T11:56:05Z",
+              "steps": [
+                {
+                  "number": 1,
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 2,
+                  "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 3,
+                  "name": "Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 4,
+                  "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 5,
+                  "name": "Run pnpm install --frozen-lockfile",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 6,
+                  "name": "Run pnpm check",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 7,
+                  "name": "Protect published qualification records",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 8,
+                  "name": "Protect published qualification records in the merge queue",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 9,
+                  "name": "Protect published qualification records on push",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 16,
+                  "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 17,
+                  "name": "Post Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 18,
+                  "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 19,
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success"
+                }
+              ],
+              "logEvidence": {
+                "observedAt": "2026-11-29T11:57:42.839Z",
+                "source": "GitHub decoded workflow job log",
+                "decodedLogCharacters": 84195,
+                "checkout": [
+                  {
+                    "command": "2026-11-29T11:51:09.4422421Z [command]/usr/bin/git log -1 --format=%H",
+                    "result": "2026-11-29T11:51:09.4453463Z 3a5316bfa2949ab87b00406b08e4738d9f175568"
+                  }
+                ],
+                "runtimeAndPackageManager": [
+                  "2026-11-29T11:51:21.5348446Z node: v26.11.1",
+                  "2026-11-29T11:51:25.4405960Z Done in 1s using pnpm v11.18.0"
+                ],
+                "significantCommands": [
+                  "2026-11-29T11:51:25.4631856Z ##[group]Run pnpm check",
+                  "2026-11-29T11:51:25.9369453Z $ pnpm foundation:check && pnpm quality:scope && pnpm docs:protocol:check && pnpm architecture:features:check && pnpm architecture:check && pnpm architecture:immutability && pnpm architecture:test && pnpm compatibility:check && pnpm lint && pnpm lint:typed && pnpm typecheck && pnpm packages:check",
+                  "2026-11-29T11:51:35.7303318Z $ pnpm docs:check && pnpm docs:semantic && pnpm docs:validators && pnpm docs:qualification",
+                  "2026-11-29T11:55:47.0341931Z $ node tooling/executable-specifications/scripts/verify-clean-spec-gates.mjs",
+                  "2026-11-29T11:56:01.2289000Z ##[group]Run pnpm architecture:immutability -- --base \"7b3b271ed33c6c477470d4358797af64fd1e4a57\""
+                ],
+                "documentResults": [
+                  "2026-11-29T11:51:38.0147540Z Catalog: complete (42 documents)",
+                  "2026-11-29T11:51:38.0148153Z Adoption: valid",
+                  "2026-11-29T11:51:38.7418322Z Linting: 47 files",
+                  "2026-11-29T11:51:39.3368765Z Summary: 0 issues in 0 files"
+                ],
+                "testSummaryBlocks": [
+                  {
+                    "tests": 7,
+                    "pass": 7,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 170,
+                    "pass": 170,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 14,
+                    "pass": 14,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 56,
+                    "pass": 56,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 4,
+                    "pass": 4,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 5,
+                    "pass": 5,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 67,
+                    "pass": 67,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 28,
+                    "pass": 28,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 5,
+                    "pass": 5,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  }
+                ],
+                "testSummaryInterpretation": "Separate reporter blocks in execution order; not a de-duplicated total.",
+                "cleanCheckoutAndImmutability": [
+                  "2026-11-29T11:51:54.4095155Z Architecture evidence history valid: append-only policy preserved.",
+                  "2026-11-29T11:56:00.3152638Z Clean-checkout executable specification gates passed.",
+                  "2026-11-29T11:56:01.7606278Z Architecture evidence history valid: append-only policy preserved."
+                ],
+                "codeqlUpload": [],
+                "errors": []
+              }
+            },
+            {
+              "id": 141334928715,
+              "name": "architecture (24.21.0)",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260638/job/141334928715",
+              "status": "completed",
+              "conclusion": "success",
+              "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+              "startedAt": "2026-11-29T11:51:06Z",
+              "completedAt": "2026-11-29T11:54:28Z",
+              "steps": [
+                {
+                  "number": 1,
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 2,
+                  "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 3,
+                  "name": "Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 4,
+                  "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 5,
+                  "name": "Run pnpm install --frozen-lockfile",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 6,
+                  "name": "Run pnpm check",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 7,
+                  "name": "Protect published qualification records",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 8,
+                  "name": "Protect published qualification records in the merge queue",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 9,
+                  "name": "Protect published qualification records on push",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 16,
+                  "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 17,
+                  "name": "Post Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 18,
+                  "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 19,
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success"
+                }
+              ],
+              "logEvidence": {
+                "observedAt": "2026-11-29T11:56:11.249Z",
+                "source": "GitHub decoded workflow job log",
+                "decodedLogCharacters": 84185,
+                "checkout": [
+                  {
+                    "command": "2026-11-29T11:51:13.0304042Z [command]/usr/bin/git log -1 --format=%H",
+                    "result": "2026-11-29T11:51:13.0321445Z 3a5316bfa2949ab87b00406b08e4738d9f175568"
+                  }
+                ],
+                "runtimeAndPackageManager": [
+                  "2026-11-29T11:51:22.9217186Z node: v24.21.0",
+                  "2026-11-29T11:51:26.8530963Z Done in 659ms using pnpm v11.18.0"
+                ],
+                "significantCommands": [
+                  "2026-11-29T11:51:26.8655298Z ##[group]Run pnpm check",
+                  "2026-11-29T11:51:27.1841121Z $ pnpm foundation:check && pnpm quality:scope && pnpm docs:protocol:check && pnpm architecture:features:check && pnpm architecture:check && pnpm architecture:immutability && pnpm architecture:test && pnpm compatibility:check && pnpm lint && pnpm lint:typed && pnpm typecheck && pnpm packages:check",
+                  "2026-11-29T11:51:33.6672503Z $ pnpm docs:check && pnpm docs:semantic && pnpm docs:validators && pnpm docs:qualification",
+                  "2026-11-29T11:54:14.2520162Z $ node tooling/executable-specifications/scripts/verify-clean-spec-gates.mjs",
+                  "2026-11-29T11:54:23.9528335Z ##[group]Run pnpm architecture:immutability -- --base \"7b3b271ed33c6c477470d4358797af64fd1e4a57\""
+                ],
+                "documentResults": [
+                  "2026-11-29T11:51:35.1985079Z Catalog: complete (42 documents)",
+                  "2026-11-29T11:51:35.1985582Z Adoption: valid",
+                  "2026-11-29T11:51:35.6919251Z Linting: 47 files",
+                  "2026-11-29T11:51:36.0434364Z Summary: 0 issues in 0 files"
+                ],
+                "testSummaryBlocks": [
+                  {
+                    "tests": 7,
+                    "pass": 7,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 170,
+                    "pass": 170,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 14,
+                    "pass": 14,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 56,
+                    "pass": 56,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 4,
+                    "pass": 4,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 5,
+                    "pass": 5,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 67,
+                    "pass": 67,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 28,
+                    "pass": 28,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 5,
+                    "pass": 5,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  }
+                ],
+                "testSummaryInterpretation": "Separate reporter blocks in execution order; not a de-duplicated total.",
+                "cleanCheckoutAndImmutability": [
+                  "2026-11-29T11:51:45.8332717Z Architecture evidence history valid: append-only policy preserved.",
+                  "2026-11-29T11:54:23.4812801Z Clean-checkout executable specification gates passed.",
+                  "2026-11-29T11:54:24.3241923Z Architecture evidence history valid: append-only policy preserved."
+                ],
+                "codeqlUpload": [],
+                "errors": []
+              }
+            }
+          ]
+        },
+        "compatibility": {
+          "id": 46259260575,
+          "name": "Node 26 Compatibility",
+          "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260575",
+          "api": "https://api.github.com/repos/agent-teams-ai/agent-teams-platform/actions/runs/46259260575",
+          "observedAt": "2026-11-29T11:52:23.029Z",
+          "event": "push",
+          "headBranch": "main",
+          "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+          "status": "completed",
+          "conclusion": "success",
+          "runAttempt": 1,
+          "createdAt": "2026-11-29T11:51:02Z",
+          "startedAt": "2026-11-29T11:51:02Z",
+          "updatedAt": "2026-11-29T11:51:41Z",
+          "jobsObservedAt": "2026-11-29T11:52:23.058Z",
+          "jobsApi": "https://api.github.com/repos/agent-teams-ai/agent-teams-platform/actions/runs/46259260575/jobs?per_page=100",
+          "jobs": [
+            {
+              "id": 141334928389,
+              "name": "node26-focused",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260575/job/141334928389",
+              "status": "completed",
+              "conclusion": "success",
+              "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+              "startedAt": "2026-11-29T11:51:07Z",
+              "completedAt": "2026-11-29T11:51:40Z",
+              "steps": [
+                {
+                  "number": 1,
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 2,
+                  "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 3,
+                  "name": "Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 4,
+                  "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 5,
+                  "name": "Confirm Node 26 toolchain",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 6,
+                  "name": "Install fresh pinned dependencies under Node 26",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 7,
+                  "name": "Audit Node 26 compatibility policy",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 8,
+                  "name": "Run focused Node 26 checks",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 9,
+                  "name": "Require upstream Node engine compatibility",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 16,
+                  "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 17,
+                  "name": "Post Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 18,
+                  "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 19,
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success"
+                }
+              ],
+              "logEvidence": {
+                "observedAt": "2026-11-29T11:52:38.242Z",
+                "source": "GitHub decoded workflow job log",
+                "decodedLogCharacters": 57535,
+                "checkout": [
+                  {
+                    "command": "2026-11-29T11:51:09.9219087Z [command]/usr/bin/git log -1 --format=%H",
+                    "result": "2026-11-29T11:51:09.9263208Z 3a5316bfa2949ab87b00406b08e4738d9f175568"
+                  }
+                ],
+                "runtimeAndPackageManager": [
+                  "2026-11-29T11:51:19.5756473Z node: v26.11.1",
+                  "2026-11-29T11:51:22.5024311Z Done in 2.1s using pnpm v11.18.0"
+                ],
+                "significantCommands": [
+                  "2026-11-29T11:51:19.6533389Z \u001b[36;1mpnpm install --frozen-lockfile --engine-strict --strict-peer-dependencies\u001b[0m",
+                  "2026-11-29T11:51:22.8710525Z ##[group]Run pnpm run check:node26"
+                ],
+                "documentResults": [],
+                "testSummaryBlocks": [
+                  {
+                    "tests": 14,
+                    "pass": 14,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 56,
+                    "pass": 56,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 4,
+                    "pass": 4,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  },
+                  {
+                    "tests": 5,
+                    "pass": 5,
+                    "fail": 0,
+                    "cancelled": 0,
+                    "skipped": 0,
+                    "todo": 0
+                  }
+                ],
+                "testSummaryInterpretation": "Separate reporter blocks in execution order; not a de-duplicated total.",
+                "cleanCheckoutAndImmutability": [],
+                "codeqlUpload": [],
+                "errors": []
+              }
+            },
+            {
+              "id": 141334928535,
+              "name": "node26-strict-install",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260575/job/141334928535",
+              "status": "completed",
+              "conclusion": "success",
+              "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+              "startedAt": "2026-11-29T11:51:05Z",
+              "completedAt": "2026-11-29T11:51:21Z",
+              "steps": [
+                {
+                  "number": 1,
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 2,
+                  "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 3,
+                  "name": "Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 4,
+                  "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 5,
+                  "name": "Require strict frozen Node 26 install",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 8,
+                  "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 9,
+                  "name": "Post Run pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 10,
+                  "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 11,
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success"
+                }
+              ],
+              "logEvidence": {
+                "observedAt": "2026-11-29T11:52:38.603Z",
+                "source": "GitHub decoded workflow job log",
+                "decodedLogCharacters": 26664,
+                "checkout": [
+                  {
+                    "command": "2026-11-29T11:51:09.0073707Z [command]/usr/bin/git log -1 --format=%H",
+                    "result": "2026-11-29T11:51:09.0105122Z 3a5316bfa2949ab87b00406b08e4738d9f175568"
+                  }
+                ],
+                "runtimeAndPackageManager": [
+                  "2026-11-29T11:51:17.1957931Z node: v26.11.1",
+                  "2026-11-29T11:51:19.3590872Z Done in 1.5s using pnpm v11.18.0"
+                ],
+                "significantCommands": [
+                  "2026-11-29T11:51:17.2132298Z \u001b[36;1mpnpm install --frozen-lockfile --engine-strict --strict-peer-dependencies\u001b[0m"
+                ],
+                "documentResults": [],
+                "testSummaryBlocks": [],
+                "testSummaryInterpretation": null,
+                "cleanCheckoutAndImmutability": [],
+                "codeqlUpload": [],
+                "errors": []
+              }
+            }
+          ]
+        },
+        "docs": {
+          "id": 46259260873,
+          "name": "Documentation Protocol",
+          "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260873",
+          "api": "https://api.github.com/repos/agent-teams-ai/agent-teams-platform/actions/runs/46259260873",
+          "observedAt": "2026-11-29T11:52:22.976Z",
+          "event": "push",
+          "headBranch": "main",
+          "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+          "status": "completed",
+          "conclusion": "failure",
+          "runAttempt": 1,
+          "createdAt": "2026-11-29T11:51:02Z",
+          "startedAt": "2026-11-29T11:51:02Z",
+          "updatedAt": "2026-11-29T11:51:44Z",
+          "jobsObservedAt": "2026-11-29T11:52:23.050Z",
+          "jobsApi": "https://api.github.com/repos/agent-teams-ai/agent-teams-platform/actions/runs/46259260873/jobs?per_page=100",
+          "jobs": [
+            {
+              "id": 141334928806,
+              "name": "docs-protocol / trusted-authorize",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260873/job/141334928806",
+              "status": "completed",
+              "conclusion": "failure",
+              "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+              "startedAt": "2026-11-29T11:51:06Z",
+              "completedAt": "2026-11-29T11:51:29Z",
+              "steps": [
+                {
+                  "number": 1,
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 2,
+                  "name": "Resolve trusted controller snapshot and called-workflow identity",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 3,
+                  "name": "Check out exact Cohort-bound validator implementation",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 4,
+                  "name": "Set up pnpm for trusted tooling",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 5,
+                  "name": "Set up Node for trusted tooling",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 6,
+                  "name": "Install only base-owned validator dependencies",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 7,
+                  "name": "Authorize exact consumer snapshot without executing consumer code",
+                  "status": "completed",
+                  "conclusion": "failure"
+                },
+                {
+                  "number": 8,
+                  "name": "Publish bounded structural authorization for the non-OIDC verifier",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 14,
+                  "name": "Post Set up Node for trusted tooling",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 15,
+                  "name": "Post Set up pnpm for trusted tooling",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 16,
+                  "name": "Post Check out exact Cohort-bound validator implementation",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 17,
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success"
+                }
+              ],
+              "logEvidence": {
+                "observedAt": "2026-11-29T11:52:38.206Z",
+                "source": "GitHub decoded workflow job log",
+                "decodedLogCharacters": 30617,
+                "checkout": [
+                  {
+                    "command": "2026-11-29T11:51:09.3862837Z [command]/usr/bin/git log -1 --format=%H",
+                    "result": "2026-11-29T11:51:09.3895052Z b30455e32cf5d54ade6d8301637701347e4ce57c"
+                  }
+                ],
+                "runtimeAndPackageManager": [
+                  "2026-11-29T11:51:19.6266891Z node: v24.21.0",
+                  "2026-11-29T11:51:25.6387159Z Done in 3.6s using pnpm v11.18.0"
+                ],
+                "significantCommands": [],
+                "documentResults": [],
+                "testSummaryBlocks": [],
+                "testSummaryInterpretation": null,
+                "cleanCheckoutAndImmutability": [],
+                "codeqlUpload": [],
+                "errors": [
+                  "2026-11-29T11:51:27.9859659Z DOCS_GATE_POLICY_REJECTED: Central Docs policy schema validation failed: /repositories/4/desired_cohort_generation must be equal to constant; /repositories/4/v3_qualification_coordinates/profile_schema_version must be equal to constant; /repositories/4/v3_qualification_coordinates/cohort_schema_version must be equal to constant; /repositories/4/v3_qualification_coordinates/managed_state_schema_version must be equal to constant; /repositories/4/v3_qualification_coordinates/receipt_schema_version must be equal to constant; /repositories/4/v3_qualification_coordinates/evidence_class must be equal to constant",
+                  "2026-11-29T11:51:28.0015918Z ##[error]Process completed with exit code 1."
+                ]
+              }
+            },
+            {
+              "id": 141335041309,
+              "name": "docs-protocol / trusted-qualification",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260873/job/141335041309",
+              "status": "completed",
+              "conclusion": "failure",
+              "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+              "startedAt": "2026-11-29T11:51:32Z",
+              "completedAt": "2026-11-29T11:51:36Z",
+              "steps": [
+                {
+                  "number": 1,
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 2,
+                  "name": "Require successful trusted structural authorization",
+                  "status": "completed",
+                  "conclusion": "failure"
+                },
+                {
+                  "number": 3,
+                  "name": "Initialize isolated qualification paths",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 4,
+                  "name": "Check out exact Cohort-bound validator implementation",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 5,
+                  "name": "Set up pnpm for legacy trusted qualification tooling",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 6,
+                  "name": "Set up pnpm for Cohort v2 trusted qualification tooling",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 7,
+                  "name": "Set up Node for trusted qualification tooling",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 8,
+                  "name": "Install only base-owned qualification verifier dependencies",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 9,
+                  "name": "Download exact authorization from the OIDC-only job",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 10,
+                  "name": "Check out authorized immutable consumer snapshot",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 11,
+                  "name": "Bind checkout bytes to central authorization",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 12,
+                  "name": "Prepare fresh isolated exact Cohort installation",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 13,
+                  "name": "Verify isolated exact lock before package installation",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 14,
+                  "name": "Install isolated exact Cohort graph without lifecycle hooks",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 15,
+                  "name": "Verify installed Cohort package identities before execution",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 16,
+                  "name": "Run only the exact installed agent-teams-docs qualify CLI",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 17,
+                  "name": "Run Cohort v2 qualification through the trusted base-owned runner",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 18,
+                  "name": "Bind released-cohort receipt to exact checkout and installed Cohort",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 19,
+                  "name": "Bind Cohort v2 authorized consumer receipt without asserting central CANARY",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 20,
+                  "name": "Confirm current controller authority stayed stable through qualification",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 21,
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success"
+                }
+              ],
+              "logEvidence": {
+                "observedAt": "2026-11-29T11:54:41.745Z",
+                "source": "GitHub decoded workflow job log",
+                "decodedLogCharacters": 3375,
+                "checkout": [],
+                "runtimeAndPackageManager": [],
+                "significantCommands": [],
+                "documentResults": [],
+                "testSummaryBlocks": [],
+                "testSummaryInterpretation": null,
+                "cleanCheckoutAndImmutability": [],
+                "codeqlUpload": [],
+                "errors": [
+                  "2026-11-29T11:51:34.9612400Z ##[error]Process completed with exit code 1."
+                ]
+              }
+            },
+            {
+              "id": 141335042407,
+              "name": "docs-protocol / trusted-structural",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260873/job/141335042407",
+              "status": "completed",
+              "conclusion": "skipped",
+              "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+              "startedAt": "2026-11-29T11:51:30Z",
+              "completedAt": "2026-11-29T11:51:29Z",
+              "steps": [],
+              "logEvidence": null
+            },
+            {
+              "id": 141335071109,
+              "name": "docs-protocol / docs-protocol-check",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260873/job/141335071109",
+              "status": "completed",
+              "conclusion": "failure",
+              "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+              "startedAt": "2026-11-29T11:51:39Z",
+              "completedAt": "2026-11-29T11:51:44Z",
+              "steps": [
+                {
+                  "number": 1,
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 2,
+                  "name": "Require successful trusted qualification",
+                  "status": "completed",
+                  "conclusion": "failure"
+                },
+                {
+                  "number": 3,
+                  "name": "Check out consumer revision",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 4,
+                  "name": "Set up pnpm for repository semantic gate",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 5,
+                  "name": "Set up Node for repository semantic gate",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 6,
+                  "name": "Install consumer dependencies in the untrusted context",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 7,
+                  "name": "Run repository semantic documentation gate",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                },
+                {
+                  "number": 8,
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success"
+                }
+              ],
+              "logEvidence": {
+                "observedAt": "2026-11-29T11:54:41.681Z",
+                "source": "GitHub decoded workflow job log",
+                "decodedLogCharacters": 2752,
+                "checkout": [],
+                "runtimeAndPackageManager": [],
+                "significantCommands": [],
+                "documentResults": [],
+                "testSummaryBlocks": [],
+                "testSummaryInterpretation": null,
+                "cleanCheckoutAndImmutability": [],
+                "codeqlUpload": [],
+                "errors": [
+                  "2026-11-29T11:51:42.9731367Z ##[error]Process completed with exit code 1."
+                ]
+              }
+            }
+          ]
+        },
+        "codeql": {
+          "id": 46259260803,
+          "name": "Push on main",
+          "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260803",
+          "api": "https://api.github.com/repos/agent-teams-ai/agent-teams-platform/actions/runs/46259260803",
+          "observedAt": "2026-11-29T11:52:23.005Z",
+          "event": "dynamic",
+          "headBranch": "main",
+          "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+          "status": "completed",
+          "conclusion": "success",
+          "runAttempt": 1,
+          "createdAt": "2026-11-29T11:51:02Z",
+          "startedAt": "2026-11-29T11:51:02Z",
+          "updatedAt": "2026-11-29T11:52:17Z",
+          "jobsObservedAt": "2026-11-29T11:52:23.044Z",
+          "jobsApi": "https://api.github.com/repos/agent-teams-ai/agent-teams-platform/actions/runs/46259260803/jobs?per_page=100",
+          "jobs": [
+            {
+              "id": 141334932143,
+              "name": "Analyze (javascript-typescript)",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260803/job/141334932143",
+              "status": "completed",
+              "conclusion": "success",
+              "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+              "startedAt": "2026-11-29T11:51:06Z",
+              "completedAt": "2026-11-29T11:52:16Z",
+              "steps": [
+                {
+                  "number": 1,
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 2,
+                  "name": "Checkout repository",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 3,
+                  "name": "Setup proxy for registries",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 4,
+                  "name": "Initialize CodeQL",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 5,
+                  "name": "Perform CodeQL Analysis",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 7,
+                  "name": "Post Perform CodeQL Analysis",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 8,
+                  "name": "Post Initialize CodeQL",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 9,
+                  "name": "Post Setup proxy for registries",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 10,
+                  "name": "Post Checkout repository",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 11,
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success"
+                }
+              ],
+              "logEvidence": {
+                "observedAt": "2026-11-29T11:52:38.887Z",
+                "source": "GitHub decoded workflow job log",
+                "decodedLogCharacters": 244278,
+                "checkout": [
+                  {
+                    "command": "2026-11-29T11:51:10.1693269Z [command]/usr/bin/git log -1 --format=%H",
+                    "result": "2026-11-29T11:51:10.1721713Z 3a5316bfa2949ab87b00406b08e4738d9f175568"
+                  }
+                ],
+                "runtimeAndPackageManager": [],
+                "significantCommands": [],
+                "documentResults": [],
+                "testSummaryBlocks": [],
+                "testSummaryInterpretation": null,
+                "cleanCheckoutAndImmutability": [],
+                "codeqlUpload": [
+                  "2026-11-29T11:52:00.8725125Z Successfully uploaded results",
+                  "2026-11-29T11:52:11.6339674Z Analysis upload status is complete."
+                ],
+                "errors": []
+              }
+            },
+            {
+              "id": 141334932335,
+              "name": "Analyze (actions)",
+              "url": "https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46259260803/job/141334932335",
+              "status": "completed",
+              "conclusion": "success",
+              "headSha": "3a5316bfa2949ab87b00406b08e4738d9f175568",
+              "startedAt": "2026-11-29T11:51:06Z",
+              "completedAt": "2026-11-29T11:51:50Z",
+              "steps": [
+                {
+                  "number": 1,
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 2,
+                  "name": "Checkout repository",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 3,
+                  "name": "Setup proxy for registries",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 4,
+                  "name": "Initialize CodeQL",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 5,
+                  "name": "Perform CodeQL Analysis",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 7,
+                  "name": "Post Perform CodeQL Analysis",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 8,
+                  "name": "Post Initialize CodeQL",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 9,
+                  "name": "Post Setup proxy for registries",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 10,
+                  "name": "Post Checkout repository",
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "number": 11,
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success"
+                }
+              ],
+              "logEvidence": {
+                "observedAt": "2026-11-29T11:52:38.551Z",
+                "source": "GitHub decoded workflow job log",
+                "decodedLogCharacters": 74465,
+                "checkout": [
+                  {
+                    "command": "2026-11-29T11:51:09.2582013Z [command]/usr/bin/git log -1 --format=%H",
+                    "result": "2026-11-29T11:51:09.2585196Z 3a5316bfa2949ab87b00406b08e4738d9f175568"
+                  }
+                ],
+                "runtimeAndPackageManager": [],
+                "significantCommands": [],
+                "documentResults": [],
+                "testSummaryBlocks": [],
+                "testSummaryInterpretation": null,
+                "cleanCheckoutAndImmutability": [],
+                "codeqlUpload": [
+                  "2026-11-29T11:51:38.6748732Z Successfully uploaded results",
+                  "2026-11-29T11:51:47.3526450Z Analysis upload status is complete."
+                ],
+                "errors": []
+              }
+            }
+          ]
+        }
+      },
+      "classification": {
+        "architecture": "PASS: actual main Node 26.11.1 and Node 24.21.0 execute full pnpm check, catalog 42/adoption valid, Markdown 47 files/0 issues, native test blocks, clean-checkout executable specifications, and explicit-base immutable-history check.",
+        "testBlocks": {
+          "countsPerArchitectureLane": [
+            7,
+            170,
+            14,
+            56,
+            4,
+            5,
+            67,
+            28,
+            5
+          ],
+          "allReportedFailuresCancellationsSkipsAndTodosZero": true,
+          "notSummedAcrossSuitesOrLanes": true
+        },
+        "architectureConditionalSteps": "PR and merge-queue variants of the immutable-history step were skipped on this push event; the corresponding push variant actually ran and passed. Skipped variants are not counted as additional checks.",
+        "node26Compatibility": "PASS: both strict frozen install with engine/peer enforcement and focused check:node26, on actual main.",
+        "codeql": "PASS: javascript-typescript and actions jobs with successful result uploads on actual main. This does not assert zero security alerts.",
+        "managedDocs": "FAILURE: trusted-authorize rejected Central mixed-generation policy before consumer checks. Qualification and aggregate failed their prerequisite checks; structural was SKIPPED. This is not a consumer-document content verdict.",
+        "managedDocsController": "b30455e32cf5d54ade6d8301637701347e4ce57c",
+        "incidentUrl": "https://github.com/agent-teams-ai/.github/issues/477",
+        "allCiGreen": false,
+        "planningVersusExecution": "The reviewed Platform owner route and criteria are merged and natively validated. Managed admission is still failed; this evidence does not qualify a new cohort or declare recovery complete."
+      },
+      "priorPrEvidence": {
+        "path": "pr-validation.json",
+        "sha256": "ad364ad863eb4a35555f30b8be73c14d2f28f49bdca3649f240ac52b631106a3",
+        "identity": "Prior exact-source native identity jobs passed; not substituted for managed Docs authorization.",
+        "automatedReview": {
+          "source": "Root independently inspected terminal run/job; no rerun by this reviewer",
+          "runId": 46258623200,
+          "jobId": 141332931954,
+          "conclusion": "failure",
+          "contentVerdict": "incomplete; provider failure before file completion",
+          "reason": [
+            "provider_quota_exhausted",
+            "provider_capacity_unavailable"
+          ],
+          "quota": "OpenRouter 0/1000",
+          "nextWindow": "2026-11-30T00:00:00Z",
+          "independentExactContentReview": "APPROVED remains separate",
+          "workflowOrQuotaChanged": false
+        }
+      },
+      "limits": [
+        "Only the four supplied automatically started actual-main workflows are covered; no new workflow was dispatched.",
+        "Full decoded logs are retained in the agent tool state; this compact receipt stores source binding, command/result excerpts and terminal API states.",
+        "Native documentation validity does not equal managed admission, production readiness, future settings/export/public-contract implementation or resolution of Central incident #477.",
+        "No permissions were changed, no owner-bypass qualification was inferred, and no failed/skipped job was relabeled successful."
+      ]
+    }
+  },
+  "research": {
+    "study": {
+      "path": "docs/studies/decade-scale-architecture-follow-through-2026-11-28.md",
+      "blob": "4120c6b3aa398928ae0ff383dfe043da3efb98c8",
+      "sha256": "4aa486f7fd8df113c41daf1e93a4de3ac012f20d9c7b34b5b4776d8aa5729109",
+      "independentReview": {
+        "data": {
+          "verdict": "APPROVED",
+          "reviewer": "/root/runtime_docs",
+          "reviewedAt": "2026-11-29T11:39:17.936918+00:00",
+          "scope": "Independent semantic and source-binding review of this exact Research study diff; not a test or product qualification receipt",
+          "repository": "agent-teams-ai/engineering-research",
+          "base": "846643e566c5ea93e74e3720d8dbf29f393df6ba",
+          "path": "docs/studies/decade-scale-architecture-follow-through-2026-11-28.md",
+          "beforeGitBlob": "dd7ec04107fe0f6267fb4e659b16b414826d5dcc",
+          "afterGitBlob": "4120c6b3aa398928ae0ff383dfe043da3efb98c8",
+          "afterSHA256": "4aa486f7fd8df113c41daf1e93a4de3ac012f20d9c7b34b5b4776d8aa5729109",
+          "afterBytes": 37869,
+          "findings": [],
+          "checks": [
+            "User-authorized planning completion is separate from future implementation and qualification; open choices remain owner-bound before dependent contracts/code.",
+            "Existing product owners remain normative; Research adds navigation and no competing ledger, gate, permission or adoption.",
+            "Fresh PR486 API: open, non-draft, head9fe56c877016fa797c1979173d89c21ff4895fad, base14a30449f4dc9736fd680b62aa3ea86567cc10e5. Its current four-subject description and source slots agree with the study.",
+            "Pinned policy types contain only runtime/token/ef/orch; pinned authorization JSON has all four slots null. Ready/native preparation is not claimed to activate the transition or qualify consumers.",
+            "Canonical repository lookup confirms agent-teams-ai/extension-foundation is repository1333298097; Extension Foundation wording is not confused with Engineering Foundation.",
+            "Platform is absent from the finite source. Its proposed owner section exists locally under architecture/integration, routes to the still-open incident477 and retains Central authority and actual consumer-bound acceptance.",
+            "Runtime archive wording matches the exact current owner: selected safe facts/provenance/references with gaps; product owns archive meaning; native/provider histories and continuation remain separate.",
+            "Historical draft/unbound observations remain in the existing closeout record; new dated checkpoint does not relabel old failed evidence.",
+            "Existing S1-S5 versus C0-C3 separation and product-bound acceptance are preserved."
+          ],
+          "sources": [
+            {
+              "repository": "agent-teams-ai/.github",
+              "revision": "9fe56c877016fa797c1979173d89c21ff4895fad",
+              "path": "scripts/docs-b304-policy-types.ts",
+              "gitBlob": "1dceda29359bc3a4a1f054910f7dfd4c703b0769"
+            },
+            {
+              "repository": "agent-teams-ai/.github",
+              "revision": "9fe56c877016fa797c1979173d89c21ff4895fad",
+              "path": "governance/docs-b304-policy-transition.json",
+              "gitBlob": "4549f390eaaae82984223dfc2dd26852fddbf149"
+            },
+            {
+              "repository": "agent-teams-ai/agent-runtime",
+              "revision": "be8a55df3f5cf177a08fe7e2c5492c957872cbaf",
+              "path": "docs/architecture/agent-runtime-greenfield-foundation-plan.md",
+              "heading": "Product archive boundary",
+              "gitBlob": "f40547cae4b124f28e59a260b241ffbd8af14bba"
+            },
+            {
+              "repository": "agent-teams-ai/agent-teams-platform",
+              "state": "local proposed route inspected; remote publication pending",
+              "path": "docs/architecture/shared-research-integration-plan.md",
+              "heading": "Platform managed documentation admission",
+              "sha256": "4b979067e0731985139ff2e1d51e152ff082ac15c2fbb8e23c4e614bc95954bc",
+              "gitBlob": "e63e100e245dc1b68dfee431693cb7d4f822cd74"
+            }
+          ],
+          "deliveryDependencies": [
+            "Root publishes and verifies the reviewed Platform owner anchor before publishing its Research navigation link.",
+            "The new plan-completion.md is a working draft. Its final observed delivery/check evidence requires the separately requested final review; this receipt does not approve that draft as completed publication evidence."
+          ],
+          "reviewLimitations": [
+            "No product behavior or native tests executed; no source, dependency, workflow, gate or remote mutations.",
+            "This review verifies the source/state claims stated by the study; it does not qualify the underlying managed transition or Platform admission."
+          ]
+        },
+        "sha256": "1cf58a8d999f9a3ebde990801ec371f44a7b61a2c853a579232a600076c644ff"
+      }
+    },
+    "localCheck": {
+      "command": "pnpm check",
+      "node": "24.22.3",
+      "pnpm": "11.25.0",
+      "docsProtocol": "0.6.2",
+      "exit": 0,
+      "catalog": "complete",
+      "documents": 46,
+      "adoption": "valid",
+      "scope": "Study exact bytes and catalog; final evidence assembly checked separately before publication."
+    },
+    "ownHostedChecksAtAssembly": "Actual final-main checks must be observed after this publication, not substituted from an earlier revision."
+  },
+  "contentReviewComplete": true,
+  "platformPublicationComplete": true,
+  "sourceScope": {
+    "maintainedDocuments": 2,
+    "platformDelta": {
+      "added": 42,
+      "removed": 0
+    },
+    "researchStudyDelta": {
+      "added": 37,
+      "removed": 12
+    },
+    "evidenceFilesSeparate": true,
+    "productionLoc": 0,
+    "testFixtureLoc": 0
+  }
+}
