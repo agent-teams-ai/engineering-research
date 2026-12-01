@@ -1270,7 +1270,9 @@ is limited to the synthetic exploration and repository readback.
 
 ### Agent start here
 
-Read the [critical implementation review](#14-critical-implementation-review-checkpoint-freshness-causal-context-and-switching-boundaries) before closing D2–D5 or CONT-0: it adds checkpoint freshness, native identifier/branch distinctions, accepted queue disposition and preparation-effect constraints from actual source and counterexamples.
+Start with [architecture fit and minimum commitments](#16-architecture-fit-and-minimum-commitments). It corrects the admitted/proposed Context boundary, preserves the selected Orchestrator engine and separates decisions needed before dependent code from mechanisms justified only by a later profile.
+
+Then use the [critical implementation review](#14-critical-implementation-review-checkpoint-freshness-causal-context-and-switching-boundaries) for D2–D5/CONT-0: checkpoint freshness, native identifier/branch distinctions, accepted queue disposition and preparation-effect constraints from actual source and counterexamples.
 
 For changes during continuation, next read [independent evolution and joined acceptance](#15-continuity-while-work-behavior-composition-and-authority-evolve). It connects this handoff to existing LMU H1/H2, owner concurrency and last-mile authority contracts. Start with the owner/status table and six scenarios; the source ledger and critical review explain the limits. These are refinements of CONT-0–6, not a second implementation plan.
 
@@ -1314,7 +1316,7 @@ Evidence classes: pinned file/source inspection, rolling primary docs dated
 2026-12-01, inspected tests, previously executed synthetic models, design
 inference and unknown. Source and test presence are not qualification.
 Earlier rounds' execution and review statements remain dated to those rounds;
-section 15 records the additional research and review scope. No native
+sections 15–16 record the follow-up research, fresh owner pins and review scope. No native
 provider or product E2E qualification follows from this handoff.
 
 ### 1. Concrete product behavior and boundaries of the promise
@@ -1478,8 +1480,16 @@ Platform owns hosted entitlement/placement, not another switch process.
 Workspace Registry and materialization owner own workspace identity.
 Independent AR consumers supply their own desired context and target
 policy; no AR dependency on Orchestrator, UI, Conversation database or
-Temporal. The orchestration process may use existing Temporal profile
-where admitted but workflow state never replaces the owner aggregate.
+Temporal. Orchestrator's production engine family is already selected by
+[ADR-0116][fit-temporal-owner], including full native Temporal backed by
+PostgreSQL for Fully Local V1. OD-005 still owns the concrete workflow,
+placement and integration contracts; continuity is not thereby selected as
+the first production workflow. Features retain authoritative state, commands,
+receipts, outbox and reconciliation. Engine history owns engine progress.
+Use this admitted route without adding a second generic recovery scheduler.
+Independent Runtime consumers retain their own composition; deterministic
+fixtures may exercise the owned ports in-process without qualifying a
+production replacement for the selected engine.
 
 ### 5. Implementation shape: layers, contracts and dependency rules
 
@@ -1492,7 +1502,7 @@ Avoid copying proposed names into code if existing types suffice.
 | Domain | Small deterministic invariants: target admission eligibility, exact revision, preserved audience/Work, required context fit and lineage; each in its own owner | Session and generation authority, input/operation claims, interaction validity, lifecycle and typed outcomes |
 | Application | Coordinate switch with stable child IDs and owner commands; context composition; authorized product delivery; recover from original receipts | Resolve authorized driver/profile, open/restore, claim/apply/submit, target interrupt and closure, translate result into domain facts |
 | Ports / published contracts | Consumer-owned narrow target/observation/context/delivery capabilities; versioned contracts, opaque refs | Existing interactive API and curated SPI, feature-owned store/custody/provider ports; extend only missing behavior |
-| Outbound adapters | Runtime ACL translation, existing persistence, delivery/inbox/outbox, workflow adapter if adopted | Provider-specific SDK/ACP/CLI/remote adapter, exact native decoder/codec, PG store, resource custody; no business policy |
+| Outbound adapters | Runtime ACL translation, existing persistence, delivery/inbox/outbox and selected workflow adapter behind owned ports | Provider-specific SDK/ACP/CLI/remote adapter, exact native decoder/codec, PG store, resource custody; no business policy |
 | Composition | Wire admitted feature descriptors and independent product configuration | Trusted scope/config/profile composition; explicit provider implementation and resource ownership; Get Modular where admitted |
 | Presentation | One shared SDK command/query surface and headless projection across Desktop/Web/CLI | No provider-native IDs or raw credentials in public view |
 
@@ -1501,14 +1511,30 @@ adapters depend inward; composition wires concrete implementations. Preserve
 existing FMS/CMS and package exports. Add no empty layers, common/types
 dump, service bag, dynamic global registry, generic repository, controller
 class per provider, package per method or new DI/DSL. A pure helper can be a
-function; a separate feature or library requires actual independently
-owned behavior, lifecycle or reuse by a concrete consumer. DRY is one owner
+function; a separate feature or library needs a semantic owner and a concrete
+capability/lifetime or explicitly named existing or planned consumer seam.
+The [foundation-first direction][handoff-vision] permits design and bounded
+qualification before product implementation. Named plans do not prove stable
+SPI conformance, production-host admission or consumer adoption. DRY is one owner
 per rule, not identical data models in every layer. An authorized product
 message and provider output occurrence may both be retained for different
 purposes; avoid duplicating raw payloads when a durable source reference
 satisfies lifetime and access needs. Separate type/transport/public mapping
 where semantics differ; avoid ceremonial pass-through mapping of identical
 private data.
+
+Decide the consumption boundary before publishing it. Keep same-release
+private ports lightweight; use the required inert contract/implementation
+package split at independently consumed, replaced or portable boundaries
+under [current authoring rules][fit-contract-authoring]. Contract packages
+must not pull provider implementations, implementation-only dependencies,
+foreign internal aggregates or mutable canonical stores into consumers.
+Owner-defined public values and command/query data remain valid contracts.
+Separate packages do not require separate repositories or release trains.
+Public SPI publication follows its existing owner's admission. For
+[EF-governed extension SPIs][fit-ef-model], two Hosts around one implementation
+do not establish two independent SPI implementations. Existing Runtime
+API/SPI contracts retain their own applicable qualification route.
 
 Conceptual commands/queries, not approved wire shapes:
 - RequestSwitch: target selection intent, stable command ID, expected Run/
@@ -1549,6 +1575,14 @@ application; reservation never authorizes Work. Work dispatch remains closed
 until exact owner predicates hold. Two owner-local authority gates remain
 distinct; no DB/network transaction spanning AR and Orchestrator.
 
+The transition process records bounded intent/progress and invokes existing
+revision-checked owner commands. Preserve [ADR-0101's Run command
+transaction][fit-run-promotion] for plan promotion, participant/occupancy,
+receipt and outbox. This does not authorize a process manager to atomically
+persist itself with another aggregate; [OD-006][handoff-od6] retains the exact
+tactical split. Neither a cross-context switch transaction nor a universal
+one-row/one-aggregate transaction rule follows from this sequence.
+
 | Phase | Owner action and durable fact | Failure disposition |
 | --- | --- | --- |
 | T0 request | Run accepts intent idempotently; validates expected revision, records source/candidate and stable child IDs. UI shows desired target, not changed actual actor | Conflicting revision/ID rejects; same intent returns original receipt |
@@ -1580,8 +1614,15 @@ Important distinctions:
 
 ### 7. Portable context and native return: precise minimum
 
-Use Agent Context's existing ContextLineage, manifest, contribution source
-basis, required fit and typed materialization evidence. Agent Communication
+Reuse Agent Context's owner and admitted immutable-manifest/materialization
+boundary. Its [current dossier][handoff-context] admits only ADR-0103's
+bounded sandbox-manifest feature; Conversation-derived composition, source
+refresh and broader continuity remain outside that admission. ContextLineage,
+contribution/source-basis and validity models are retained owner design
+candidates, not proof of implemented APIs or a mandatory aggregate checklist. D4 must
+admit the smallest extension needed for the selected continuation. The Run
+[sandbox admission][handoff-run] likewise does not establish actual
+WorkExecution dispatch. Agent Communication
 supplies authorized immutable source occurrences; Work supplies exact
 current requirements and unresolved obligations, not copied aggregates.
 For a short linear thread, build deterministic bounded context:
@@ -1611,17 +1652,24 @@ if no new message ID. Preserve two identical legitimate messages by
 occurrence ID. Native compaction/replay is not source message append.
 Do not recursively transfer derived handoff packets as new history.
 
-No-turn vs inline is a real contract decision, not an optional method:
+No-turn vs inline is a real D4 contract decision. The current [Runtime
+boundary][continuity-r6] already requires context application separate from a
+provider-visible Work operation. The inline alternative below is a proposed
+extension/successor where that accepted boundary is affected; adapter support
+alone cannot admit it. Until then an inline-only target cannot satisfy the
+product profile requiring separate application evidence.
+
 - No-turn: admitted profile can apply exact manifest without starting Work;
   durable evidence binds it to actual target/revision. Unexpected assistant/
   tool output is an anomaly, not readiness. Sent, consumed, accepted and
   technically applied are different; no claim about model understanding.
-- Inline-only: if no-turn is unavailable, preserve original product facts
+- Inline candidate, only after explicit owner admission: preserve original product facts
   and selected immutable manifest; an explicitly admitted new input can
   include its authorized rendering and user prompt in one durable input
   claim. Record that it was planned/consumed/accepted according to evidence,
-  not independent pre-applied context. If product policy needs pre-applied
-  evidence, this target is unsupported until D4 is resolved. Do not use
+  not independent pre-applied context. The inline-only target remains unsupported
+  for the current separate-application profile until the affected D4 contract
+  is resolved. Do not use
   an artificial extra "remember this" Work turn or fake successful noReply.
 - Native unknown delivery: reconcile the original application/input ID
   using supported facts. Fresh target cannot replay claimed uncertain
@@ -1642,6 +1690,18 @@ references and source-owned observations. Reuse PostgreSQL deployments,
 owner schemas/migrations, CAS and idempotency/outbox. No cross-context
 SQL joins, globally shared Session table or provider-specific table per
 harness. Index the actual scoped lookup, not a universal combined config hash.
+
+Name the existing owner path that rediscovers accepted pending transitions
+after restart or takeover. A committed intent cannot depend on a live HTTP
+handler, UI subscription or volatile wakeup for its next eligible step.
+Orchestrator's [selected engine boundary][fit-temporal-owner] retains
+feature-owned outbox delivery and reconciliation across the commit-to-wake
+gap. Resolve original child IDs/receipts before retry decisions. The
+[outbox comparison][fit-aws-outbox] explains the dual-write risk; it does not
+require a new broker/worker for every local helper or an extra recovery
+engine beside the adopted one. Exercise the crash after intent commit and
+before wakeup without a browser reconnect in AC09.
+
 Native locator string only meaningful inside its actual qualified namespace
 and incarnation; product never guesses by latest timestamp, PID, path,
 display name or model label. Run allocation tombstone remains after
@@ -1649,6 +1709,14 @@ completion; do not attach old RuntimeSession to a different independent Run.
 Restore is explicit, compatible and fresh authority. Closed predecessor
 generation stays closed, even if same technical session has a successor
 generation. Never restore old grants, pending callbacks or effect truth.
+
+Keep RuntimeSession, private ProviderHostInstance and an Embedded Host or
+shared backing service distinct. [AR v1's boundary][continuity-r6] forbids
+reusing one private ProviderHostInstance across RuntimeSession identities.
+Idle backing capacity does not authorize private-instance/native-binding
+recycling. Preserve actual Host custody and unresolved predecessor cleanup;
+do not infer a whole-host stop or a global one-session-per-Host restriction.
+Cross-session private-instance reuse needs its own AR contract/qualification.
 
 Resource/lifecycle: current actor may have live process; an inactive
 retained native state need not. Provider may be remote and continue despite
@@ -1673,6 +1741,13 @@ public runtime/operation refs, typed reason and allowed next action. Show
 redacted support reference, not raw checkpoint, provider session string,
 credential, private fence, prompt or tool payload. Reuse existing logging,
 observability and authorization. Do not put unbounded IDs in metrics labels.
+Bind each progress observation to the owner intent/revision and actual target
+it describes. A late A→B ready observation cannot complete a newer B→C intent.
+A phase label supplies no missing admission evidence. An unrecognized
+observation/reason stays non-authoritative; it does not disable independently
+supported stop/recovery commands or admit unknown command variants. Kubernetes
+[observed-generation conventions][fit-k8s-observations] illustrate this
+distinction without requiring its condition model or state machinery here.
 Measure switch ready latency, actual native reuse and portable fallback,
 handoff size/input tokens, context fit/omission, stale rejects, retained
 cleanup debt and cost per successful task. No fixed performance claims
@@ -1767,17 +1842,17 @@ existing CI test names; each must map to real owner test evidence):
 | AC06 | Two switches from two clients | Owner CAS/receipt gives one accepted promotion and typed conflict/duplicate; unrelated participant continues |
 | AC07 | Accepted old command arrives after switch cutoff | Actual AR receiver guard rejects/prevents dispatch; no external old effect; no reliance on absence in snapshot |
 | AC08 | Old provider result or interrupt ACK after new target | Correct source feed/correlation, no stale authority promotion or interruption of unrelated successor |
-| AC09 | Unknown admission/claim COMMIT, restart | Reopen actual durable store, resolve same command identity; never issue new ID or duplicate provider input |
-| AC10 | Claimed input ACK lost | Preserve handoff uncertainty, block equivalent retry/automatic fallback, original receipt and effect identity retained |
+| AC09 | Unknown admission/claim COMMIT; crash after durable intent before wakeup | Reopen actual durable store and recover through the existing owner mechanism without UI retry; resolve original command/child IDs before dispatch, with no duplicate provider input |
+| AC10 | Claimed input ACK lost; receiver deduplication scope/window no longer valid | Preserve uncertainty, original receipt/effect identity and the block on equivalent retry/automatic fallback; an unchanged ID alone cannot authorize replay after the receiver's guarantee ends |
 | AC11 | No-turn context injection ACK lost | Context not confirmed; reconcile, no blind duplicate injection or Work dispatch |
-| AC12 | Inline-only adapter | Unsupported if pre-application required; otherwise exact admitted combined-input behavior and no fake applied status |
+| AC12 | Inline-only adapter | Current separate-application profile refuses; only an explicitly admitted D4 successor may use combined input, with no fake pre-applied status |
 | AC13 | Noncontiguous optional history gaps, repeated switches | Coverage exact, no handoff-of-handoff growth, mandatory facts present |
 | AC14 | Source requirement/policy changes at same history ordinal | Old evidence invalidated; current manifest and grants required |
 | AC15 | Required context overflow | No user prompt truncation, visible actionable failure, no Work dispatch |
 | AC16 | Account revoked / local→remote / changed workspace | Recheck actual grants, disclosure and binding; fail or deliberate permitted new path; no automatic data transfer |
 | AC17 | Pending old approval and late callback | Revoked/stale request cannot apply to new operation/generation; reply remains responsive without turn lock |
 | AC18 | Cancel switch before/after predecessor cutoff | Before cutoff old remains if still authorized; after cutoff no resurrection; CancelRun prevents new admission |
-| AC19 | Browser/client disconnect, reconnect, slow stream consumer | Accepted work unaffected by observer lifecycle; scoped replay/gap, no duplicate timeline; bounded buffers |
+| AC19 | Browser/client disconnect/reconnect, slow consumer, older ready observation after a new switch | Accepted work unaffected; original intent/target basis preserved, no false completion of newer intent or duplicate timeline; scoped replay/gap and bounded buffers |
 | AC20 | Process eviction, explicit restore, expired/corrupt checkpoint | New authority with exact compatibility, typed unavailable/unknown if not provable; no guessed native resume |
 | AC21 | Upgrade/downgrade, deletion and backup restore | Compatible reader or refusal, no stale authority or revoked tenant reappears, cleanup debt retained |
 | AC22 | Long history / many dormant bindings / active switch burst | Bounded resources, indexed lookup, no eager all-session hydration; control/recovery progresses; no capacity claim beyond exact tuple |
@@ -1809,9 +1884,9 @@ chosen stack to make a fixture pass.
 
 | Card | Assigned owner and work | Entry and exit conditions |
 | --- | --- | --- |
-| CONT-0 contract reconciliation | Run Orchestration + Agent Communication/Context + AR AE owners: D1–D6, concrete current code inventory, exact identity/authority and D4 decision | Entry current accepted ADR and source/tests. Exit one owner per fact, chosen minimal scope, admitted decision/plan, explicit unsupported, source-pinned negative cases. No production expansion before relevant owner admission. |
+| CONT-0 contract reconciliation | Run Orchestration + Agent Communication/Context + AR AE owners: D1–D6, actual admitted/implemented scope, exact identity/authority and D4 decision | Entry current accepted ADR and source/tests. Exit one owner per fact, smallest admitted extension, existing recovery path, explicit supported/unsupported profile and source-pinned negative cases. Proposed aggregate names are not prerequisites. |
 | CONT-1 technical foundation | AR AE: qualify or reuse existing interactive API/SPI, explicit fresh target and close/cutoff/restore semantics; typed profile evidence; preserve existing PostgreSQL and package contracts | Existing feature tests remain green; real owner/store synthetic C, actual scoped custody evidence, duplicate/unknown/cancel/restore cases; no contained-turn modification. If current interface already sufficient, no new API. |
-| CONT-2 minimal product continuation | Orchestrator existing direct-conversation, Agent Context and Run owners: after-turn fresh portable A→B, owner-local process and exact prerequisite checks | CONT-0/D4 and required CONT-1 capabilities. AC01,03–19 as applicable, real two-worker DB race and two fake harnesses, no duplicate accepted input, unchanged Conversation/Work. No native affinity required yet. |
+| CONT-2 minimal product continuation | Existing Agent Communication, Agent Context and Run owners: after-turn fresh portable A→B under the admitted Conversation/Work scope, owner-local process and exact checks | CONT-0/D4 admission beyond the current sandbox where needed, plus required CONT-1 capabilities. AC01,03–19 as applicable, real two-worker DB race and two fake harnesses, preserved Conversation/Work and no duplicate input. No native affinity required yet. |
 | CONT-3 native affinity | AR AE/adapter owners and Run target association: Codex/Claude exact supported profiles, A→B→A; retained or checkpoint-backed successor only | CONT-1/CONT-2 plus actual restore/cutoff proof; AC02,04,05,20,21,23. Explicit portable continuation when unavailable, no implicit fallback of uncertain operation. |
 | CONT-4 shared UX | Existing SDK/control and UI owners: switch command/projection, picker, timeline and recovery details | CONT-2 published contract, AC19,24; simple flow and shared headless behavior, no driver access. Native UI affordance only after CONT-3 evidence. |
 | CONT-5 additional profiles | Per owning capability: same-harness model change, OpenCode/ACP/Pi/others, targeted active switch, fallback, fork, remote/host move | Only when user/consumer requires; each separately qualified profile and exact compatible tuple. No one mega adapter rollout. |
@@ -1853,7 +1928,7 @@ converter, context replication protocol, generic event store, universal
 tool state DTO, vector memory, compulsory LLM summary, new telemetry
 platform, dynamic DI/service bag, or per-method package. A new module or
 abstraction is justified only by an existing owner boundary, real lifecycle,
-independent consumer or demonstrated test counterexample. If current
+named existing/planned consumer need or demonstrated test counterexample. If current
 owner ports and receipt records express the invariant with fewer objects,
 use fewer objects. Explicit limitations are preferable to fake portability.
 
@@ -2309,12 +2384,13 @@ identities also remain separate where they cross a real boundary.
 | Work | Work Coordination: which requirements, material dependencies and effect-equivalence rules govern this result? | A changed assignee or unrelated Task does not automatically invalidate this Work. A new technical operation ID does not make an old business effect new. |
 | Context | Agent Context, source owners and workspace owner: which authorized facts were selected, considered and actually applied? | Highest message ordinal, native transcript presence or a summary is not current coverage, source access or proof of model understanding. |
 | Behavior | Relevant feature/Agent definition, provider/configuration and tool-contract owners: which promised semantics was this request admitted under? | Same name, schema, model label or package version does not establish identical defaults, scope, failure behavior or effects. |
-| Composition | Where the modular/plugin profile selects them, Host consumes Get Modular's plan, Extension Foundation's exact artifact closure and product extension selection; ordinary static/plain-import composition remains valid | Separately valid plan/lock/config observations need not describe the same usable selection. Dependency presence does not confer permission. |
+| Composition | Host consumes the plan/artifact/extension mechanisms required by its admitted profile. Fixed cohesive internals remain static imports; independently assembled capabilities retain adopted GM boundaries | Separately valid plan/lock/config observations need not describe the same usable selection. Dependency presence does not confer permission. |
 | Activation | Run owns product target association; Runtime owns session/operation generation and technical dispatch/custody; LMU owns module replacement | A module generation is not a Run authority generation. A selected or prepared target is not an active or physically contained executor. |
 | Authority | Configured product authority, Run, PA/RS and actual resource/effect owners enforce their scopes | A retained authority-basis snapshot, old approval, valid bearer token or pinned implementation is not indefinite permission. |
 | State | Each feature owns its durable truth, invariant, conflict set, migration and receipt | Individually current rows, a client projection or a local draft do not prove a cross-object invariant or remote command acceptance. |
 
-Current source observations, separate from adoption:
+Source observations for this research round, separate from adoption; section
+16 records the subsequent LMU/Sync refresh and architecture-status corrections:
 
 | Owner route | Pinned observation | Status relevant to this refinement |
 | --- | --- | --- |
@@ -2411,6 +2487,24 @@ The narrow owner behavior is:
    Retaining explainable historical offer facts does not authorize new
    execution on an old generation.
 
+The settlement boundary must cover actual resource use. In the selected
+[finite cooperative LMU profile][fit-lmu-usage], returning an iterator,
+later callback or detached task does not retain its future work. A stream
+or longer-lived session needs its owner's explicit consumption/finalization
+boundary. A persisted active head also does not rehydrate executable ownership
+or supply cross-process restart recovery.
+
+Record the actual lifetime tree. The current [LMU ownership decision][fit-lmu-ownership]
+keeps retained generations and still-borrowed infrastructure outside a parent
+whose abort would invalidate them. Ending a turn/preparation scope must not
+cancel resources still used by admitted work or an original authority call.
+Transfer custody only at the owner's successful handoff and never dispose a
+borrowed capability. Reuse the selected carrier: Promise/Resources and
+[native Effect][fit-gm-effect] have different acquisition, error and release
+contracts. Native interruption does not create a fabricated Promise cleanup
+debt or authorize a second disposer. This is an integration constraint, not
+an Effect migration or qualification of every harness.
+
 **Discovery is weaker than admission.** MCP's paginated list can change
 between pages; TTL is a hint, and cross-page consistency is not promised.
 A deterministic hash of all returned pages proves what was received, not
@@ -2437,6 +2531,20 @@ invent a global replay ledger or derive business identity from transport IDs.
 Temporal's [Activity contract][evo-temporal-activity] illustrates the same
 gap: an external effect may precede a lost completion report. Durable replay
 does not remove the need for the receiver's actual idempotency/outcome contract.
+
+That contract includes namespace, payload equivalence and retention horizon.
+The same ID is insufficient after the receiver forgets it or the account/API
+namespace changes. [Stripe API v1][fit-stripe-idempotency] explicitly permits
+key pruning after at least 24 hours and treats reuse after pruning as a new
+request; its API v2 has different semantics. Do not import that duration into
+our owners. [AWS's late-request discussion][fit-aws-idempotency] likewise ties
+retention to the receiver/resource contract. Align permitted retries, offline
+delay and recovery with the selected receiver guarantee. Beyond it, preserve
+the original effect's uncertainty and use authorized reconciliation or an
+explicit expired/unsupported retry disposition. Expiry does not establish
+that the original effect did not occur; neither the old nor a fresh ID grants
+safe replay. Keep the owner's
+minimal required evidence rather than full payloads forever.
 
 #### 15.4. Current authority needs an exact enforcement boundary
 
@@ -2627,6 +2735,12 @@ Options 1 and 2 complement the current H2.1 rule; option 3 must not be
 smuggled in as an interpretation of it. No production option is selected
 by merging this research.
 
+Where [current GM CMS][fit-gm-revisions] applies, provider and consumer
+capability revisions still match exactly. A successor honoring an unchanged
+original contract is different from admitting a changed contract revision.
+Revision windows require the owner's existing evolution decision; option 3
+creates no local range resolver, descriptor rewrite or second compiler.
+
 #### 15.8. Six joined scenarios inside existing acceptance
 
 These scenarios add discriminating subcases to AC01–AC24, CONT-0–6 and
@@ -2650,7 +2764,7 @@ portable switch.
 | Scenario and existing route | Controlled change/fault points | Observable positive and rejecting result |
 | --- | --- | --- |
 | **Work/context change during A→B** — AC01/06/14/22; D2/D4; CONT-2; Work, Context, Run/OD-033 | Change a pinned material requirement after context assembly, leave an unrelated edit as control; deliver old completion late; allow independent participant Q | Material mismatch reconciles before the affected action/acceptance; old result remains attributed history. Unrelated edit does not invalidate useful work. P has no conflicting predecessor/successor overlap; Q progresses under its own valid constraints. |
-| **Plugin/tool update while a model response is pending** — AC07/10/14/23; D5; LMU H1/H2.1/H2.2 | Same-name/same-schema behavior change; change dependency/config; mix catalog pages; race admission/acquisition with retirement; withdraw A; close retained service; lose effect ACK | Original offer/payload/receipt retained. Only qualified permitted original execution or explicit refusal; no silent routing to B or resurrection after release. Unknown effect remains unknown. A newly admitted B request performs useful work after required settlement. |
+| **Plugin/tool update while a model response is pending** — AC07/10/14/23; D5; LMU H1/H2.1/H2.2 | Same-name/schema behavior change; dependency/config drift; mixed catalog pages; acquisition/retirement race; withdraw A; close retained service; separately end the turn/preparation parent while admitted work still uses a dependency; escaped lazy work; lost effect ACK | Original offer/payload/receipt retained. Qualified original execution or explicit refusal; no silent B routing or resurrection. Actual borrowed resources survive the supported parent transition to their promised settlement; unsupported escaped work cannot claim retention. Unknown effect remains unknown; newly admitted B work succeeds after required settlement. |
 | **Offline command after generation/state advance** — AC06/07/09/19/24; Run/Communication and Sync owner | Queue original command, advance target and relevant state/authority, expire feed cursor, reconnect, duplicate delivery, edit a newer local draft | Stable original command outcome or typed stale/denied conflict. No auto-retarget/new ID; unknown commit reconciles. Current projection resynchronizes; older receipt does not erase newer draft; authorized unaffected commands still work. |
 | **Switch combined with revocation** — AC07/16/17/18; D2/D5; PA/RS, Run and OD-032 effect owner | Revoke before admission; separately after final check but before target acceptance; separately after target acceptance with lost ACK; delay old send/callback; repeat cancel | Actual receiver rejects when its profile can enforce the condition. Possible/accepted-before-revoke effects retain truthful confirmed/unknown outcomes and the admitted resolution, never false prevention or automatic re-execution. Receipt readback follows its own current authorization. Scoped control and unrelated permitted work remain usable. |
 | **Concurrent producer/consumer/state evolution** — AC14/21/23; EF/GM/Host, public contract and invariant owners | Run independently built C1 against P2, supported mixed versions, changed default and distinct-row concurrent reservations; separately force confirmed serialization abort and lost commit ACK | Promised combinations work on exact artifacts/config; incompatible combinations refuse before execution. Real PostgreSQL preserves the invariant: confirmed retryable abort re-reads the changed predicate in the full bounded idempotent UoW with the same command ID; uncertain commit resolves its original receipt before retry decisions. Separate green builds are insufficient. |
@@ -2798,3 +2912,128 @@ documented boundaries; proposed Agent Teams consequences are inferences.
 [evo-gitlab-migrations]: https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/
 [evo-gitlab-post]: https://docs.gitlab.com/development/database/post_deployment_migrations/
 [evo-github-queue]: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue
+
+### 16. Architecture fit and minimum commitments
+
+Follow-up architecture review, **2026-12-01**, after section 15. The durable
+direction remains a small product-owned continuation over independently
+usable Runtime and foundation capabilities. The review corrects concrete
+handoff wording above: the selected Temporal production route, Context/Run
+sandbox admission versus broader proposals, private provider-instance affinity,
+the current separate-context-application contract, and early library design
+for named planned consumers. Historical research is retained as dated evidence.
+Read current owner decisions before treating an older comparison as authority.
+
+#### 16.1. Define the expensive boundaries; defer mechanisms by trigger
+
+The table applies at the relevant dependent boundary, not before every
+unrelated Runtime or foundation task. It is a review aid inside CONT-0 and
+D1–D6, not another roadmap or required service. A library and a feature need
+not map one-to-one to a package, process, schema, repository or deployment.
+
+| Fix before the dependent promise | Reuse under the current owner/profile | Defer until the concrete trigger |
+| --- | --- | --- |
+| Semantic owner, public consumption boundary and behavior/compatibility promise | Existing public ports, applicable SDK standards and the required contract/implementation package split. Named planned consumers can justify foundation design; private same-release helpers remain small. | Stable public SPI publication needs its existing conformance gate; unnamed hypothetical consumers do not justify a new continuity-wide SDK, adapter registry or package per method. |
+| Product Agent/occupancy, RunParticipant, RuntimeSession/generation and private ProviderHostInstance identities | Run authority/occupancy and AR session/custody. Shared backing topology does not merge private bindings or authorize broad shutdown. | Wider participant topology or private-instance reuse only after D2/D3 and the owning successor contract; no general session-slot allocator. |
+| What context evidence makes the chosen target eligible | Current immutable manifest/application boundary. D4 admits the smallest missing Conversation-derived continuation behavior; preserve actual separate-application semantics. | ContextLineage aggregate, broad invalidation/retrieval and inline-first-input only for an admitted requirement; no mandatory model suite inferred from a domain vision. |
+| Owner command transaction, original child IDs and restart progress | Accepted Run transaction plus feature outbox/reconciliation and Orchestrator's selected Temporal adapter. Independent Runtime consumers retain their own narrow integration. | The exact continuity workflow placement is still owner work; no second engine, generic state machine DSL or recovery service beside the selected route. |
+| Finite call, consumed stream or owned session; custody and actual lifetime tree | Current LMU profile and the consumer's admitted Resources or native Effect carrier. The owning scope outlives its admitted use; borrowed resources retain their real disposer. | Hot step switching, escaped streams and cross-process recovery only when that profile is supported and required. A controlled restart remains a valid declared profile. |
+| Exact offered contract, selected implementation and affected ownership domain | GM's existing exact revision binding and prepared composition; EF supplies admitted artifact facts, while Host owns product policy. Fixed helpers stay static inside the adopted composition rules. | Revision windows, selective replacement or extra graph indexes only through the existing owner work and applicable trigger. No consumer-local SemVer resolver or second package manager. |
+| Command equivalence, receiver deduplication namespace/window and evidence retention | Existing receipts, explicit retry eligibility and unchanged unknown-effect facts. [Sync's current consumer route][fit-sync-consumer] separates accepted, observed and expired receipt availability; expiry does not prove no effect. | Longer offline/retry windows require a supported receiver/reconciliation contract; no promise that a permanent UUID alone prevents duplication or that all payloads are kept forever. |
+| Progress observation basis, supported control actions and independent useful work | Existing SDK/query/projection, exact intent/target correlation and actual receiver checks. Platform's managed policy and Sync's client projection remain separate from execution authority. | Rich diagnostics, automatic relocation and larger capacity mechanisms only for an admitted need and evidence; no global readiness flag, fleet epoch or per-agent coordination service. |
+
+For module authoring, extension dependencies and compatibility evolution,
+follow the [maintained plugin research route][fit-plugin-route] and its
+existing PF/owner decisions. A static helper is not a competing production
+assembly inside a GM-mandatory Host. A selected root's dependency closure is
+also not every consumer affected by replacing a shared provider. Use the
+current whole-domain profile when sufficient. A selective-replacement promise
+requires qualification at its existing owner boundary using actual affected
+bindings, retained consumers and unsplittable ownership units. An impact
+preview alone does not establish selective application. Reverse graph edges
+do not authorize disposal of borrowed owners.
+
+#### 16.2. Keep one supported profile concrete
+
+Record the selected continuation profile in the existing owner task/plan,
+using already owned identities: admitted source/artifact and environment,
+actual session/provider/configuration boundary, context application evidence,
+finite/stream/session settlement, receiver enforcement and retry horizon,
+predecessor disposition, restart path and explicit unsupported outcomes.
+This is enough information to assess the promise, not a new universal DTO,
+capability oracle or central profile database. Public capability claims must
+describe actual supported behavior; a method name or Boolean is not its proof.
+
+Keep semantic retry ownership explicit. An SDK transport retry, Activity
+retry and product recovery loop must not reset the original business-command/
+effect identity, extend its overall deadline or replenish its admitted retry
+allowance. Per-attempt transport IDs and timeouts may follow their own protocol
+within those bounds. Reuse each existing layer's supported controls;
+do not add a global retry coordinator. [AWS's retry analysis][fit-aws-retries]
+shows how independent retry layers amplify calls and qualify its single-point
+recommendation for low-cost operations. Our inference is to inventory the
+actual stack, bound its attempts and leave unknown effects with their owner,
+not to force every nested layer to implement one new retry interface.
+
+The first useful delivery still follows CONT-0→CONT-2: manual after-turn
+portable continuation in one admitted participant/Conversation/Work scope.
+Inventory which owner extensions really remain before estimating code.
+Reusing an existing port or recovery mechanism can require zero new production
+code at that seam. A representative foundation fixture may precede product
+assembly; its result does not admit the broader Context/Run model or qualify
+native continuation. For this first CONT delivery, native return and LMU H2
+remain later, separately qualified profiles with current binding and authority
+rules; independently assigned owner work can continue in parallel.
+
+The new falsifiers fit existing acceptance: AC09's commit-before-wakeup crash,
+AC10/21's receiver scope/horizon expiry, AC19/24's old ready observation,
+and section 15.8's parent-scope closure or escaped lazy work. Keep a useful
+positive control and independent expected outcomes. These are scoped
+implementation obligations, not tests executed by this documentation review.
+
+#### 16.3. Review result and evidence status
+
+Three read-only research tracks checked owner alignment, modular lifecycle
+and minimal crash/retry/observation semantics. The author inspected the
+decisive owner text and primary comparisons and corrected the maintained
+handoff in place. All three tracks reviewed the integrated draft in a second
+pass. Four further wording corrections were applied: impact preview versus
+selective application, private implementation dependencies versus public data
+contracts, business identity versus per-attempt transport identity, and retry
+expiry versus the original effect's unknown outcome. Earlier acceptance
+controls remain alongside the added failure cuts. This review creates no new
+accepted ADR, implementation admission, public SPI or runtime qualification.
+
+The strongest simplification is to avoid constructing proposed domain models
+or duplicate coordination before their invariant is needed. The investment
+to keep is an explicit owner, independently consumable contract where required,
+actual lifetime, stable command/effect semantics and truthful evidence. Those
+choices become expensive to retrofit after consumers and durable data exist.
+A new abstraction must identify the concrete owner promise and counterexample
+it resolves; if existing owned behavior already satisfies them, stop adding it.
+
+Fresh source observations for this follow-up:
+
+| Source | Observed revision and limit |
+| --- | --- |
+| Runtime, Orchestrator and Central | Unchanged at `be8a55df3f5cf177a08fe7e2c5492c957872cbaf`, `88e3d6081055b3d16b0369197729adab2fa2867d` and `6621fe57f25f4fbb44afb81733b6edaba2495832`. Accepted engine/boundary decisions, admitted sandbox features and broader proposed models retain distinct status. |
+| GM and Extension Foundation | GM `e5bed69b096949346b9c2ffeed24850f86abd406`; EF `65233d072c7010938b1d641ff70b1341769d76fb`. Exact revisions, construction carriers and SPI admission are owner contracts; an open EF proposal linked by another plan is not part of this main baseline. |
+| LMU | `1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4` refreshes the earlier section 15 observation. The ownership decision and cooperative-usage guide define bounded lifetime/transfer; they do not qualify every native harness or restart profile. |
+| Sync | `c4c7b4aab8ca3f0b0171dd4a66e33f2d48cd2eac` refreshes the earlier reference observation. Consumer readiness still distinguishes reference Hosts, product admission and production access/retention policy. No sync-triggered execution or extra Runtime journal follows. |
+| Targeted industry comparisons | AWS outbox, retry and late-request guidance; Stripe API v1 idempotency (with explicit v2 distinction); Kubernetes conventions at `3fee69ad263e629006d328e6635eaa1f99fc6bd7`. These add precise counterexamples, not a new stack choice or competitor benchmark. |
+
+[fit-temporal-owner]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/decisions/0116-native-temporal-for-fully-local-durable-workflows.md
+[fit-run-promotion]: https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/decisions/0101-run-specific-rosters-coordination-and-exclusive-agent-occupancy.md
+[fit-contract-authoring]: https://github.com/agent-teams-ai/.github/blob/6621fe57f25f4fbb44afb81733b6edaba2495832/docs/engineering-quality-standard.md#contract-first-module-and-plugin-authoring
+[fit-ef-model]: https://github.com/agent-teams-ai/extension-foundation/blob/65233d072c7010938b1d641ff70b1341769d76fb/docs/architecture/extension-model.md#extension-ready-not-plugin-first
+[fit-lmu-ownership]: https://github.com/agent-teams-ai/live-module-updates/blob/1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4/docs/decisions/0003-composed-runtime-ownership.md#composition-and-initial-transfer
+[fit-lmu-usage]: https://github.com/agent-teams-ai/live-module-updates/blob/1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4/docs/architecture/cooperative-operation-usage.md
+[fit-gm-revisions]: https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/docs/architecture/common-assembly.md#module-packages-and-contracts
+[fit-gm-effect]: https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/packages/effect/README.md
+[fit-sync-consumer]: https://github.com/agent-teams-ai/sync-foundation/blob/c4c7b4aab8ca3f0b0171dd4a66e33f2d48cd2eac/docs/integration/consumer-readiness.md
+[fit-plugin-route]: headless-plugin-and-module-architecture-2026-11-30.md#agent-start-here
+[fit-stripe-idempotency]: https://docs.stripe.com/api/idempotent_requests
+[fit-aws-idempotency]: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
+[fit-aws-retries]: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+[fit-aws-outbox]: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
+[fit-k8s-observations]: https://github.com/kubernetes/community/blob/3fee69ad263e629006d328e6635eaa1f99fc6bd7/contributors/devel/sig-architecture/api-conventions.md
