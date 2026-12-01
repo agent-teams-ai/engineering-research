@@ -2996,3 +2996,81 @@ Keep this as the canonical 145-pass synthesis. New owner messages should add new
 Use the maintained priority register above to select the next evidence gap. The next highest-value follow-up is not another broad library catalogue. It is the small executable discriminator in experiments 1–4: same headless capability across two Hosts, one standard semantic UI contribution, one isolated arbitrary UI and one live replacement with an in-flight operation. Only after those results should we decide whether any new shared UI SDK or protocol adapter deserves extraction.
 
 **Boundary:** this research does not modify Get Modular, Extension Foundation, LMU, Runtime, Orchestrator, Platform or Central product policy. Product owners must adopt any resulting contract through their existing ADR, implementation, review and qualification paths.
+
+## Dated follow-up: independent evolution and competitive evidence, 2026-12-01
+
+This follow-up refines PF-02/03/05/06/07/09/11/14. It does not add numbered
+rounds to the historical 145-round source manifest or adopt a product
+decision. The new primary observations are recorded inline with their
+retrieval date and exact source identities where available.
+
+### Four counterexamples worth resolving before a stable SPI
+
+| Counterexample | Design consequence and smallest discriminator | Existing owner |
+| --- | --- | --- |
+| The artifact lock and the GM plan are each valid, but were built against different configuration/provider revisions. | A Host-owned preview must refer to one selected operation basis, without inventing a shared global compiler. Change a selected provider between preview and publication; verify explicit stale refusal/replan while unrelated work remains useful. | EF/Host, GM, LMU C |
+| A new compatible-looking contract changes the default, ordering or error behavior that an older consumer relies on. | Keep behavioral compatibility separate from package versions and type assignability. Run the old independently built consumer, including meaningful defaults, omitted fields and rejection cases, against the new provider. | Contract owner, PF-01/02 |
+| A required shared qualification profile changes before all consumer repositories can adopt it. | Investigate a bounded, explicitly supported old/new profile window with version-specific evidence and an ordered adoption path; security or incompatible transitions may instead require an explicit coordinated change. No implicit fallback or gate exception. Measure eligible unrelated release delay and affected repository count. | Engineering Foundation/Central, PF-11/14 |
+| A more elaborate update pipeline passes many internal tests but an external author cannot complete a useful local edit/install/recovery without extra glue. | Treat first useful action, compatible edit, diagnostic recovery and ordinary headless reuse as the product result. Count author-written glue separately from fixtures/generated code and measure operator work after failures. Remove unhelpful wrappers. | EF author route, LMU A/F/J |
+
+Primary comparison sources inspected on 2026-12-01:
+
+- [Google AIP-180, backwards compatibility](https://google.aip.dev/180):
+  official rolling guidance distinguishes source, wire and semantic
+  compatibility; default and behavioral changes matter even when types
+  compile. Transfer the distinction, not Google's exact version policy.
+- [Kubernetes version skew and upgrade order](https://kubernetes.io/releases/version-skew-policy/):
+  official rolling documentation makes supported skew component-specific
+  and constrains transition order. This is a useful precedent for compatible
+  owner releases, not proof that our current governance supports a window.
+- [Backstage frontend extensions](https://backstage.io/docs/frontend-system/architecture/extensions/)
+  and [overrides](https://backstage.io/docs/frontend-system/architecture/extension-overrides/):
+  official rolling documentation demonstrates typed attachment points and
+  explicit app-owned customization. Configuration and ordinary inputs
+  should handle common cases; do not require an override to extend behavior.
+- [OpenClaw management](https://github.com/openclaw/openclaw/blob/ee3f04ff93244c73c0c599af236e97301e9a5b80/docs/plugins/manage-plugins.md)
+  and [runtime handover](https://github.com/openclaw/openclaw/blob/ee3f04ff93244c73c0c599af236e97301e9a5b80/docs/plugins/sdk-runtime.md):
+  pinned source documentation; selective replacement and model-step
+  handover are meaningful competitive baselines. Do not compare only
+  against a whole-process restart.
+- [Paperclip local development](https://github.com/paperclipai/paperclip/blob/0abb7834f71ca09fbb6c3f5214c66315eea18310/doc/plugins/LOCAL_PLUGIN_DEVELOPMENT.md)
+  and [SDK](https://github.com/paperclipai/paperclip/blob/0abb7834f71ca09fbb6c3f5214c66315eea18310/packages/plugins/sdk/README.md):
+  pinned source documentation; its local edit/rebuild loop and testing
+  utilities are a concrete usability reference, not a measured result.
+
+### Research disposition and next evidence
+
+Prefer independent authoring, distribution, placement, trust, presentation
+and replacement choices to a mandatory ladder of frameworks. Retain the
+accepted GM/EF independence and LMU's complete operation at its existing
+authority boundary. Neither independent versioning nor a common preview
+implies a distributed atomic commit or one universal semantic version.
+
+The first useful falsification is one joined author/Host journey through the
+existing Document/Format/Export reference: independently build an old
+consumer; add one compatible contribution; preview/install the selected
+artifact; edit and activate; retain original held work; reject a conflicting
+or stale change; recover and remove without losing owner data or unrelated
+behavior. Use the accepted existing owner ports and compare equal trust,
+placement and workload. Use repeated comparable measurements for author
+and operator effort. Stop claiming a stronger profile when its owner
+cannot support the necessary guarantee; do not build a new runtime to hide
+the gap.
+
+Actual candidate evidence was read from the LMU PRs on 2026-12-01:
+[#26](https://github.com/agent-teams-ai/live-module-updates/pull/26)
+128 native and 46 packed tests passed;
+[#27](https://github.com/agent-teams-ai/live-module-updates/pull/27)
+128 native and 49 packed passed;
+[#28](https://github.com/agent-teams-ai/live-module-updates/pull/28)
+128 native and 46 packed passed. These are separate exact-source TEST
+campaigns, not a combined adopted product, measured human author journey,
+general UI containment or real agent continuation. Do not add their counts
+as independent product coverage. See the current owner ledger for acceptance.
+
+Owner routes: [EF #76](https://github.com/agent-teams-ai/extension-foundation/pull/76)
+and the [LMU coherence review in main](https://github.com/agent-teams-ai/live-module-updates/blob/60a409c3605a39c27d42fab5ad93d6bbf459eccb/docs/plans/competitive-extension-implementation-plan.md#cross-owner-competitive-coherence-review-2026-12-01).
+Research confidence is high for preserving ownership and low mandatory
+complexity; competitive superiority and the appropriate compatibility window
+remain unmeasured. No new benchmark runner, resolver, policy service or
+production release is selected here.
