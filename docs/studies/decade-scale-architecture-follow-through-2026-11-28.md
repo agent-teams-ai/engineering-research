@@ -1823,6 +1823,38 @@ retain their exact-head review and trusted admission requirements. No new
 research model, provider selection, product contract or protection change.
 
 
+### Delivery delta — 2026-12-01, 20:46 UTC
+
+- Central's immutable V14 defining ref now exists at
+  `eaeac7c457c11460c0158f75e503116a0a4eb025`, protected by
+  [active ruleset 28507945](https://github.com/agent-teams-ai/.github/rules/28507945)
+  (exact ref, deletion/non-fast-forward/update restrictions, no bypass).
+  The genuine defining [push run 46731211006](https://github.com/agent-teams-ai/.github/actions/runs/46731211006)
+  completed qualify, source and publish successfully. Its hosted context
+  `runtime-admission-source-successor-v14` is SUCCESS on the exact #501
+  target `f27d420a5908b9f38d9fad1e42928be532baa588`.
+- This is protected-source qualification, not completion of the main
+  protection transition. Readback of [Protect main](https://github.com/agent-teams-ai/.github/rules/19979783)
+  still requires V4, trusted admission authority evolution and admission
+  evidence alongside check and trusted validation; V14 is not yet required.
+  Central main remains `6621fe57`, #501 open with no independent approval.
+  The positive [canary #504](https://github.com/agent-teams-ai/.github/pull/504)
+  has the expected final tree `edc450bbe35caef0a7bb066e94df49e8e3c80726`;
+  its [V14 run](https://github.com/agent-teams-ai/.github/actions/runs/46738302512)
+  is executing. #505/#506 still have inert seed trees. Do not count the
+  canaries as passed or merge these disposable PRs. The authorized owner
+  retains the add-before-retire transition and remaining canary sequence.
+- Platform #70 and Runtime #269 still have successful native workflows,
+  failed Trusted Docs and no independent approval or open review threads.
+  Orchestrator #111 at `853c4820` has successful native/Architecture
+  workflows but failed Trusted Docs. EF #76 at `3d5f9e2a` has successful
+  native CI and failed Trusted Docs on the current head.
+- No consumer selection, managed migration, H1/H2/H3 or resulting-main
+  CANARY follows from the new source status. Central #500 remains a
+  Platform-only preparation; do not change its preimage or borrow V14
+  authority outside the finite target. No new product contract or gate.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
