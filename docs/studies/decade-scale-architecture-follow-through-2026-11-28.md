@@ -1424,6 +1424,130 @@ not itself a defect if its lifecycle and reconciliation are explicitly owned.
 Do not require a cross-context transaction, choose a storage schema, or treat
 this synthetic model as product E2E.
 
+#### Successor adoption versus predecessor disposition
+
+The preceding allocation model excludes cleanup. Existing
+[CF-05](https://github.com/agent-teams-ai/agent-teams-platform/blob/d90d5875ed8d5139bf60d7f0dc534fb2e8ada182/docs/architecture/platform-orchestrator-review/concurrency-failure-traces.md#cf-05-partial-failure-and-reconciliation)
+already separates generation-scoped cancellation, forward repair, and an
+explicitly authorized disposition. A retained partial allocation can be
+resolved by a successor or be subject to a separate disposition obligation.
+Those choices must not both commit against the same current resource.
+Checking only the original request or immutable resource identity at cleanup
+is insufficient if a compatible successor can reuse that same allocation.
+
+Kubernetes [operation preconditions](https://kubernetes.io/docs/reference/kubernetes-api/definitions/preconditions-v1-meta/)
+distinguish object identity from resource version; its
+[deletion options](https://kubernetes.io/docs/reference/kubernetes-api/definitions/delete-options-v1-meta/)
+require the receiver to reject unmet preconditions. This is a useful
+conditional-mutation precedent, not a proposal to use Kubernetes, adopt its
+object model, or assume its version values prove our restore continuity.
+[AWS idempotent API guidance](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+also distinguishes retained original intent from the current resource state.
+
+A proposed owner-local acceptance case: accepting irreversible cleanup must
+exclude adoption of that allocation until its original outcome is resolved.
+Conversely, successor adoption changes the current custody/preconditions so a
+delayed predecessor cleanup cannot delete the adopted allocation. A rejected
+stale cleanup is not evidence that every original obligation is settled.
+A missing cleanup acknowledgment leaves the obligation in reconciliation,
+not available for reuse. This concerns only explicitly authorized disposition;
+ordinary setup cancellation never grants destructive authority.
+
+The following bounded Python 3.13.5 model was executed on 2026-12-01.
+It assumes one compatible partial resource, a separately eligible successor
+and an initially eligible cleanup request. It enumerates all ten interleavings
+of cleanup inspection, acceptance and completion with successor adoption
+and a readiness observation. The second table compares static conditional
+acceptance under replacement, adoption, restore and withdrawn permission.
+
+| Candidate | Orders with conflicting adoption and cleanup | Orders with readiness observed and resource subsequently absent | Orders satisfying independently specified winner outcomes |
+| --- | ---: | ---: | ---: |
+| Inspect then accept by UID alone | 5/10 | 3/10 | 5/10 |
+| Current owner-local mutually exclusive acceptance | 0/10 | 0/10 | 10/10 |
+
+| Current-state condition | Correct accept/refuse outcomes |
+| --- | ---: |
+| UID only | 2/5 |
+| UID and revision | 3/5 |
+| UID, revision, continuity and current eligibility | 5/5 |
+
+```python
+from itertools import permutations
+
+# C = inspect cleanup candidate, D = accept irreversible cleanup obligation,
+# F = finish cleanup, A = accept successor adoption, R = observe readiness.
+orders = [p for p in permutations('CDFAR')
+          if p.index('C') < p.index('D') < p.index('F')
+          and p.index('A') < p.index('R')]
+
+def run(order, mode):
+    alive, adopted, cleanup, ready = True, False, False, False
+    observed = False
+    for event in order:
+        if event == 'C':
+            observed = alive and not adopted
+        elif event == 'D':
+            cleanup = observed and alive and (mode != 'guarded' or not adopted)
+        elif event == 'A':
+            if alive and (mode != 'guarded' or not cleanup):
+                adopted = True
+        elif event == 'R':
+            ready = adopted and alive
+        elif event == 'F' and cleanup:
+            alive = False
+    return adopted, cleanup, ready, alive
+
+for mode in ('uid-only', 'guarded'):
+    results = [run(p, mode) for p in orders]
+    conflicts = sum(a and c for a, c, _, _ in results)
+    stale_ready = sum(r and not live for _, _, r, live in results)
+    correct = sum((a, c, r, live) == (True, False, True, True)
+                  if p.index('A') < p.index('D')
+                  else (a, c, r, live) == (False, True, False, False)
+                  for p, (a, c, r, live) in zip(orders, results))
+    print(mode, len(orders), conflicts, stale_ready, correct)
+    if mode == 'guarded':
+        assert (conflicts, stale_ready, correct) == (0, 0, 10)
+
+# Lost cleanup completion leaves the original obligation unresolved.
+assert run('CDAR', 'guarded') == (False, True, False, True)
+assert run('CADR', 'guarded') == (True, False, True, True)
+
+# A previously authorized cleanup names UID u1 and the provisional revision r1.
+# Check the receiver's current record and continuity at acceptance, not just UID.
+cases = [('original', 'u1', 'r1', True, True, True),
+         ('adopted', 'u1', 'r2', True, False, False),
+         ('recreated', 'u2', 'r1', True, False, False),
+         ('restored', 'u1', 'r1', False, False, False),
+         ('withdrawn', 'u1', 'r1', True, False, False)]
+for mode in ('uid-only', 'uid-version', 'guarded'):
+    results = []
+    for name, uid, rev, continuous, eligible, expected in cases:
+        accepted = (uid == 'u1')
+        if mode != 'uid-only':
+            accepted = accepted and rev == 'r1'
+        if mode == 'guarded':
+            accepted = accepted and continuous and eligible
+        results.append(accepted == expected)
+    print(mode, 'current-state cases', sum(results), '/', len(results))
+    if mode == 'guarded':
+        assert all(results)
+```
+
+The model does not qualify a distributed effect, real readiness, restore
+implementation, or cleanup permission. Its guarded transition assumes an
+owner-local serialization point. The actual owner must also reconcile a
+crash after acceptance but before dispatch, after dispatch but before
+acknowledgment, and a late completion after a new incarnation is created.
+Where an external provider cannot enforce the original resource identity and
+conditional effect, retain the unresolved cleanup obligation and do not
+authorize conflicting reuse merely because a local lease expired.
+Use the existing Orchestration Scope owner and CF-05; a genuine product
+retirement still follows the accepted retirement and participant rules.
+No shared coordinator, new schema, universal fence or additional gate is
+selected. This is a proposed acceptance refinement for the future composite
+capability, not a new condition for merging these documentation-only PRs.
+
 ### Next decision sequence and constraints
 
 | Candidate | Fit / expected reliability / complexity (1–10) | Decision boundary |
