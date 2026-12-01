@@ -1775,6 +1775,54 @@ Central recovery and fresh H1 before H2/H3; deliver the consolidated
 owner PRs and verify their resulting-main evidence through ordinary
 protected gates. No new research model or product contract is introduced.
 
+### Delivery delta — 2026-12-01, 14:49 UTC
+
+This updates delivery evidence only; the acceptance sequence above is unchanged.
+
+- Foundation [release #509](https://github.com/agent-teams-ai/engineering-foundation/pull/509)
+  is merged at `366105a55267a0bc0debec1192f4a70119200910`.
+  The original [release job](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/46649638496/job/142650044088)
+  verifies registry visibility, signature and reconciliation for adapter
+  0.10.1; [resulting-main CI](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/46649638858)
+  is terminal, 35/35 actual jobs successful (full paginated census).
+  The [owner's provenance readback](https://github.com/agent-teams-ai/extension-foundation/pull/70#issuecomment-7312126415)
+  records the exact tarball and signature/provenance evidence. This does
+  not qualify an EF consumer cohort.
+- Extension Foundation [#70](https://github.com/agent-teams-ai/extension-foundation/pull/70)
+  now has head `18a0c866b020e30e6f8c0f0be4665fd94c60d986`.
+  Compared its two managed metadata files to the actual Central stable37
+  record and QUALIFIED event: 13 grouped identity, digest, workflow,
+  closure and package-coordinate comparisons match. Stable37 remains
+  adapter 0.8.0 / Docs 0.6.9 / Foundation 4.0.3, not the new release.
+  The [protected policy](https://github.com/agent-teams-ai/.github/blob/6621fe57f25f4fbb44afb81733b6edaba2495832/governance/docs-protocol-policy-v2.json)
+  still binds EF desired and observed stable31 (generation 2).
+  Metadata agreement is not selection, physical migration or H1.
+  New [native CI](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46671814999)
+  and [package conformance](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46671814973)
+  are active; PR package admission passed. Fresh qualified successor
+  and H1/H2/H3 evidence remain necessary.
+- Orchestrator #111 at `031dcbc4fd52444f448d11b7d508c931e7ad1d55`
+  clears stale native result files before bootstrap. The new regression
+  passes on macOS OpenWorkflow in the original logs; native
+  [9/9](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/46666440730)
+  and [Architecture 4/4](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/46666440734)
+  are successful, but [Trusted Docs](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/46666441254)
+  fails. Native research explicitly does not qualify a product release.
+- Central [#501](https://github.com/agent-teams-ai/.github/pull/501)
+  is an existing non-destructive replacement candidate, head
+  `f27d420a5908b9f38d9fad1e42928be532baa588`; the old #498 remains
+  frozen. #501 does not yet rebind or install V14. Central main remains
+  `6621fe57`, 20 active rulesets and no V14. #496's
+  [protected source job](https://github.com/agent-teams-ai/.github/actions/runs/46648869974/job/142649162297)
+  rejects the changed policy script even though its qualification job
+  passed. No current independent approval or protected transition is
+  inferred. Leave those separate owner routes intact.
+
+The remaining Platform, Runtime, EF and Central document/cohort deliveries
+retain their exact-head review and trusted admission requirements. No new
+research model, provider selection, product contract or protection change.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
