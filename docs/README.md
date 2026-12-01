@@ -23,7 +23,7 @@ This map routes readers and agents by task. The repository separates shared sour
 | Need | Start here |
 | --- | --- |
 | Agent Memory & shared knowledge | [2026-11-30 study](studies/agent-memory-multi-agent-architecture-2026-11-30.md) — current shortlist, source-audited risks, authority/freshness requirements and reproducible prototype plan; no final architecture selected. |
-| Task Verification collaboration | [Current handoff](studies/task-verification-handoff-2026-11-22.md#agent-start-here) — agent reading route, active checkpoint, permitted next steps and decision criteria; raw attempts remain in the experiment repository. |
+| Task Verification collaboration | [Current handoff](studies/task-verification-handoff-2026-11-22.md#agent-start-here) — agent reading route, active checkpoint, permitted next steps and decision criteria; raw attempts remain in the experiment repository. [Historical research](studies/README.md#historical-task-verification-research--2026-11-10) preserves the original proposals. |
 | Typed LLM outputs and evidence-testing libraries | [Technology record](technologies/observability-and-prompts.md#structured-output-and-evidence-testing--2026-11-23) — reuse candidates, not adoption. |
 | Architecture or competitor investigation | [Dossiers](competitors/README.md) and [topic-grouped studies](studies/README.md). |
 | A concrete product change | [Owner-linked preimplementation priorities](lessons/preimplementation-decisions.md); the owning repository retains implementation authority. |

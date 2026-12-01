@@ -28,6 +28,14 @@ Grouped by research topic.
 - [Task Verification: working handoff](task-verification-handoff-2026-11-22.md) — D3 closeout, prospective team-task pilot proposal, evidence and historical research links. Start here for work with Hassan.
 - [Evidence-Based Feedback and Rework 2026-11-09](evidence-based-feedback-and-rework-2026-11-09.md) — Dated source audit of reviewer reuse, evidence freshness, controlled rework and existing Orchestrator authority; future gateway choice remains open.
 
+#### Historical Task Verification research — 2026-11-10
+
+Read the current [working handoff](task-verification-handoff-2026-11-22.md) first. The following dated records preserve the original proposals; they do not reopen completed experiments, supersede the later owner-selected direction, or authorize new implementation or paid inference.
+
+- [Task Verification: Product and Architecture Vision — 2026-11-10](task-verification-vision-2026-11-10.md) — Original portable-kernel proposal, authority boundaries and intended consumer path.
+- [ReviewRouter Task Verification: PR UX and Freshness — 2026-11-10](reviewrouter-task-verification-ux-2026-11-10.md) — Original advisory opt-in, mutable-criteria freshness and rollout boundary.
+- [Task Verification: Audit, Experiments and E2E Qualification — 2026-11-10](task-verification-evaluation-plan-2026-11-10.md) — Historical audit and experiment proposal; use the current handoff for any next action.
+
 ### Agent Runtime: architecture, execution and durability
 
 - [Agent Runtime Industry Architecture Research](agent-runtime-industry-architecture-research.md) — Dated industry evidence migrated from Runtime with original source identities and limits.
