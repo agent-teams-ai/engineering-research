@@ -8,6 +8,144 @@ summary: One hundred forty-five source-led research passes on headless modules, 
 
 # Headless Modules, Plugin Systems and Extension Architecture — 145 Research Passes (2026-11-30)
 
+## Agent start here
+
+**Current research checkpoint: 2026-12-01.** Use this route before the historical
+campaigns below. Its purpose is to settle the costly public boundaries before
+dependent plugin growth, then qualify one useful joined journey. It updates
+the existing PF register and owner routes; it creates no second delivery plan,
+accepted decision, runtime, shared resolver or additional release gate.
+
+### Read the applicable owner state first
+
+| Source inspected | What is available | What this does not establish |
+| --- | --- | --- |
+| [GM main `e5bed69b`](https://github.com/agent-teams-ai/get-modular/tree/e5bed69b096949346b9c2ffeed24850f86abd406) | Accepted CMS, published Core/Assembly contracts and precise phase/task handoffs. Capability revisions match exactly today. | A compatibility window for independently built plugins, plugin activation or general live replacement. |
+| [EF proposal #76, head `8c1e4939`](https://github.com/agent-teams-ai/extension-foundation/pull/76) | Open Draft at this inspection; proposed dependency/extension composition and contract-first authoring. Read its [exact proposed delivery plan](https://github.com/agent-teams-ai/extension-foundation/blob/8c1e493931d5225a423d1d3e3c0acb02a027c842/docs/architecture/plugin-delivery-plan.md) and existing open decision. | Inclusion in EF main, an accepted public manifest/SPI or an implemented dependency planner. Recheck the live head before writing. |
+| [LMU main `60a409c3`](https://github.com/agent-teams-ai/live-module-updates/blob/60a409c3605a39c27d42fab5ad93d6bbf459eccb/docs/plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger) | Published cross-owner competitive plan and coherence review; the existing owner ledger distinguishes each profile's evidence. | Combined product acceptance merely because separate candidate tests or a documentation PR passed. |
+| This study and its [PF evidence register](#maintained-evidence-and-priority-register-2026-11-30) | Source comparisons, bounded spike evidence, open questions and conditional recommendations. | Authority to replace an owner contract, expand an assigned task or certify a runtime profile. |
+
+The [GM bounded-task contract](https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/docs/architecture/mvp-implementation-roadmap.md#assigning-a-bounded-task)
+already requires a base/predecessor, one owner, exact paths, contract/non-goals,
+independent expected outcomes, commands and a narrow revert point. Fill those
+fields for the selected owner task; linking the whole research corpus is not
+a substitute. Keep decisions, source implementation, installed-artifact evidence,
+consumer adoption and release status separate.
+
+1. Read the assigned owner's instructions and current accepted profile, then
+   the relevant row below and its PF entry. Inspect proposed sources as proposals.
+2. Confirm the applicable trigger. Record unresolved semantics in the existing
+   owner decision; unrelated already-assigned work need not wait.
+3. Select the smallest discriminating case in the existing Document/Format/Export
+   reference or owner fixture. Reuse qualified unchanged mechanisms and receipts.
+4. Retain exact source/artifact/profile identities and independently specified
+   outcomes. A fixture, a packed consumer, an actual Browser/worker target and a
+   production Host answer different questions.
+5. Update the owner checkpoint and the affected PF row with result, limits and
+   next action. Read the current remote state before another writer continues.
+
+### Seven boundaries to settle before dependent growth
+
+These are questions at existing owner boundaries, not seven new projects or
+an unconditional gate on every module. The stated trigger determines timing.
+Authoring, distribution, placement, trust, presentation and replacement are
+independent choices: a static isolated plugin and a dynamic trusted module need
+different profiles, not different rungs of one mandatory framework ladder.
+
+| Existing PF question | Boundary that becomes expensive to change | Smallest useful direction and falsifier | Timing and existing owner |
+| --- | --- | --- | --- |
+| PF-01/02: public contracts and independent releases | Stable capability identity, independently consumable contract package, behavioral compatibility and supported consumer/provider revisions. Package SemVer alone does not define defaults, ordering or errors. | Preserve the accepted descriptor/port split. Decide whether the first plugin profile stays exact-revision or activates the existing revision-window successor; run an older independently built consumer against a separately built replacement and a deliberately incompatible implementation. | Before promising independent public releases; contract owner and GM, with EF admission mapping. See the existing deferred train below. |
+| PF-06/12: extension without forks | Slot ownership, cardinality, identity, conflict resolution, ordering, authority delegation and removal semantics. | Configure + Add remains the recommended first profile. Two independent authors extend one feature; permuting discovery must not change selection, while explicit meaningful order remains observable. Reject an exclusive-slot conflict before activation. Observe/Decorate/Replace need their own actual use and owner contract. | Before publishing an extension point; Host/feature contract owner with EF/GM. No unrestricted mutation API or implicit last-writer winner. |
+| PF-03/09: one coherent Host operation basis | Build dependencies, immutable artifact selection, GM bindings and Host contributions can each be valid against different inputs. | Reuse their existing identities in one Host-owned preview basis. Change a selected configuration/provider between preview and apply; refuse or replan explicitly before publishing, while unrelated work remains useful. Recheck current authority at effect boundaries; a frozen preview does not preserve revoked grants. | Before the first interdependent install/update; EF/Host and existing LMU operation. No global compiler or distributed atomic-commit promise. |
+| PF-05/09: work and data custody | Which owner retains in-flight effects, durable state, migrations, cleanup debt and recovery intent; what disable, uninstall, delete-data and rollback mean. | Choose a qualified replacement profile for the actual operation. Preserve original held-work identity; distinguish unknown from failed; keep data removal explicit; reject unsupported state downgrade instead of pretending a code rollback restores data. An unrelated feature and its owned state must survive. | Before affected durable data or live operations; feature/state owner, LMU and Runtime/native owner. A restart remains a valid declared profile. |
+| PF-04/08/10: artifact portability and trust | Public Host/guest boundary, runtime prerequisites, canonical grants and the isolation claim. These constrain future plugins even when stronger execution is staged. | Use standard package/artifact infrastructure and explicit target profiles. Prove the same useful contract through the actual selected artifacts/Hosts; separate signature/admission from receiver enforcement. Scope semantic UI and arbitrary custom UI separately. | Before first public artifact or protected execution; EF, Host/presentation and Runtime/native owners. No mandatory sandbox for ordinary trusted headless code. |
+| PF-07/14: author and operator experience | The public authoring path and error meanings become integration contracts. Excessive glue, ambiguous partial success and unsafe retry spread to every plugin. | Keep business behavior usable without GM/EF/LMU; optional adapters provide composition. Have an independent author add one provider and diagnose one failed update using documented observations. Count authored glue and repair actions; report operation phase, affected owner, safe next action and unresolved cleanup. | Before broadly copying an authoring recipe; existing EF author route and LMU A/F/J. Add a helper only for measured repeated work. |
+| PF-11/14: independent qualification evolution | A shared profile update can force unrelated repositories into one release queue. A public compatibility promise also creates ongoing test/support cost. | Preserve exact accepted pins and required checks. Investigate a bounded old/new qualification window only where compatible semantics and owner evidence support it; otherwise state the coordinated transition. Exercise one older consumer and one unrelated eligible change. | Before a shared incompatible profile rollout or a declared support window; Engineering Foundation/Central and consuming owners. This is a conditional design question, not a gate bypass or a blanket multi-version service. |
+
+#### Existing compatibility work, not a new mechanism
+
+The [accepted CMS](https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/docs/architecture/common-assembly.md#module-packages-and-contracts)
+requires equal capability revisions; its [builder](https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/packages/assembly/src/features/construction/contract.ts)
+emits exact tokens and [Core](https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/packages/core/src/features/composition-semantics/binding-record.ts)
+rejects mismatches. This agrees with the present implementation.
+The existing [contract-revision train](https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/research/contract-evolution-2026-10/README.md)
+was deferred by the owner on 2026-10-10 until separately built plugins appear.
+Recheck that trigger and rebase its assumptions against current Core/Assembly
+0.8.0 before dependent authoring; historical 0.4.0 release names and prototype
+results are not a current implementation task. This study neither activates
+that train nor promises a compatibility window. A new SemVer comparison in an
+EF/LMU adapter cannot substitute for the owning contract change. An expected
+exact-revision refusal proves the current boundary; it does not pass the
+older-consumer compatibility claim.
+
+### Competitive evidence refreshed on 2026-12-01
+
+The sources below were read at exact revisions. They add no executed competitor
+benchmark or product qualification. Preserve each system's actual scope and
+successful protections when choosing what to reuse.
+
+| Reference and inspected sources | Concrete strength and relevant limit | Transfer and comparative cost |
+| --- | --- | --- |
+| OpenClaw `6a71ead8713ccd5a10bc528f2fa3443fd8365a43`: [SDK lifecycle](https://github.com/openclaw/openclaw/blob/6a71ead8713ccd5a10bc528f2fa3443fd8365a43/docs/plugins/sdk-runtime.md#reload-safe-plugins), [management](https://github.com/openclaw/openclaw/blob/6a71ead8713ccd5a10bc528f2fa3443fd8365a43/docs/plugins/manage-plugins.md), [replacement outcome code](https://github.com/openclaw/openclaw/blob/6a71ead8713ccd5a10bc528f2fa3443fd8365a43/src/plugins/plugin-replacement-operation.ts) | Selective replacement already distinguishes publication from later failure, retains original admitted work and offers both eligible generation overlap and explicit model-step handover. Handover has durable-state/cleanup requirements; overlap requires both generations to opt in and excludes serialized resource classes. | Compare against these stronger supported profiles, not only whole-process restart. Useful transfer: explicit custody and visible recovery outcomes. Our cost is proving the chosen Host/agent profile and author obligations, not adding another reload API. |
+| Paperclip `11d5b06864bdb731be5a6baf06a5f0ee24c64973`: [local authoring](https://github.com/paperclipai/paperclip/blob/11d5b06864bdb731be5a6baf06a5f0ee24c64973/doc/plugins/LOCAL_PLUGIN_DEVELOPMENT.md), [SDK scope](https://github.com/paperclipai/paperclip/blob/11d5b06864bdb731be5a6baf06a5f0ee24c64973/packages/plugins/sdk/README.md), [lifecycle code](https://github.com/paperclipai/paperclip/blob/11d5b06864bdb731be5a6baf06a5f0ee24c64973/server/src/services/plugin-lifecycle.ts), [distribution rollback](https://github.com/paperclipai/paperclip/blob/11d5b06864bdb731be5a6baf06a5f0ee24c64973/doc/plugins/DISTRIBUTION-PLUGINS.md#selection-upgrades-and-rollback) | A short scaffold/watch/install loop, test harness and bundler presets provide a concrete authoring baseline. Reload coordinates manifest/migrations and worker restart; uninstall separates retained records from requested data removal. Distribution rollback explicitly depends on compatible data migrations. The SDK identifies worker/UI trust and single-node dynamic-install limits. | Match the useful local loop and honest data/recovery semantics first. Custom UI isolation or wider deployment is a distinct profile with additional cost; neither makes an ordinary trusted-author workflow automatically better. |
+| Backstage `40fc2d202d61c23d4de2c4adde011f8cedb81aec`: [extension data/cardinality](https://github.com/backstage/backstage/blob/40fc2d202d61c23d4de2c4adde011f8cedb81aec/docs/frontend-system/architecture/20-extensions.md), [overrides](https://github.com/backstage/backstage/blob/40fc2d202d61c23d4de2c4adde011f8cedb81aec/docs/frontend-system/architecture/25-extension-overrides.md), [backend modules](https://github.com/backstage/backstage/blob/40fc2d202d61c23d4de2c4adde011f8cedb81aec/docs/backend-system/architecture/06-modules.md), [release/skew policy](https://github.com/backstage/backstage/blob/40fc2d202d61c23d4de2c4adde011f8cedb81aec/docs/overview/versioning-policy.md) | Typed inputs, singleton constraints, duplicate-output errors and app-owned overrides support customization. Backend modules depend on a plugin's library/extension contract rather than its implementation package. Package versions and supported release skew are explicit. For APIs/services with built-in implementations, its policy protects consumers but permits documented producer breaks. | Reuse contract-package separation and configure/input-first customization. Our independently replaceable-provider claim needs an explicit producer as well as consumer behavior promise; copying SemVer labels or release trains is insufficient. Wider support windows increase ongoing compatibility testing. |
+
+Do not infer a universally superior architecture from these differences.
+Our potential advantage is a portable, composable contract with explicit work,
+authority and recovery guarantees at acceptable author/operator cost. Each part
+must outperform the applicable baseline on the same task before it becomes a
+competitive claim. The pinned OpenClaw [channel-reload source change](https://github.com/openclaw/openclaw/blob/6a71ead8713ccd5a10bc528f2fa3443fd8365a43/src/gateway/server-plugin-reload-channels.ts)
+also starts independent channels concurrently and joins their outcomes; retain
+that as positive evidence against using a slow sibling as an excuse to pause
+unrelated work. This inspection did not execute its tests.
+
+### One joined reference, comparable outcomes
+
+Use the existing Document/Format/Export journey and owner acceptance lanes.
+First compare a trusted profile with a trusted profile; compare isolated UI or
+continuation only where both selected baselines support the stated guarantee.
+Record version, artifact, Host, trust, workload and cold/warm conditions before
+measurement. A missing supported competitor profile is recorded as not
+comparable, not assigned an invented failure or zero score.
+
+| Exercise | Independent expected result and useful measurement |
+| --- | --- |
+| Create and use one feature | Same useful output through ordinary headless use and the selected optional composition adapter; time to first action, manual steps and handwritten integration lines excluding generated/fixture code. |
+| Add a second author's contribution | Original implementation unchanged; selected behavior and deterministic meaningful order; edits required across owner boundaries. |
+| Replace a provider for an older consumer | Unchanged independently built consumer succeeds under the declared supported profile, or receives the documented exact-revision refusal. Include a semantic incompatibility case, not only typechecking. |
+| Preview, then change a selected input | Stale operation refuses/replans before publish; unaffected contribution remains usable; diagnostic identifies the actual mismatch. |
+| Update with real held work | Original operation/effect identity is preserved under the chosen drain or handover contract; no duplicated completed effect; measure actual interruption, useful resumption and retained cleanup. |
+| Fail, recover and remove | Distinguish rejected, published-but-unhealthy and unknown outcomes; reconcile through the original owner before replay, preserve canonical data unless removal was requested, and observe cleanup debt. Count repair steps. |
+| Evolve one shared contract or profile | Record affected consumers and unrelated eligible release delay; preserve incompatible-transition refusal and accepted support boundaries. |
+
+The foundation route uses representative independently wired test Hosts first;
+real product adoption later has its own gate. A repeated test of an unchanged
+qualified GM growth fixture adds no new evidence here. Catalog scale, installed
+graph size and active work are separate future measurements; do not derive a
+10k/100k throughput promise from source modularity or document length.
+
+### Critical review and handoff
+
+Two self-review passes shaped this checkpoint; neither is independent approval:
+
+- **Ownership and packaging:** kept exact-revision GM behavior as the current
+  contract, reused the deferred train and existing PF/owner plans, and kept
+  proposed SPI choices separate from merged documentation. A single shared
+  snapshot must not become a second compiler or an authorization cache.
+- **Recovery, comparison and effort:** retained OpenClaw's overlap/handover and
+  Paperclip's migration/uninstall protections as counterevidence; made workload,
+  trust and author/operator cost explicit. A stronger unqualified profile cannot
+  earn a better score, and a successful code rollback cannot claim data rollback.
+
+The next owner handoff must name one applicable unresolved choice, its existing
+alternatives, exact dependent scope, smallest falsifier and completion evidence.
+Use the owning decision comparison format when acceptance is needed; reuse its
+production/test LOC and effort estimates rather than summing overlapping PF
+rows. This documentation update adds zero production/test implementation lines.
+General solving, a new registry, a universal SDK, fleet-wide rollout machinery
+and broad Decorate/Replace infrastructure remain conditional on demonstrated
+owner needs; none is assigned by this checkpoint.
+
 ## Scope, status and evidence discipline
 
 **Status:** source-led research and architecture synthesis, observed 2026-11-30. This is shared research, not an accepted product ADR, released SDK, security certification, competitor benchmark or implementation qualification. Product owners retain decisions and executable evidence.
@@ -59,7 +197,7 @@ This study deliberately extends, rather than recopies, the substantial existing 
 - [Decade-Scale Architecture Follow Through](decade-scale-architecture-follow-through-2026-11-28.md) already covers costly-to-change contracts, team/repository scale, user data survival, settings and recovery.
 - [Modularity and Extension Contracts](../technologies/modularity-and-extension-contracts.md) owns the technology-category record and the existing GM/AutoGPT comparison.
 - [Plugin System Research Index](plugin-system-research-index.md) retains the historical EF research corpus and its pinned/unmerged provenance.
-- [Headless Plugins and UI — LMU owner document](https://github.com/agent-teams-ai/live-module-updates/blob/cb69b32c26e8fe50b0cd9ac7696cb9e51fe8488c/docs/architecture/headless-plugins-and-ui.md) records the current proposed UI/headless split. [LMU #25](https://github.com/agent-teams-ai/live-module-updates/pull/25) is still a Draft planning/research PR, not an adopted SDK or product qualification.
+- [Headless Plugins and UI — LMU owner document](https://github.com/agent-teams-ai/live-module-updates/blob/cb69b32c26e8fe50b0cd9ac7696cb9e51fe8488c/docs/architecture/headless-plugins-and-ui.md) retains the inspected UI/headless proposal. [LMU #25](https://github.com/agent-teams-ai/live-module-updates/pull/25) merged on 2026-11-30 at `cd73875d970c1e7ecfbe9fd6f89aa2b69420e84d` (live state rechecked 2026-12-01); its documentation merge is not an adopted SDK or product qualification. Use the current owner plan for subsequent decisions and evidence.
 - The [competitive extension implementation plan](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/plans/competitive-extension-implementation-plan.md) remains the existing cross-owner execution plan. Its A–J work and existing estimates must not be counted again as new work from this study.
 
 This document adds a new, cross-industry synthesis around headless UI, multi-framework composition, arbitrary UI trust boundaries, large-scale API governance and plugin ecosystem operations.
