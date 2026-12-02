@@ -2218,6 +2218,32 @@ OD-035 native research; its managed Docs check still fails. No consumer
 admission or independent approval is established by these observations.
 
 
+
+**Delivery evidence update — 2026-12-02, 23:03 UTC (2026-12-03 EET):**
+The existing Central owner delivered V15 recovery source `4b9b90cf`
+under [active immutable lock 28609394](https://github.com/agent-teams-ai/.github/rules/28609394)
+(no bypass). Its genuine [defining run 46984702830](https://github.com/agent-teams-ai/.github/actions/runs/46984702830)
+passed Qualify, Source and Publish on the exact source. The source retains
+separate run/attempt creation timestamps and rejects subsequent drift;
+the installer history retains the original two commits plus a canonical
+caller-pin change. The [positive control #518](https://github.com/agent-teams-ai/.github/pull/518)
+at `9334cc30` passed all three jobs in [run 46986381439](https://github.com/agent-teams-ai/.github/actions/runs/46986381439)
+and now has a genuine V15 SUCCESS status. This is a control, not installation.
+[Installer #517](https://github.com/agent-teams-ai/.github/pull/517)
+at `c253559d` remains open; Central main is `d807964e` and its active
+Protect main still requires V4, which is FAILURE. Owner-specific negative
+controls, protected exchange/restoration, installed-caller controls and
+actual consumer authorization remain outstanding.
+
+Runtime #269 (`40d104d9`), Platform #70 (`9f39e483`) and Extension
+Foundation #76 (`3d5f9e2a`) remain Ready, unchanged, and on their live
+default bases. Exact-head native and identity checks remain successful;
+managed Docs still fails on all three. No open review threads. The narrow
+owner review grant permits the verified `777genius` maintainer to merge
+without a separate self-approval; it does not waive managed Docs or any
+other acceptance condition. No consumer PR merge, duplicate retry,
+additional research model, or competing Central mutation was made.
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
