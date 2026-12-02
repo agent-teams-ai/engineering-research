@@ -1956,6 +1956,30 @@ research model, provider selection, product contract or protection change.
   No contract expansion, competing mutation or duplicate qualification.
 
 
+### Delivery delta — 2026-12-02 EET
+
+- V16 preparation at `0a63558e` failed on both Node lanes in
+  [46771106893](https://github.com/agent-teams-ai/.github/actions/runs/46771106893):
+  the independent current-G lint census expected 68 rather than 69 paths.
+  The owner corrected only that test, adding the V16 target path explicitly
+  while retaining historical blob authentication and exact Oxlint equality.
+  [3fd009bc](https://github.com/agent-teams-ai/.github/commit/3fd009bcff8378fa9529d3e8f7f1c2f58a4664d8)
+  now passes [46773316944](https://github.com/agent-teams-ai/.github/actions/runs/46773316944)
+  on both Node 24.21.0 and 26.11.1: each original log records 6,381 current
+  plus 9 frozen tests, zero failures, skips or cancellations.
+- Live main remains `5a6f97e4` and #501 remains `77bdf8a3`. The V16 prep
+  branch points at the passing source; the defining ref returns 404 and
+  the 21 active rulesets include V14 but not V16. No protected qualification,
+  canary, transition or merge is inferred.
+- Platform #70 exact-head consolidation self-review
+  [6142536334](https://github.com/agent-teams-ai/agent-teams-platform/pull/70#pullrequestreview-6142536334)
+  confirms the unchanged #72 test blob and 2/2 Architecture plus 2/2 Node26
+  Compatibility jobs; trusted Docs still fails. This is COMMENT only, not
+  independent approval. Research `be552d5b` passed all six main jobs.
+  Preserve separate owners, frozen registry preimages and actual H1/H2/H3
+  acceptance; no new contracts, source retries or protection edits.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
