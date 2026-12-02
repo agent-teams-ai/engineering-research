@@ -2055,6 +2055,34 @@ research model, provider selection, product contract or protection change.
   executor branch, or new product contract was changed by this follow-through.
 
 
+### Delivery delta — 2026-12-02, protected V17 current-base qualification
+
+- Central #501 is now `947de11d01601ed974f12312abbc49de89e734b7`
+  on actual main `8e7fa4dbd6d5c423a45c19f5d1f50e0f4159236d`.
+  The new [immutable V17 target](https://github.com/agent-teams-ai/.github/blob/4f647a2f4df6fe54628fc8b9241692e54d6695e2/scripts/runtime-admission-source-successor-v17-target.ts)
+  retains the predecessor 35-image tuple and binds the exact new trees,
+  three-commit census and ordered parents. The defining ref points to
+  `4f647a2f4df6fe54628fc8b9241692e54d6695e2` under active
+  [no-bypass source lock 28582091](https://github.com/agent-teams-ai/.github/rules/28582091).
+  [Defining run 46923750493](https://github.com/agent-teams-ai/.github/actions/runs/46923750493)
+  completed qualify/source/publish successfully; the original qualify log
+  records 6,479 current and 9 frozen tests passing. V17 SUCCESS is published
+  on the exact PR501 head. Required V4 remains FAILURE; this is not the
+  protected-context transition or actual consumer authorization.
+- [Positive canary #512](https://github.com/agent-teams-ai/.github/pull/512)
+  at `55d0489e` has its original [V4 qualification 46925524464](https://github.com/agent-teams-ai/.github/actions/runs/46925524464)
+  in progress on read. Do not duplicate it or merge the canary. Retain all
+  negative-canary, protected-context and actual-main requirements with the
+  existing owner; no independent approval of PR501 is inferred.
+- Platform #70 exact `4dd08b6e`: [Architecture](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46912521105)
+  2/2, [Node26](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46912521212)
+  2/2, CodeQL and identity PASS; [trusted Docs](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46912521888)
+  still FAILURE. No independent approval or unresolved thread on #70, #269,
+  #76 or Central #500. The preceding Research `f76b00da` completed all
+  six actual main CI jobs successfully. No old-head PASS transfer, new
+  product contract, protected mutation or managed migration is claimed.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
