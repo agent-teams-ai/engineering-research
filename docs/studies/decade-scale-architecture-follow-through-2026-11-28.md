@@ -2178,6 +2178,26 @@ outstanding. Research `d30a75bf` completed its three original workflows
 successfully.
 
 
+**Delivery evidence update — 2026-12-02:** Runtime #269's original
+[CI 46938213055, attempt 2](https://github.com/agent-teams-ai/agent-runtime/actions/runs/46938213055/attempts/2)
+is now terminal SUCCESS on `40d104d978ba57e19c38cbcb7a5e582c7dc088ce`:
+19 successful jobs, one intentionally skipped full-foundation lane,
+including successful macOS helper `143740757369` and aggregate
+`143717092932`. This closes the cancelled-run retry only; trusted Docs
+still fails and independent approval is absent. Research `6b905c0b`
+passed all six exact-head checks ([Docs](https://github.com/agent-teams-ai/engineering-research/actions/runs/46951446003),
+[Effect](https://github.com/agent-teams-ai/engineering-research/actions/runs/46951446011),
+[CodeQL](https://github.com/agent-teams-ai/engineering-research/actions/runs/46951441239)).
+Central V15 positive control #518 is not qualified: [attempt 2](https://github.com/agent-teams-ai/.github/actions/runs/46950271306/attempts/2)
+passed qualify, but source and publish failed on the provider's HTTP 403
+with primary API quota remaining zero (reset 2026-12-02 20:27:54 UTC).
+The [owning executor's record](https://github.com/agent-teams-ai/.github/pull/517#issuecomment-7355808267)
+also records the earlier timestamp race and an untested preparation
+commit. Do not infer a semantic negative result, duplicate the owner's
+retry, or change immutable sources. The permanent V15 installation and
+consumer admission remain outstanding.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
