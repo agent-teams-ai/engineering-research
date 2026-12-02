@@ -31,6 +31,18 @@ The source's provisional provider preference, exact consumer contracts, scores a
 remain [owner-local][original]. [OD-012][od012] owns provider selection and qualification;
 this shared extract neither accepts a provider nor transfers product authority to IAM.
 
+## Targeted release and source follow-up — 2026-12-02
+
+This is a narrow update to the earlier identity evidence, not a new provider selection, admission, qualification, or replacement of the historical study. Relevant owner routes: OD-012 and OD-032 (exact authority/revocation), Platform Identity boundary, Identity provider admission.
+
+| Provider | Before → after | Verified observation and limit |
+| --- | --- | --- |
+| Keycloak | [26.8.1](https://github.com/keycloak/keycloak/commit/24ed1dadf3f246a555adb6d3d4a99e9b3003fb3b) → [26.8.2](https://github.com/keycloak/keycloak/commit/e514445f9dcdabc5bdcf67cab56c1e49655de067) | [November 5 security release](https://github.com/keycloak/keycloak/releases/tag/26.8.2) reports fixes to organization SSO authentication, account linking and logout/ACR behavior. Upstream reports only; no local reproduction or provider admission. |
+| ZITADEL | [v4.19.5](https://github.com/zitadel/zitadel/commit/a618740b578627b7b9acbbb111a6948882d6f5dc) → [v4.21.0](https://github.com/zitadel/zitadel/commit/09bc53d6b7ff8008fa412aa785abde111fe775dd) | [v4.20.7 release](https://github.com/zitadel/zitadel/releases/tag/v4.20.7) reports dual-write projection cursor behavior for rolling upgrades. Relevant to continuity; no migration or failure test executed. |
+| OpenFGA | [v1.22.0](https://github.com/openfga/openfga/commit/a38d5d0f65a964b6030e0b1afd2a831f62309159) → [v1.23.0](https://github.com/openfga/openfga/commit/d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251) | [PR 3377](https://github.com/openfga/openfga/pull/3377), merge [fd3b645](https://github.com/openfga/openfga/commit/fd3b6453cfda5b9afef3d2734364851367b553ae): inspected PostgreSQL query now selects latest model ID within store and preserves multiple legacy rows for that model; upstream test inspected, not run. This narrows query work, not measured latency or freshness/revocation assurance. |
+
+The November 26 owner direction and historical provider evidence retain their original scope. Exact deployed versions, cross-provider migration, licensing and live failure behavior are not established by this check. Remaining provider-admission evidence belongs to the owners; no rating change.
+
 ## Comparative evidence
 
 | Concern | Keycloak 26.8.1 | ZITADEL v4.19.5 | Reusable implication |

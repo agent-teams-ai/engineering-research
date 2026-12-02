@@ -14,6 +14,19 @@ Imported into the central draft on 2026-11-04 from [the exact Runtime source](ht
 
 **The original dates, upstream versions, defect status and review limitations below are unchanged. This is not a November upstream re-audit.** Sections referring to Runtime choices, delivery slices, proposed tests or acceptance are historical owner-specific applicability, not central policy. Their current decisions remain in Runtime. The maintained central document has a new catalog ID; K/MR/GP lesson identities and original heading anchors remain intact. Product source bodies are retained for historical continuity; their maintained notices route readers to the central draft. Publication and reciprocal-route evidence are recorded in the [migration ledger](../methodology/research-migration.md).
 
+## Targeted approval-state follow-up — 2026-12-02
+
+The previous Python SDK research pin was [b040da5](https://github.com/openai/openai-agents-python/commit/b040da59037b1a34fee3a0dd4da95a571460eb98) (0.24.0); the TypeScript SDK pin was [be4f1f9](https://github.com/openai/openai-agents-js/commit/be4f1f9aa4ad4f03cc5db5fdd57d0d0136923570) (0.21.0). The December 1 releases include a concrete correction to the handling of approvals and rejections when a tool's default changes:
+
+- Python [v0.26.2](https://github.com/openai/openai-agents-python/commit/24c238d28c9910d78d6166a91ddb3cc3c3b2efd0), [PR 6293](https://github.com/openai/openai-agents-python/pull/6293), merge [f59a089](https://github.com/openai/openai-agents-python/commit/f59a0893ecd23ce31efae9f258510031e7fea94d).
+- JavaScript 0.23.1, [PR 2806](https://github.com/openai/openai-agents-js/pull/2806), merge [8720442](https://github.com/openai/openai-agents-js/commit/872044242bc73286f91de6d416407ca8fde9d0ac).
+
+Inspected patches in run context and run state: explicit per-call decisions are now kept separately from tool defaults; a default change must not overwrite an explicit decision. Schema 1.26 carries defaults, including nested state; older readers reject that schema, so reader-first rollout matters. Python ordinary snapshots without the new feature can retain schema 1.22. Upstream regression coverage described/inspected, not independently executed. This is a corrected SDK behavior, not evidence of a persistent defect in the corrected release or a general authorization guarantee.
+
+Applicability: existing OD-032 exact-action/last-mile owner and OD-012 question 10; existing Runtime operation/approval continuation contracts. The example supports preserving explicit decision identity across defaults and serialization; it does not prove receiver-side authorization, revocation, fleet capacity or effects executed exactly once. No new gate or architecture choice.
+
+Separately, Google ADK Python [v2.15.1](https://github.com/google/adk-python/commit/4798b7fe4c2a41134b3d9cea1e3986a7d04211b6) November 25 release notes describe RemoteA2A stream final-chunk behavior; experimental buffered session support is discovery evidence, not proof of durable acceptance. Other frameworks and historical scores are not refreshed by this narrow check.
+
 ## Observed target
 
 Primary-source research dated 2026-10-27, baseline `c59fe8364071530d09b48eda47d41620f3f59c25`; exact upstream source identities and limits are recorded below. Related synthesis: [Agent Runtime Modular Research](https://github.com/agent-teams-ai/agent-runtime/blob/4bdc93a43b58469f60ca10c0dca512824650c8ac/docs/architecture/agent-runtime-modular-research.md).
