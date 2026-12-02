@@ -10,6 +10,15 @@ summary: Relevant product, framework and infrastructure cohorts with honest audi
 
 This is a **research priority set**, not a scored league table. Existing research already supplies targeted lessons for most entries. Primary pages below were checked on 2026-11-03; rolling pages establish watchlist relevance only and must be pinned/refreshed during a real review. No new competitor runtime was installed or benchmarked for this draft.
 
+## Narrow release triage — 2026-12-02
+
+- **OpenHands OSS:** [v1.43.0](https://github.com/OpenHands/OpenHands/commit/d5d790823e468587e9e4d8517860ca8ef75aad6a) → [v1.47.0](https://github.com/OpenHands/OpenHands/commit/02f5e035cdcb08eb4df5bdc430a3553dfd07a720), November 29. [PR 20061](https://github.com/OpenHands/OpenHands/pull/20061), merge [be48abe](https://github.com/OpenHands/OpenHands/commit/be48abe2585a01b4ee666e71ba5c43c47fb63772), adds loopback Host/Origin HTTP and WebSocket guards; off-loopback and allowed-host behavior remain intentional. Patch and upstream tests inspected, not executed. Relevant to local authority ingress, not a general security audit or Enterprise result.
+- **CrewAI framework:** [1.15.45](https://github.com/crewAIInc/crewAI/commit/29311aeb08c5ec0079d95d1fad05f3b227518f52) → [1.15.47](https://github.com/crewAIInc/crewAI/commit/02b55fea7471c8f6f1efd3e9696ca29ddfab2313), November 30. The [1.15.46 release](https://github.com/crewAIInc/crewAI/releases/tag/1.15.46) records late-bound Flow persistence and typed state plus timeout/retry changes. Release-note discovery only, not a verified durable continuation or AMP claim.
+- **Dify:** [1.20.0](https://github.com/langgenius/dify/commit/7bef4e1b2dc21b2c694d3243425dd3fa6288f916), November 18; release notes describe human input notifications/verified forms, tracing and malware scanning. Relevant to OD-032, but not proof of exact-action execution fencing.
+- **Microsoft Agent Framework:** Python [1.26.0](https://github.com/microsoft/agent-framework/commit/4f2d146bda4a2068438406f394c65fda7effcff7), November 13; release notes describe experimental context labeling, scoped middleware example and Hyperlight cancellation/budget behavior. Component-only discovery.
+
+No edition-wide assessments or ratings change. LangSmith Deployment was not independently refreshed here. The [framework study](../studies/agent-runtime-framework-research.md) records a separate source-inspected approval-default fix relevant to OD-032. Next deeper review remains December 3 for residual due claims and February 1, 2027 for the full review.
+
 ## Narrow release triage — 2026-11-25
 
 Release-note evidence only, not source audit or deployment qualification:
