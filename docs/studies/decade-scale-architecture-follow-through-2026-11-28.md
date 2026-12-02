@@ -1980,6 +1980,45 @@ research model, provider selection, product contract or protection change.
   acceptance; no new contracts, source retries or protection edits.
 
 
+### Delivery delta — 2026-12-02, LMU resulting-main evidence
+
+- LMU [#28](https://github.com/agent-teams-ai/live-module-updates/pull/28),
+  [#26](https://github.com/agent-teams-ai/live-module-updates/pull/26) and
+  [#27](https://github.com/agent-teams-ai/live-module-updates/pull/27) merged
+  in that order. Their actual resulting main is
+  `8026557c135105115a8381fd50ed11f1d5b2f63f`.
+  Original [native](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46765144741/job/143063751102)
+  and [packed](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46765144786/job/143063751661)
+  job logs bind that source and report 129/129 and 49/49 passing tests,
+  with zero failures, skips, cancellations or todo. Repository admission
+  and the dynamic main workflow also succeeded.
+- LMU [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24)
+  is still Draft on that main, at
+  `75a59d33d496b3214e759c78a90d795680d9f2d2`.
+  Its original [native](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46774335035/job/143095748790)
+  and [packed](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46774335185/job/143095749490)
+  logs independently confirm exact-head 131/131 and 49/49 PASS with zero
+  failures, cancellations, skips or todo. This is private TEST preparation,
+  not accepted EF adoption or product H1/H2/H3. Keep the sequence:
+  EF #70 acceptance, EF #75 acceptance, accepted-source archive rebind,
+  and full consumer qualification. The separate maintainer exception
+  recorded by the LMU owner does not waive those prerequisites.
+- Engineering Foundation main `964366fc` retains the merged #507/#508
+  predecessor; its release and CodeQL succeeded. Its distinct current-main
+  [CI 46724456507](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/46724456507)
+  is not wholly green: original Windows integration
+  [job](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/46724456507/job/142938998166)
+  fails on installed TypeScript file containment, and two macOS jobs were
+  cancelled. Do not transfer the earlier merged-head 30/30 PASS to this
+  newer main or infer failed publication from that separate CI result.
+- The preceding Research `2de60ac0` passed all six original main jobs.
+  Central main and #501 exact head/base are unchanged; V16 defining ref
+  still returns 404, and the 21 active rulesets contain V14 but not V16.
+  No new independent approval or open review finding on Platform #70,
+  Runtime #269 or Central #500. No protected mutation, duplicate run,
+  new product contract or managed migration is claimed.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
