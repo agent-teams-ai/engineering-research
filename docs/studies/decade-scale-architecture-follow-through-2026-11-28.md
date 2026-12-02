@@ -2019,6 +2019,42 @@ research model, provider selection, product contract or protection change.
   new product contract or managed migration is claimed.
 
 
+### Delivery delta — 2026-12-02, protected V16 and new main revisions
+
+- The actual immutable V16 defining ref now points to
+  `3fd009bcff8378fa9529d3e8f7f1c2f58a4664d8` with active no-bypass
+  [source lock 28575056](https://github.com/agent-teams-ai/.github/rules/28575056).
+  [Defining run 46905739740](https://github.com/agent-teams-ai/.github/actions/runs/46905739740)
+  completed all three jobs (qualify, source and publish) successfully; V16
+  SUCCESS is genuinely published on the bound PR501 head `77bdf8a3`.
+  This supersedes the absent-ref observation, not consumer admission.
+- Central [#511](https://github.com/agent-teams-ai/.github/pull/511) then
+  advanced main to `8e7fa4dbd6d5c423a45c19f5d1f50e0f4159236d`.
+  The immutable [V16 target](https://github.com/agent-teams-ai/.github/blob/3fd009bcff8378fa9529d3e8f7f1c2f58a4664d8/scripts/runtime-admission-source-successor-v16-target.ts)
+  still binds exact base `5a6f97e4`. Preserve its historical successful
+  qualification; it is not current-base qualification. The existing owner
+  route is notified in [#501](https://github.com/agent-teams-ai/.github/pull/501#issuecomment-7350049213).
+  The five required predecessor checks and team approval remain in force.
+  No canary acceptance, protected-context transition or consumer activation
+  is inferred. Central #500 and #508 remain separate cohort deliveries.
+- Platform [#73](https://github.com/agent-teams-ai/agent-teams-platform/pull/73)
+  advanced main to `862b0f81dc24c4806b8a04b6aeb6218c9b6eb626`.
+  Existing [#70](https://github.com/agent-teams-ai/agent-teams-platform/pull/70)
+  is reconciled through a normal two-parent merge commit
+  `4dd08b6e1c0103e277067cc106c33822a0de31fd`, published by leased
+  fast-forward. All three original scoped PR paths remain; AGENTS.md is
+  byte-identical to main, and the new Management direction section is
+  preserved verbatim alongside the independent-product strategic boundary.
+  No accepted ADR, new ownership mapping, implementation or adoption
+  authority is selected. GitHub reports mergeable content but blocked merge;
+  fresh [PR CI 46912507664](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46912507664)
+  was queued on read. Do not transfer old-head checks or treat skipped
+  push-only Docs jobs as acceptance.
+- Retain actual H1/H2/H3, accepted EF artifacts and managed LMU qualification
+  as separately owned prerequisites. No ruleset, frozen source, other
+  executor branch, or new product contract was changed by this follow-through.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
