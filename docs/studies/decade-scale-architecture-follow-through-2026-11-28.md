@@ -2198,6 +2198,26 @@ retry, or change immutable sources. The permanent V15 installation and
 consumer admission remain outstanding.
 
 
+**Delivery evidence update — 2026-12-02, 21:12 UTC:** Research `be2ae3ac`
+completed all six exact-head jobs ([Docs](https://github.com/agent-teams-ai/engineering-research/actions/runs/46964847191),
+[Effect](https://github.com/agent-teams-ai/engineering-research/actions/runs/46964847204),
+[CodeQL](https://github.com/agent-teams-ai/engineering-research/actions/runs/46964846512)).
+Central #518 [attempt 3](https://github.com/agent-teams-ai/.github/actions/runs/46950271306/attempts/3)
+is terminal FAILURE on unchanged head `9a011e27` and base `d807964e`.
+Qualify passed, but the [source job](https://github.com/agent-teams-ai/.github/actions/runs/46950271306/job/143767848685)
+refused native evidence: run 46950253790/1 differed in `created` by one
+second (19:18:37Z versus 19:18:36Z); direct run readback reports the latter.
+The [publisher](https://github.com/agent-teams-ai/.github/actions/runs/46950271306/job/143768245398)
+refused a missing actual semantic digest. Unlike attempt 2, this is an
+actual native-evidence comparison failure, distinct from the earlier PR
+`updated_at` race. Routed exact evidence to the [existing owner](https://github.com/agent-teams-ai/.github/pull/517#issuecomment-7358972700);
+no retry, source rewrite or protection change. PR517 V15 status is SUCCESS,
+V4 remains FAILURE, and main has not moved. Orchestrator #111 head
+`0b0baa88` passed Architecture, Documentation, Dependency Review and
+OD-035 native research; its managed Docs check still fails. No consumer
+admission or independent approval is established by these observations.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
