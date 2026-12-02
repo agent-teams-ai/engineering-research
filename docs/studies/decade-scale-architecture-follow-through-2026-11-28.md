@@ -2123,6 +2123,43 @@ research model, provider selection, product contract or protection change.
   verification remain open.
 
 
+
+### Delivery delta — 2026-12-02, retained owner V15 installation route
+
+- The existing Central recovery owner has opened
+  [PR517](https://github.com/agent-teams-ai/.github/pull/517), exact head
+  `a5c2c269c9eb67fb958423ee434593be4d104910`, on the current protected
+  base `d807964e546c04a54174b01cd274336fcbfca960`. Its nine-path census
+  includes the V15 caller, retained admission-evidence workflow, scoped
+  transition code/tests, historical capture and installation records.
+  The proposed permanent owner corrects the non-default skipped-run case
+  and verified proof materialization. Hosted source/admission checks are
+  not all green; no installed V15 ruleset was observed. Keep this route
+  with its current owner; do not duplicate source or change protections.
+- The actual Central transition record remains four-null. Platform #70
+  [trusted authorization](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46938497364/job/143666355069)
+  and Runtime #269
+  [trusted authorization](https://github.com/agent-teams-ai/agent-runtime/actions/runs/46938214547/job/143665352462)
+  reject the same repository-4 generation and five qualification
+  coordinates before consumer execution. This is not a local product defect.
+  Central #500 and #508 remain on their older bases; do not rebind cohort
+  evidence before the authorized compatible reader transition.
+- Consolidation readback: the entire Platform #72 adoption-test blob
+  `98f887ee6f4dd195f139d960e882f2761bf6f598` is identical in #70 at
+  `9f39e483`. Orchestrator #117's decision index blob
+  `a3283edbd6b14b305774b464c9c21912afa0edaf` is identical in #111 at
+  `08a29746`; every nonblank line of its OD-012 is retained there except
+  one heading whose level changed. The additional I0/I1 planning is
+  separately owned, not an adopted public contract. Both predecessor PRs
+  are closed unmerged; use their current owner routes, not duplicate PRs.
+- Research `7ee73fd9` completed all six actual main checks:
+  [Portable Docs](https://github.com/agent-teams-ai/engineering-research/actions/runs/46936401161),
+  [Effect diagnostics](https://github.com/agent-teams-ai/engineering-research/actions/runs/46936401270)
+  and [four CodeQL jobs](https://github.com/agent-teams-ai/engineering-research/actions/runs/46936391886).
+  Neither this result nor retained owner preparation grants managed
+  admission, H1/H2/H3, or product E2E acceptance.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
