@@ -2083,6 +2083,83 @@ research model, provider selection, product contract or protection change.
   product contract, protected mutation or managed migration is claimed.
 
 
+
+### Delivery delta — 2026-12-02, PR501 publication and owner-branch reconciliation
+
+- Central [#501](https://github.com/agent-teams-ai/.github/pull/501) is actually
+  merged at `ab5ad30ec32ff178b153170a052767ed67cc428c` (16:57 UTC).
+  The positive canary [#512](https://github.com/agent-teams-ai/.github/pull/512)
+  was closed unmerged. Its V17 [source run 46924877292](https://github.com/agent-teams-ai/.github/actions/runs/46924877292)
+  passed all three jobs, but its [V4 run 46925524464](https://github.com/agent-teams-ai/.github/actions/runs/46925524464/job/143619037109)
+  failed with `Required main scope drift`; do not count that as a full
+  protected-canary acceptance. The merged PR501 head also retained V4 FAILURE.
+  Actual Central main `d807964e546c04a54174b01cd274336fcbfca960` contains
+  [the four-null transition record](https://github.com/agent-teams-ai/.github/blob/d807964e546c04a54174b01cd274336fcbfca960/governance/docs-b304-policy-transition.json)
+  and two subsequent ecosystem-document commits; ordinary CI and Node24
+  on this main passed. No consumer authorization is granted by that record.
+  Protect main again requires V4 and its other four contexts and team approval.
+  Keep the actual policy transition and EF #508 / Platform #500 separate;
+  neither candidate is yet admitted.
+- [Platform #70](https://github.com/agent-teams-ai/agent-teams-platform/pull/70)
+  is reconciled on main `3fcfb91afdf6a66967f1130887fe2279af601576` at
+  [`9f39e483`](https://github.com/agent-teams-ai/agent-teams-platform/commit/9f39e4830bfe9d7db2002779c7ff24fedf655ff1).
+  Both the 29-line selected strategic boundary and main's frontend/
+  Management/UI Foundation ownership section are preserved exactly.
+  The other two scoped blobs are unchanged; three files, +416/-12 versus
+  main. No new authority, contract or production implementation.
+- [Runtime #269](https://github.com/agent-teams-ai/agent-runtime/pull/269)
+  is reconciled on main `2e4d132ada51aaaf6a8e6c62e7b9f29408d88acb` at
+  [`40d104d9`](https://github.com/agent-teams-ai/agent-runtime/commit/40d104d978ba57e19c38cbcb7a5e582c7dc088ce).
+  The main README product-map change is preserved and the original
+  architecture-plan blob is unchanged; one Markdown file, +40/-0.
+  Both branch updates were leased fast-forwards with ordinary two-parent
+  commits and exact-head self-review comments. Fresh PR checks and independent
+  approval remain required; skipped push-only Docs jobs are not qualification.
+- Research `930d0774` has five observed actual successful main jobs
+  ([Portable Docs](https://github.com/agent-teams-ai/engineering-research/actions/runs/46926192995)
+  and [four CodeQL jobs](https://github.com/agent-teams-ai/engineering-research/actions/runs/46926191116)).
+  No additional model, protection mutation or new acceptance criterion.
+  The original owner-local managed adoption, H1/H2/H3 and resulting-main
+  verification remain open.
+
+
+
+### Delivery delta — 2026-12-02, retained owner V15 installation route
+
+- The existing Central recovery owner has opened
+  [PR517](https://github.com/agent-teams-ai/.github/pull/517), exact head
+  `a5c2c269c9eb67fb958423ee434593be4d104910`, on the current protected
+  base `d807964e546c04a54174b01cd274336fcbfca960`. Its nine-path census
+  includes the V15 caller, retained admission-evidence workflow, scoped
+  transition code/tests, historical capture and installation records.
+  The proposed permanent owner corrects the non-default skipped-run case
+  and verified proof materialization. Hosted source/admission checks are
+  not all green; no installed V15 ruleset was observed. Keep this route
+  with its current owner; do not duplicate source or change protections.
+- The actual Central transition record remains four-null. Platform #70
+  [trusted authorization](https://github.com/agent-teams-ai/agent-teams-platform/actions/runs/46938497364/job/143666355069)
+  and Runtime #269
+  [trusted authorization](https://github.com/agent-teams-ai/agent-runtime/actions/runs/46938214547/job/143665352462)
+  reject the same repository-4 generation and five qualification
+  coordinates before consumer execution. This is not a local product defect.
+  Central #500 and #508 remain on their older bases; do not rebind cohort
+  evidence before the authorized compatible reader transition.
+- Consolidation readback: the entire Platform #72 adoption-test blob
+  `98f887ee6f4dd195f139d960e882f2761bf6f598` is identical in #70 at
+  `9f39e483`. Orchestrator #117's decision index blob
+  `a3283edbd6b14b305774b464c9c21912afa0edaf` is identical in #111 at
+  `08a29746`; every nonblank line of its OD-012 is retained there except
+  one heading whose level changed. The additional I0/I1 planning is
+  separately owned, not an adopted public contract. Both predecessor PRs
+  are closed unmerged; use their current owner routes, not duplicate PRs.
+- Research `7ee73fd9` completed all six actual main checks:
+  [Portable Docs](https://github.com/agent-teams-ai/engineering-research/actions/runs/46936401161),
+  [Effect diagnostics](https://github.com/agent-teams-ai/engineering-research/actions/runs/46936401270)
+  and [four CodeQL jobs](https://github.com/agent-teams-ai/engineering-research/actions/runs/46936391886).
+  Neither this result nor retained owner preparation grants managed
+  admission, H1/H2/H3, or product E2E acceptance.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
