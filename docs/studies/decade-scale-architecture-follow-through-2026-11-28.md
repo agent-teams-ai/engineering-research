@@ -2160,6 +2160,24 @@ research model, provider selection, product contract or protection change.
   admission, H1/H2/H3, or product E2E acceptance.
 
 
+**Later evidence — 2026-12-02:** The immutable V15 source now exists at
+`7a9a6797f9dbb33a313e4e6b9d4558bf376655b3` under active
+[no-bypass lock 28593616](https://github.com/agent-teams-ai/.github/rules/28593616).
+The original [defining run 46947103298](https://github.com/agent-teams-ai/.github/actions/runs/46947103298)
+passed qualify/source/publish (3/3), and V15 SUCCESS is published on the
+exact PR517 head. PR517 is still open; V4 is FAILURE. This supersedes the
+earlier absence of the source lock, not the outstanding positive/negative
+canaries, protected installation, policy activation or cohort admission.
+Platform #70 Architecture and Node26 passed on `9f39e483`; Runtime #269
+on `40d104d9` passed its Linux/product and PostgreSQL durability lanes,
+but [CI 46938213055](https://github.com/agent-teams-ai/agent-runtime/actions/runs/46938213055)
+failed the macOS aggregate because its helper was abandoned before any
+steps. One isolated retry of that cancelled helper was accepted; no
+test or gate was changed. Independent approvals and trusted Docs remain
+outstanding. Research `d30a75bf` completed its three original workflows
+successfully.
+
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
