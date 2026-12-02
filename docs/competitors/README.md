@@ -25,7 +25,6 @@ Grouped by research purpose.
 ### Comparison and follow-up
 
 - [Paradev targeted source audit — 2026-12-02](competitor-watchlist.md#paradev-targeted-source-audit-2026-12-02) — Pinned workspace, Temporal, task/agent/channel, remote host, mobile, review, sync and integration patterns; critical transfer register and owner routes, not an adoption or capacity claim.
-
 - [Technical Comparison](technical-comparison.md) — Thirty-criterion evidence matrix and explicitly scoped architecture comparison views.
 - [Paperclip targeted triage — 2026-11-18](paperclip-2026-11-18-triage.md) — Incremental cursor and queue implementation changes, reported simulated-load results, owner-plan and watchlist reconciliation; historical scores remain untouched.
 - [Competitor Watchlist](competitor-watchlist.md) — Relevant product, framework and infrastructure cohorts with honest audit status.
