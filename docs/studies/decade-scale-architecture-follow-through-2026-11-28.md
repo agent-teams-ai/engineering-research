@@ -2244,6 +2244,23 @@ without a separate self-approval; it does not waive managed Docs or any
 other acceptance condition. No consumer PR merge, duplicate retry,
 additional research model, or competing Central mutation was made.
 
+**Delivery evidence update — 2026-12-02, 23:34 UTC (2026-12-03 EET):**
+The Central owner opened [finite V18 installer #519](https://github.com/agent-teams-ai/.github/pull/519),
+Draft head `ad748337b64108975de082142e3be195ffa77f26` on `d807964e`.
+It proposes the bounded pnpm runtime correction and carries the reviewed
+V15 recovery behavior without rewriting frozen V15 source. Exact-head
+[native CI 46992527113](https://github.com/agent-teams-ai/.github/actions/runs/46992527113)
+and [Node24 46992527054](https://github.com/agent-teams-ai/.github/actions/runs/46992527054)
+are terminal SUCCESS. V18 is not yet bound, protected or qualified; no
+V18 immutable ruleset exists. V15 #517 remains open with V4 FAILURE and
+Central main is unchanged. Do not treat #519 as a consumer authorization
+or a completed exchange, nor start another competing source transition.
+The three consumer heads/bases are unchanged; managed Docs remains FAILURE.
+The Platform owner-review rule itself does not list a required Docs status,
+but the explicit delivery acceptance still requires genuine managed Docs;
+no owner bypass is authorized for that failure. Prior Research revision
+`bfa4be29` passed all six jobs. No additional architecture decision is made.
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
