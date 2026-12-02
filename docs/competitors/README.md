@@ -27,6 +27,7 @@ Grouped by research purpose.
 - [Technical Comparison](technical-comparison.md) — Thirty-criterion evidence matrix and explicitly scoped architecture comparison views.
 - [Paperclip targeted triage — 2026-11-18](paperclip-2026-11-18-triage.md) — Incremental cursor and queue implementation changes, reported simulated-load results, owner-plan and watchlist reconciliation; historical scores remain untouched.
 - [Competitor Watchlist](competitor-watchlist.md) — Relevant product, framework and infrastructure cohorts with honest audit status.
+- [Paradev targeted source audit — 2026-12-02](competitor-watchlist.md#paradev-targeted-source-audit-2026-12-02) — Pinned persistent agents, delegation, Temporal, runtime, remote/cloud hosts, mobile UI and extension examples; critical owner mapping, no executed benchmark or adoption.
 - [AgentField targeted source audit — 2026-11-30](competitor-watchlist.md#agentfield-targeted-source-audit-2026-11-30) — Pinned control-plane and harness patterns, failure modes, acceptance cases and owner routes; no executed competitor tests or new adoption.
 - [AgentField deeper verification — 2026-11-30](competitor-watchlist.md#agentfield-deeper-verification-2026-11-30) — Eight executed isolated probes, exact replay/routing/security/approval findings, further owner-local acceptance research.
 - [AgentField evidence reconciliation and owner gap review](competitor-watchlist.md#agentfield-evidence-reconciliation-and-owner-gap-review-2026-11-30) — Current owner evidence and residual experiments.
