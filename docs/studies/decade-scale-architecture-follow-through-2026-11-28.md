@@ -2295,6 +2295,31 @@ threads. Their mandatory delivery condition, managed Docs, is still
 FAILURE; no consumer mutation or retry was performed. Research
 `f6d969df` completed all six original main jobs successfully.
 
+**Delivery evidence update — 2026-12-03:**
+Central [#519](https://github.com/agent-teams-ai/.github/pull/519) is now
+merged; actual main is [`9d52bdf646d3c36d96c19b605928bf5f55154fff`](https://github.com/agent-teams-ai/.github/commit/9d52bdf646d3c36d96c19b605928bf5f55154fff),
+parent `d807964e`, attributed to `777genius`. Exact main push
+[CI 47014149879](https://github.com/agent-teams-ai/.github/actions/runs/47014149879)
+and [Node24 47014150105](https://github.com/agent-teams-ai/.github/actions/runs/47014150105)
+are terminal SUCCESS. The current Protect main rule requires V18 in place
+of V4, and retains native admission evidence and review. This installation
+did not change consumer cohort selection: live policy row 4 is still
+Orchestrator desired generation 3 / observed generation 2 at b304.
+
+The separate Central owner has opened [#524](https://github.com/agent-teams-ai/.github/pull/524)
+for policy 3.3 and the patched executor. Its exact draft head
+`1a31e620c4f6135c931c159193a6a4097bffc7ea` fails native CI on both lanes:
+the existing install-order test does not recognize the new explicit
+`DOCS_COHORT_PNPM_CURRENT_BIN` invocation. The source and actual failure
+were routed to the existing owner in [comment 7365592142](https://github.com/agent-teams-ai/.github/pull/524#issuecomment-7365592142).
+These are #524 PR runs, not failures of the installed #519 main push.
+V18 does not qualify this further executable-source change.
+
+The three consumer PR heads and live bases remain unchanged, and their
+managed Docs checks still fail. No consumer merge, duplicate retry,
+new product contract or competing Central branch/source mutation was made.
+Research `229334c9` previously completed six jobs successfully.
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
