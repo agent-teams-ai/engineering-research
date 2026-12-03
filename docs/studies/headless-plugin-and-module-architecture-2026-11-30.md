@@ -16,6 +16,11 @@ dependent plugin growth, then qualify one useful joined journey. It updates
 the existing PF register and owner routes; it creates no second delivery plan,
 accepted decision, runtime, shared resolver or additional release gate.
 
+The targeted [Loom/Dictator follow-up of 2026-12-04](../competitors/loom-dictator-live-customization-2026-12-04.md)
+adds authoring/customization evidence and a bounded owner handoff. See the
+[PF checkpoint](#loomdictator-targeted-evidence-checkpoint-2026-12-04);
+it does not refresh the earlier source identities or qualify a new runtime.
+
 ### Read the applicable owner state first
 
 | Source inspected | What is available | What this does not establish |
@@ -2705,6 +2710,24 @@ not supersede accepted ADRs.
 | PF-13 / P2 | General solving, side-by-side versions and incremental catalog planning (R94, R104–107, R131–138) | D; current one-version scoped profile recommended | Benchmark bounded vs reusable solver at measured branching pressure; reverse closure vs full recompute; distinct state/authority for multi-version | Only if current qualified profile cannot represent real valid graph or misses measured budget; EF/Host |
 | PF-14 / P2 | Ecosystem operations and diagnostics (R43–47, R57–60, R79–83, R90, R114–115, R143–145) | D; minimum safety/recovery belongs to P0/P1, advanced automation not selected | Actual maintainer/support workflow, pairwise conflict, dependency-safe disable, active revocation and repair | Measured author/support volume or concrete catalog threat; existing catalog, Host and Foundation owners |
 | PF-15 / P2 | Scale experiments (R24–28, R34–35, R53–54, R136–138) | D; no catalog/installation throughput established | 10k/100k metadata catalog versus 10/100/1k installed sets; deep, wide, sparse, hub and adversarial shapes; cold/warm, p95, RSS and impact | After first planner and comparable baseline; EF/Host/GM; no numerical promise from design |
+
+### Loom/Dictator targeted evidence checkpoint, 2026-12-04
+
+The [full source dossier](../competitors/loom-dictator-live-customization-2026-12-04.md)
+adds an authoring and release-customization baseline to PF-07/08/09/14. It
+preserves the integrated Telegram cohort separately from later standalone
+sources and records no executed competitor benchmark. Existing LMU external
+author and installed lifecycle evidence remains valid within its cited scope.
+The selected next witness is data-only Configure in existing composed-document
+TEST Hosts: exact checked candidate, edit/preview freshness, current owner basis
+and bounded session-only retention. Implementation/E2E evidence is pending;
+this does not qualify arbitrary code, durable restart or a product editor.
+
+The eight conditional priorities reuse PF-04/10 for trust/execution,
+PF-05/09 for work/data/recovery and renewal, and PF-02/12/14 for provenance and
+incompatible-host repair. Frontend/OD-042 owns product renderer/recovery;
+UI Foundation owns neutral interactions. Existing A–J/E0–E6 owner plans retain
+delivery authority. No new PF IDs, global gate or parallel roadmap is added.
 
 Owner routes and counterevidence: the [accepted GM CMS package/contract
 rules](https://github.com/agent-teams-ai/get-modular/blob/main/docs/architecture/common-assembly.md#module-packages-and-contracts)
