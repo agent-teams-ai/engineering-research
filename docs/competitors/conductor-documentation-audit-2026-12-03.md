@@ -87,7 +87,9 @@ changes no score.
 - Local processes stop when the Mac sleeps. Cloud workspaces sleep after 20
   idle minutes, live at most 23 h 50 min, and an interrupted turn must be
   resent [D]. The API advises waiting for `working` before trusting `idle` [D].
-  App crash recovery is not documented.
+  The changelog reports automatic recovery when its background service stops
+  unexpectedly and fixes to surviving background processes [C]. Those notes
+  do not establish the outcome of every interrupted agent operation.
 
 ### Strengths worth studying
 
@@ -106,9 +108,14 @@ changes no score.
 | CO-R2 | Port separation is advisory, and escaped descendants can keep ports | [D] |
 | CO-R3 | Revert is destructive and unsafe with concurrent chats in one workspace | [D] |
 | CO-R4 | Archive of dirty or unpushed work is undefined | [D] absence |
-| CO-R5 | No sandbox locally; recovery after interruption is manual | [D] |
+| CO-R5 | No sandbox locally; cloud sleep or lifetime interruption requires resending the turn, while background-service recovery is documented separately | [D][C] |
 
 ### Coverage against our current owner decisions
+
+Covered means coverage in the cited design or contract, not executed product
+qualification. Gaps below are bounded owner questions or acceptance refinements;
+absence from inspected Conductor documentation does not prove actual data loss
+or absence of recovery behavior.
 
 | Conductor item | Ours | Evidence (ours) |
 | --- | --- | --- |
@@ -149,10 +156,17 @@ the gap is real:
    or a conflict invalidates them. Scenario: Work A and Work B complete from
    the same base; after A merges, B's candidate still passes its gates though it
    no longer applies cleanly.
-5. **CO-G5 No silent discard on release.** Owner: Workspace Registry. Release
-   refuses, snapshots or requires explicit disposal when the allocation has
-   uncommitted or unpushed changes. Scenario: release an allocation with a
-   dirty tree and an unpushed commit, then look for a durable copy.
+5. **CO-G5 No silent discard on release.** Owner: Workspace Registry, through
+   ADR-0062's existing allocation and cleanup boundary. Bind cleanup to the
+   immutable allocation identity and generation; a stale holder cannot remove
+   a replacement's output. Classify material as retained, disposable or unknown
+   under an explicit policy, including untracked files and detached commits.
+   Unknown disposition holds cleanup and reports debt; it does not require a
+   new backup service. Preserve selected output within the promised failure
+   scope, or obtain explicit disposal authority. Do not automatically export
+   ignored files that may contain secrets. Scenario: a stale cleanup races a
+   replacement allocation with dirty files and an unpushed or detached commit;
+   verify retained material and refusal to delete the replacement.
 
 **Limits.** No Conductor code, binary or service was exercised. Claims may be
 stale or aspirational, and undocumented behavior may exist. The cloud mode
