@@ -33,7 +33,7 @@ changes here.
 agent-runtime `origin/main`
 [`2e4d132a`](https://github.com/agent-teams-ai/agent-runtime/tree/2e4d132a),
 this repository at `a88eec6`. Owner changes proposed today in open pull requests
-count as covered where named: OD-049 (trigger-originated Work), OD-050
+count as routed proposals where named, not accepted or implemented coverage: OD-049 (trigger-originated Work), OD-050
 (execution-directory allocation), OD-051 (turn revert), additions to OD-012,
 OD-027, OD-032 and OD-043, runtime ADR-0092 (turn liveness) and the runtime
 agent-reachable credential qualification spike. They come from the
@@ -143,9 +143,11 @@ pinned commit.
   kept or excluded with a written reason
   (`server/src/services/heartbeat/session-fingerprint-inputs.ts:1-80`).
 - **Steering [S][D].** A comment saved during an active provider turn can be
-  steered into it. The run row is locked, the provider acknowledgement recorded
-  and the queued entry removed in one transaction; a timeout is an uncertain
-  delivery (`server/src/services/queued-comment-steering.ts:5-24`). Without
+  steered into it. The inspected delivery helper checks for a retained
+  acknowledgement before sending and supplies an acknowledgement-reconciliation
+  callback. An attempted timeout is uncertain
+  (`server/src/services/queued-comment-steering.ts:5-28`). These lines alone do
+  not prove atomicity of provider delivery and queue removal. Without
   steering support the composer offers interrupt
   (`doc/heartbeat-internals.md:273-286`).
 - **Acknowledged stop [S].** A stop during preparation counts only when retained
@@ -233,11 +235,13 @@ pinned commit.
 1. **Approval revision race [S].** `requestRevision` and `resubmit` check the
    status outside the write and update `WHERE id` with no status predicate
    (`server/src/services/approvals.ts:89-130`); only approve and reject use a
-   compare-and-swap. [I] Scenario: board user A approves a `hire_agent`
-   approval and the agent is created; B's revision request, already past its
-   check, overwrites the status; the requester resubmits and a second approval
-   creates a duplicate agent with a duplicate budget. The same race lets
-   `resubmit` revive a cancelled approval.
+   compare-and-swap. [I] A stale revision or resubmission write can overwrite
+   an intervening resolved status. Downstream consequences depend on the hire
+   lifecycle path: it distinguishes activation of an existing pending agent
+   from legacy payloads that create one
+   (`server/src/modules/agent-lifecycle/adapters/approvals.ts`). Duplicate
+   creation or budget effects were not reproduced and are not established for
+   every hire approval.
 2. **Rejected requester is never woken [S].** Reject wakes only stalled review
    paths and request-revision wakes nobody
    (`server/src/routes/approvals.ts:580-648`), unlike approve and cancel. An
@@ -278,12 +282,17 @@ pinned commit.
 
 ### Coverage against our current owner decisions
 
+Covered refers to the cited design or contract only. Open ODs and PRs are
+unaccepted proposals; none is implementation or qualification evidence. Gap
+means the bounded decision or acceptance witness identified by this source
+review, not proof that the entire capability is absent.
+
 | Paperclip capability | Our owner decision | Status |
 | --- | --- | --- |
 | Hierarchy grants assignment authority | Agent Organization context: hierarchy grants nothing; ADR-0044, ADR-0101 | deliberately different |
 | Agent hiring, agents creating agents | ADR-0100 user-curated library; OD-012 human-only governance addition | covered / deliberately different |
-| Routines and webhooks | OD-049 | covered (open PR) |
-| Delegation depth and fan-out | OD-033 | covered (open OD) |
+| Routines and webhooks | OD-049 | routed proposal (open PR) |
+| Delegation depth and fan-out | OD-033 | open owner question |
 | Budget policies and soft or hard limits | ADR-0045, OD-024 | covered |
 | What a hard-limit breach does to running work and how it resumes | ADR-0045 ("consumes governance decisions when admitting or continuing work"), ADR-0080 restriction sources (Project only) | **partial — gap P-1** |
 | Approval outcomes, target staleness, continuation of the requester | OD-032 deferred approval research; question-mechanism research (2026-11-22); OD-012 | **partial — gap P-2** |
@@ -298,9 +307,9 @@ pinned commit.
 | Team or agent export and import across tenants | ADR-0100 and OD-044 in-tenant copies only | gap, deferred until sharing is in scope (P-9) |
 | Stop needs positive evidence; replay needs evidence | Runtime ADR-0006, ADR-0010, ADR-0091; ADR-0101 | covered (stricter) |
 | Tool approval during a turn | `runtime-boundary.md`, runtime ADR-0091 | covered |
-| Run credential after run end | Runtime credential qualification spike; ADR-0079 cutoff | covered (open PR); defect 4 is a test case |
+| Run credential after run end | Runtime credential qualification spike; ADR-0079 cutoff | routed qualification proposal (open PR); defect 4 is a test case |
 | Extension manifests as requests; installing is not granting | ADR-0095 | covered |
-| Skill and MCP tool drift quarantine | OD-043 addition | covered (open PR) |
+| Skill and MCP tool drift quarantine | OD-043 addition | routed proposal (open PR) |
 | Plugin DB migrations, timed purge on uninstall, agent-authored skills by default | ADR-0095; OD-043 and OD-012 additions | deliberately different |
 | Agent keypair in run environment; account-pool fallback; mutable instruction files | ADR-0090 no account fallback; ADR-0100 immutable versions | deliberately different — do not adopt |
 | Connectors and chat channels | ADR-0074, OD-034 | deliberately deferred; see P-3 note |
@@ -323,24 +332,32 @@ to the approving human, and holds that one source cannot clear for another.
 
 **P-2. Approval outcomes and agent capability requests** (Approval Management
 with Access Control; extends OD-032's approval research and OD-012 Q06). Every
-terminal outcome — approve, reject, revise, expire, cancel, target gone — must
-owe a durable continuation to the requesting Run or Work. A pending approval
+terminal outcome — approve, reject, expire, cancel, target gone — needs an
+outcome-specific durable continuation or settlement for the requesting Run or
+Work. A revision request is nonterminal and notifies the requester without
+implying authorization to resume; a gone target settles without starting new
+work. A pending approval
 must lapse when its target Work completes or is cancelled. Every transition,
 including revise and resubmit, needs a compare-and-swap (Paperclip defects 1–3).
 The same contract should cover an agent asking a human for a missing tool
 profile, credential binding or, later, a connection: addressed to an eligible
 human, never self-approvable, deduplicated per Work, expiring on close or
-reassignment, with grant and continuation committed together and declines
-remembered. No connector work is required.
+reassignment, with declines remembered. The authority owner commits its grant
+or approval durably and hands off a keyed continuation through the existing
+owner-local outbox/inbox route. The receiving owner reconciles it idempotently;
+no cross-context database transaction or new coordinator is implied. No
+connector work is required.
 
 **P-3. Source-trust containment** (Policy and Risk with Work Coordination and
-Agent Context; new small OD, referenced from OD-028, OD-012 and OD-049). Work
-that originates from or ingests untrusted input should run with narrower
-effective authority, pass that to its descendants and keep its output from
-higher-trust agents' context until a reviewer promotes a sanitized artifact.
-The receiving side belongs here too: an Agent may accept only human-directed
-work, and queued or coalesced input keeps per-item author provenance and is
-reauthorized at delivery. Scenario: an OD-049 trigger reviews an outside pull
+Agent Context; new small OD, referenced from OD-028, OD-012 and OD-049). An
+owner-selected low-trust profile narrows effective authority and preserves
+provenance and non-escalation through descendants. Apply quarantine where the
+risk profile requires it; ordinary input does not automatically require a
+human review per item. Policy may permit bounded machine consumption, while
+summarizing or sanitizing output never grants it stronger authority. The
+receiving side belongs here too: a consumer may select human-directed-only
+work, while authorized agent-to-agent work remains supported. Queued or
+coalesced input keeps per-item provenance and is reauthorized at delivery. Scenario: an OD-049 trigger reviews an outside pull
 request carrying an injection; the Run keeps the trigger owner's full grants and
 edits a shared instruction module, or a lead agent reads its "summary" as
 trusted context. When OD-034 lifts the connector deferral, unlinked external
@@ -360,8 +377,9 @@ retries (ADR-0006, ADR-0010); this is distinct from ADR-0092 liveness budgets.
 
 **P-5. Durable per-Agent working memory** (new OD extending the
 `extension-points.md` Memory section; Orchestrator owns scope, runtime
-materializes). ADR-0100 makes Agents persistent, but each Run starts without the
-Agent's own notes, and OD-050 releases execution directories. Scenario: a
+materializes). ADR-0100 makes Agents persistent, but the cited accepted
+contracts do not yet define durable per-Agent working notes, and proposed
+OD-050 addresses release of execution directories. Scenario: a
 reviewer Agent records conventions in Run 1 and Run 2 has lost them; users
 either edit the definition, bumping its immutable version and every Team that
 pins it, or agents write notes into the repository. The decision must settle
@@ -372,7 +390,7 @@ occupancy avoids Paperclip's last-writer-wins loss.
 
 **P-6. Steering into an active turn** (runtime ADR-0091 extension with OD-026).
 ADR-0091 offers one active operation, a queue and interrupt. A correction to a
-long turn either waits or forces an interrupt that discards progress. A
+long turn either waits or requires interrupting execution. A
 qualified, operation-bound steer needs a capability flag, an uncertain outcome
 on timeout, atomic consume-versus-queue, fallback to the queue, and refusal of
 cross-principal steering by default.
