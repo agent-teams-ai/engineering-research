@@ -138,9 +138,13 @@ Proposals for owner review, each with the smallest scenario that would show
 the gap is real:
 
 1. **CO-G1 Per-allocation resource envelope.** Owners: Workspace Registry with
-   `ar`. Give each workspace allocation a port block, environment and named
-   local resources, released with cleanup. Scenario: two allocations of one
-   project both start a dev server on port 3000 against one local database.
+   `ar`. Where a project needs them, an allocation may declare ports, environment
+   and named local resources, released through its existing cleanup owner.
+   Filesystem-only work needs no mandatory resource service. Naming or a
+   namespace convention does not enforce isolation; qualify the actual binding
+   and release mechanism for each claimed resource. Scenario: two allocations
+   start development servers against a shared local database; identify which
+   resources are isolated, shared deliberately or refused.
 2. **CO-G2 Preparation command trust.** Owners: Policy and Risk with Workspace
    Registry. Treat preparation and cleanup commands as versioned, authorized
    configuration; an agent's change to them follows the human-only governance
@@ -152,10 +156,13 @@ the gap is real:
    reverts. Scenario: revert turn 3 of 5 in a shared allocation where two
    participants wrote files.
 4. **CO-G4 Integration semantics.** Owners: Work Coordination (OD-027) with
-   Workspace Registry. Completion candidates record their base, and base drift
-   or a conflict invalidates them. Scenario: Work A and Work B complete from
-   the same base; after A merges, B's candidate still passes its gates though it
-   no longer applies cleanly.
+   Workspace Registry. Completion candidates bind the evaluated base, artifact
+   and relevant prerequisites. Base drift triggers owner-policy revalidation;
+   invalidate affected stale evidence or refuse conflicting integration, rather
+   than automatically invalidating unchanged artifacts or rerunning every
+   gate. Scenario: Work A and Work B complete from the same base; after A
+   merges, check B against the new integration target and retain only evidence
+   whose inputs remain valid.
 5. **CO-G5 No silent discard on release.** Owner: Workspace Registry, through
    ADR-0062's existing allocation and cleanup boundary. Bind cleanup to the
    immutable allocation identity and generation; a stale holder cannot remove
