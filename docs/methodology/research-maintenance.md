@@ -62,6 +62,46 @@ existing studies and open PRs (including enterprise execution research)
 against the current owner plans; do not start redundant research merely
 because a prior conclusion is not yet implemented.
 
+## Critical research and late-refactor prevention
+
+Owner direction, 2026-12-03: use research to prevent expensive architectural mistakes, not to maximize competitor feature parity, research volume or ADR count. This is an ordinary engineering practice, not an extra admission gate. Apply it proportionally to substantive choices in the new Agent Teams products; legacy implementations are compatibility/reference evidence only when the task calls for them.
+
+### Select the question before the solution
+
+Start with the current owner plan, accepted decisions, actual code and open PR diffs at exact revisions. Check existing studies and finding IDs before calling something missing. Rank questions by affected guarantee, plausible applicability and the cost of changing it after implementation. Pay particular attention to serious historical and open incidents involving lost or repeated work, wrong authority or disclosure, failed cancellation/recovery, stalled teams, overload, runaway spend, data/version migration and extension trust. An old, fixed incident can be more valuable than a popular new feature. Votes, comments and issue labels are discovery signals, not severity or correctness evidence.
+
+Use the current [competitor watchlist](../competitors/competitor-watchlist.md) and dossiers to select relevant products (including Multica, Paperclip, OpenClaw/OpenCloud when their exact identities and applicability are established, Conductor and others); compare appropriate reference infrastructure and frameworks as well. Do not force a full comparison of every project or assume the vendor's selected approach fits our deployment profiles. One carefully investigated failure with a concrete owner-local consequence is more useful than a broad feature inventory.
+
+### Investigate, challenge and route
+
+1. Read the original report and its conditions, maintainer discussion, actual fix/PR and available tests or release evidence. Separate symptom, suspected cause, verified cause and current fix status; report inaccessible evidence and remaining uncertainty. Never treat a maintainer assertion, a contributor PR description, a passing narrow check or a closed issue as proof of an invariant.
+2. Compare current accepted Agent Teams design and implementation evidence with at least one materially different approach when credible. Include reuse/no change and the smallest adequate design; compare more alternatives for consequential choices. Identify the strongest counterexample, tradeoffs, assumptions, scope, compatibility and migration effects. Cite primary issue/PR URLs, immutable commit/path (and line or section when helpful), version/configuration, scenario and observation date; distinguish inspected source/tests, reported behavior, independently executed evidence, inference and unknown. Keep the [evaluation method](evaluation-methodology.md) for cross-product scores; do not confuse target quality with deployed behavior.
+3. Challenge the diagnosis and evidence first; then challenge necessity, proportionality, ownership and cost of the recommendation. Label self-critique and independent review honestly; keep existing independent-review obligations for disputed or substantial recommendations. No required number of sources or new approval ritual follows from this guidance. If evidence is weak, retain an explicit question and a small next investigation instead of selecting a detailed design.
+4. Route the finding to its existing owner: already covered (cite the invariant and missing proof, if any); minimal proposed invariant/direction; unresolved open question; defer/reject with rationale; or an accepted choice only when supported by its recorded authority. For irreversible early choices, propose the smallest durable invariant and a rejecting acceptance case before the affected schema, identity, protocol or public boundary is frozen. For reversible internal algorithms, leave implementation choices open until real evidence justifies them.
+
+### Compact decision record
+
+For a material finding, adapt the following outline in ordinary Markdown; omit inapplicable items with a reason, rather than forcing a new document or schema.
+
+| Item | What to record |
+| --- | --- |
+| Question and consequence | Affected user guarantee, profile, owner and exact current baseline; why it matters now |
+| Evidence | Primary sources, pinned revisions, scenario, evidence class, fix status, strongest contrary evidence and unknowns |
+| Alternatives and recommendation | Existing approach/reuse, smallest credible alternative, other viable choices; conditional preference and why |
+| Scores | U (confidence in fitness), N (expected reliability within declared scope), C (implementation and maintenance complexity), integer 1–10; brief justification for each and separate evidence/estimate uncertainty |
+| Priority and late-change exposure | P0 before offering the affected safety/correctness guarantee; P1 before freezing a costly durable/public boundary; P2 incremental; describe what would need migration or refactoring and why; no automatic global gate |
+| Disposition and next evidence | Already covered/prove, proposal, open question, defer/reject or owner-accepted; smallest falsifying scenario, owning record, dependencies and next step |
+
+Follow the organization [owner-facing architecture decision format](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#owner-facing-architecture-decisions-and-estimates) for substantive unresolved choices, including scoped production/test LOC and engineer-day ranges when estimable. Low-confidence estimates may be explicitly provisional or unknown pending a named spike. U and N are higher-is-better, C higher-is-more-complex; 1–3 means low, 4–6 limited/moderate, 7–8 strong/high and 9–10 exceptional/very high within the named dimension. State why the band fits, especially if the evidence is indirect. U is not statistical probability, N is not a measured SLA, and C is not a penalty to average into a reliability score. Unknown is not zero. A high score cannot override counterevidence, an accepted owner constraint or an unmet safety guarantee. Severity and late-change cost are separate from confidence; do not invent precision or change the existing 30-criterion product rubric.
+
+Example (hypothetical, not a finding): a completed remote action loses its response and is retried after agent replacement. If our existing durable intent and reconciliation contract prevents a duplicate in this scenario, keep the design and add the missing owner-local proof. If the logical action identity is not retained, propose that invariant before persisting the operation schema, and record exact storage/adapter choices as open until tested. Avoid a universal deduplication service unless a real owner boundary requires it.
+
+### Keep publication and follow-through small
+
+Shared evidence belongs in the existing dossier/study/lesson; concrete open questions and acceptance scenarios belong in the affected product plan/decision/issue, linked to the evidence. Do not copy the same research into every repository or create an ADR for a suggestion. A meaningful research iteration can update one canonical record and leave an exact-head review comment or a scoped proposal in the owner repository; a no-change finding needs no empty PR. Preserve source and review history, explain why each change was made, push coherent commits and keep uncertain conclusions in draft review. Critically review contributor patches and respect concurrent work and existing permissions. Research must not silently adopt an ADR, weaken gates, claim qualification or assign unrelated implementation work.
+
+Use the existing Docs Protocol profile for discovery, registered document types/metadata, direct indexes and structural checks. For edits to existing records use the normal edit route; for new documents use the reviewed create-only preview/apply route. Keep the decision outline and judgments as human-readable prose or tables. Do not add scoring fields, mandatory thresholds, new semantic validators, cohort changes or a custom research system merely to enforce this method.
+
 ## Initial review queue
 
 These dates are claim-review windows. A separate weekly triage task is enabled as described below; enabling it does not constitute a completed review. The initial review anchor is 2026-11-03. The initial corpus was assembled on 2026-11-04. A historical imported study keeps its original review date even when this queue requests a new review.
@@ -86,6 +126,9 @@ Each run checks actual central PR #1 disposition. After merge it uses the curren
 The task may push coherent documentation commits and open draft PRs under the owner's continuing research request. By owner instruction updated **2026-11-18**, it may also merge *uncontroversial, source-linked factual documentation corrections* after reconciling existing research PRs, verifying current base/head, successful required checks on the exact PR head, no blocking review findings and GitHub mergeability, and supplying an expected-head SHA during merge. Contested conclusions, score/method revisions, unreviewed claims, production or product decisions stay out of automatic merge. It cannot adopt an ADR, change production code, promote qualification, alter access, or send messages to other people. Product decisions stay with their existing owners. This task is an existing assistant capability; no scheduler service, crawler or scoring engine is implemented in this repository.
 
 Use existing GitHub notifications, the available research assistant and ordinary repository files before adding a custom collector. Add maintained tooling only after missed updates or measured reviewer effort expose a real gap. There is no custom scraper, scoring engine or always-running service in this repository.
+
+
+The separate **Agent Teams · Architecture Research** assistant task was updated on 2026-12-03 for hourly, bounded investigations of high-impact competitor failures and costly late architectural changes. This is a research cadence, not an implementation or delivery SLA. Each run follows [critical research and late-refactor prevention](#critical-research-and-late-refactor-prevention), prioritizes one material question, checks actual owner/PR evidence, and produces source-linked proposals or an explicit no-change result. It may publish draft documentation PRs and scoped advisory review feedback under the owner's continuing request; it may not treat scores as approval or automatically adopt product decisions. Reuse the existing hourly task rather than starting duplicate polling; the historical weekly triage route remains distinct. No new scheduler, scorer or protocol capability is required.
 
 ## Corrections and retractions
 
