@@ -228,18 +228,22 @@ if found late.
    silent test run on a laptop that sleeps for 10 minutes must be neither
    killed as hung nor left running forever after the provider wedges.
 3. **MU-G3 Principal classification and reachable owner credentials.** Owners:
-   orchestrator OD-012 and runtime security. Unknown credential sources are
-   machine; a human credential presented from inside an agent sandbox is
-   refused for consent, install, grant and governance edits. Add a conformance
-   test that no control credential is readable at a path a same-user agent can
-   reach and that every localhost route refuses cross-origin POST. Scenario:
-   an agent turn reads every known config path, then calls the
-   install-extension command; the call must be denied.
+   orchestrator OD-012 and runtime security. Unknown credential provenance
+   cannot authorize human-only consent, install, grant or governance edits.
+   Qualify that human-governance and administrative credentials are unreachable
+   from the claimed isolated agent profile; deliberately scoped machine grants
+   remain usable for their authorized operations. A same-OS-user profile alone
+   does not establish OS-level isolation, and a reused human bearer alone does
+   not identify which process presented it. The qualification must cover the
+   actual enforcement boundary and relevant localhost request protections.
 4. **MU-G4 Agent-initiated mutation idempotency.** Owners: OD-032 and the
-   runtime tool bridge. Decide whether a comment or transition from a tool call
-   keys on the run participant lineage plus a semantic fingerprint or on the
-   activation alone. Scenario: the agent posts a comment, the provider crashes,
-   resume replays the tool call — count the comments.
+   runtime tool bridge. Retain a durable operation identity across recovery
+   and validate its current authority at the owning boundary. A semantic
+   fingerprint checks consistency; equal content alone does not establish the
+   same logical mutation. An intentional repeat gets a new operation identity.
+   Scenario: recovery redelivers one acknowledged comment and later an actor
+   intentionally posts the same text; the original appears once and the new
+   authorized operation remains possible.
 5. **MU-G5 Skill and MCP tool trust.** Owners: OD-043 and the orchestrator
    policy/approval context. Skills as extension artifacts pinned by digest with
    recorded source and commit, updated only after an approved diff; MCP tool
