@@ -291,6 +291,20 @@ where tool output can print it. A host-owned substitution at egress, bound to
 exact destinations and a credential generation, keeps it out of the agent's
 reach.
 
+### Routing (2026-12-04)
+
+| Gap | Routed to |
+| --- | --- |
+| O-1 | OD-026 ([agent-teams-orchestrator#131](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/131)) |
+| O-2 | OD-012 (#131) |
+| O-3 | OD-049 (#131) |
+| O-4 | OD-038 (#131) |
+| O-5 | OD-029 (#131) |
+| O-6 | OD-021 (#131) |
+| O-7 | OD-014 (#131) |
+| R-1 | runtime ADR-0092 ([agent-runtime#279](https://github.com/agent-teams-ai/agent-runtime/pull/279)) |
+| R-2, R-3 | new runtime ADR-0100 and ADR-0101 (#279) |
+
 ### Limits
 
 - Source reading at one commit; no OpenClaw behaviour was executed. Defect 12
