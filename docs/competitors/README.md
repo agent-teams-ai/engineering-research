@@ -22,6 +22,7 @@ Grouped by research purpose.
 - [Conductor documentation audit — 2026-12-03](conductor-documentation-audit-2026-12-03.md) — Documentation-only audit of Conductor workspaces, agent execution, review and failure handling; coverage against owner decisions and routed gaps.
 - [Waku Agent source audit — 2026-11-23](waku-agent-2026-11-23.md) — Pinned loop, graph, memory, inbox/approval/hosted analysis; current-versus-target scorecard, owner-specific ideas and risk cases.
 - [Multica targeted source audit — 2026-12-03](multica-targeted-source-audit-2026-12-03.md) — Pinned work lifecycle, agent runtime and extension audit; failure scenarios, coverage against current owner decisions and owner-routed gaps.
+- [OpenClaw product-capability source audit — 2026-12-03](openclaw-capability-audit-2026-12-03.md) — Pinned channel, execution and gateway audit; verified defects, coverage against owner decisions and routed gaps.
 - [T3 Code product-capability source audit — 2026-12-03](t3code-capability-audit-2026-12-03.md) — Pinned session control, provider runtime and remote-access audit; verified defects, coverage against owner decisions and routed gaps.
 - [Waku Agent second-pass source audit — 2026-11-23](waku-agent-second-pass-2026-11-23.md) — Dated exact-head CI and Docker evidence, defensive risk review and bounded owner follow-through; historical scores remain unchanged.
 
