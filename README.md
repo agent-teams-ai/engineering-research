@@ -6,6 +6,10 @@ Shared technical research for Agent Teams: competitor assessments, reusable engi
 
 The initial corpus was merged through [PR #1](https://github.com/agent-teams-ai/engineering-research/pull/1) on 2026-11-05. Its pinned evidence and historical product integration status are recorded in the [migration ledger](docs/methodology/research-migration.md). Consult the live product PRs for current status; that historical qualification is not a current release claim.
 
+## How to do research
+
+Start with [critical research and late-refactor prevention](docs/methodology/research-maintenance.md#critical-research-and-late-refactor-prevention). Investigate real competitor failures and their fixes, challenge both their design and ours, compare credible alternatives, prioritize expensive-to-change boundaries and record confidence, expected reliability, complexity, counterevidence and the smallest useful acceptance scenario. Preserve open questions when evidence is incomplete; research is not product approval. Use ordinary Markdown and the existing Docs Protocol authoring/navigation route, not a new scoring gate.
+
 ## Start with the question
 
 | Question | Read |
