@@ -2261,6 +2261,40 @@ but the explicit delivery acceptance still requires genuine managed Docs;
 no owner bypass is authorized for that failure. Prior Research revision
 `bfa4be29` passed all six jobs. No additional architecture decision is made.
 
+
+**Delivery evidence update — 2026-12-03, 00:42 UTC:**
+The V18 installer [#519](https://github.com/agent-teams-ai/.github/pull/519)
+is Ready at `d05686bf9fa62324ee263b47e00d0f9892c7a77f`, on unchanged
+Central main `d807964e`. The previous absence of V18 is superseded:
+[immutable source lock 28615143](https://github.com/agent-teams-ai/.github/rules/28615143)
+is active with no bypass, protecting the V18 source branch. Defining
+[source run 46997124476](https://github.com/agent-teams-ai/.github/actions/runs/46997124476)
+on `b572feadb29049e9619d5b83eed30254913da619` completed qualify/source/publish
+3/3 SUCCESS and published V18 success on the exact installer head.
+
+The three finite controls now have genuine original-run evidence:
+[positive #521](https://github.com/agent-teams-ai/.github/actions/runs/46999215705)
+3/3 SUCCESS; [runtime-negative #522](https://github.com/agent-teams-ai/.github/actions/runs/47003276955/job/143906277561)
+refused only `runtime-v15` for changed protected `scripts/compiler-floor.ts`;
+[admission-negative #523](https://github.com/agent-teams-ai/.github/actions/runs/47003111723/job/143903215814)
+refused only `native-evidence`, with the original
+[native job](https://github.com/agent-teams-ai/.github/actions/runs/47003116927/job/143900866932)
+rejecting a protected Docs executable change. Both negative qualify jobs
+succeeded; source/publish failed as expected, not a positive qualification.
+None of these control PRs is to be merged. The Central owner still owns
+the protected exchange and required-context evidence. The live
+[Protect main rule](https://github.com/agent-teams-ai/.github/rules/19979783)
+requires V18, V4 and trusted admission evidence; V4 still rejects the
+installer with [Required main scope drift](https://github.com/agent-teams-ai/.github/actions/runs/46999694914/job/143888581959),
+and trusted admission evidence is FAILURE. Do not infer installed caller,
+consumer admission or an authorized merge from the canaries.
+
+Runtime #269, Platform #70 and Extension Foundation #76 are unchanged,
+Ready, with live bases, native/identity success and zero unresolved
+threads. Their mandatory delivery condition, managed Docs, is still
+FAILURE; no consumer mutation or retry was performed. Research
+`f6d969df` completed all six original main jobs successfully.
+
 ## Implications and limits
 
 ### Delivery order and disputed alternatives
