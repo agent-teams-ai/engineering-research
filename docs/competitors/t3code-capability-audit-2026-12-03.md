@@ -385,6 +385,21 @@ an in-band label.
 sign-in alone never enrolls a device into execution scope, and each deployment
 profile states whether a hosted relay or tunnel can read traffic.
 
+### Routing (2026-12-04)
+
+| Gap | Routed to |
+| --- | --- |
+| T-1, T-8, T-11 | runtime ADR-0097, ADR-0098, ADR-0099 (proposed, [agent-runtime#279](https://github.com/agent-teams-ai/agent-runtime/pull/279)) |
+| T-3; T-9, T-10 | runtime ADR-0093; ADR-0094 (same pull request) |
+| T-2, T-15 | OD-026 ([agent-teams-orchestrator#131](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/131)) |
+| T-4 | OD-012, kept apart from the OD-004 failure-class section (#131) |
+| T-5; T-14 | new OD-055; new OD-054 (#131) |
+| T-6 | OD-050 (#131) |
+| T-12 | OD-013, since OD-028 is resolved by ADR-0073 (#131) |
+| T-17 | OD-038 (#131) |
+| T-7 | OD-051 ([agent-teams-orchestrator#127](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/127)) |
+| T-13, T-16 | OD-052 ([agent-teams-orchestrator#129](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/129)) |
+
 ### Limits
 
 - Source reading at one commit; no T3 Code behaviour was executed. Defect 1
