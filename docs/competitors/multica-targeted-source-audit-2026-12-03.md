@@ -136,7 +136,7 @@ Multica paths are relative to `server/` unless they start with `apps/` or
 - **Human and agent actors [S].** Plugin administration requires owner/admin
   and `RequireHumanActor` (`cmd/server/router.go:2021-2083`). A request is
   machine only when it presents a task token; unknown sources stay
-  human-equivalent (`internal/middleware/actor_guards.go:40-49`).
+  human-equivalent (`internal/handler/actor_guards.go:40-49`).
 - **Skills [S].** Imports resolve the default branch of GitHub, skills.sh or
   ClawHub sources and record no commit or digest; refresh pulls the current
   head (`internal/service/skill_refresh.go:26-29`). Skill routes do not require
@@ -157,7 +157,7 @@ Multica paths are relative to `server/` unless they start with `apps/` or
 | MU-S4 | Liveness by silence and tool budgets on a sleep-aware clock, not wall time | `internal/daemon/config.go:30-64`, `agent.go:243` |
 | MU-S5 | Resume refusal classified permanent, transient or undetectable, with a user-visible continuity notice | `agent.go:367-520`, `daemon.go:10175` |
 | MU-S6 | Warm processes without stale credentials through a per-turn environment file | `warm_pool.go`, `task_env_file.go` |
-| MU-S7 | Worktree finalize never silently discards agent output | `execenv/local_worktree.go` |
+| MU-S7 | The inspected normal finalization path saves selected work in commits or hidden refs and leaves the worktree in place if that save fails | `execenv/local_worktree.go`, `LocalWorktree.Finalize` |
 | MU-S8 | Install fails on unsupported contributions; consent bound to an immutable version and digest with added-scope display | `pkg/plugincontract`, `service/plugin.go:155-176` |
 | MU-S9 | One `net:` declaration drives consent text, hook URL validation and iframe CSP | `manifest.go:755-781`, `plugin_surface.go:271-291` |
 | MU-S10 | MCP tools pinned by name and schema digest; changed tools stay inert until re-approved | `plugin_mcp_transport.go` |
@@ -178,6 +178,14 @@ Multica paths are relative to `server/` unless they start with `apps/` or
 
 ### Coverage against our current owner decisions
 
+Here, covered means coverage in the cited design or contract, not implemented
+or qualified product behavior. Partial and gap identify the bounded owner
+question or missing witness found in this audit, not the absence of an entire
+architectural mechanism. MU-S7 concerns the inspected normal finalization path;
+it does not prove retention across preparation, replay, cancellation or stale
+cleanup. ADR-0062 already owns allocation identity and cleanup, so the remaining
+retention question belongs there, without a new snapshot service.
+
 | Multica item | Ours | Evidence (ours) |
 | --- | --- | --- |
 | Claim generation, stale output rejection, boot identity | Covered, stronger | runtime `docs/architecture/execution-generation-model.md`; ADR-0090 |
@@ -191,7 +199,7 @@ Multica paths are relative to `server/` unless they start with `apps/` or
 | Post-commit workflow handoff semantics | Partial | OD-027 ("post-commit actions" undefined), OD-006 |
 | Resume refusal classification and continuity notice | Partial | runtime session-store spike results; OD-004 open |
 | Unsupported-capability install failure and upgrade scope delta | Partial (research only) | `docs/studies/headless-plugin-and-module-architecture-2026-11-30.md`; OD-043 open |
-| Workspace output never silently discarded | Partial | orchestrator ADR-0062 has no explicit rule |
+| Retention and safe release of workspace output | Partial | orchestrator ADR-0062 owns allocation and cleanup; retained, disposable and unknown output disposition still needs an explicit witness |
 | Trigger-originated work (scheduled, webhook) | **Gap** | no product decision; ADR-0074 and OD-034 defer webhook ingress, OD-035 covers engine timers |
 | Long-turn liveness (silence, tool budgets, host sleep) | **Gap** | only accepted turn deadline is 45 s in ADR-0090's first Codex profile |
 | Mid-turn steering into a live operation | **Gap** | no decision; conflicts with one command authority per binding |
