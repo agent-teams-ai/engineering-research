@@ -26,6 +26,7 @@ Grouped by research purpose.
 
 - [Paradev targeted source audit — 2026-12-02](competitor-watchlist.md#paradev-targeted-source-audit-2026-12-02) — Pinned workspace, Temporal, task/agent/channel, remote host, mobile, review, sync and integration patterns; critical transfer register and owner routes, not an adoption or capacity claim.
 - [Technical Comparison](technical-comparison.md) — Thirty-criterion evidence matrix and explicitly scoped architecture comparison views.
+- [Paperclip product-capability source audit — 2026-12-03](paperclip-capability-audit-2026-12-03.md) — Pinned governance, runtime and extension capabilities against current owner decisions; nine owner-routed gaps, no score change.
 - [Paperclip targeted triage — 2026-11-18](paperclip-2026-11-18-triage.md) — Incremental cursor and queue implementation changes, reported simulated-load results, owner-plan and watchlist reconciliation; historical scores remain untouched.
 - [Competitor Watchlist](competitor-watchlist.md) — Relevant product, framework and infrastructure cohorts with honest audit status.
 - [AgentField targeted source audit — 2026-11-30](competitor-watchlist.md#agentfield-targeted-source-audit-2026-11-30) — Pinned control-plane and harness patterns, failure modes, acceptance cases and owner routes; no executed competitor tests or new adoption.
