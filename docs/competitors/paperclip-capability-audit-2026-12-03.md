@@ -445,7 +445,7 @@ unchanged.
 - Runtime decisions at
   [`2e4d132a`](https://github.com/agent-teams-ai/agent-runtime/tree/2e4d132a/docs):
   ADR-0006, ADR-0010, ADR-0090, ADR-0091.
-- Open owner pull requests counted as covered: orchestrator
+- Open owner PRs tracked as routed proposals, not accepted coverage: orchestrator
   [#122](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/122)–[#128](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/128),
   runtime [#276](https://github.com/agent-teams-ai/agent-runtime/pull/276) and
   [#277](https://github.com/agent-teams-ai/agent-runtime/pull/277).
