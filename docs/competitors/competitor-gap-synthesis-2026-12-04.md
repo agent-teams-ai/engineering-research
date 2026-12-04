@@ -118,6 +118,24 @@ These gaps have a single source. They stay with their owner without a theme:
 | [ADR-0092](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0092-interactive-turn-liveness-budgets.md), [ADR-0097](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0097-interactive-queue-hold-after-interrupt-or-uncertainty.md), [ADR-0098](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0098-host-resource-containment-for-concurrent-agent-processes.md), [ADR-0099](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0099-published-provider-allowance-window-observation.md), [ADR-0100](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0100-published-native-compaction-observation.md), [ADR-0101](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0101-agent-usable-credentials-without-agent-readable-values.md) | proposed | one each: R-1, T-1, T-8, T-11, R-2, R-3 |
 | ADR-0102, ADR-0103 | in agent-runtime#280 | H-8, H-9 |
 
+### LangGraph addendum
+
+The [LangGraph audit](langgraph-capability-audit-2026-12-04.md), written after
+this synthesis, routes eight more gaps. They fit the existing themes and add
+none:
+
+| Theme | LangGraph gaps | Owner records |
+| --- | --- | --- |
+| A | L-4, L-5 | OD-026, OD-006 |
+| B | L-2, L-6 | OD-032, OD-053 |
+| C | L-1, L-2, L-3 | OD-032, OD-049 |
+| D | L-1, L-8 | OD-032; ADR-0092 |
+| E | L-4 | OD-026 with ADR-0055 |
+| F | L-6, L-7 | OD-053 |
+
+Themes A to D now recur in all five audits. OD-049 gains a fifth gap (L-3),
+and OD-032 gains two (L-1, L-2). The suggested review order is unchanged.
+
 ## Implications and limits
 
 ### Suggested review order
