@@ -719,3 +719,20 @@ There is already substantive open work in EF #70/#75, LMU #24 and EF #76. New wo
 6. After the owner prerequisites pass, run one joined Host journey and update this roadmap with actual evidence, not planned status.
 
 No independent subagent approval is claimed in this snapshot. The ten review lenses and workstream checks above are author-side critique; any required independent approval remains governed by the target repository's normal review rules.
+
+
+## 19. Snapshot errata after exact workflow/commit inspection — 2026-12-04
+
+This section corrects interpretation without deleting the earlier historical snapshot.
+
+1. **LMU #24 exact head:** the live PR head is 518caf0669d4cece8100ca3ad829acfad1084e26, not the older c6fa82b4 checkpoint quoted in its PR description. The 518caf commit changes the pnpm pin to 11.28.10 and carries current documentation; it explicitly retains Repository Admission as configured_not_qualified until the producer/cohort chain is accepted. The 131/131 native and 49/49 packed results belong to the named c6fa82b4 TEST checkpoint unless fresh runs explicitly bind to 518caf. Do not transfer those counts to 518caf without exact-head run evidence.
+
+2. **EF #70/#75/#76 Docs failures are historical exact-run failures:** the inspected failed EF authorization log used Central controller snapshot 6621fe57 and rejected generation-3 cohort coordinate constants before consumer qualification. The current Central main is 32647c31339dce1132dd6615e7f27cb66d90c61e; its current docs-protocol-check workflow blob is e28bc70124a83f279275d827d3a11e7bc14d2388 and its authoring workflow currently uses a separate portable-authority path. Therefore the old failure alone does not prove the current main still rejects the consumer. It also does not prove the current main accepts it: a fresh supported consumer run is required.
+
+3. **EF caller pin and branch ancestry matter:** current EF main's .github/workflows/docs-protocol.yml calls docs-protocol-authoring.yml at immutable revision 3f83ff6bed739c35aa730416f31af9031bc81ecb. The historical failing PR runs invoked the older docs-protocol-check path at b30455e32cf5d54ade6d8301637701347e4ce57c. EF #70 is still based on old main 65233d072c7010938b1d641ff70b1341769d76fb while current EF main is 78ac788a3bc6fa04a89a92b60557dfc0f6c2b2288, and GitHub reports the PR branch as not mergeable/dirty. Do not simply rerun the old workflow and claim the current caller was exercised. First reconcile the branch through the repository's supported update path, preserve the original exact artifact evidence, and then require fresh CI, package conformance, current Docs Protocol authorization/qualification and identity on the new head.
+
+4. **EF #75 remains dependent on #70:** its current head is 04f44f822944d35f2f42cc3479bab0eaa4606c85, based on the #70 head 8e267427c96013a29f66521f7b2e0ddc565a8969. Its producer/consumer source qualification and package conformance are useful evidence, but they do not replace the accepted EF main producer and fresh resulting-main verification.
+
+5. **EF #76 is planning, not adoption:** current head 3d5f9e2a7a7cd1b3545cf5e33ed2536b56aa6cfa updates the EF delivery plan and OD-003 handoff. It is not a production package/SPI decision. Its Docs Protocol run also predates the current caller transition and needs a fresh exact-head result after the appropriate branch/workflow reconciliation.
+
+The safe next step is therefore **reconcile exact branches and invoke the current trusted controller**, not weaken a schema, manually manufacture an authorization receipt, or infer success from the old run. If the current trusted workflow still rejects the exact EF cohort, route the precise mismatch to the existing Central policy owner and continue GM/LMU/Frontend independent work.
