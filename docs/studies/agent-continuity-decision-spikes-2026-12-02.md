@@ -34,7 +34,7 @@ implementation, public DTO, service or workflow engine.
 | Owner record | Accepted design scope | Separate publication and implementation boundary |
 | --- | --- | --- |
 | [Orchestrator ADR-0119][orchestrator-decision] | Stable product identity, fresh target, separate application and Run-owned recovery through the selected Temporal route. | [Owner PR 119][orchestrator-pr] contains the decision, scoped owner links and its immutable baseline entry; sandbox implementation admission stays unchanged. |
-| [Runtime ADR-0094][runtime-decision] | Exact technical application identity/binding, current authority, truthful receipt/readback and original-identity reconciliation. | [Owner PR 271][runtime-pr] contains the decision and adopted baseline entry; the current API remains unsupported for no-turn application. |
+| [Runtime continuation checkpoint (original ADR-0094)][runtime-decision] | Exact technical application identity/binding, current authority, truthful receipt/readback and original-identity reconciliation. | [Current owner PR 271][runtime-pr] carries the ADR-0104 integration and adopted baseline entry; the current API remains unsupported for no-turn application. |
 
 Both records capture the delegated choice. Their live PRs retain publication
 gate status; this study does not claim that a published branch is already merged
