@@ -806,3 +806,34 @@ Two bounded documentation PRs now advance the independent P0 renderer/interactio
 Both exact heads passed their available Portable Docs Protocol checks; UI Foundation also passed CodeQL and Actions analysis. Both PRs remain Draft for review. No package was installed, no benchmark was executed and no framework was selected. This is P0 research progress, not UI implementation or production renderer qualification.
 
 Next bounded result: Frontend chooses one real Host-owned surface; UI Foundation qualifies one useful interaction in two independent Hosts. Only then decide whether the behavior is better supplied by a neutral machine plus adapter, an existing framework-specific library, or the Host's native controls. No dependency adoption follows automatically from these research PRs.
+
+
+## 24. P0 research delivery checkpoint and remaining execution prerequisites — 2026-12-04
+
+| Workstream | Exact current PR/head | Checks | Honest state |
+|---|---|---|---|
+| Integrated coordination roadmap | Engineering Research #55, head 1f03396fdc86e452eee75994cf60b6aec581167a | Portable Docs Protocol, Effect diagnostics, CodeQL and four language analyses all SUCCESS | Open; no independent APPROVED review; merge protection remains in force |
+| Frontend renderer candidate audit | Frontend #5, head 5328b0d3a9523f4fc7e053073649c223a96b5683 | Portable Docs Protocol SUCCESS | Draft; source research only, no package install, renderer choice or benchmark |
+| UI Foundation cross-reference | UI Foundation #5, head a1464875d54c2a144fb950f098a3b3c4620ef2f7 | Portable Docs Protocol, CodeQL and Actions analysis SUCCESS | Draft; documentation only, no framework/dependency adoption |
+| EF package foundation | EF #70 branch reconciled with #77 at dcd180545f345a3d7f8641f7b4f9c554cb5e321d | Identity and package conformance on that intermediate head succeeded; Docs jobs were skipped on push, not passed | Current main advanced again via #78; lockfile/workspace dependency reconciliation remains unverified and branch is not merge-ready |
+| LMU package consumer | LMU #24 head 518caf0669d4cece8100ca3ad829acfad1084e26 | Native, packed and inert admission-configuration workflows succeeded on that head | TEST evidence only; admission state remains configured_not_qualified until accepted EF producer and cohort |
+| GM M3 | Current main f1d30069e52af5ab832a8d84137615e3ad254e2f | M3 full matrix workflow is manual-dispatch-only; available GitHub tools cannot dispatch it | Source review/diagnostic fixtures exist; full M3 runtime/cold-recovery/retained-archive proof is not complete |
+
+### 24.1 What has actually advanced in this execution
+
+- The integrated roadmap is now 85 KB and contains eight phases, ten cross-cutting review lenses, fifty workstream-specific checks, owner/package crosswalks, explicit parallel lanes, exact active PR dependencies and current evidence limits.
+- The roadmap's exact current head 1f03396fdc86e452eee75994cf60b6aec581167a passed all eight GitHub checks. Cubic's reviewer result was neutral; it is not an independent approval. The PR is not merged.
+- Frontend's P0 research now has a source-pinned, version/license-aware shortlist. Zag is the best candidate for a bounded shared-behavior discriminator; Ark is an optional adapter, and React Aria/Radix are React-specific alternatives. No dependency or renderer was selected.
+- UI Foundation's plan now points to that evidence without copying it or importing framework-specific packages into the neutral core.
+- EF #70's stale Docs path was reconciled to accepted #77 history without force-push. The subsequent #78 dependency refresh introduced a new package-lock merge that requires the pinned Node/pnpm toolchain; no lockfile was fabricated.
+- LMU #24's latest TEST workflows were checked on its exact head; configured_not_qualified is preserved as a non-production state.
+
+### 24.2 Remaining concrete prerequisites for implementation continuation
+
+1. **EF #70:** a repository checkout with the pinned Node 26 / pnpm 11 toolchain is needed to reconcile current main #78's five dependency updates with EF #70's new package graph, regenerate the lockfile, and run frozen install plus full native CI. The current session's GitHub connector can read/write files and commits but has no repository checkout or package-manager execution; the container has no GitHub network access. Do not replace either lockfile wholesale.
+2. **GM M3:** the current M3 full qualification is workflow_dispatch-only. The available GitHub connector exposes workflow/run reads and rerun-failed-job actions, but not workflow dispatch; the connected Browser tools expose tab reading, not UI control. The workflow must be started through its existing supported dispatch path before its full proof can be claimed.
+3. **Independent review:** the integrated Research PR #55 and the Frontend/UI research PRs are authored by the current owner. No independent APPROVED review is present. No reviewer has been assigned automatically. Repository protection remains unchanged.
+4. **Dependent chain:** EF #75 and LMU #24 cannot be promoted to production integration until EF #70 is accepted, merged and its exact resulting-main artifact is admitted. Do not bypass this order.
+5. **Product Host:** after EF/GM/LMU owner evidence is accepted, the selected product Host and its owner-authorized surface are still needed for the joined product E2E. The TEST formatter does not substitute for that product Host.
+
+Continue any work that does not require these prerequisites. Do not label the overall platform complete while any of these claims remain unproven.
