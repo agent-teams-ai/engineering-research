@@ -91,9 +91,10 @@ consequences have different evidence strength.
   tools up to three times, passing only the error and the rejected text
   ([task.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/task.py#L1586-L1601)). Agent error retries are counted over the
   agent's lifetime ([core.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/agent/core.py#L1036-L1073)).
-- **Timeouts report a stop that did not happen.** On `max_execution_time` the
-  future is cancelled and the executor shuts down without waiting
-  ([core.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/agent/core.py#L1233-L1252)); the worker thread continues
+- **A timeout does not prove the in-flight worker stopped.** On
+  `max_execution_time` the call raises a timeout, cancels the future and shuts
+  down the executor without waiting
+  ([core.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/agent/core.py#L1233-L1252)); a worker already running may continue
   [inference]. Running out of `max_iter` returns an ordinary final answer
   ([agent_utils.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/utilities/agent_utils.py#L388-L442)).
 - **A failed checkpoint write is only logged**
@@ -312,14 +313,15 @@ person's reply.
 
 <a id="crewai-cr-3"></a>
 
-**CR-3. Disclosure consent is not granted by the process it covers** (OD-012
-human-only actions, with OD-014). Creating or widening a persistent policy that
-exports content-bearing data (prompts, tool arguments and results, attachments)
-to an external destination needs human-presence proof, or an existing bounded
-export policy that already names the destination and data class. An Agent, or a
-command it runs as the same user, cannot record it, and product output never
-tells an agent how to grant it. OD-014 lets an existing policy authorize
-automation but does not say who may create or widen one.
+**CR-3. A process cannot supply its own missing disclosure authority** (OD-012,
+with OD-014). Creating or widening a persistent policy for content-bearing data
+follows the existing owner's governance classification. Human-only changes need
+the selected human-presence proof; a CLI command or agent-reachable token is not
+that proof. Independently granted, bounded machine policy administration remains
+available within its approved destinations, data classes and scope. A change
+outside that authority needs the eligible owner's approval before activation;
+recording consent cannot create the missing grant. A single Run approved for
+export does not authorize later Runs.
 
 <a id="crewai-cr-4"></a>
 

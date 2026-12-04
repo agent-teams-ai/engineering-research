@@ -30,12 +30,13 @@ Grouped by research purpose.
 - [OpenClaw product-capability source audit — 2026-12-03](openclaw-capability-audit-2026-12-03.md) — Pinned channel, execution and gateway source observations; trust-model limits, owner coverage and candidate refinements.
 - [T3 Code product-capability source audit — 2026-12-03](t3code-capability-audit-2026-12-03.md) — Pinned session control, provider runtime and remote-access audit; source findings, owner decision coverage and candidate refinements.
 - [Waku Agent second-pass source audit — 2026-11-23](waku-agent-second-pass-2026-11-23.md) — Dated exact-head CI and Docker evidence, defensive risk review and bounded owner follow-through; historical scores remain unchanged.
+- [Dify product-capability source audit — 2026-12-04](dify-capability-audit-2026-12-04.md) — Pinned workflow, human-input, trigger, plugin, credential, tenancy, knowledge and telemetry audit; security-relevant classes summarized without detail, coverage against owner decisions and six routed gaps.
 
 ### Comparison and follow-up
 
 - [Paradev targeted source audit — 2026-12-02](competitor-watchlist.md#paradev-targeted-source-audit-2026-12-02) — Pinned workspace, Temporal, task/agent/channel, remote host, mobile, review, sync and integration patterns; critical transfer register and owner routes, not an adoption or capacity claim.
 - [Technical Comparison](technical-comparison.md) — Thirty-criterion evidence matrix and explicitly scoped architecture comparison views.
-- [Competitor gap synthesis — 2026-12-04](competitor-gap-synthesis-2026-12-04.md) — Advisory themes across Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph, Microsoft Agent Framework and CrewAI; dated evidence, current owner routes and conditional review priorities.
+- [Competitor gap synthesis — 2026-12-04](competitor-gap-synthesis-2026-12-04.md) — Advisory themes across Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph, Microsoft Agent Framework, CrewAI and Dify; dated evidence, current owner routes and conditional review priorities.
 - [Paperclip product-capability source audit — 2026-12-03](paperclip-capability-audit-2026-12-03.md) — Pinned governance, runtime and extension capabilities against current owner decisions; nine owner-routed gaps, no score change.
 - [Paperclip targeted triage — 2026-11-18](paperclip-2026-11-18-triage.md) — Incremental cursor and queue implementation changes, reported simulated-load results, owner-plan and watchlist reconciliation; historical scores remain untouched.
 - [Competitor Watchlist](competitor-watchlist.md) — Relevant product, framework and infrastructure cohorts with honest audit status.
