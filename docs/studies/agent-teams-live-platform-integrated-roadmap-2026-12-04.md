@@ -1468,3 +1468,30 @@ to remove stale references:
 Therefore EF #70 remains gated by the accepted stable38 central cohort,
 then exact consumer tuple/profile/caller reconciliation and a fresh Docs
 Protocol run. Preserve the central owner-controlled writer boundary.
+
+### 25.20 GM diagnostic PR exact-head completion — 2026-12-04
+
+Get Modular [#269](https://github.com/agent-teams-ai/get-modular/pull/269)
+is now **Ready for review**, not Draft, at exact head
+`e12e7fef206a21423c79ba15bd0ca457950ab055`.
+
+- Full CI [47399564168](https://github.com/agent-teams-ai/get-modular/actions/runs/47399564168),
+  attempt 3: SUCCESS; all 30 jobs in the final attempt passed across Windows
+  Node 24/26 rollback, macOS, Linux, static, governance, core, assembly,
+  packaging and observation.
+- Commit-author identity and PR-specific qualification checks passed.
+- Scope remains test-only: preserve sanitized failure evidence for the legacy
+  provenance refusal before rethrowing the original assertion.
+- The PR does not identify or fix the underlying intermittent nested
+  process-start cause. Issue #266 remains open for that separate root-cause
+  investigation. No raw stderr or untrusted process message is retained.
+- No independent APPROVED review is present; the PR is unmerged and must
+  follow normal branch protection.
+
+The central EF cohort remains a separate dependency. The authoritative
+repository is `agent-teams-ai/.github`; its current EF-specific stable38
+candidate [#508](https://github.com/agent-teams-ai/.github/pull/508) remains
+Draft and `PUBLISHED_UNQUALIFIED`. Central #434 is the older stable33
+selection proposal, not the current stable38 qualification. EF #70's Docs
+Protocol failure and LMU #24's `configured_not_qualified` state are therefore
+unchanged.
