@@ -3,7 +3,7 @@ id: research.competitors.gap-synthesis-2026-12-04
 type: research
 status: active
 owner: research/maintainers
-summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph and Microsoft Agent Framework findings: recurring themes, owner routes and a conditional review order."
+summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph, Microsoft Agent Framework, CrewAI and Dify findings: recurring themes, owner routes and a conditional review order."
 related:
   - research.competitors.openhands-2026-12-03
 ---
@@ -24,7 +24,9 @@ This page reads the four product-capability audits of 2026-12-03 together:
 evidence. It groups their 45 findings (P-1 to P-9, T-1 to T-17, O-1 to O-7,
 R-1 to R-3, H-1 to H-9); 44 have owner routes, while P-9 remains conditional
 and unrouted. The LangGraph addendum contributes eight more routed questions,
-and the Microsoft Agent Framework addendum eleven.
+the Microsoft Agent Framework addendum eleven, the CrewAI addendum seven,
+and the Dify addendum six. These additions retain the original finding counts
+and dated theme comparisons rather than turning recurrence into a severity score.
 The four original audits are read at the [retained research baseline](https://github.com/agent-teams-ai/engineering-research/tree/419d11c9bff9c31c6532c5909bc2516c0426550e/docs/competitors).
 The grouping and review order are judgments, not demonstrated product defects
 or instructions to implement every recommendation.
@@ -174,9 +176,55 @@ routes eleven more gaps. They fit the existing themes and add none:
 OD-032 gains three more questions (M-1, M-3, M-6). Theme G, previously routed
 only from the first four audits, recurs here through runtime ADR-0093.
 
+### CrewAI addendum
+
+The [CrewAI audit](crewai-capability-audit-2026-12-04.md) routes seven more
+gaps. They fit the existing themes and add none:
+
+| Theme | CrewAI gaps | Owner records |
+| --- | --- | --- |
+| A | CR-7 | OD-053 with orchestrator ADR-0072 |
+| B | CR-2 | runtime communication boundaries |
+| C | CR-1, CR-3 | OD-032, OD-012 with OD-014 |
+| E | CR-2, CR-3, CR-4 | runtime communication boundaries; OD-012, OD-052 |
+| F | CR-4, CR-5, CR-6, CR-7 | OD-052, OD-053 |
+
+OD-053 gains three questions (CR-5 to CR-7). CR-6 is a baseline owner-boundary
+qualification for any admitted working-memory store; CR-5 applies only if
+model-assisted consolidation is admitted, and CR-7 only if automatic extraction
+is admitted. Theme F, previously the thinnest recurring theme, now recurs
+through memory consolidation, store-level owner boundaries and derived model
+calls.
+
+### Dify addendum
+
+The [Dify audit](dify-capability-audit-2026-12-04.md) routes six more candidate
+questions after the CrewAI audit's integration. They use the existing themes
+and owner records; the original audit and theme counts above keep their stated
+scope.
+
+| Gap | Themes | Existing owner question |
+| --- | --- | --- |
+| [DF-1](dify-capability-audit-2026-12-04.md#dify-df-1) | B, C | OD-032 with OD-049: eligible approvers and required-recipient policy |
+| [DF-2](dify-capability-audit-2026-12-04.md#dify-df-2) | C, E | OD-043 with OD-012: selected activation and development-scope rules |
+| [DF-3](dify-capability-audit-2026-12-04.md#dify-df-3) | B, E | OD-043 with OD-012: declared inbound protocol inputs and Host credential boundaries |
+| [DF-4](dify-capability-audit-2026-12-04.md#dify-df-4) | C, E | OD-012 with runtime ADR-0101: current authority for shared binding changes, including bounded automation |
+| [DF-5](dify-capability-audit-2026-12-04.md#dify-df-5) | B, F | Deferred OD-034 with OD-028/OD-053: source audience and applicable connection authority |
+| [DF-6](dify-capability-audit-2026-12-04.md#dify-df-6) | E | OD-014 with OD-029: content and retention policy for an admitted durable buffer |
+
+Development attach, external connectors and persistent telemetry remain
+conditional on their selected profiles. These six routes add no runtime gap
+or implementation requirement; an existing contract or qualification case
+may already answer the question. Use each audit's current owner navigation
+for disposition while retaining its immutable source and comparison snapshots.
+
 ## Implications and limits
 
 ### Suggested review order
+
+The order below retains the six-audit comparison preceding the CrewAI and Dify
+addenda; their added questions do not strengthen those historical frequency
+claims.
 
 This is a research suggestion. Owners choose order from the selected product
 slice, current accepted constraints and cost of a late change. A refinement
@@ -210,17 +258,17 @@ which already allows an inert view).
   grouping spans different products, configurations and a framework. A route
   may already be covered or call only for a bounded acceptance scenario.
 - No audit proposes copying a competitor architecture. The OpenHands audit's
-  practical disposition applies to all six: prefer small refinements to
-  existing owners.
+  practical disposition also applies to these addenda: prefer small refinements
+  to existing owners.
 - Counts depend on how each audit split its gaps. T3 Code has more gaps
   because its audit split runtime and orchestrator questions finely, not
   because it has more defects.
 
 ### Limits
 
-- This page derives from the four original audits, the LangGraph and Microsoft
-  Agent Framework addenda, and owner records at the named snapshots. Current
-  owners may have revised them.
+- This page derives from the four original audits, the LangGraph, Microsoft
+  Agent Framework, CrewAI and Dify addenda, and owner records at the named
+  snapshots. Current owners may have revised them.
 - The source-reading and deployment limits of each audit carry over; no
   execution or comparative qualification is added by this synthesis.
 - Theme assignment is a judgment. Several gaps fit two themes and are listed
@@ -241,5 +289,7 @@ comparative-cost claims; no finding ID, adopted decision or product score change
 - [OpenHands audit, routing](openhands-capability-audit-2026-12-03.md#routing-and-current-owner-records-2026-12-04)
 - [LangGraph audit, current owner routes](langgraph-capability-audit-2026-12-04.md#routing-2026-12-04)
 - [Microsoft Agent Framework audit, current owner routes](microsoft-agent-framework-capability-audit-2026-12-04.md#routing-2026-12-04)
+- [CrewAI audit, current owner routes](crewai-capability-audit-2026-12-04.md#routing-2026-12-04)
+- [Dify audit, current owner routes](dify-capability-audit-2026-12-04.md#routing-2026-12-04)
 - [Orchestrator open decisions at `34bc6a0`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions)
 - [Runtime decisions at `a09439f6`](https://github.com/agent-teams-ai/agent-runtime/tree/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions)

@@ -37,9 +37,10 @@ Dify is a multi-tenant application platform. Its graph engine is the external
 `graphon` package, pinned to an unreleased archive
 ([pyproject.toml](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/pyproject.toml#L60),
 [pyproject.toml](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/pyproject.toml#L82-L83)); node retries, error
-strategies, step and time limits were therefore not audited. The plugin daemon,
-code sandbox and enterprise services are separate codebases; only the API-side
-contract and the shipped Compose wiring were read.
+strategies, step and time limits were therefore not audited. The plugin daemon and
+code sandbox are separate codebases; only their API-side contract and shipped
+Compose wiring were read. Repository-side enterprise telemetry and knowledge
+admission were sampled; other enterprise enforcement remains outside this audit.
 
 **Disclosure note.** Several observations about the plugin bridge, the code
 sandbox network, OAuth callback handling and some key and credential paths look
@@ -51,7 +52,7 @@ and [runtime `8725ff0e`](https://github.com/agent-teams-ai/agent-runtime/tree/87
 Gaps already routed by the [gap synthesis](competitor-gap-synthesis-2026-12-04.md),
 the [LangGraph audit](langgraph-capability-audit-2026-12-04.md) (L-),
 the [Microsoft Agent Framework audit](microsoft-agent-framework-capability-audit-2026-12-04.md)
-(M-) and the open CrewAI audit in
+(M-) and the CrewAI audit integrated through
 [engineering-research#57](https://github.com/agent-teams-ai/engineering-research/pull/57)
 (CR-1 to CR-7) are not raised again. Source was read statically; nothing was
 built, run, installed or contacted.
@@ -60,9 +61,9 @@ built, run, installed or contacted.
 
 ### Workflow pause, resume and external agents
 
-- **An answer is accepted only against a committed checkpoint.** Every
-  submission surface locks the run, requires it to be paused with an active
-  committed pause, re-checks authorization after the lock and accepts once
+- **Runtime-linked answers require a committed checkpoint.** Inspected
+  submissions linked to a workflow run lock it, require a paused run with an
+  active committed pause, re-check authorization after the lock and accept once
   ([submission_service.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/services/human_input_v2/submission_service.py#L490-L519)).
 - **Resume is fenced.** The transition compares run status, pause id and resume
   time under the run lock; a losing duplicate only reconciles
@@ -135,40 +136,54 @@ built, run, installed or contacted.
   ([oauth_bearer.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/constants/oauth_bearer.py#L26-L75)); a personal
   token only narrows the account's current rights
   ([personal_access_token_service.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/services/personal_access_token_service.py#L59-L67)).
-- **Operation class comes from the HTTP verb.** MCP tools are grouped into read,
-  write and destructive by method effect
+- **Operation effects have method defaults and explicit overrides.** MCP tools
+  are grouped into read, write and destructive effects
   ([_mcp_tools.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/controllers/openapi/_mcp_tools.py#L98-L112)), and
   "confirm with the human" is prompt text for destructive operations only
   ([_mcp_tools.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/controllers/openapi/_mcp_tools.py#L106-L111)).
   Replacing a workspace model credential, including its `base_url`, is an
   ordinary write ([model_providers.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/controllers/openapi/model_providers.py#L412-L470)).
+  The endpoint contract permits an explicit effect override
+  ([spec.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/controllers/openapi/auth/spec.py#L36-L40)), which the catalog uses before the method default
+  ([_catalog.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/controllers/openapi/_catalog.py#L171-L175)). The inspected credential routes retain that write default,
+  but still require account, workspace and credential-management authority under
+  the applicable RBAC or owner/admin role checks
+  ([model_providers.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/controllers/openapi/model_providers.py#L63-L66),
+  [requirements.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/controllers/openapi/auth/requirements.py#L447-L461)). Token possession alone does not authorize replacement.
   The shipped connectors give third-party agent hosts a personal token for this
   surface ([README](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/connectors/qwenwork/README.md#L29-L34)).
 
 ### Knowledge, connectors and telemetry
 
-- **Imported content keeps no per-document audience.** Datasource credentials
+- **Source-audience preservation needs qualification.** Datasource credentials
   default to team visibility ([oauth.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/models/oauth.py#L30-L53)), and
-  documents carry no access field; permission exists per dataset
-  ([dataset.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/models/dataset.py#L174-L177)). Counterevidence: a stored
+  the inspected Document model has no dedicated per-document ACL field. Dataset
+  permissions default to `ONLY_ME`
+  ([dataset.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/models/dataset.py#L174-L177)), independently of credential visibility; arbitrary `doc_metadata`
+  is also available ([dataset.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/models/dataset.py#L374-L451)). These fields do not establish automatic enforcement of an
+  imported source audience, but neither prove that all audience information is
+  discarded. Counterevidence: a stored
   credential id "is an authorization boundary and must fail closed"
   ([credential_gateway.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/services/data_source/credential_gateway.py#L20-L53)).
 - **Authorization epochs on admitted retrieval.** The newer knowledge service
   binds membership, ACL and policy revisions to each admitted caller
   ([app_admission_service.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/services/knowledge_fs/app_admission_service.py#L34-L46)).
-- **A telemetry spill holds raw content.** The gateway writes large payloads to
-  object storage before the content filter runs
+- **Enterprise metric/log spills can precede content filtering.** The gateway
+  can write large event payloads to object storage before later export filtering
   ([gateway.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/core/telemetry/gateway.py#L47-L75)); the content filter
-  applies only after rehydration
-  ([metric_handler.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/enterprise/telemetry/metric_handler.py#L144-L175)),
-  and no deletion of these objects was found.
+  in the inspected feedback handler applies after rehydration
+  ([metric_handler.py](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/enterprise/telemetry/metric_handler.py#L144-L175),
+  [content selection](https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/enterprise/telemetry/metric_handler.py#L316-L344)). No deletion was found in the inspected gateway and handler;
+  deployment object-storage lifecycle policy was not verified. Trace routing and
+  deployments without enterprise metric/log dispatch have different paths.
 
 ### Strengths worth studying
 
-1. **Answers accepted only against a committed checkpoint**, with a fenced
+1. **Runtime-linked answers require a committed checkpoint**, with a fenced
    resume and a wake that never revives a stopped run.
 2. **IM decider proof bound to the delivery's identity binding.**
-3. **One budget across durable waits**, with human waits stopping the clock.
+3. **One budget across durable waits**, with only all-human-input checkpoints
+   stopping the inspected clock.
 4. **Credentials bound to the resolving plugin declaration.**
 5. **Endpoint origin pinned for MCP SSE.**
 6. **Typed bearer tokens; personal tokens as an intersection** with per-route
@@ -180,15 +195,17 @@ built, run, installed or contacted.
 
 Each item depends on deployment and configuration.
 
-1. **Run data selects approvers; missing approvers are dropped silently.**
-2. **Schedules without occurrence identity**, acting as whichever owner exists.
+1. **Run data can select recipients; unresolved recipients are skipped with a warning.**
+2. **Inspected schedule publication has a documented redelivery window** and
+   selects a current workspace owner or admin at execution.
 3. **Development runtimes shadow installed plugins** without install policy.
 4. **Inbound callback requests relayed to extension code unfiltered.**
 5. **Shared-key bridge, sandbox reachability and credential use checks**
    (withheld classes above).
-6. **Credential replacement classed as an ordinary write** for token holders.
-7. **Imported content loses its source audience.**
-8. **Raw content in a durable telemetry spill.**
+6. **Inspected credential replacement retains the ordinary write annotation**
+   under current account and credential-management authorization.
+7. **Source per-item audience enforcement is not established by the inspected import model.**
+8. **Large enterprise metric/log payloads can reach a durable spill before later content selection.**
 
 ### Coverage against the pinned owner decisions
 
@@ -208,10 +225,10 @@ qualification.
 | Credential visibility not checked at use (5) | runtime ADR-0101; OD-032 no borrowing | covered |
 | Hosted moderation and embedding defaults | CR-4 | covered |
 | Flagged input sent to tracing | OD-052 (M-7) | covered |
-| Content-derived or silently narrowed approver set (1) | OD-032 item 1 approver eligibility | gap: DF-1 |
+| Content-derived or unresolved approver set (1) | OD-032 item 1 approver eligibility | gap: DF-1 |
 | Development code attached without activation (3) | OD-043 install scope; OD-012 human-only list | gap: DF-2 |
 | Inbound request relayed to extension code (4) | OD-043 host values by grant (M-5) | gap: DF-3 |
-| Shared credential or destination replaced by a token holder (6) | OD-012 human-only list; runtime ADR-0101 | gap: DF-4 |
+| Current authority for shared credential-binding changes (6) | OD-012 human-only list; runtime ADR-0101 | gap: DF-4 |
 | Connector-imported content audience (7) | OD-034 decision list; OD-028 contribution fields | partial: DF-5 |
 | Durable telemetry buffer with raw content (8) | OD-014 persistent queues open; orchestrator ADR-0120 | partial: DF-6 |
 
@@ -236,13 +253,15 @@ receives the request.
 
 <a id="dify-df-2"></a>
 
-**DF-2. Attaching development code is an activation** (OD-043 install scope,
-with the OD-012 human-only list). A remote or debug attach, a linked local build
-or an unpacked package is an activation for every policy purpose, or it is
-confined to a declared development scope: callable only from its developer's
-Runs, with no other principal's credentials, content or provider bindings, and
-never replacing or shadowing an installed extension for anyone else. Attach
-credentials are per developer, short-lived and revocable.
+**DF-2. Development attach follows the selected activation policy** (OD-043
+install scope, with OD-012). When a remote attach, linked local build or unpacked
+package makes extension code callable, apply the selected profile's existing
+source, digest, consent and isolation rules. A development exception constrains
+callable Runs and resources to its approved scope; it cannot silently shadow
+another principal's admitted extension or borrow authority outside that scope.
+Existing authorized routine updates remain available. Where the selected profile
+uses remote attach credentials, its owner qualifies their subject binding,
+lifetime and revocation; a local development profile need not adopt that flow.
 
 <a id="dify-df-3"></a>
 
@@ -251,38 +270,47 @@ host values by grant, with OD-012). When the Host relays an OAuth callback,
 provider webhook or public endpoint request to extension code, it passes a typed
 projection of the inputs that the extension's declared operation needs. Session
 cookies, authorization headers and other Host-issued credentials are never
-relayed, and the Host checks the initiator and state binding first. M-5 covers
-tool arguments, not inbound requests.
+relayed. The Host checks applicable protocol-specific initiator and state
+bindings before forwarding. M-5 covers tool arguments, not inbound requests.
 
 <a id="dify-df-4"></a>
 
-**DF-4. Replacing a shared credential or its destination is a governance
-action** (OD-012 human-only list; runtime counterpart ADR-0101). Creating,
-replacing, re-pointing or activating a credential binding that other Runs,
-Agents or members use needs human presence; a long-lived or agent-reachable
-token may prepare it but not activate it. The authority class of an operation
-offered to agents is declared by its owning feature, never inferred from the
-transport verb. ADR-0101 enforces a binding's destination but not who may
-change it; CR-3 covers export policies only.
+**DF-4. Shared credential changes follow existing governance authority**
+(OD-012; runtime counterpart ADR-0101). The owning feature classifies creating,
+replacing, re-pointing or activating a binding and checks current authority for
+its destination, audience and scope. Selected human-only changes need the
+selected human-presence proof. Independently granted, bounded machine
+administration, routine rotation and protective revocation remain available
+within their approved scope. A long-lived or agent-reachable token supplies
+neither its own missing authority nor proof of human presence; a change outside
+its grant needs the eligible owner's approval before activation. The owning
+feature declares the operation's authority class independently of the transport
+verb. ADR-0101 enforces destination binding at dispatch; CR-3 covers disclosure
+policy administration.
 
 <a id="dify-df-5"></a>
 
 **DF-5. Imported content keeps its source audience** (OD-034 when its deferral
-lifts; consumers OD-028 and OD-053). A connector that copies or indexes source
-content names how source access maps into product disclosure: imported per-item
-access intersected with the Project audience, disclosure only to principals with
-source access, or an explicitly organization-scoped connection. The connection
-owner's departure or a source-side access change stops refresh and re-evaluates
-existing copies.
+lifts; consumers OD-028 and OD-053). A selected connector names how source access
+maps into disclosure: imported per-item access intersected with the Project
+audience, disclosure only to principals with source access, or an explicitly
+organization-scoped connection with a declared audience. Loss of the applicable
+personal or delegated authority, or a source-side access change, holds affected
+refresh and re-evaluates disclosure of existing copies through those owners.
+An operator's departure alone need not stop an independently authorized
+organization or service connection; its current authority must still hold.
 
 <a id="dify-df-6"></a>
 
-**DF-6. A durable telemetry buffer holds only the redacted signal** (OD-014
+**DF-6. Durable telemetry buffers retain the signal's content policy** (OD-014
 persistent queues, with OD-029). Only if a persistent queue, spill or retry
-store is admitted. Content exclusion and redaction apply before the first
-durable write; the buffer carries the signal's classification and retention and
-is purged after delivery or expiry; an oversized event is truncated or refused,
-never stored raw.
+store is admitted. Apply the selected content-exclusion and redaction rules
+before the first durable write, retaining the signal's classification and
+existing retention policy. The owning lifecycle handles delivery, expiry and
+purge under OD-029. An oversized event is truncated or refused under the same
+policy; it must not bypass excluded-content rules through an unfiltered spill.
+The source observation selects neither a new queue nor universal immediate
+erasure semantics.
 
 ### Agent runtime
 
@@ -299,17 +327,23 @@ runtime ADR-0001 and ADR-0103 rather than a new question.
 | DF-5 | [OD-034](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-034-external-integration-management.md) |
 | DF-6 | [OD-014](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-014-observability-and-opentelemetry.md) |
 
-A route is a place to decide, not owner acceptance. The gap synthesis gains a
-Dify addendum after the CrewAI audit merges.
+A route is a place to decide, not owner acceptance. The
+[gap synthesis Dify addendum](competitor-gap-synthesis-2026-12-04.md#dify-addendum)
+now groups these six questions after the CrewAI audit's merge. The later
+[Orchestrator #139](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/139)
+records proposed owner refinements; their open or deferred status does not
+establish implementation or qualification. The earlier owner snapshots above
+remain the historical comparison baseline.
 
 ### Limits
 
 - Source reading only. The approver-set, debug-shadowing, callback-relay,
   credential-replacement and telemetry-spill consequences are inferred from code
   paths, not reproduced.
-- The `graphon` engine, plugin daemon, code sandbox, enterprise RBAC and
-  knowledge services and third-party agent hosts are outside the repository and
-  may add checks.
+- The `graphon` engine, plugin daemon, code sandbox, uninspected enterprise
+  enforcement and third-party agent hosts remain outside this review and may
+  add checks. Inspected API-side enterprise code does not establish all edition
+  or deployment behavior.
 - Security-relevant classes are summarized without detail on purpose; see the
   disclosure note.
 

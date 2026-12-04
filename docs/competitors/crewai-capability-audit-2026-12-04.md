@@ -1,0 +1,417 @@
+---
+id: research.competitors.crewai-2026-12-04
+type: research
+status: active
+owner: research/maintainers
+summary: Pinned CrewAI flow, human-feedback, tool-hook, A2A, consent, delegation and memory source observations; conditional risks, owner coverage and candidate refinements.
+related:
+  - research.competitors.gap-synthesis-2026-12-04
+  - research.competitors.microsoft-agent-framework-2026-12-04
+---
+
+# CrewAI product-capability source audit — 2026-12-04
+
+**Automated AI-assisted research — advisory proposal for critical human/owner
+review; not an accepted ADR, proven product defect, implementation authorization
+or qualification claim.**
+
+## Scope and status
+
+Subject: [CrewAI](https://github.com/crewAIInc/crewAI), read from source at main
+[`048ed2d5`](https://github.com/crewAIInc/crewAI/tree/048ed2d563ef4f70936c07bb06e341d17e9cbc1b)
+(2026-12-04). The latest release tag at that point was 1.15.49 (`dcd5f3c9`); it
+was not diffed against main. Areas read:
+
+| Area | Paths under `lib/` |
+| --- | --- |
+| Flows, human feedback, pending reviews, checkpoints | `crewai/flow`, `crewai/state`, `crewai/experimental` |
+| Task execution control | `crewai/task.py`, `crewai/agent`, `crewai/utilities` |
+| Tool and model hooks, tool cache | `crewai/hooks`, `crewai/agents/cache` |
+| MCP, A2A, skills | `crewai/mcp`, `crewai/a2a`, `crewai/skills` |
+| Credentials, telemetry and trace consent | `crewai-core`, `crewai/telemetry`, `crewai/events/listeners/tracing`, `cli` |
+| Crews, delegation, planning | `crewai/crew.py`, `crewai/tools/agent_tools`, `crewai/utilities/planning_handler.py` |
+| Memory, knowledge, context window | `crewai/memory`, `crewai/knowledge`, `crewai/rag`, `crewai/llms/context_window.py` |
+
+CrewAI is a Python library and CLI. At this pinned snapshot, A2A delegation is
+an optional `crewai[a2a]` extra, and `uv.lock` resolves `a2a-sdk` 0.3.26. CR-2
+therefore applies only when that extra and a remote-agent profile are selected.
+Its hosted platform (AMP), review queue,
+OAuth proxy, trace collector and deployed A2A server are not in this repository,
+so any check they add was not auditable. The experimental job, turn and reply
+modules declare themselves opt-in and unstable. Each risk below is a failure
+shape under a stated composition, not a claim about every CrewAI deployment.
+
+Owner snapshots: [orchestrator `b3fdfd62`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/b3fdfd62492e8b0256dcdbc2a110dffbaf2281fb)
+and [runtime `8725ff0e`](https://github.com/agent-teams-ai/agent-runtime/tree/8725ff0e427540a754d9f77d8e38db65552b5de5).
+Gaps already routed by the [gap synthesis](competitor-gap-synthesis-2026-12-04.md),
+the [LangGraph audit](langgraph-capability-audit-2026-12-04.md) (L-1 to L-8)
+and the [Microsoft Agent Framework audit](microsoft-agent-framework-capability-audit-2026-12-04.md)
+(M-1 to M-11) are not raised again. Source was read statically; nothing was
+built, run, installed or contacted. Source observations and inferred
+consequences have different evidence strength.
+
+## Evidence and counterevidence
+
+### Flows, human feedback and pending reviews
+
+- **An empty reply selects an outcome.** A `@human_feedback` review maps an
+  empty answer to `default_outcome`, or else to the first `emit` option
+  ([runtime](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/flow/runtime/__init__.py#L3795-L3800)), while the console tells
+  the reviewer "Press Enter to skip"
+  ([runtime](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/flow/runtime/__init__.py#L3899-L3904)). The module's own example
+  lists `approved` first with no default
+  ([human_feedback.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/flow/human_feedback.py#L18-L26)), and the documented
+  revision loop sets `default_outcome="approved"`
+  ([docs](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/docs/v1.15.49/en/learn/human-feedback-in-flows.mdx#L327-L332)).
+- **Free text is classified by a model with no abstain option.** Text that is
+  not an exact option goes to a model told to "Respond with ONLY one of the
+  exact outcome values" ([en.json](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/translations/en.json#L37)). If structured
+  output fails, a fallback picks the longest outcome contained in the reply
+  ([human_feedback.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/flow/human_feedback.py#L88-L111)), so "Not approved."
+  can match `approved` [inference].
+- **CrewAI's own tool approval fails closed.** The conversational agent's
+  approval step uses `default_outcome="reject"` and approves only the exact
+  text `approve`; other text "declines, keeping the user's words", without a
+  model ([conversation.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/agent/conversation.py#L532-L558)). It refuses a
+  new turn while an approval is pending
+  ([conversation.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/agent/conversation.py#L400-L410)) and tells the resumed
+  run which calls already ran ([agent_state.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/tools/agent_state.py#L143-L180)).
+- **Pending reviews are keyed by flow.** SQLite keeps one `pending_feedback`
+  row per `flow_uuid`, written with `INSERT OR REPLACE`
+  ([sqlite.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/flow/persistence/sqlite.py#L129-L139)). Loading makes no claim
+  and clearing deletes by flow id ([sqlite.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/flow/persistence/sqlite.py#L345-L387)).
+  A duplicate resume can therefore run downstream steps twice [inference].
+- **Racing listeners swallow failures, including a pause.** The losing racers
+  are cancelled, and a racer that raises is logged and skipped
+  ([runtime](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/flow/runtime/__init__.py#L1253-L1267)).
+
+### Task execution and checkpoints
+
+- **Retries re-run tools.** A failed guardrail re-runs the agent with its
+  tools up to three times, passing only the error and the rejected text
+  ([task.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/task.py#L1586-L1601)). Agent error retries are counted over the
+  agent's lifetime ([core.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/agent/core.py#L1036-L1073)).
+- **A timeout does not prove the in-flight worker stopped.** On
+  `max_execution_time` the call raises a timeout, cancels the future and shuts
+  down the executor without waiting
+  ([core.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/agent/core.py#L1233-L1252)); a worker already running may continue
+  [inference]. Running out of `max_iter` returns an ordinary final answer
+  ([agent_utils.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/utilities/agent_utils.py#L388-L442)).
+- **A failed checkpoint write is only logged**
+  ([checkpoint_listener.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/state/checkpoint_listener.py#L241-L244)).
+- **Fenced background jobs (experimental).** Worker updates are fenced by job,
+  revision, attempt and sequence, and a dependent stage waits for the parent's
+  acceptance ([flow_jobs.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/experimental/flow_jobs.py#L111-L220)). An
+  interrupt fences output but "never cancel[s] a job or abort[s] a provider"
+  ([flow_turns.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/experimental/flow_turns.py#L173-L209)).
+
+### Tool hooks, MCP and A2A
+
+- **Hooks fail open.** "`HookAborted` propagates by design. Any other exception
+  raised by a hook is swallowed (fail-open)"
+  ([dispatch.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/hooks/dispatch.py#L21-L23),
+  [dispatch.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/hooks/dispatch.py#L265-L292)). The documented approval hook
+  reads a bare `input()` ([tool_hooks.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/hooks/tool_hooks.py#L100-L128)), so
+  a headless run raises `EOFError`, the error is swallowed and the tool runs
+  [inference]. A guard keyed by tool name misses MCP tools, which are renamed
+  `<server>_<tool>` ([mcp_native_tool.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/tools/mcp_native_tool.py#L48)).
+- **MCP stdio servers start with a minimal environment** plus explicit `env=`,
+  with a policy hook to strip credentials
+  ([stdio.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/mcp/transports/stdio.py#L13-L20),
+  [stdio.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/mcp/transports/stdio.py#L86-L96)).
+- **The peer's agent card supplies the destination.** CrewAI's transport
+  negotiation selects a URL from the card's `url` or `additional_interfaces`
+  ([transport.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/transport.py#L160-L190)). The local
+  `effective_url` receives that selection but is not subsequently consumed
+  ([delegation.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/delegation.py#L433-L449)); CrewAI instead calls
+  `factory.create(agent_card)`
+  ([delegation.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/delegation.py#L964-L965)).
+  The locked optional A2A SDK 0.3.26 selects its transport URL directly from
+  `card.url` or `card.additional_interfaces`
+  ([client_factory.py](https://github.com/a2aproject/a2a-python/blob/ead75f95b852810f1837248b9e9ffc5092c2d463/src/a2a/client/client_factory.py#L207-L229)).
+  CrewAI constructs that client with an `httpx.AsyncClient` carrying headers
+  prepared from the configured auth scheme
+  ([delegation.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/delegation.py#L927-L934));
+  `validate_auth_against_agent_card` checks the card's declared auth scheme,
+  not whether its destination belongs to an admitted origin
+  ([auth/utils.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/auth/utils.py#L149-L184)). Each turn
+  includes task input files and conversation history
+  ([delegation.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/delegation.py#L552-L566)). A card-signature
+  verifier exists ([agent_card_signing.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/agent_card_signing.py#L139-L190))
+  but no call site for it was found in this CrewAI source snapshot; the
+  delegation path passes the card to the A2A client factory without invoking
+  this verifier.
+
+### Credentials, telemetry and consent
+
+- **Transport pinned before untrusted configuration.** Proxy and CA variables
+  are frozen at first import because "a project's .env, loaded later … must not
+  choose where the login travels" ([plus_api.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai-core/src/crewai_core/plus_api.py#L168-L187)). The
+  base URL itself still comes from `CREWAI_PLUS_URL`
+  ([plus_api.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai-core/src/crewai_core/plus_api.py#L283-L295)); the origin check applies only to
+  runs that `crewai eval` started ([execution.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/execution.py#L124-L139)).
+  Our local-host rule already covers this shape.
+- **Execution-bound trace grant.** The login is exchanged for a short-lived
+  grant bound to one execution; a refused credential never falls back to an
+  anonymous upload ([grants.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/telemetry/tracing/grants.py#L194-L276),
+  [execution.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/execution.py#L204-L212)).
+- **A detected coding agent can be instructed to record persistent disclosure consent.** With no terminal,
+  CrewAI prints `run crewai traces enable` to a detected coding agent; the
+  comment says "the agent running the command is what records the yes"
+  ([tracing utils](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/events/listeners/tracing/utils.py#L574-L576),
+  [tracing utils](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/events/listeners/tracing/utils.py#L598-L633)). The command
+  stores `trace_consent: True` for all future runs
+  ([cli.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/cli/src/crewai_cli/cli.py#L1465-L1485)). Full traces carry "every agent decision,
+  tool call and LLM call" ([tracing utils](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/events/listeners/tracing/utils.py#L569-L573)).
+- **Anonymous telemetry is on by default** and carries agent roles, tool names
+  and fingerprint metadata ([telemetry.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/telemetry/telemetry.py#L294-L305),
+  [telemetry.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/telemetry/telemetry.py#L414-L470)).
+
+### Crews, delegation and planning
+
+- **Coworkers are addressed by role string.** The delegation tool matches the
+  casefolded role and silently takes the first match
+  ([base_agent_tools.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/tools/agent_tools/base_agent_tools.py#L72-L110)).
+  "Ask question" runs the same full task with the coworker's tools as
+  "Delegate work" ([ask_question_tool.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/tools/agent_tools/ask_question_tool.py#L8-L28)).
+- **Context is unattributed.** Earlier task outputs are joined as raw text with
+  no source ([formatter.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/utilities/formatter.py#L13-L45)). Summarization
+  replaces every non-system message, including the task, with one user-role
+  summary ([context_window.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/llms/context_window.py#L299-L328)).
+- **Auxiliary model calls fall back to built-in defaults.** The planner uses
+  `"gpt-6-luna"` when no planning model is set
+  ([planning_handler.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/utilities/planning_handler.py#L46-L56)) and receives
+  agent knowledge content ([planning_handler.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/utilities/planning_handler.py#L121-L164)).
+  Memory defaults to the same model and an OpenAI embedder, or the first
+  agent's model ([unified_memory.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/unified_memory.py#L52-L55),
+  [crew.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/crew.py#L670-L716)).
+
+### Memory and knowledge
+
+- **Consolidation lets the model delete any record.** The consolidation model
+  returns `keep`, `update` or `delete` per record id
+  ([analyze.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/analyze.py#L103-L135)); a delete is applied for any id
+  it names, with no check against the candidates
+  ([encoding_flow.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/encoding_flow.py#L405-L421),
+  [encoding_flow.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/encoding_flow.py#L466-L471)). An update rebuilds
+  the record without `source` and `private`
+  ([encoding_flow.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/encoding_flow.py#L473-L490)), so a private
+  record becomes public [inference]. Candidates are searched without a privacy
+  filter ([encoding_flow.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/encoding_flow.py#L155-L185)).
+- **Owner boundaries are string prefixes and model hints.** Scope filters use
+  a prefix with no segment separator
+  ([lancedb_storage.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/storage/lancedb_storage.py#L55-L63)). Deep recall uses scopes the
+  model suggests as given
+  ([recall_flow.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/recall_flow.py#L251-L270)). `Memory.forget` passes its
+  effective root scope and optional record IDs
+  ([unified_memory.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/unified_memory.py#L828-L860)), but the storage ID fast path
+  deletes by ID without applying scope or age filters
+  ([lancedb_storage.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/storage/lancedb_storage.py#L433-L447)). For scoped
+  `forget` without IDs, the predicate adds `scope LIKE prefix OR scope = '/'`
+  and then appends age as `AND`; the prefix branch therefore bypasses the age
+  filter under normal SQL precedence, and root-scope entries are included
+  [inference]
+  ([lancedb_storage.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/storage/lancedb_storage.py#L469-L484)). A crew memory reset calls
+  `Memory.reset_all()`, which ignores `root_scope` and resets the entire backing
+  table ([unified_memory.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/unified_memory.py#L1044-L1048),
+  [crew.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/crew.py#L2528-L2550),
+  [lancedb_storage.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/storage/lancedb_storage.py#L649-L655)).
+- **Rejected work becomes memory.** The automatic save runs inside the
+  executor before task guardrails ([agent_executor.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/agents/agent_executor.py#L3215),
+  [base_agent_executor.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/agents/agent_builder/base_agent_executor.py#L31-L69)),
+  and each guardrail retry re-executes the task
+  ([task.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/task.py#L1586-L1599)) and saves again [inference].
+- **Counterevidence.** Private records are hidden from other sources in both
+  recall paths, with an explicit guard against `None == None`
+  ([unified_memory.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/unified_memory.py#L751-L761),
+  [recall_flow.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/recall_flow.py#L109-L118)).
+
+### Strengths worth studying
+
+1. **Exact-token approval with default reject**, no model interpretation, and
+   the executed call taken from the saved review.
+2. **Resume carries executed effects.** The run after an approval is told which
+   calls already ran.
+3. **Fenced, acknowledged background publication** by job, revision, attempt
+   and sequence.
+4. **Generated, delivered and accepted are separate facts**, and an interrupt
+   does not claim the provider stopped.
+5. **Proxy and CA settings pinned before project configuration loads**, and
+   execution-bound trace grants that project files cannot forge.
+6. **Credential-for-grant exchange** for trace upload, with no anonymous
+   fallback.
+7. **Minimal MCP child environment** and a deprecated code interpreter that
+   grants nothing.
+
+### Defects and risks
+
+Each item depends on how an application composes CrewAI.
+
+1. **Generic reviews fail open**: an empty reply, a default option or a forced
+   model classification records an outcome.
+2. **Pending reviews keyed by flow**: duplicate resumes repeat downstream steps
+   and can clear the next review [inference].
+3. **Hooks fail open**, including the documented headless approval [inference].
+4. **Peer-selected A2A destination** for the bearer token, files and history.
+5. **A coding agent can be prompted to run a command that persists disclosure
+   consent** for future runs.
+6. **Timeout is not a stop; iteration exhaustion returns a forced final answer.**
+7. **Role-string addressing** for delegation, resume and knowledge.
+8. **Silent default providers** for planning, memory extraction and embeddings.
+9. **Model-directed deletion and de-privatisation** in memory consolidation.
+10. **Prefix and model-suggested memory scopes**, and resets that overreach.
+11. **Rejected outputs stored as memory.**
+
+### Coverage against the pinned owner decisions
+
+Coverage means that owner text addresses the question, including proposed ADRs
+and open decisions. It does not establish acceptance, implementation or executed
+qualification.
+
+| CrewAI risk | Our owner record | Status |
+| --- | --- | --- |
+| Duplicate or stale resume of a pending request (2) | runtime ADR-0091 late and conflicting replies; OD-032 concurrent approval; M-4 | covered |
+| New turn while a review is pending | runtime ADR-0093 pending requests and new input (M-2) | covered |
+| Hook error or headless prompt allows the call (3) | OD-012 fail-closed classification; runtime ADR-0102 | covered |
+| Guard keyed by tool name; MCP and skill identity | OD-043 tool identity, source and digest | covered |
+| Retry repeats effects; timeout is not stop (6) | OD-032 successor attempts; runtime ADR-0006, ADR-0092 | covered |
+| Checkpoint write failure, racing and partial pause | OD-035 durable engine; OD-005 | covered |
+| Project files choose the platform origin | orchestrator local-host lifecycle; runtime ADR-0101 | covered |
+| Pre-verdict tool events in telemetry | OD-052 (M-7) | covered |
+| Default-on telemetry with free text | OD-014 attribute allowlists; orchestrator ADR-0120 | covered |
+| Role-string addressing; ask runs a task (7) | orchestrator ADR-0101 participant identity; OD-047 | covered |
+| Unattributed context; user-role summaries | OD-028 provenance; L-6 | covered |
+| Unbounded delegation fan-out | OD-033 no minted quota | covered |
+| Empty, default or classified reply as a grant (1) | OD-032 lists outcome kinds only; runtime ADR-0102 covers provider options | gap: CR-1 |
+| Peer card selects destination and payload (4) | runtime communication boundaries question 9 (identities, cancel) | gap: CR-2 |
+| Agent-recorded disclosure consent (5) | OD-012 human-only list; OD-014 export policy | gap: CR-3 |
+| Default providers for derived model calls (8) | OD-028 optional narrative (resolved); OD-052 egress; orchestrator ADR-0115 | gap: CR-4 |
+| Consolidation edits other entries (9) | OD-053 new writes and M-10 extraction | gap: CR-5 |
+| Store-level owner boundary for recall, ID-based delete and reset (10) | OD-053 per-Agent scope, retrieval recheck | partial: CR-6 |
+| Rejected outputs extracted as memory (11) | OD-053 M-10 extraction; orchestrator ADR-0072 | partial: CR-7 |
+
+## Implications and limits
+
+These are candidate questions for existing owners, not seven implementation
+requirements. Prefer the existing contract or a small qualification case; defer
+a question when its profile (remote agents, model-assisted memory, trace export)
+is not selected. The owners choose any contract change and its acceptance
+evidence.
+
+### Orchestrator
+
+<a id="crewai-cr-1"></a>
+
+**CR-1. A grant is an explicit choice** (OD-032, with the OD-026 push-channel
+case). Only an explicit, enumerated choice by an eligible decider records a
+grant. An empty reply, a timeout, a default option or text that does not match
+exactly records no grant: the request stays pending under its expiry, records a
+non-granting outcome, or asks again. A model may suggest how to read free text,
+but the decider confirms the choice before it counts; the text is kept as the
+decider's comment. Runtime ADR-0102 covers provider option labels, not a
+person's reply.
+
+<a id="crewai-cr-3"></a>
+
+**CR-3. A process cannot supply its own missing disclosure authority** (OD-012,
+with OD-014). Creating or widening a persistent policy for content-bearing data
+follows the existing owner's governance classification. Human-only changes need
+the selected human-presence proof; a CLI command or agent-reachable token is not
+that proof. Independently granted, bounded machine policy administration remains
+available within its approved destinations, data classes and scope. A change
+outside that authority needs the eligible owner's approval before activation;
+recording consent cannot create the missing grant. A single Run approved for
+export does not authorize later Runs.
+
+<a id="crewai-cr-4"></a>
+
+**CR-4. Derived model calls name their provider binding** (OD-052; OD-028
+is resolved by ADR-0073 and supplies the optional context-summary case.
+Provider-specific compaction mechanics remain owned by Agent Runtime under
+ADR-0073).
+Summary narratives, memory extraction and consolidation, retrieval query
+rewrites, plans and embeddings requested by a product context resolve an
+explicit provider binding authorized for that call by the existing provider or
+authority owner, plus its credential generation where credentialed, and pass
+the same egress and source-restriction checks as the content they carry. A
+deployment may explicitly select a default binding; it is not an implicit
+fallback. An unavailable or expired binding is a typed refusal, never a silent
+switch to a built-in or another participant's provider. This does not transfer
+provider, credential or runtime ownership to Orchestrator.
+
+<a id="crewai-cr-5"></a>
+
+**CR-5. Memory consolidation edits existing entries** (OD-053). Only if OD-053
+admits model-assisted consolidation. Merging, rewriting or deleting an existing
+entry is a write to that entry under its owner, with its expected revision and
+provenance. Candidates are limited to entries the writing Run may read. A
+merged entry keeps all its sources and the most restrictive access and
+retention of its inputs. A model-named id outside the candidates is refused,
+and deletion stays under OD-029.
+
+<a id="crewai-cr-6"></a>
+
+**CR-6. The store enforces the memory owner boundary** (OD-053 acceptance, with
+OD-029). A qualification case: model-proposed scopes and record IDs are hints,
+never authority. Every recall, update and delete is checked at the store
+boundary against a stable owner identity; hierarchical scopes use
+segment-aware containment rather than raw string-prefix. An ID-based delete
+rechecks each ID against that boundary. Scoped deletion applies all requested
+predicates conjunctively and does not include root-scope entries implicitly.
+Resetting one Agent's memory and derived indexes leaves every other Agent's
+entries intact. Retention and erasure policy remains under OD-029.
+
+<a id="crewai-cr-7"></a>
+
+**CR-7. Extraction knows whether its source was accepted** (OD-053, with
+orchestrator ADR-0072). Only if automatic extraction is admitted. Extraction
+reads outputs that completion evaluation did not reject, or labels rejected
+attempts so they are never recalled as fact. A later rejection or supersession
+of the source follows the L-7 source-revision path.
+
+### Agent runtime
+
+<a id="crewai-cr-2"></a>
+
+**CR-2. A remote peer's self-description never moves authority or data**
+(runtime communication boundaries question 9; OD-034 when an A2A connector is
+admitted). The destination of a delegated remote call belongs to the admitted
+connection: its configured origin or an allowlist recorded at admission. An
+agent card's URLs, discovery documents and redirects cannot send our credential
+or content elsewhere; a different origin is refused or held for re-admission. A
+declared card signature is verified against the admitted key before any field
+is used. Each turn sends only the explicit, classified payload of that
+delegation; attachments are not included by default. M-9 covers cancellation
+only.
+
+### Routing (2026-12-04)
+
+| Gap | Current owner record |
+| --- | --- |
+| CR-1 | [OD-032](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-032-last-mile-side-effect-safety.md) |
+| CR-2 | runtime [communication boundaries](https://github.com/agent-teams-ai/agent-runtime/blob/main/docs/architecture/communication-boundaries.md) |
+| CR-3 | [OD-012](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-012-identity-authorization-tenant-isolation.md), with [OD-014](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-014-observability-and-opentelemetry.md) |
+| CR-4 | [OD-052](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-052-source-trust-containment.md) |
+| CR-5, CR-6, CR-7 | [OD-053](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-053-agent-working-memory.md) |
+
+A route is a place to decide, not owner acceptance.
+
+### Limits
+
+- Source reading only. The headless approval bypass, duplicate resume, A2A
+  redirect, consolidation de-privatisation, and memory-delete predicate/ID-scope
+  consequences are static code-path deductions, not reproduced.
+- The hosted platform, its review queue, OAuth proxy, trace collector and
+  deployed A2A server are not in the repository and may add checks.
+- Experimental job, turn and reply modules may change.
+- CrewAI is a framework. Most risks depend on application composition; they
+  are cited for their failure shapes, not as product defects.
+
+## Sources
+
+- [CrewAI at `048ed2d5`](https://github.com/crewAIInc/crewAI/tree/048ed2d563ef4f70936c07bb06e341d17e9cbc1b)
+- [CrewAI documentation at `048ed2d5`](https://github.com/crewAIInc/crewAI/tree/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/docs)
+- [A2A Python SDK 0.3.26 client factory](https://github.com/a2aproject/a2a-python/blob/ead75f95b852810f1837248b9e9ffc5092c2d463/src/a2a/client/client_factory.py#L207-L229) (the version resolved by CrewAI's `uv.lock`)
+- [Microsoft Agent Framework audit](microsoft-agent-framework-capability-audit-2026-12-04.md)
+- [LangGraph audit](langgraph-capability-audit-2026-12-04.md)
+- [Competitor gap synthesis](competitor-gap-synthesis-2026-12-04.md)
