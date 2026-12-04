@@ -1444,3 +1444,27 @@ fixture, a successful wrapper around an unqualified admission result, or a
 Draft PR. Change a gate only when the same exact product-owned Host evidence
 proves its complete acceptance condition. Record the source SHA, immutable
 artifact identity, run, runtime/Host, positive result and negative controls.
+
+### 25.19 Central cohort reference correction — 2026-12-04
+
+The central governance repository is `agent-teams-ai/.github`, not a separate
+`agent-teams-central` repository. The EF #70 description has been corrected
+to remove stale references:
+
+- [Central #508](https://github.com/agent-teams-ai/.github/pull/508) is the
+  current EF-specific stable38 cohort candidate. It remains Draft and
+  `PUBLISHED_UNQUALIFIED` pending its own original full hosted trusted
+  validation; it cannot yet authorize EF #70.
+- [Central #434](https://github.com/agent-teams-ai/.github/pull/434) is an
+  older stable33 desired-selection proposal. It is not the stable38
+  qualification and does not admit the current EF producer.
+- Engineering Foundation #508 is a different PR, closed as superseded by
+  Engineering Foundation #507; neither should be confused with Central #508.
+- The old reference `agent-teams-central#498` is stale. The similarly
+  numbered [Central #498](https://github.com/agent-teams-ai/.github/pull/498)
+  is closed and concerns finite recovery binding, not current EF producer
+  qualification.
+
+Therefore EF #70 remains gated by the accepted stable38 central cohort,
+then exact consumer tuple/profile/caller reconciliation and a fresh Docs
+Protocol run. Preserve the central owner-controlled writer boundary.
