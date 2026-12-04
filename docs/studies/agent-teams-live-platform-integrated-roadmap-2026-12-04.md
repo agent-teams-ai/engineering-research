@@ -932,3 +932,41 @@ The exact current mismatch is source-backed:
 - [Central PR #508](https://github.com/agent-teams-ai/.github/pull/508) is a separate stable38 candidate using Docs 0.7.1 / adapter 0.10.1 / Foundation 4.2.1. Its candidate/A1 evidence is not an accepted consumer contract or policy selection; its A1-to-B and EF enrollment steps remain separate.
 
 The trusted validator correctly refuses a mixed contract. The consumer must move only when one complete reviewed central contract is selected and qualified. That transition must include the matching package tuple, profile schema, reusable caller revision, qualification evidence, managed state and cohort receipt. The central .github policy/cohort work is under its owner-controlled Docs automation; this roadmap review is read-only with respect to those PRs. No central policy or required check was changed here.
+
+
+### 25.8 Follow-up checkpoint — exact workstream state after the seven-pass update
+
+This follow-up supersedes the earlier point-in-time rows in §25.2 where newer
+heads or results are listed below.
+
+| Workstream | Latest verified state | Remaining action |
+|---|---|---|
+| Engineering Research roadmap | Main contains the complete integrated roadmap at commit `38b6e614fffb8435efc9d8e0737549864f2c2ed9`; Research Documentation and Effect Diagnostics Qualification both PASS on that main commit. PR #55 remains open, non-Draft and mergeable at HEAD `9344a8f...`; it adds the Studies index entry. No independent review is present. | Keep PR #55 open for normal independent review; do not merge without APPROVED. The full roadmap text itself is already on main. |
+| Extension Foundation #70 | Exact PR HEAD `18b283adad0faa89b2ecb63b26989284c7b68acc`: CI #531 PASS; Package conformance PR run #173 PASS, including package admission; push conformance #172 PASS. Docs Protocol #1103 FAILS with the central complete-contract rejection described in §25.7. PR is open, non-Draft and mergeable, but no independent approval is present. | Do not bypass or downgrade Docs Protocol. Wait for the owner-controlled central cohort selection/qualification, then make the consumer transition as one complete contract and rerun. Keep PR #70 unmerged while the required gate fails. |
+| LMU Configure reference | PR #32 and PR #33 are merged. Resulting source `916a8236e802565feeb192c51f13b0f13d84641e` passed the hosted Native library run #47354812899: Node and real Chromium each passed 60 positive cases and rejected 11 controls, including all eight Configure cases. Packed headless fixture run #47354812982 PASS. The canonical plan was updated on main with retained evidence at commit `08e3f668c6ab3200f545bf67a306b22a757c3355`; its Native and Repository Admission workflows PASS. | Treat this as qualified bounded TEST-reference Configure authoring, not product Host admission. The Repository Admission result is only the bounded inert-config check. |
+| LMU #24 separate producer/cohort lane | PR #24 remains Draft at HEAD `518caf0669d4cece8100ca3ad829acfad1084e26`, 34 ahead / 2 behind current main. Its exact-head Native, Packed headless fixture and Repository Admission workflows passed, but its own state remains `configured_not_qualified`. | Keep separate from Configure PRs #32/#33. Reconcile its two missing main commits if required by its own scope, then rerun its exact-head producer/cohort evidence. |
+| Get Modular M3 | Main `f1d30069e52af5ab832a8d84137615e3ad254e2f` has successful ordinary CI and release-version workflows. The manually dispatched `m3-runtime-matrix.yml` is only six-row same-archive diagnostics and explicitly returns `claim: not-claimed`; no dispatch was performed. | Full M3 proof remains pending: P0/P1 and W0/W1 parity, direct/generated vectors and witnesses, generated-only closure, cold recovery, retained archive custody/identity and complete required runtime proof. Do not promote the diagnostic workflow to release qualification. |
+| Frontend | Consolidated to one PR: Frontend PR #3 is closed as superseded; PR #5 is the sole open PR at HEAD `7a1c0d...`, Draft and mergeable. It contains the product plan, source-pinned candidate audit, cross-platform headless architecture, agent-UI protocol research and the research index. No exact-head check is confirmed after consolidation. | Keep the advisory scope; run Documentation/Docs Protocol on the consolidated head and obtain owner review before marking ready. No renderer or framework is selected. |
+| UI Foundation | Consolidated to one PR: UI Foundation PR #5 is closed as superseded; PR #3 is the sole open PR at HEAD `78d7c4...`, non-Draft and mergeable. Its Documentation workflow passed on the preceding head `d6e8...`; the final Frontend cross-link update needs a fresh exact-head check. | Re-run Documentation on the final head and obtain independent review. Keep component behavior/headless seams separate from product renderer ownership. |
+
+#### Consolidation rationale
+
+The two Frontend PRs contained a broad research package and a later source-pinned
+candidate audit; the audit and all three supporting studies are now in the
+single Frontend PR #5. The two UI Foundation PRs contained the seam study and a
+later product-plan cross-link; the product plan is now in the single UI
+Foundation PR #3. The superseded PRs were closed only after their contents were
+copied into the surviving PRs. This follows the one-active-PR-per-repository
+rule and avoids losing any research material.
+
+#### Current integrated product acceptance
+
+The bounded Configure TEST scenario is now real and hosted-qualified, and the
+EF package conformance/admission lane is materially further along. That still
+does not establish the joined product journey. No evidence yet proves a
+user-authored plugin installed from an accepted EF artifact, composed through
+GM, executed in the actual Agent Teams production Host, live-replaced through
+LMU while preserving in-flight work, retained across product restart/update,
+and recovered after a deliberately faulty customization. That remains the
+next integrated acceptance target; do not substitute the isolated TEST Host,
+diagnostic matrix, or green package workflows for it.
