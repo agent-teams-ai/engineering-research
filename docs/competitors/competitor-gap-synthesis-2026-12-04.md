@@ -3,7 +3,7 @@ id: research.competitors.gap-synthesis-2026-12-04
 type: research
 status: active
 owner: research/maintainers
-summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph and Microsoft Agent Framework findings: recurring themes, owner routes and a conditional review order."
+summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph, Microsoft Agent Framework and CrewAI findings: recurring themes, owner routes and a conditional review order."
 related:
   - research.competitors.openhands-2026-12-03
 ---
@@ -24,7 +24,8 @@ This page reads the four product-capability audits of 2026-12-03 together:
 evidence. It groups their 45 findings (P-1 to P-9, T-1 to T-17, O-1 to O-7,
 R-1 to R-3, H-1 to H-9); 44 have owner routes, while P-9 remains conditional
 and unrouted. The LangGraph addendum contributes eight more routed questions,
-and the Microsoft Agent Framework addendum eleven.
+the Microsoft Agent Framework addendum eleven, and the CrewAI addendum
+seven.
 The four original audits are read at the [retained research baseline](https://github.com/agent-teams-ai/engineering-research/tree/419d11c9bff9c31c6532c5909bc2516c0426550e/docs/competitors).
 The grouping and review order are judgments, not demonstrated product defects
 or instructions to implement every recommendation.
@@ -174,6 +175,24 @@ routes eleven more gaps. They fit the existing themes and add none:
 OD-032 gains three more questions (M-1, M-3, M-6). Theme G, previously routed
 only from the first four audits, recurs here through runtime ADR-0093.
 
+### CrewAI addendum
+
+The [CrewAI audit](crewai-capability-audit-2026-12-04.md) routes seven more
+gaps. They fit the existing themes and add none:
+
+| Theme | CrewAI gaps | Owner records |
+| --- | --- | --- |
+| A | CR-7 | OD-053 with orchestrator ADR-0072 |
+| B | CR-2 | runtime communication boundaries |
+| C | CR-1, CR-3 | OD-032, OD-012 with OD-014 |
+| E | CR-2, CR-3, CR-4 | runtime communication boundaries; OD-012, OD-028 |
+| F | CR-4, CR-5, CR-6, CR-7 | OD-028, OD-053 |
+
+OD-053 gains three questions (CR-5 to CR-7), all conditional on model-assisted
+memory or automatic extraction being admitted. Theme F, previously the thinnest
+recurring theme, now recurs through memory consolidation, store-level owner
+boundaries and derived model calls.
+
 ## Implications and limits
 
 ### Suggested review order
@@ -218,8 +237,8 @@ which already allows an inert view).
 
 ### Limits
 
-- This page derives from the four original audits, the LangGraph and Microsoft
-  Agent Framework addenda, and owner records at the named snapshots. Current
+- This page derives from the four original audits, the LangGraph, Microsoft
+  Agent Framework and CrewAI addenda, and owner records at the named snapshots. Current
   owners may have revised them.
 - The source-reading and deployment limits of each audit carry over; no
   execution or comparative qualification is added by this synthesis.
@@ -241,5 +260,6 @@ comparative-cost claims; no finding ID, adopted decision or product score change
 - [OpenHands audit, routing](openhands-capability-audit-2026-12-03.md#routing-and-current-owner-records-2026-12-04)
 - [LangGraph audit, current owner routes](langgraph-capability-audit-2026-12-04.md#routing-2026-12-04)
 - [Microsoft Agent Framework audit, current owner routes](microsoft-agent-framework-capability-audit-2026-12-04.md#routing-2026-12-04)
+- [CrewAI audit, current owner routes](crewai-capability-audit-2026-12-04.md#routing-2026-12-04)
 - [Orchestrator open decisions at `34bc6a0`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions)
 - [Runtime decisions at `a09439f6`](https://github.com/agent-teams-ai/agent-runtime/tree/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions)
