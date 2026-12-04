@@ -448,3 +448,108 @@ The architecture should be broad enough from the start to support independent mo
 **The success criterion is not “we have LMU, GM and EF repositories.” It is: a real product can install one independently built plugin, compose it, authorize it, update it while useful work continues under an explicit policy, recover safely, and reuse the same supported contract in another Host.**
 
 That is the shortest credible path toward the owner's long-term vision without over-engineering the foundation.
+
+
+## 13. Ten-pass review by workstream
+
+The ten common critique lenses in §5 are the cross-platform review. This section applies ten additional, domain-specific checks to each major workstream. Each row records the resulting constraint or simplification; it is not a claim that ten independent human reviewers approved the plan.
+
+### 13.1 Get Modular — ten checks
+
+| Pass | Critique question | Plan correction / acceptance constraint |
+|---|---|---|
+| GM-1 Contract neutrality | Can the neutral core accidentally learn a product domain? | Keep product types and service mappings in consumer adapters; test exported dependency closure. |
+| GM-2 Determinism | Can discovery or object iteration change the plan? | Canonical ordering/digest and permutation tests; meaningful order must be explicitly declared. |
+| GM-3 Dependency semantics | Are optional, required, duplicate and missing dependencies distinguishable? | Use existing accepted diagnostics; unknown required fails, optional omission is explicit. |
+| GM-4 Composition versus execution | Does a valid plan imply permission to execute? | No. Host admission and current grants remain separate and are checked at execution/effect boundaries. |
+| GM-5 Independent authors | Does the contract work when producer and consumer are built separately? | Use two independently built implementations/consumers; do not rely only on monorepo source imports. |
+| GM-6 Compatibility | Are version labels being mistaken for behavioral compatibility? | Keep exact revision behavior until the deferred owner trigger is met; prove old/new behavior before a window. |
+| GM-7 Conflict handling | Can slot conflicts be silently resolved by registration order? | Explicit cardinality/conflict policy and negative test; no last-writer-wins default. |
+| GM-8 Build portability | Does one source build prove all target artifacts work? | Record each actual packed artifact/runtime; prove shared contract separately from binary portability. |
+| GM-9 DX and abstraction cost | Does a helper reduce repeated author work? | Compare direct library composition and thin facade; add facade only after measured repeated glue. |
+| GM-10 Adoption and rollback | Can a consumer adopt incrementally and revert its pin? | Preserve accepted pins, consumer migration instructions and exact rollback boundary; no blanket migration. |
+
+### 13.2 LMU — ten checks
+
+| Pass | Critique question | Plan correction / acceptance constraint |
+|---|---|---|
+| LMU-1 Update unit | Is the replaceable unit a whole graph, arbitrary object or explicit cohort? | Select a coherent supported cohort and state its dependency boundary; do not promise arbitrary graph mutation. |
+| LMU-2 Admission | Can a candidate be published from stale inputs? | Bind candidate to exact artifact/plan/base/authority revision and revalidate mutable preconditions. |
+| LMU-3 Uncertain outcome | Can a lost acknowledgement trigger duplicate publication/effects? | Preserve original attempt identity and reconcile before retry; unknown remains unknown. |
+| LMU-4 Held work | Does old work accidentally jump to new code midway? | Retain the admitted generation/configuration for the original operation under the selected profile. |
+| LMU-5 Revocation | Does retaining old code retain old permissions? | No. Current receiver grant/fence is checked at every protected effect. |
+| LMU-6 State migration | Is code rollback assumed to reverse data migration? | Separate code rollback from data/effect compensation; unsupported downgrade refuses and preserves data. |
+| LMU-7 Retirement | Is a bookkeeping receipt mistaken for actual resource cleanup? | Require the real resource owner outcome; distinguish pending cleanup debt from completion. |
+| LMU-8 Crash/restart | Does an in-memory test imply durable recovery? | Qualify persistence and restart only in the profile that owns durable receipts/state. |
+| LMU-9 Availability claim | Does a passing finite request prove continuous 24/7 updates? | No. State pause/drain/defer/restart guarantees; stronger stream/worker profiles need separate tests. |
+| LMU-10 Operational diagnosis | Can operators distinguish rejected, published-unhealthy and unknown? | Report actual owner phase, identity, safe next action and unresolved cleanup; no optimistic success. |
+
+### 13.3 Extension Foundation / Plugin System — ten checks
+
+| Pass | Critique question | Plan correction / acceptance constraint |
+|---|---|---|
+| EF-1 Artifact identity | Can mutable tags identify executed code? | Pin immutable OCI digest for installation and execution; tags are discovery only. |
+| EF-2 Provenance | Is signature confused with permission? | Keep provenance/admission, catalog, entitlement, product grant and runtime enforcement separate. |
+| EF-3 Manifest semantics | Can a manifest grant itself capabilities? | Manifest requests are declarations only; Host owner makes grants. |
+| EF-4 Byte binding | Can loader execute bytes different from the admitted artifact? | Bind actual loaded bytes to admitted digest and reject mismatch before execution. |
+| EF-5 Contract compatibility | Can unknown required contributions silently disappear? | Required unknown/incompatible fails closed; optional unsupported is explicitly reported as omitted. |
+| EF-6 Distribution authority | Can a mirror/federated catalog become a second writer? | One canonical writer per catalog source; federation selects one explicit authority and fails closed. |
+| EF-7 Install versus activation | Does downloading or installing imply active execution? | Separate fetch, verify, admit, install, activate and grant; each state has an observable owner. |
+| EF-8 Disable/uninstall/data | Does removing code silently delete user data? | Stop invocation and clean owned resources; data deletion is explicit product policy. |
+| EF-9 Isolation claims | Is Worker/process/Wasm merely assumed to be a sandbox? | Prove denied effects, resource bounds and physical stop for the exact hostile-code profile. |
+| EF-10 Package/API release | Is a fixture or provisional package treated as stable public SPI? | Preserve separate package, production Host and public SPI admission gates; no implied release. |
+
+### 13.4 Frontend / UI Foundation — ten checks
+
+| Pass | Critique question | Plan correction / acceptance constraint |
+|---|---|---|
+| UI-1 Headless semantics | Is headless being confused with a UI DSL? | Portable behavior is independent of presentation; no universal widget language. |
+| UI-2 Renderer choice | Is a framework selected by popularity or preference alone? | Compare maintained candidates on real target constraints and run a discriminating surface before pinning. |
+| UI-3 Host ownership | Can an extension mutate global navigation/layout/state? | Feature-owned contribution ports; Host owns layout, routing, theme and application state. |
+| UI-4 Capability boundary | Does UI installation imply filesystem/process/tenant access? | No. Web/Desktop capabilities are explicit and separately granted. |
+| UI-5 Accessibility | Is accessibility left to each plugin author? | Host enforces keyboard, focus, semantics, localization and responsive policies for supported contributions. |
+| UI-6 Interaction continuity | Is focus/IME/undo migration promised generically? | Declare preserve/reset behavior and qualify in the actual renderer; unsupported state is explicit. |
+| UI-7 Command identity | Can remount/reconnect repeat an uncertain command? | Command owner retains original identity/outcome; UI remount cannot create a new mutation. |
+| UI-8 Resource cleanup | Are portals/subscriptions/native handles actually disposed? | Test repeated mount/unmount and owner-observed cleanup; retirement metadata alone is insufficient. |
+| UI-9 Failure recovery | Can broken UI hide disable/restart? | One Host-owned recovery surface outside the replaceable UI remains usable. |
+| UI-10 Cross-client claim | Does Web proof imply Desktop/Mobile support? | No. Share logical contracts where possible; qualify each actual renderer/platform profile. |
+
+### 13.5 AI authoring and user experience — ten checks
+
+| Pass | Critique question | Plan correction / acceptance constraint |
+|---|---|---|
+| AI-1 Discovery | Does the agent guess available APIs? | Host supplies current supported capabilities from existing contracts; no duplicate registry. |
+| AI-2 Draft isolation | Can an edit mutate active behavior before review? | Draft is separate from installed/applied state and canonical product data. |
+| AI-3 Validation | Does validation execute arbitrary untrusted code? | Parse/schema/compatibility/resource checks precede execution; author identity grants no trust. |
+| AI-4 Preview honesty | Can sample output be mistaken for live-account testing? | Label sample/live data; separate behavior preview from impact/effect preview. |
+| AI-5 Candidate freshness | Can Apply use a different candidate than the one reviewed? | Bind review to exact digest, target, base, contract and current owner basis. |
+| AI-6 Authorization | Does user consent once authorize future changed effects? | Revalidate current grants and effect scope at apply/receiver; changed effects require fresh review. |
+| AI-7 Outcome truth | Can a timeout or optimistic UI show success? | Show committed/refused/unknown/cleanup-pending from the operation owner; reconcile original attempt. |
+| AI-8 Repairability | Does failure discard user work? | Preserve source/intent and provide field-specific repair plus safe fallback. |
+| AI-9 Durability | Is session state silently called persistent? | Persist only through the actual product owner with explicit deletion/upgrade policy. |
+| AI-10 Human usability | Is machine E2E treated as UX proof? | Observe an independent author completing and repairing a real task; measure steps, friction and false-success, not only latency. |
+
+### 13.6 Per-stage effort and risk envelope
+
+These are deliberately broad planning ranges for one experienced engineer with existing prerequisites. They exclude generated/vendor code, infrastructure provisioning and unrelated migrations. Overlapping owner work must not be summed as if it were sequential calendar time. They are not delivery promises and must be recalculated after the selected contract is known.
+
+| Stage | Indicative handwritten production LOC | Complexity /10 | Expected reliability after stated acceptance /10 | Confidence in estimate /10 | Main uncertainty |
+|---|---:|---:|---:|---:|---|
+| Phase 0 evidence/owner reconciliation | 0 | 2 | 9 | 8 | Current PR/branch overlap |
+| Phase 1 GM consumer proof | 0–250 adapter only; tests separate | 4 | 8 | 6 | Independent consumer contract and package closure |
+| Phase 2 selected LMU operation gaps | 0–500 incremental; reuse existing operation | 7 | 8 | 5 | Actual Host authority, state and resource custody |
+| Phase 3 EF selected artifact/admission gap | 0–600 incremental; no second catalog | 7 | 8 | 5 | Exact admission basis and provider evidence |
+| Phase 4 one Host integration adapter | 150–500 | 6 | 8 | 5 | Which Host has the smallest real integration seam |
+| Phase 5 one UI contribution profile | 100–450 adapter/primitives | 6 | 8 | 5 | Renderer and interaction-state guarantees |
+| Phase 6 bounded durable authoring UX | 150–600 product integration | 6 | 8 | 4 | Existing durable state owner and compatibility policy |
+| Phase 7 each additional runtime profile | 100–700 per profile | 8 | 7 | 3 | Native isolation, termination, process-loss and OS behavior |
+
+The reliability scores are qualitative targets after the stated evidence, not availability SLAs or measured production metrics. A low confidence score means re-estimate after the discriminator; it does not authorize a larger initial implementation.
+
+## 14. Review outcome and next execution handoff
+
+The ten cross-cutting lenses (§5) and fifty workstream-specific checks (§13) were applied to the plan. Their practical corrections are reflected in the phase boundaries, acceptance criteria and explicit deferrals. This is a documented model review, not ten independent human approvals.
+
+**Next actionable handoff:** do not open eight implementation PRs. First re-read current main and active branches in GM, EF and LMU. Select the smallest real Host and plugin candidate for Phase 4. In parallel, Frontend may perform the P0 renderer discriminator without selecting a public SPI. Keep the exact owner-level tasks and decisions in their existing canonical plans; this coordination document remains the cross-workstream route.
+
+Before marking any phase started, its owner must publish the bounded task with exact base SHA, files, contract, non-goals, positive/negative tests, evidence profile, commands, reviewer route and rollback point. Only then is implementation authorized within that scope.
