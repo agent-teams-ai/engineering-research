@@ -1,0 +1,450 @@
+---
+id: research.studies.agent-teams-live-platform-roadmap-2026-12-04
+type: study
+status: active
+owner: research/maintainers
+summary: Integrated, scope-controlled execution roadmap for modularity, live module updates, distributable plugins, headless UI and AI-assisted customization, routed to existing product owners and evidence gates.
+---
+
+# Agent Teams Live Platform: integrated roadmap for modularity, LMU, plugins and customization
+
+**Planning snapshot: 2026-12-04, Europe/Kyiv.** This is a detailed cross-repository coordination plan and advisory proposal. It is not an accepted ADR, a new product authority, a package-admission decision, or permission to implement every future capability. Existing owner decisions and plans remain authoritative. A stage becomes implementation work only when its owning repository selects the bounded task and its prerequisites are met.
+
+## 1. Executive direction
+
+The intended platform has three mutually reinforcing capabilities:
+
+1. **Modularity:** product behavior is composed from independently understandable and replaceable modules with explicit contracts and dependencies.
+2. **Live evolution (LMU):** an eligible running application can adopt a new implementation while preserving the correctness of state, commands, authority, resources and recovery.
+3. **Universal customization (Plugin System):** users and agents can create, install, configure, update, share, disable and remove reusable functionality, including eligible UI and behavior contributions.
+
+The target user experience is simple: describe a desired change; the product discovers what the current Host supports; an authoring flow creates a bounded candidate; checks and effect review explain what will change; preview shows a useful result; the Host applies the exact reviewed candidate; the user observes the real outcome and can repair or disable it. A successful TEST fixture is evidence for its named profile, not a shipped editor or a production Host.
+
+**Keep the current architecture split.** Do not create a second plugin manager, module graph, update engine, permission database, UI framework or recovery subsystem. Extend existing owners only when an executable scenario demonstrates a missing capability.
+
+## 2. Authority, scope and evidence rules
+
+### 2.1 Existing owners
+
+| Concern | Owner | Must remain outside that owner |
+|---|---|---|
+| Neutral module identities, declarations, dependency bindings, deterministic composition, immutable plans and diagnostics | [Get Modular](https://github.com/agent-teams-ai/get-modular) | Artifact trust, product grants, canonical product state, universal plugin runtime |
+| Artifact identity, provenance, trust/admission, distribution and plugin-specific delivery | [Extension Foundation](https://github.com/agent-teams-ai/extension-foundation) | Product domain, duplicate module composition, product authorization and runtime lifecycle |
+| Complete live-update operation, generations, publication/reconciliation, retained work, retirement and cleanup coordination | [Live Module Updates](https://github.com/agent-teams-ai/live-module-updates) | A second canonical authority, product data store, product-specific business semantics |
+| Product capabilities, actual grants, canonical state/transactions, loading, execution profile, command custody, migrations and Host recovery | Each consuming product Host (Frontend, Orchestrator, Runtime, Platform, etc.) | Neutral foundation algorithms and artifact trust policy duplicated locally |
+| Product client shell, navigation, client state and renderer integration | [Agent Teams Frontend](https://github.com/agent-teams-ai/agent-teams-frontend) | Universal UI framework, artifact admission, product backend authority |
+| Neutral accessible interaction primitives, tokens and optional presentation adapters | [UI Foundation](https://github.com/agent-teams-ai/ui-foundation) | Product screens, application navigation/state, plugin loader or renderer mandate |
+| Cross-product evidence and competitor research | [Engineering Research](https://github.com/agent-teams-ai/engineering-research) | Accepted product decisions, implementation ownership and release authority |
+
+A portable headless feature may be an ordinary library. It does not automatically become an installed plugin. A plugin artifact adds distribution, provenance, admission and applicable lifecycle. One artifact may provide several narrow contributions; that does not merge their permissions or owners into a universal context.
+
+### 2.2 Evidence labels
+
+Every plan, PR and report must distinguish:
+
+- **Source inspected:** code or documentation read at an exact revision.
+- **Test inspected:** a test exists, but this task did not execute it.
+- **Executed fixture evidence:** a named scenario ran in a named runtime/Host.
+- **Packed-consumer evidence:** the actual packed artifact was consumed through its public entrypoints.
+- **Product integration evidence:** the selected real product Host exercised the feature.
+- **Production evidence:** the deployed product and supported operational profile were observed.
+
+Never promote one evidence class into another. A green CI job does not prove a capability that the job does not exercise. A merged architecture document does not select a renderer or admit a public SPI.
+
+### 2.3 Scope rules
+
+- Preserve Clean Architecture, SOLID, DDD and DRY in the concrete owner boundary; do not create domain machinery for a script or fixture.
+- Reuse accepted contracts and existing plans. A missing capability must be named with its owner and a falsifiable scenario before adding an abstraction.
+- Do not change accepted ADRs or adoption pins from this roadmap. A material contract change goes through its existing owner decision.
+- Do not weaken branch protection, required checks, provenance, authorization, resource limits or negative tests to obtain a green result.
+- A profile may explicitly refuse, defer or require restart. Do not promise uninterrupted execution for a profile that has not proved it.
+- No production secrets, live tenant data or privileged credentials in fixtures.
+- No automatic reviewer assignment.
+- One coherent PR per repository for the selected bounded change; separate repositories retain separate PRs.
+- Keep unrelated independent work moving when one prerequisite is waiting.
+
+## 3. Current verified baseline and honest gaps
+
+Snapshot references are the repository sources linked below; re-read current main before executing any stage.
+
+### 3.1 What already exists
+
+- GM is a product-neutral TypeScript composition toolkit: inert declarations plus an explicit profile produce a deterministic immutable plan and digest. Product Hosts retain authorization, executable loading, lifecycle, readiness, publication, routing and recovery.
+- EF has product-neutral artifact/trust/distribution direction and extensive fixture-first qualification. Its README explicitly says no public runtime SPI or production package has yet been materialized.
+- LMU has substantial operation design and executed qualification, including the bounded Configure TEST author journey in Node and Chromium.
+- The Configure witness allows a trusted author to edit bounded JSON formatting data, validate it, preview a sample, apply the exact candidate through the existing LMU operation, and repair invalid input. It does not install arbitrary executable source.
+- Frontend and UI Foundation have explicit owner plans and early renderer/interaction requirements, but no selected universal renderer or shipped general-purpose customization editor.
+- OD-042 remains an open decision: it proposes framework-neutral, feature-owned contributions and requires proof before public SPI or rendering-profile acceptance.
+
+### 3.2 What must not be overstated
+
+The completed Configure TEST result does not prove:
+- a production plugin editor or end-user installation workflow;
+- arbitrary third-party code execution or hostile-code containment;
+- public Frontend SPI, general renderer, or universal widget engine;
+- durable authoring across restart or semantic migration of arbitrary customizations;
+- product-level UI continuity for focus, IME, undo and all renderer state;
+- 24/7 uninterrupted admission or every stream/worker/native profile;
+- cross-product portability without independently qualified Hosts.
+
+The next programme is therefore not “finish all of the architecture”. It is to connect already qualified mechanisms through one representative product-owned journey, then expand only where the next evidence demonstrates a real need.
+
+## 4. Target architecture to preserve from the start
+
+The following are stable design constraints for new work. They are not a mandate to implement every mechanism in the first release.
+
+### 4.1 Contract and composition
+
+1. Feature behavior remains portable and depends on narrow semantic ports.
+2. GM owns neutral composition grammar and deterministic graph compilation.
+3. Consumer adapters map product-owned capabilities to GM declarations; no second graph or service locator.
+4. Contracts are namespaced, versioned and owner-defined. Unknown required contributions fail closed; unsupported optional contributions are explicitly omitted. Exact compatibility policy remains with its owning decision.
+5. Configure/Add is the initial contribution profile. Observe/Decorate/Replace are not universal defaults; each needs a real feature use case, owner contract and falsifying test.
+6. Dependency ordering, cardinality, exclusive slots and conflicts are explicit. Discovery order or “last registration wins” must not silently decide behavior.
+
+### 4.2 Artifact, trust and authority
+
+1. EF owns artifact identity, provenance, distribution and admission facts.
+2. Signature/provenance, catalog visibility, commercial entitlement, product grant and runtime effect authorization are different facts.
+3. A manifest permission is a request, never a grant.
+4. The Host checks current authority at the effect boundary. A preview or old approval cannot preserve a revoked grant.
+5. Executed bytes must be bound to the admitted immutable artifact identity.
+6. Arbitrary user/AI code is not trusted because it was generated locally. A cooperative TypeScript profile is not a hostile-code sandbox.
+7. Never execute extension code inside a product database transaction.
+8. No extension may replace authorization, fencing, canonical state, tenant isolation or security invariants.
+
+### 4.3 Live update, state and operations
+
+1. LMU owns one complete update operation: prepare, publish conditionally through the real authority, reconcile uncertain outcomes using the original attempt, serve eligible new work, retain admitted old work according to the selected profile, retire and clean up.
+2. Product Hosts own canonical data, commands, grants, migrations and business transactions.
+3. An operation has stable identity and outcome. A lost response is unknown until reconciled, not a failure to retry with a new identity.
+4. A held operation retains its original generation/configuration. This does not grant old permissions to perform a later effect.
+5. Code rollback does not reverse already committed effects or automatically downgrade canonical data.
+6. Cleanup is owned by the resource owner; retirement bookkeeping is not proof that native handles, subscriptions, workers or processes have stopped.
+7. Each profile declares whether it drains, cancels, hands over, defers or requires restart. Do not claim continuous admission without proving it.
+
+### 4.4 UI and recovery
+
+1. UI contributions are optional presentations of product-owned capabilities; headless behavior remains useful without UI Foundation.
+2. Host owns layout, routing, theme, localization, product navigation and interaction boundaries.
+3. Web and Desktop may share logical contracts but use distinct capability profiles where filesystem/process/native APIs differ.
+4. A renderer must qualify mount/unmount, focus, selection, IME, undo, overlays/portals, subscriptions and native-resource cleanup for the behavior it claims.
+5. A broken customization must not hide the only disable/recovery route. Keep one Host-owned recovery path outside the replaceable surface; do not build a second recovery framework.
+6. Preserve authored source, intent, origin/base and compatibility facts where the product promises durable customization. If an update cannot be reconciled, preserve the user's work and request repair rather than silently dropping it.
+
+## 5. Ten review passes applied to this roadmap
+
+The following are ten distinct critique lenses, not ten ceremonial approvals. Each pass changed or constrained the plan.
+
+| Pass | Question challenged | Resulting correction |
+|---|---|---|
+| 1. Vision fit | Does this still deliver 24/7 autonomous agents, phone observability and broad product reuse? | Keep the shared foundation and live evolution target; do not reduce the vision to UI themes or widgets. |
+| 2. Ownership | Are two repositories being asked to own the same lifecycle, graph, authority or UI state? | Reaffirm one owner per mechanism; use thin consumer adapters only. |
+| 3. Evidence honesty | Are fixture, packed artifact, product and production claims being mixed? | Add explicit evidence levels and prohibit cross-profile evidence promotion. |
+| 4. Minimum useful slice | Can a user get value before arbitrary code, public renderer and every platform are ready? | Deliver one useful trusted plugin/feature journey first; stronger profiles proceed independently. |
+| 5. Security | Does local/AI authorship accidentally imply trust or permission? | Separate origin, trust, admission, grants and runtime enforcement; no privileged fallback. |
+| 6. Continuity | Does “hot update” imply preserving every promise, stream and side effect? | Make continuity profile-specific; preserve operation identity, current receiver checks and explicit unsupported behavior. |
+| 7. Portability | Does “headless” mean framework-independent but still secretly depend on product services? | Keep domain ports neutral; renderer and product adapters stay at edges; prove same packed behavior in independent Hosts. |
+| 8. UX | Does authoring become a pipeline of internal jargon and manual CI steps? | Keep happy path short, show actionable field errors and useful preview, expose deep diagnostics only on impact/failure. |
+| 9. Operability | Can a bad plugin disable the controls needed to recover? | Host-owned inspect/disable/restart path, truthful unknown outcomes, bounded resource budgets and observable cleanup. |
+| 10. Scope/cost | Are we creating a DSL, registry, manager, service locator or new update engine prematurely? | Explicitly defer them; every new package/abstraction requires independent use, release, trust or dependency evidence. |
+
+### Rejected over-engineering
+
+Do not implement now:
+- a new Loom-like language/compiler/renderer;
+- a universal PluginContext/service locator;
+- a second module graph or update coordinator;
+- a global permission database duplicating product authority;
+- automatic semantic rebase/merge of arbitrary user source;
+- a universal state-migration framework before a concrete migration exists;
+- mandatory sandbox/runtime for every ordinary trusted headless library;
+- a generic orchestration layer solely to coordinate existing owner APIs;
+- package-per-abstraction or new repository-per-phase;
+- support-window machinery before independent plugin versions actually exist.
+
+Architectural constraints are considered now; expensive mechanisms are implemented only on their trigger.
+
+## 6. Integrated delivery sequence
+
+The sequence is dependency-aware, not a single waterfall. Research and fixture work can proceed in parallel; dependent product claims wait for the relevant owner evidence.
+
+### Phase 0 — Reconcile current contracts and acceptance inventory
+
+**Owners:** each repository maintainer; cross-owner coordination through existing plans.
+
+**Goal:** ensure every upcoming change builds on current main, not a stale historical checkpoint.
+
+Steps:
+1. Read the current AGENTS instructions and accepted ADRs in GM, EF, LMU, Frontend and UI Foundation.
+2. Re-read the current owner plans linked in §11; record exact commit, plan section and current status for each selected task.
+3. Build a small claim-to-evidence matrix: composition, artifact admission, update operation, Host integration, renderer behavior, author UX and product recovery.
+4. For every claimed capability, label source-inspected, fixture-executed, packed-consumer, product or production evidence.
+5. Identify already-qualified scenarios and reuse them; do not rerun or rewrite them without a new discriminator.
+6. Identify the next missing useful behavior and its actual owner.
+7. Record cross-repository dependencies and independent parallel work.
+8. Confirm that no existing PR or active owner branch already implements the task.
+
+**Acceptance:** one reviewed matrix with exact owners, source revisions, evidence classes, missing behavior and next bounded action. No new runtime, package, PR or policy change in this phase.
+
+**Out of scope:** re-audit every repository, reopen accepted ADRs, blanket migration or create a new central authority ledger.
+
+### Phase 1 — Get Modular: prove reusable composition in real independent consumers
+
+**Owner:** Get Modular.
+
+**Goal:** show that independently authored modules can be composed deterministically through public mechanisms without importing consumer internals.
+
+Steps:
+1. Select one representative feature contract with meaningful behavior and at least two independent implementations/contributions.
+2. Keep feature behavior behind narrow ports. Put consumer-specific service mapping in the outer adapter.
+3. Declare module identities, capabilities, implementations, slots and dependency bindings using the accepted GM contract.
+4. Exercise deterministic graph compilation, immutable plan/digest, missing dependency, duplicate identity, unsupported capability, invalid required/optional contribution and incompatible revision.
+5. Add one conflict/cardinality scenario where two authors compete for a deliberately exclusive slot; require a deterministic refusal or explicitly owned ordering.
+6. Build the actual packed artifacts and consume them from two independently wired applications. At least one consumer must have no Agent Teams product dependency.
+7. Verify public export closure and that neutral packages do not import product domain, UI framework, EF artifact trust or LMU lifecycle.
+8. Run the existing package/compiler/quality gates and preserve exact artifacts and reports.
+9. Compare author glue and dependency closure against direct library composition. Add a thin convenience integration only if it materially reduces repeated work without creating a second mechanism.
+
+**Acceptance:** same packed neutral artifacts compose in both consumers; independently specified output agrees; negative controls refuse correctly; dependency direction is proven. A plan-only graph or a fixture importing private internals does not pass.
+
+**Non-goals:** plugin registry, artifact trust, activation, product permissions, runtime loading, live update or a compatibility window. Those belong to EF/Host/LMU.
+
+**Stop condition:** if the proposed second consumer requires a product-private dependency, move that mapping to its consumer adapter; do not weaken the neutral boundary.
+
+### Phase 2 — LMU: complete the supported update operation for the selected profile
+
+**Owner:** Live Module Updates.
+
+**Goal:** prove the entire operation, not only a version swap.
+
+Steps:
+1. Choose the smallest useful module whose behavior has an independent observable oracle. Reuse the current Document/Format/Export family unless a stronger existing owner fixture is demonstrably better.
+2. State the selected profile precisely: trusted/cooperative, runtime and OS, request lifetime, whether work may outlive an invocation, and unsupported streams/process-loss cases.
+3. Identify the actual public invocation, state, authority, resource and Host mechanisms. Do not import private GM kernel or copy lifecycle rules into the consumer.
+4. Plan and prepare candidate B with immutable identity and exact expected base/head.
+5. Prove stale candidate, changed payload, changed authority and incompatible dependency reject before protected effects.
+6. Publish conditionally through the real authority. Simulate a lost acknowledgement; reconcile the original attempt without creating a second effect.
+7. Route new eligible work to B. Retain already admitted A work under the declared policy; verify old work uses its original generation/configuration.
+8. Test late effects against current receiver grants/fences. Retained code must not retain revoked authority.
+9. Retire A only after the real owner reports completion and cleanup. Verify exact-instance cleanup, borrowed-resource safety and bounded cleanup debt.
+10. Exercise rollback before and after useful work; prove that code rollback does not claim to reverse committed data/effects.
+11. Exercise Host crash/restart and renewal only for the profile that claims it. Preserve durable state and receipts with the actual owner.
+12. Run independent Node and Chromium Hosts for the common contract. Add Desktop/native only through their own actual Host/OS boundary.
+13. Re-run the complete original gate on the exact final commit and separately verify the resulting main.
+
+**Acceptance:** one real packed candidate changes useful behavior; old and new operations obey the selected policy; lost response, stale inputs, revocation, cleanup, rollback and recovery have independent expected outcomes. All results bind to exact source/artifact/runtime identities.
+
+**Non-goals:** arbitrary hostile-code execution, all streaming profiles, zero-pause 24/7 admission, universal state migration or product-specific business policy.
+
+### Phase 3 — Extension Foundation: complete the plugin artifact and admission path
+
+**Owner:** Extension Foundation.
+
+**Goal:** turn reusable behavior into a distributable, verifiable plugin without taking over product authority.
+
+Steps:
+1. Confirm the selected plugin profile and the exact accepted admission basis. Keep provisional packages, public SPI, production Host and stable release admission separate.
+2. Define the minimal manifest/artifact identity required by the existing owner decisions: publisher/origin, immutable digest, contract contributions, target profile and requested capabilities.
+3. Verify actual bytes and provenance through the accepted OCI/ORAS/Cosign/GHCR path; keep Harbor conformance as its own target.
+4. Validate typed contributions against owner contracts. Unknown required contract/revision fails closed; unsupported optional contribution is reported as omitted.
+5. Keep artifact trust, catalog visibility, subscription/entitlement, product grant and runtime effect authorization separate.
+6. Install/admit by immutable digest. Mutable tags are discovery labels, never execution identity.
+7. Test tampered bytes, wrong repository identity, missing/expired evidence, wrong target, incompatible contract and unavailable authority.
+8. Exercise uninstall/disable semantics without silently deleting product-owned canonical data.
+9. Prove the exact packed artifact reaches the actual selected Host adapter; a mock verifier or local source import is not sufficient.
+10. Preserve registry/catalog authority boundaries: one canonical PostgreSQL writer per writable source; indexes and signed snapshots are derived outputs; federation selects one explicit authority and fails closed.
+11. Complete package admission and public SPI decisions only for the exact changed profile and applicable evidence floor.
+
+**Acceptance:** a real immutable artifact is verified, admitted and selected; invalid/tampered/incompatible artifacts refuse; no effect occurs without the Host's current grant; removal preserves data unless explicitly requested. The package and evidence are bound to the exact accepted source.
+
+**Non-goals:** product business grants, module composition, universal plugin execution, global permission store, mandatory public catalog for local authoring.
+
+### Phase 4 — Join EF + GM + LMU through one consumer-owned Host adapter
+
+**Owners:** LMU for update operation; EF for artifact facts; GM for composition; product Host for integration and authority.
+
+**Goal:** prove one coherent end-to-end lifecycle without duplicated algorithms.
+
+Steps:
+1. Select one consumer Host and one useful plugin/feature. Do not onboard every product at once.
+2. The Host obtains the immutable artifact/admission facts from EF.
+3. The consumer adapter maps admitted typed contributions into GM declarations and compiles the exact composition plan.
+4. The Host verifies current product grants and creates the selected execution/update request.
+5. LMU performs the complete update operation using the actual authority, state, resource and custody owners.
+6. The Host routes authorized commands to the selected implementation; extension code never receives unrestricted Host services.
+7. Verify the same identity chain from artifact digest → contribution contract → GM plan digest → LMU candidate/operation → Host observed behavior.
+8. Change one input between preview and apply; require refusal/replan. A preview is not a durable grant.
+9. Inject failure at preparation, publication acknowledgement, adoption, health, retirement and cleanup; observe each actual owner result.
+10. Verify one unrelated feature continues to work and canonical product data remains owned by the product.
+11. Verify disable/uninstall, recovery and restart using the Host's actual controls.
+12. Keep one source of truth for each identity and result; do not introduce a second orchestration database or lifecycle journal.
+
+**Acceptance:** one real packed plugin is admitted, composed, activated, updated and removed through existing mechanisms; all identity/digest joins are verified; negative controls prove no unadmitted effect; no duplicated graph or update engine exists.
+
+**Non-goals:** broad catalog marketplace, all product consumers, multi-tenant rollout policy, cross-region federation or universal plugin manager.
+
+### Phase 5 — Frontend and UI Foundation: qualify one real customizable surface
+
+**Owners:** Frontend owns product UI integration and renderer decision; UI Foundation owns neutral primitives; Host owns actual commands/data/recovery.
+
+**Goal:** allow a plugin to contribute a useful UI without coupling the shared foundation to React, Electron or a universal renderer.
+
+Steps:
+1. Frontend completes its P0 renderer/UX comparison using current source versions, licenses, accessibility, startup/bundle size, platform APIs, localization and native behavior.
+2. Select one actual Host-owned eligible surface (for example, a document/artifact preview or a narrow workspace panel) as the renderer discriminator.
+3. Define one narrow feature-owned contribution contract. Start with a semantic command/view/panel or host-rendered declarative contribution; do not start with arbitrary custom UI unless the scenario requires it.
+4. UI Foundation supplies only the neutral interaction primitive/token or adapter actually needed. Reuse a qualified library rather than building a new renderer.
+5. The Host controls layout, navigation, theme, localization, accessibility, capability grants and command dispatch.
+6. Prove two independent contributions, deterministic conflict/cardinality behavior and removal.
+7. Exercise repeated mount/unmount, keyboard navigation, focus, selection, IME, undo, overlays/portals, subscriptions and resource cleanup in the actual renderer.
+8. Exercise a view update while a command is pending; remount must not duplicate or reinterpret the command. The command owner keeps original identity/outcome.
+9. Change target or grants before apply; the Host rechecks and refuses stale authority.
+10. Break the customization deliberately. The Host-owned inspect/disable/restart route must remain reachable outside it.
+11. Test responsive behavior and actual Web/Desktop differences. Do not claim Mobile support from a browser test.
+12. Only after the semantic contribution works, evaluate richer sandboxed web content or trusted in-process UI as separate profiles with separate threat and lifecycle evidence.
+
+**Acceptance:** one useful feature UI is contributed, rendered, updated and removed in the selected real renderer; accessibility, cleanup, conflict, command continuity and recovery match the declared guarantee.
+
+**Non-goals:** universal renderer, UI DSL, global app state manager, custom component runtime, arbitrary DOM access, or mandatory UI for headless plugins.
+
+### Phase 6 — AI-assisted authoring and durable customization
+
+**Owners:** EF authoring/admission for artifact workflow; LMU for exact candidate/apply operation; Frontend/Host for UX, data and recovery.
+
+**Goal:** make a technically sound extension system usable by ordinary users and agents.
+
+Steps:
+1. Host exposes a current capability description derived from actual feature contracts, target profile and permissions. Do not create a second global registry.
+2. Agent starts from one working template/example for the selected Host and contribution type.
+3. Editing state is a draft, partitioned by target/principal/scope. It is not installed state, a grant or canonical product data.
+4. Validate syntax, schema, supported contract revision and resource limits before any execution.
+5. Show a meaningful preview with clearly labelled sample/live data and a separate impact/effects review.
+6. Bind review and apply to exact candidate digest, target, base, contract and current owner basis.
+7. Before apply, revalidate current permissions and all mutable preconditions.
+8. Display progress and outcomes from the actual operation owner: prepared, published, adopted, refused, unknown, cleanup pending. Never infer success from an optimistic UI state.
+9. On failure, preserve the user's draft and explain the field/contract/owner and safe next action.
+10. Provide disable/repair/restart outside the customizable surface.
+11. Persist source, intent, origin/base and compatibility facts only when the selected product owner defines durable storage and deletion policy. Do not add a second canonical store.
+12. On Host upgrade, attempt compatibility using explicit base/contract facts; if incompatible, preserve the customization and ask for repair/fallback. Automatic AI rebase is a later candidate, not a silent default.
+13. Observe an independent author completing a real task and repairing a deliberately broken candidate. Measure manual steps, time to useful result, false-success rate and recovery effort; machine E2E alone does not prove usability.
+
+**Acceptance:** an independent author/agent can discover a supported feature, create and repair a valid contribution, understand its effects, apply the exact checked candidate and recover from failure. Human usability is observed on a real Host.
+
+**Non-goals:** automatic semantic merge, unrestricted code generation, AI approval of its own permissions, chat-only authorization, or a new editor platform before the first real journey.
+
+### Phase 7 — Additional execution profiles and product adoption
+
+**Owners:** EF, LMU, Runtime/native, and each adopting product.
+
+This phase expands only after the selected profile has a useful accepted result.
+
+1. Browser/Worker: prove actual realm placement, denied capabilities, message validation, resource bounds, cancellation and physical termination where claimed.
+2. Desktop: prove actual Electron/native IPC boundary, renderer/main separation, process permissions, native-resource cleanup and crash recovery.
+3. Untrusted third party: choose and qualify a real isolation mechanism; demonstrate denied filesystem/network/process/IPC effects and observed stop. A Worker or subprocess label alone is not proof of hostile-code containment.
+4. Long-running streams/workers: decide drain, handover, pause, defer or restart. Prove held work, reconnect, resource budgets, renewal and physical cleanup.
+5. Offline/self-hosted: use the actual local authority and distribution profile; do not bypass backend grants or substitute copied signatures.
+6. Cross-product: use the same artifact/contract only where each consumer's capability profile and independent Host evidence support it. Record unsupported features explicitly.
+7. Product rollout: select one product at a time, pin exact accepted artifacts and run product E2E. Do not make every product wait for unrelated stronger profiles.
+
+**Acceptance:** each claimed runtime/consumer has its own source/artifact/profile-bound evidence. No stronger profile borrows evidence from a weaker one.
+
+## 7. One joined reference journey and acceptance matrix
+
+Use one end-to-end journey as the integration spine. Keep separate owner fixtures for discriminating tests, but do not claim a joined result until the actual consumer executes it.
+
+| Scenario | Required result | Owner evidence |
+|---|---|---|
+| Compose two independent modules | Deterministic plan and useful behavior; explicit conflict refusal | GM packed consumers |
+| Verify and install plugin artifact | Exact bytes/digest/provenance; tampering and wrong target refuse | EF admission |
+| Map contribution into product | Narrow typed feature contract; no global service bag | Product adapter |
+| Preview candidate | Exact artifact, plan, base and owner basis; no grant implied | Host + LMU |
+| Apply while Host runs | New eligible work uses B; old work follows selected policy | LMU + actual Host |
+| Lose acknowledgement | Original operation reconciles; no duplicate effect | Authority + LMU |
+| Revoke permission | Later effect is refused despite retained generation | Product receiver |
+| UI remount | No duplicate command; declared interaction state and resource cleanup | Frontend + UI Foundation |
+| Bad update | Useful prior behavior or declared fallback; inspect/disable remains reachable | Host + LMU |
+| Restart/upgrade | Durable customization survives only where promised; incompatibility preserves draft for repair | Product owner |
+| Remove plugin | Invocation stops; data deletion follows explicit product policy; cleanup is observed | EF + Host + Resources |
+| Second independent consumer | Same supported artifact/contract works or refuses with explicit incompatibility | GM/EF and consumer evidence |
+
+A row is not passed by a mock when the claim concerns a real owner. Each result records source SHA, artifact digest, runtime/OS/Host profile, test command/run, raw report and limitations.
+
+## 8. Prioritization and sequencing
+
+### P0 — next evidence, not blanket implementation
+
+1. **Finish one joined consumer lifecycle** using existing GM, EF and LMU mechanisms. Select the Host with the narrowest real capability and available owner evidence.
+2. **Resolve only the public contracts required by that journey:** exact contribution schema/revision, artifact identity, Host capability mapping, operation/command identity and recovery.
+3. **Qualify one real renderer surface early** in Frontend, so public UI assumptions do not become expensive later.
+4. **Prove current receiver authorization and failure recovery** in the joined Host, including lost response and stale preview.
+
+### P1 — after the first joined result
+
+- Durable user-authored customization and Host-upgrade reconciliation.
+- Second independent consumer and cross-product artifact reuse.
+- Rich UI contributions and selected sandbox profile.
+- Desktop/native and untrusted third-party execution profiles.
+- Long-running streams/workers and stronger continuity guarantees.
+
+### Later / trigger-based
+
+- Automatic AI semantic rebase/merge.
+- General compatibility windows for independently released plugins, until independent versions exist and the deferred GM decision's trigger is met.
+- Marketplace ranking, social discovery, paid entitlements and federation expansion beyond a concrete product need.
+- New renderer/DSL/runtime or separate lifecycle kernel.
+- Broad rollout across every product before one product journey is proven.
+
+## 9. Explicit stop conditions and change control
+
+Stop only the affected profile when:
+- a required owner contract or accepted decision is unresolved;
+- the selected Host cannot supply the claimed authority/state/cleanup primitive;
+- the runtime cannot demonstrate the claimed isolation or termination;
+- the artifact or evidence identity is ambiguous;
+- a test would require production credentials or an unapproved live effect;
+- a stronger claim is being inferred from a weaker fixture.
+
+Continue independent work: contract examples, source review, negative fixtures, documentation, other runtime profiles and already-authorized implementation that does not depend on the unresolved choice.
+
+A plan change is required when a new abstraction, package, runtime, persistence owner, public API, permission model or migration is proposed. Before adopting it, state the demonstrated missing behavior, existing owner that cannot supply it, smallest alternative, falsifying test, handwritten production LOC estimate, complexity/reliability/confidence and rollback boundary. High confidence or ten review passes do not grant decision authority.
+
+## 10. Definition of done for each bounded stage
+
+Every implementation task must carry:
+- exact base commit and owner plan/decision;
+- one named owner and concrete files/packages;
+- one useful behavior and explicit non-goals;
+- exact public contracts and dependency direction;
+- positive, negative, race, failure and recovery scenarios;
+- independent expected outcome/oracle;
+- actual runtime/Host/artifact profile;
+- exact commands and original CI/E2E evidence;
+- no dropped required check, changed security policy or invented exception;
+- final source review and independent review disposition;
+- resulting-main verification after merge;
+- updated owner plan with evidence and remaining limitations.
+
+Do not merge a plan as though its future implementation is complete. Do not keep a plan marked “pending” after its exact bounded result has been merged; update only the current status and preserve dated historical checkpoints.
+
+## 11. Canonical owner plans and reading order
+
+This roadmap coordinates but does not replace these sources:
+
+1. [Organization ecosystem vision](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md) and [Engineering Quality Standard](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md).
+2. [Get Modular consumer quickstart](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/consumer-quickstart.md), [module authoring](https://github.com/agent-teams-ai/get-modular/blob/main/docs/guides/module-authoring.md), [current contract](https://github.com/agent-teams-ai/get-modular/blob/main/docs/architecture/current-contract.md) and [MVP implementation roadmap](https://github.com/agent-teams-ai/get-modular/blob/main/docs/architecture/mvp-implementation-roadmap.md).
+3. [EF Plugin Delivery Plan](https://github.com/agent-teams-ai/extension-foundation/blob/main/docs/architecture/plugin-delivery-plan.md), [live extension system map](https://github.com/agent-teams-ai/extension-foundation/blob/main/docs/architecture/live-extension-system-map.md) and [OD-003](https://github.com/agent-teams-ai/extension-foundation/blob/main/docs/open-decisions/OD-003-module-runtime-and-public-spi-choices.md).
+4. [LMU foundation delivery plan](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/plans/foundation-delivery-plan.md), [complete-operation plan](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/plans/first-operation-implementation-plan.md), [competitive extension implementation plan](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/plans/competitive-extension-implementation-plan.md), [open decisions](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/decisions/open-decisions.md) and [headless plugins/UI](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/architecture/headless-plugins-and-ui.md).
+5. [Frontend research and qualification](https://github.com/agent-teams-ai/agent-teams-frontend/blob/main/docs/research/frontend-plan.md) and [OD-042](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-042-frontend-extension-contribution-model.md).
+6. [UI Foundation research and qualification](https://github.com/agent-teams-ai/ui-foundation/blob/main/docs/research/ui-foundation-plan.md) and [UI Foundation vision](https://github.com/agent-teams-ai/ui-foundation/blob/main/docs/architecture/vision.md).
+7. [Loom/Dictator source dossier](../competitors/loom-dictator-live-customization-2026-12-04.md) and [headless/plugin architecture study](headless-plugin-and-module-architecture-2026-11-30.md).
+
+Before each implementation task, re-read the current version of the owner plan and current main; links are navigation, not pinned evidence. If a detailed owner plan conflicts with this coordination proposal, the owner plan and accepted decisions win until the owner resolves the discrepancy.
+
+## 12. Final recommendation
+
+The architecture should be broad enough from the start to support independent modules, live replacement, plugins, headless behavior, optional UI, multiple Hosts and AI-authored changes. The implementation should remain narrow: qualify one real consumer journey, then add only the next missing mechanism.
+
+**The success criterion is not “we have LMU, GM and EF repositories.” It is: a real product can install one independently built plugin, compose it, authorize it, update it while useful work continues under an explicit policy, recover safely, and reuse the same supported contract in another Host.**
+
+That is the shortest credible path toward the owner's long-term vision without over-engineering the foundation.
