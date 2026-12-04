@@ -750,3 +750,31 @@ Exact workflow inspection changed the next-step diagnosis:
 - The coordination PR #55's latest exact head c3b373509c7c81e17dcf0ce4440489de3381069a passed Portable Docs Protocol, Effect diagnostics, CodeQL and all four language analyses. It remains open with no review submitted; repository protection reports mergeable_state blocked. Do not claim it is merged or bypass review.
 
 The resulting parallel state is now: GM M3 implementation/evidence can be researched independently; EF #70 requires conflict reconciliation onto the current #77-updated main; EF #75 follows accepted #70; LMU #24's private TEST checks are fresh on its current head but admission is not accepted; Frontend/UI P0 discriminators remain independent. The joined production Host journey still waits for accepted EF producer and selected Host profile.
+
+
+## 21. EF #70 reconciliation checkpoint after current main moved again
+
+The EF #70 branch was carefully reconciled with the accepted #77 Docs transition:
+- merged the exact #77 main commit 78ac788a as the second parent of a normal merge commit;
+- switched the caller to the accepted ordinary docs-protocol-authoring workflow pin;
+- preserved the stable31 managed records as byte-pinned historical fixtures;
+- removed the two obsolete active managed-state files;
+- restored the ordinary caller qualification test;
+- preserved EF #70's package/admission implementation and its package-policy behavior;
+- retained #77's AGENTS, README, index and spelling updates.
+
+The resulting merge commit is dcd180545f345a3d7f8641f7b4f9c554cb5e321d. This resolved the #77 ancestry and old Docs workflow conflict without force-push or gate weakening.
+
+**A new main commit then landed:** EF #78 at d0594cc50f2165fb8cb3c6a510159ce9e0191b41 updates five existing dependency edges and the pnpm lockfile. The current main is now d0594cc5, while the reconciled #70 branch still has 78ac788a as its latest base parent. The new main changes pnpm-workspace.yaml and pnpm-lock.yaml, which overlap EF #70's own dependency/package graph. GitHub again reports the PR as dirty/not mergeable.
+
+This is a real dependency-graph reconciliation task, not merely a Docs Protocol refresh. Do not copy the #78 lockfile over the EF #70 lockfile: that could drop EF's new package dependency graph. Do not keep the old lock and claim current-main compatibility. The next safe action requires a clean checkout of current main plus EF #70's package manifests, a real pnpm 11 frozen/lockfile reconciliation under the repository's Node 26 policy, and full native CI/package conformance/ordinary Docs/identity on the resulting exact head. Preserve #78's five security updates and EF #70's package additions; verify both are represented in the final lock and that no temporary override or resolution hint is introduced. This environment has GitHub file/commit APIs but no local repository checkout/package-manager execution or workflow-dispatch control, so it cannot honestly complete that lockfile merge or claim the dependent checks.
+
+Current EF #70 delivery state:
+- branch ancestry with #77: reconciled;
+- current Docs caller and historical fixture migration: committed on branch;
+- package conformance run after the merge reconciliation: in progress at the last inspection;
+- Documentation Protocol on the push event: skipped, not passed; a fresh pull-request event on the reconciled/current-base head is still required;
+- current-main dependency #78: not yet integrated into EF #70;
+- merge: not ready.
+
+Do not continue EF #75 or LMU #24 to a production claim until #70 is reconciled with current main, all exact-head gates pass and the accepted producer artifact is identified. Independent GM M3 analysis and Frontend/UI P0 research remain separate lanes.
