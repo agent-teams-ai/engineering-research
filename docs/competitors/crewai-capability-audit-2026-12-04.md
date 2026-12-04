@@ -121,8 +121,10 @@ consequences have different evidence strength.
 - **The peer's agent card supplies the destination.** CrewAI's transport
   negotiation selects a URL from the card's `url` or `additional_interfaces`
   ([transport.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/transport.py#L160-L190)). The local
-  `effective_url` receives that selection but is not subsequently consumed in
-  `delegation.py`; CrewAI instead calls `ClientFactory.create(agent_card)`.
+  `effective_url` receives that selection but is not subsequently consumed
+  ([delegation.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/delegation.py#L433-L449)); CrewAI instead calls
+  `factory.create(agent_card)`
+  ([delegation.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/delegation.py#L964-L965)).
   The locked optional A2A SDK 0.3.26 selects its transport URL directly from
   `card.url` or `card.additional_interfaces`
   ([client_factory.py](https://github.com/a2aproject/a2a-python/blob/ead75f95b852810f1837248b9e9ffc5092c2d463/src/a2a/client/client_factory.py#L207-L229)).
@@ -135,8 +137,9 @@ consequences have different evidence strength.
   includes task input files and conversation history
   ([delegation.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/delegation.py#L552-L566)). A card-signature
   verifier exists ([agent_card_signing.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/agent_card_signing.py#L139-L190))
-  but has no non-test caller in this CrewAI source snapshot; this path calls
-  `ClientFactory.create`, not the SDK's `connect(..., signature_verifier=...)`.
+  but no call site for it was found in this CrewAI source snapshot; the
+  delegation path passes the card to the A2A client factory without invoking
+  this verifier.
 
 ### Credentials, telemetry and consent
 
