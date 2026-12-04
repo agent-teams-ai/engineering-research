@@ -10,6 +10,11 @@ summary: Pinned source comparison of Loom, Dictator and Telegram host customizat
 
 ## Scope and status
 
+**Automated AI-assisted research — advisory proposal for critical human/owner
+review; not an accepted ADR, proven product defect, implementation authorization,
+or qualification claim.** Verified source facts and executed owner evidence
+below retain their named scope; inferred applicability remains advisory.
+
 This dossier retains the complete 2026-12-04 source review of Loom, Dictator,
 the Telegram macOS integration and the relevant Agent Teams owner sources.
 The detailed original-language report follows the current handoff below.
@@ -25,6 +30,8 @@ source, inspected tests, existing owner qualification and inference remain
 different evidence classes. The source cohort table in the detailed report
 distinguishes Telegram's integrated submodule pins from later standalone
 Loom/Dictator heads; importing this report does not refresh those identities.
+The dated current-handoff refresh below records later owner delivery and a new
+Telegram source snapshot without changing the original report's observations.
 
 The useful competitive observation is a cohesive author workflow: discover
 current Host capabilities, start from working input, check, preview, apply,
@@ -37,7 +44,7 @@ work must not be relabeled as eight discovered vulnerabilities.
 ## Current owner handoff
 
 Delivery remains in the existing
-[LMU A–J continuation](https://github.com/agent-teams-ai/live-module-updates/blob/aabc9a80b46d20a68f62ef093b0b0716f688854e/docs/plans/competitive-extension-implementation-plan.md#13-source-bound-execution-continuation--2026-11-30),
+[LMU A–J continuation](https://github.com/agent-teams-ai/live-module-updates/blob/5f874baa01610015a4882700531a87ce6297b206/docs/plans/competitive-extension-implementation-plan.md#13-source-bound-execution-continuation--2026-11-30),
 [EF E4–E6 owner plan](https://github.com/agent-teams-ai/extension-foundation/blob/65233d072c7010938b1d641ff70b1341769d76fb/docs/architecture/plugin-delivery-plan.md)
 and the consuming product's plan. This dossier adds evidence and a bounded
 handoff; it does not create a parallel roadmap, authority ledger or release gate.
@@ -45,12 +52,12 @@ The [existing PF register](../studies/headless-plugin-and-module-architecture-20
 retains priority ownership and conditional triggers.
 
 Existing positive evidence matters: LMU
-[§13.2](https://github.com/agent-teams-ai/live-module-updates/blob/aabc9a80b46d20a68f62ef093b0b0716f688854e/docs/plans/competitive-extension-implementation-plan.md#132-af--close-the-author-journey-without-a-new-sdk)
+[§13.2](https://github.com/agent-teams-ai/live-module-updates/blob/5f874baa01610015a4882700531a87ce6297b206/docs/plans/competitive-extension-implementation-plan.md#132-af--close-the-author-journey-without-a-new-sdk)
 already records ordinary and signed installed author paths and an external
 LineCount reproduction. The remaining product-facing author experience is not
 evidence that those mechanisms or their passing qualification never existed.
-The selected next increment below adds authored configuration to an existing
-TEST Host; it does not repeat or replace those results.
+The completed Configure increment below adds authored configuration to an
+existing TEST Host; it does not repeat or replace those results.
 
 ### Eight priorities and conditional acceptance
 
@@ -65,23 +72,36 @@ TEST Host; it does not repeat or replace those results.
 | 7. Early renderer alignment | PF-08/09; Frontend, UI Foundation and OD-042 | Route eligible customization and recovery into the existing early renderer candidate | Renderer, public SPI and execution-profile acceptance remain with their owners; no universal renderer or product prerequisite for foundation qualification. |
 | 8. Current author contract and diagnosis | PF-07/09/14; EF author route, LMU A/F/J and Frontend facade | Current supported schema, working starter, structured errors, exact candidate preview and actual outcome | Before broad author release: independent use and diagnostic repair with measured friction; a thin helper survives only if it reduces real work. |
 
-### Selected Configure witness — implementation evidence pending
+### Selected Configure witness — completed TEST checkpoint
 
-The current owner task selected a private, data-only Configure witness in the
-existing LMU composed-document TEST Hosts. Its published
-[bounded implementation packet](https://github.com/agent-teams-ai/live-module-updates/blob/ca341b2a2b559e745afb94353338323b76258d79/docs/plans/configure-authoring-reference-plan-2026-12-04.md)
-records the selected scope and review constraints, not executed qualification.
+**Refreshed 2026-12-04:** the private, data-only Configure witness in the existing
+LMU composed-document TEST Hosts is implemented and qualified in its selected
+scope. [LMU #32](https://github.com/agent-teams-ai/live-module-updates/pull/32)
+merged as `5f874baa01610015a4882700531a87ce6297b206`; the
+[bounded implementation packet](https://github.com/agent-teams-ai/live-module-updates/blob/5f874baa01610015a4882700531a87ce6297b206/docs/plans/configure-authoring-reference-plan-2026-12-04.md)
+records owner scope, limits and source-bound evidence.
 Source input is bounded JSON with `version: 1` and
 exactly two string fields, `titlePrefix` and `bodyPrefix`, which must change the
 actual trusted FormatProvider result. This is broader than selecting a canned
 A/B button, but narrower than authoring or installing new executable code.
-Implementation, actual Node/Chromium execution and completion receipts are
-**pending at this research consolidation**. Later outcomes belong in the
-LMU continuation, linked with their actual source/evidence identity.
 
-Reuse the current
-[generation owner](https://github.com/agent-teams-ai/live-module-updates/blob/aabc9a80b46d20a68f62ef093b0b0716f688854e/tests/qualification/composed-document/hosts/generation-owner.ts)
-and [runtime Host](https://github.com/agent-teams-ai/live-module-updates/blob/aabc9a80b46d20a68f62ef093b0b0716f688854e/tests/qualification/composed-document/hosts/runtime-host.ts):
+The original resulting-main
+[native run 47282490055, attempt 1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47282490055/attempts/1)
+passed on that exact source after the main push. The retained `node.json` and
+`chromium.json` reports each record **59 passed positive cases and 11 rejecting
+controls, including all seven Configure cases**, through eight real packed
+archives. Node was `24.22.3`, the compiler `7.0.2`, and the actual Chromium
+browser `159.0.8154.6`. Artifact `15815388884`, `native-library-evidence`, has
+GitHub ZIP SHA-256
+`b66183e1df3378d2949b45ead8331385b1cbda3790659e906b221f48f2480606`;
+both reports bind installed inventory
+`3e1e0e67415ac4a68901a904ce438811014529c3989c8e3bb966608e32194090`.
+This is executed evidence for the named source, not a production editor,
+durable authoring, renderer qualification or proof for a later source change.
+
+The implementation reuses the
+[generation owner](https://github.com/agent-teams-ai/live-module-updates/blob/5f874baa01610015a4882700531a87ce6297b206/tests/qualification/composed-document/hosts/generation-owner.ts)
+and [runtime Host](https://github.com/agent-teams-ai/live-module-updates/blob/5f874baa01610015a4882700531a87ce6297b206/tests/qualification/composed-document/hosts/runtime-host.ts):
 actual GM plans, existing preview association, current authority/runtime basis
 and LMU operation. No new public core API, canonical head/grant store, approval
 ledger, execution engine, arbitrary TypeScript evaluation or renderer is selected.
@@ -111,7 +131,7 @@ Scope review clarified the following implementation obligations:
 
 ### Acceptance and sequence within the existing owner plan
 
-The independent expected results for this witness are:
+The original acceptance cases and scope limits remain:
 
 | Case | Required useful or rejecting observation |
 | --- | --- |
@@ -124,13 +144,25 @@ The independent expected results for this witness are:
 | Finite resource use | Source/intent/prefix sizes and configured binding counts have explicit bounds and exhaustion/refusal; repeated checks do not create unlimited retained identities. |
 | One original operation | Repeating one reviewed action cannot create a second operation or rebind its configuration; any exposed uncertain outcome follows the original owner handle. |
 
-Sequence: first bind the finite supported input and useful expected output;
-then implement draft/check/immutable candidate association; connect preview/apply
-to existing owner semantics; exercise the new rejecting/retention cases through
-the existing packed Node and actual Chromium routes; finally record the exact
-result, constraints and changed tests in LMU's continuation. Reuse unchanged
-owner qualification and required gates. These rows are discriminating cases,
-not eight new test frameworks or a demand to duplicate every LMU law through UI.
+The completed sequence bound the finite input and useful expected output,
+implemented draft/check/immutable candidate association, connected preview/apply
+to existing owner semantics and exercised the rejecting/retention cases through
+the existing packed Node and actual Chromium routes. The owner packet records
+the exact result and constraints. These rows are discriminating cases, not eight
+new test frameworks or a demand to duplicate every LMU law through UI.
+
+A separate **P2 TEST Host correction, H1**, was merged through
+[LMU #33](https://github.com/agent-teams-ai/live-module-updates/pull/33), reviewed
+source `f9d6eaf2ae17fe25ddccc8b20b28c68a328c455a`, resulting main
+`916a8236e802565feeb192c51f13b0f13d84641e`. A native regression reproduced an
+erroneously ready preview for an already attempted, noncurrent candidate on the
+unchanged Host. Source review shows that Apply would replay its original
+operation, leaving the newly proposed transition unperformed. The
+[owner packet and execution record](https://github.com/agent-teams-ai/live-module-updates/blob/f9d6eaf2ae17fe25ddccc8b20b28c68a328c455a/docs/plans/configure-authoring-reference-plan-2026-12-04.md#10-h1-follow-up-packet--2026-12-04)
+describe the small Host guard, retained original receipts and explicit fresh
+edit/check path. Source publication, actual successor qualification and merge
+are separate observations tracked by that owner; the 59-case checkpoint above
+does not establish the new regression's result. Core idempotency remains correct.
 
 The detailed original report's full product journey includes durable restart,
 actual UI recovery and broader installation. Those remain conditional later
@@ -149,19 +181,54 @@ evidence; neither is a prerequisite for this bounded foundation experiment.
 | Adapt | Origin/base/intent retention | Detect, preserve, explain and manually repair first; the selected witness is session-only, while durable product ownership remains a later trigger. |
 | Adapt | Resource limits and quarantine | Reuse actual Host/runtime owners and measured per-version limits; keep recovery outside replaceable UI. Swift VM limits do not transfer numerically to TypeScript. |
 | Defer | Automatic semantic merge or AI rebase | Reconsider after real incompatible-update effort is measured. It produces a new candidate checked against current contracts/data/rights, not new consent inferred from an old prompt. |
-| Defer | Edit/fork every installed external plugin | Source, provenance, update and permission semantics must actually be supported. The latest standalone guide is not proof of Telegram's integrated implementation. |
+| Defer | Edit/fork every installed external plugin | Telegram's newer integrated source implements an edited-copy route, as inspected below. Our broader adoption still needs selected product source, provenance, update, storage and current-admission semantics; the bounded Configure TEST does not supply them. |
 | Defer | Own language, compiler, renderer or universal plugin platform | Existing typed owner contracts and researched UI libraries remain the starting point; no new engine from feature similarity alone. |
 | Defer | Endless update or autonomous background automation promise | Existing LMU/Runtime/Orchestrator owners must qualify the concrete lifetime, budget, custody and recovery profile. A Configure loop supplies no such general evidence. |
 
+### Telegram integrated edited copies — 2026-12-04 source refresh
+
+Telegram macOS source `b353467fff649c7afebd18fe808addef5c9f05a8` now contains
+the integrated [edited-copy implementation](https://github.com/TelegramMessenger/telegram-macos/blob/b353467fff649c7afebd18fe808addef5c9f05a8/packages/AssistantStudio/Sources/AssistantStudio/LoomDeveloperEditedCopy.swift)
+and a registered [add-on editing tool](https://github.com/TelegramMessenger/telegram-macos/blob/b353467fff649c7afebd18fe808addef5c9f05a8/packages/AssistantStudio/Sources/AssistantStudio/StudioTools.swift).
+This supersedes the earlier snapshot's standalone-guide-only evidence for that
+capability. It does not establish editing every plugin: platform, installed
+source, trust and project-identity checks still apply. This refresh inspected
+source and relevant [upstream test bodies](https://github.com/TelegramMessenger/telegram-macos/blob/b353467fff649c7afebd18fe808addef5c9f05a8/packages/LoomPlugins/Tests/LoomPluginsTests/PluginEditedCopyTests.swift);
+it did not execute Telegram/native tests or verify a shipped release or UX.
+
+- The [registry](https://github.com/TelegramMessenger/telegram-macos/blob/b353467fff649c7afebd18fe808addef5c9f05a8/packages/LoomPlugins/Sources/LoomPlugins/PluginRegistry.swift)
+  reads verified installed source and rechecks identity after the asynchronous
+  read. An edited copy is an unsigned user project under the same plugin ID,
+  retaining origin version/digest/publisher and granted/requested permissions;
+  editing cannot silently add grants. Publisher updates are retained separately
+  instead of overwriting the current edits. Restore Original verifies the
+  selected original or waiting update and rechecks current identity/grants;
+  revocation updates the copy and retained origin/update, so restore does not
+  recover a revoked grant.
+- In the [developer runner](https://github.com/TelegramMessenger/telegram-macos/blob/b353467fff649c7afebd18fe808addef5c9f05a8/packages/AssistantStudio/Sources/AssistantStudio/LoomDeveloperRunner.swift),
+  stopping an edited-copy watcher closes its surface without changing the
+  installed copy's enablement; its uninstall path explicitly restores the
+  original. The ordinary developer-project stop path instead disables its
+  installed record. These are distinct, profile-specific actions, not one
+  universal stop/undo.
+
+**Transfer to our existing owners:** distinguish draft/editing/watch lifetime,
+installed enablement, an original operation receipt and an explicit restoration
+transition. Publisher updates must not silently replace retained user edits;
+restoration still needs current contracts and grants. This is conditional
+product acceptance under the existing Frontend/OD lifecycle boundaries, not a
+new watcher, fork manager, storage service or gate for Configure. Our deferral
+reflects that chosen scope, not absence of a competing implementation.
+
 ### Follow-through ownership and review limits
 
-The [Frontend research plan](https://github.com/agent-teams-ai/agent-teams-frontend/blob/e75f4e5fbbc4ed5f2a25bfe29590447d0dbdcc4b/docs/research/frontend-plan.md)
-and [architecture vision](https://github.com/agent-teams-ai/agent-teams-frontend/blob/e75f4e5fbbc4ed5f2a25bfe29590447d0dbdcc4b/docs/architecture/vision.md)
+The [Frontend research plan](https://github.com/agent-teams-ai/agent-teams-frontend/blob/94317a69f37aa034987cc68a36544db3353b1f66/docs/research/frontend-plan.md)
+and [architecture vision](https://github.com/agent-teams-ai/agent-teams-frontend/blob/94317a69f37aa034987cc68a36544db3353b1f66/docs/architecture/vision.md)
 are **proposed**. The
-[UI Foundation plan](https://github.com/agent-teams-ai/ui-foundation/blob/dae72ad999321b6a68c497c388ac4b247a0a1cf0/docs/research/ui-foundation-plan.md)
+[UI Foundation plan](https://github.com/agent-teams-ai/ui-foundation/blob/5052fd1695c1597b352055f70ca476fa3e534c15/docs/research/ui-foundation-plan.md)
 is also proposed; neutral interactions do not own plugin admission, command
 truth or product recovery. The refreshed
-[OD-042](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/816c6d29789e4288d1095fd4b0d84368ba4d28cc/docs/open-decisions/OD-042-frontend-extension-contribution-model.md)
+[OD-042](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/93f157621e4a58fa43dfc09b09e9ca257ad0ddec/docs/open-decisions/OD-042-frontend-extension-contribution-model.md)
 remains open. Clarifying eligible live-update direction does not accept its
 public contribution SPI or a specific renderer.
 
@@ -173,17 +240,18 @@ research at this checkpoint. Their library/renderer/agent-UI options are not
 adopted here. Owner-local small clarifications and eventual actual product
 evidence belong in those repositories, not a second delivery ledger in research.
 
-The separate [Frontend authoring UX proposal #4](https://github.com/agent-teams-ai/agent-teams-frontend/pull/4),
-inspected at `2941aaf48bbaca5ad3d2f4f44d5473c5c92950ff`, now records a bounded
-renderer/authoring follow-through in the existing proposed plan and vision.
-That documentation and its catalog checks do not qualify a renderer, public
-SPI, product deployment or the pending Configure execution.
+The documentation follow-through in [Frontend #4](https://github.com/agent-teams-ai/agent-teams-frontend/pull/4),
+[UI Foundation #4](https://github.com/agent-teams-ai/ui-foundation/pull/4) and
+[Orchestrator #132](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/132)
+is merged. Those documents and catalog checks do not qualify a renderer, public
+SPI or product deployment. The separate executed Configure result is scoped
+above; merging a proposed plan does not accept its unresolved design choices.
 
 Review preserved three important distinctions: existing external-author
 qualification versus the new Configure value; checked candidate/edit identity
 versus current authority/schema-basis semantics; session retention versus
 durable product customization. The approved bounded task is not approval of a
-new public API or evidence of executed E2E. Documentation consolidation adds
+new public API or product E2E. This research update adds
 zero production/test implementation lines and no numerical superiority claim.
 
 ## Detailed source review retained from the original report
