@@ -794,3 +794,15 @@ Required next action:
 5. Re-inspect the diff and independent review, then update the existing #70 branch/PR through the normal workflow. Do not merge or advance #75 until this result passes.
 
 This session has no local checkout/network/package-manager execution path for the repository and the available GitHub API tools cannot run pnpm or dispatch a custom lockfile-generation job. The lockfile merge is therefore not claimed complete. Independent LMU, GM and UI research/qualification lanes remain available and must continue separately.
+
+
+## 23. Frontend/UI P0 research progress — 2026-12-04
+
+Two bounded documentation PRs now advance the independent P0 renderer/interaction research without selecting a framework or adding a dependency:
+
+- [Frontend #5](https://github.com/agent-teams-ai/agent-teams-frontend/pull/5) adds a source-pinned comparison of Zag 1.49.0, Ark UI 5.40.1/5.25.2, React Aria Components 1.23.0, Radix React Dialog 1.3.1 and Headless UI React 2.2.10/Vue 1.7.22. It distinguishes framework-neutral behavior machines from framework-specific adapters, retains a bounded Zag-versus-one-adapter spike as the next discriminator, and explicitly does not select a renderer or public package.
+- [UI Foundation #5](https://github.com/agent-teams-ai/ui-foundation/pull/5) links that comparison rather than copying it, and narrows the neutral foundation's next test to one actual accessible interaction in two independent Hosts with focus/portal/resource cleanup and Host-owned recovery.
+
+Both exact heads passed their available Portable Docs Protocol checks; UI Foundation also passed CodeQL and Actions analysis. Both PRs remain Draft for review. No package was installed, no benchmark was executed and no framework was selected. This is P0 research progress, not UI implementation or production renderer qualification.
+
+Next bounded result: Frontend chooses one real Host-owned surface; UI Foundation qualifies one useful interaction in two independent Hosts. Only then decide whether the behavior is better supplied by a neutral machine plus adapter, an existing framework-specific library, or the Host's native controls. No dependency adoption follows automatically from these research PRs.
