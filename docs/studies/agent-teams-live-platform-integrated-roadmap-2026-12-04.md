@@ -1141,3 +1141,27 @@ reason to bypass central governance. The Central #434/#508 cohort work remains
 separate owner-controlled work and must be accepted through its normal gates.
 
 No implementation completion is inferred from these diagnostic findings.
+
+### 25.12 Latest cross-owner checkpoint — 2026-12-04 20:24 Europe/Chisinau
+
+- Research PR #55's latest source is
+  `0c6a8d70b8af2c8dc25773b8a19cacb7bf17e151`; its Research Documentation,
+  Effect Diagnostics Qualification and aggregate PR workflows all completed
+  SUCCESS (runs 47396119557, 47396119448 and 47396107359 respectively).
+  The PR description has been refreshed to this exact head. Independent
+  APPROVED remains absent, so no merge is claimed.
+- The GM follow-up is now [PR #269](https://github.com/agent-teams-ai/get-modular/pull/269),
+  current head `8cad3e743637e584fa022acdf9e4f24b34f672d5`, Draft. It reuses
+  the existing bounded retention helper only when one of the legacy refusal
+  assertions fails, and rethrows the original assertion. Existing retention
+  tests prove sanitization, size bounds, exclusive creation, symlink refusal
+  and metadata handling. New exact-head CI is queued/in progress; no pass is
+  claimed yet. The change does not identify the nested process-start cause.
+- EF #70's description now records its API-observed head
+  `18b283adad0faa89b2ecb63b26989284c7b68acc` and the exact failed Docs
+  Protocol qualification step. Its package conformance and CI successes are
+  separate from the failed central producer-contract gate.
+- The central cohort work remains owner-controlled and Draft. It is not safe
+  to merge #70/#75 or rebind LMU #24 until one full accepted producer contract
+  is available and the downstream consumers qualify against that exact
+  immutable artifact.
