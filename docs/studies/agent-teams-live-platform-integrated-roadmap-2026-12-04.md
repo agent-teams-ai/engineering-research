@@ -1495,3 +1495,36 @@ Draft and `PUBLISHED_UNQUALIFIED`. Central #434 is the older stable33
 selection proposal, not the current stable38 qualification. EF #70's Docs
 Protocol failure and LMU #24's `configured_not_qualified` state are therefore
 unchanged.
+
+### 25.21 EF #70 package admission after input-boundary fix — 2026-12-04
+
+Extension Foundation #70 now carries a bounded runtime input-validation
+improvement in the Node artifact verifier: malformed request/options records
+and non-byte signature bundles return typed `artifact.input` failures rather
+than incidental JavaScript `TypeError`. The new negative controls are part of
+the package conformance suite.
+
+Current EF #70 head:
+`e3b66fe0bfc07a037c5912f1670ca1e87f8dcdd7`.
+
+Exact evidence:
+- Push Package conformance [47417433597](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417433597): SUCCESS, including independent installed core consumers, signed OCI artifact qualification and same-artifact Node 24 consumer.
+- PR Package conformance [47417885389](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417885389): SUCCESS.
+- PR package-admission [145338349726](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417885389/job/145338349726): SUCCESS. Both package receipts now match the exact collected push proof and source-input binding.
+- PR CI [47417885450](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417885450): still running at this checkpoint.
+- Docs Protocol [47417887319](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417887319): FAILURE. Trusted authorization, structural validation, caller checkout identity and portable frozen install passed; the final producer eligibility check still rejects the tuple because it does not match one complete reviewed central contract.
+
+The current central EF-specific stable38 candidate remains
+[agent-teams-ai/.github #508](https://github.com/agent-teams-ai/.github/pull/508),
+Draft and `PUBLISHED_UNQUALIFIED`. The package admission pass does not
+supersede the separate Docs Protocol cohort gate or admit the producer for
+downstream production use. Keep EF #75 Draft and LMU #24
+`configured_not_qualified` until the central cohort is accepted and the
+downstream exact artifact is rebound.
+
+Get Modular #269 is now Ready for review at
+`e12e7fef206a21423c79ba15bd0ca457950ab055`; full CI
+[47399564168](https://github.com/agent-teams-ai/get-modular/actions/runs/47399564168)
+passed on attempt 3 (30/30 final-attempt jobs). Its scope is only sanitized
+diagnostic retention for the legacy provenance refusal; the underlying
+intermittent Windows process-start cause remains open in GM #266.
