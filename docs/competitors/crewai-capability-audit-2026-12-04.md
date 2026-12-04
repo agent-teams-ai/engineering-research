@@ -32,7 +32,10 @@ was not diffed against main. Areas read:
 | Crews, delegation, planning | `crewai/crew.py`, `crewai/tools/agent_tools`, `crewai/utilities/planning_handler.py` |
 | Memory, knowledge, context window | `crewai/memory`, `crewai/knowledge`, `crewai/rag`, `crewai/llms/context_window.py` |
 
-CrewAI is a Python library and CLI. Its hosted platform (AMP), review queue,
+CrewAI is a Python library and CLI. At this pinned snapshot, A2A delegation is
+an optional `crewai[a2a]` extra, and `uv.lock` resolves `a2a-sdk` 0.3.26. CR-2
+therefore applies only when that extra and a remote-agent profile are selected.
+Its hosted platform (AMP), review queue,
 OAuth proxy, trace collector and deployed A2A server are not in this repository,
 so any check they add was not auditable. The experimental job, turn and reply
 modules declare themselves opt-in and unstable. Each risk below is a failure
@@ -115,16 +118,25 @@ consequences have different evidence strength.
   with a policy hook to strip credentials
   ([stdio.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/mcp/transports/stdio.py#L13-L20),
   [stdio.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/mcp/transports/stdio.py#L86-L96)).
-- **The peer's agent card chooses the destination.** Transport negotiation
-  takes its URL from the card's `url` or `additional_interfaces`
-  ([transport.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/transport.py#L160-L190)), and delegation uses it
-  as the effective URL ([delegation.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/delegation.py#L431-L449)).
-  The headers prepared for the configured endpoint ride on the same client
-  ([delegation.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/delegation.py#L927-L934)), and every turn
-  attaches all task input files and the conversation history
+- **The peer's agent card supplies the destination.** CrewAI's transport
+  negotiation selects a URL from the card's `url` or `additional_interfaces`
+  ([transport.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/transport.py#L160-L190)). The local
+  `effective_url` receives that selection but is not subsequently consumed in
+  `delegation.py`; CrewAI instead calls `ClientFactory.create(agent_card)`.
+  The locked optional A2A SDK 0.3.26 selects its transport URL directly from
+  `card.url` or `card.additional_interfaces`
+  ([client_factory.py](https://github.com/a2aproject/a2a-python/blob/ead75f95b852810f1837248b9e9ffc5092c2d463/src/a2a/client/client_factory.py#L207-L229)).
+  CrewAI constructs that client with an `httpx.AsyncClient` carrying headers
+  prepared from the configured auth scheme
+  ([delegation.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/delegation.py#L927-L934));
+  `validate_auth_against_agent_card` checks the card's declared auth scheme,
+  not whether its destination belongs to an admitted origin
+  ([auth/utils.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/auth/utils.py#L149-L184)). Each turn
+  includes task input files and conversation history
   ([delegation.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/delegation.py#L552-L566)). A card-signature
   verifier exists ([agent_card_signing.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/a2a/utils/agent_card_signing.py#L139-L190))
-  but has no non-test caller.
+  but has no non-test caller in this CrewAI source snapshot; this path calls
+  `ClientFactory.create`, not the SDK's `connect(..., signature_verifier=...)`.
 
 ### Credentials, telemetry and consent
 
@@ -139,7 +151,7 @@ consequences have different evidence strength.
   grant bound to one execution; a refused credential never falls back to an
   anonymous upload ([grants.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/telemetry/tracing/grants.py#L194-L276),
   [execution.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/execution.py#L204-L212)).
-- **A coding agent records persistent disclosure consent.** With no terminal,
+- **A detected coding agent can be instructed to record persistent disclosure consent.** With no terminal,
   CrewAI prints `run crewai traces enable` to a detected coding agent; the
   comment says "the agent running the command is what records the yes"
   ([tracing utils](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/events/listeners/tracing/utils.py#L574-L576),
@@ -183,13 +195,22 @@ consequences have different evidence strength.
   record becomes public [inference]. Candidates are searched without a privacy
   filter ([encoding_flow.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/encoding_flow.py#L155-L185)).
 - **Owner boundaries are string prefixes and model hints.** Scope filters use
-  a prefix with no separator ([lancedb_storage.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/storage/lancedb_storage.py#L55-L63)).
-  Deep recall uses scopes the model suggests, as given
-  ([recall_flow.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/recall_flow.py#L251-L270)). `forget(scope)` joins
-  `OR scope = '/'` and later conditions without parentheses
-  ([lancedb_storage.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/storage/lancedb_storage.py#L469-L484)), and a
-  crew memory reset drops the whole table
-  ([crew.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/crew.py#L2528-L2550),
+  a prefix with no segment separator
+  ([lancedb_storage.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/storage/lancedb_storage.py#L55-L63)). Deep recall uses scopes the
+  model suggests as given
+  ([recall_flow.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/recall_flow.py#L251-L270)). `Memory.forget` passes its
+  effective root scope and optional record IDs
+  ([unified_memory.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/unified_memory.py#L828-L860)), but the storage ID fast path
+  deletes by ID without applying scope or age filters
+  ([lancedb_storage.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/storage/lancedb_storage.py#L433-L447)). For scoped
+  `forget` without IDs, the predicate adds `scope LIKE prefix OR scope = '/'`
+  and then appends age as `AND`; the prefix branch therefore bypasses the age
+  filter under normal SQL precedence, and root-scope entries are included
+  [inference]
+  ([lancedb_storage.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/storage/lancedb_storage.py#L469-L484)). A crew memory reset calls
+  `Memory.reset_all()`, which ignores `root_scope` and resets the entire backing
+  table ([unified_memory.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/unified_memory.py#L1044-L1048),
+  [crew.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/crew.py#L2528-L2550),
   [lancedb_storage.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/memory/storage/lancedb_storage.py#L649-L655)).
 - **Rejected work becomes memory.** The automatic save runs inside the
   executor before task guardrails ([agent_executor.py](https://github.com/crewAIInc/crewAI/blob/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/lib/crewai/src/crewai/agents/agent_executor.py#L3215),
@@ -211,8 +232,8 @@ consequences have different evidence strength.
    and sequence.
 4. **Generated, delivered and accepted are separate facts**, and an interrupt
    does not claim the provider stopped.
-5. **Transport pinned before project configuration loads**, and consent tokens
-   that project files cannot forge.
+5. **Proxy and CA settings pinned before project configuration loads**, and
+   execution-bound trace grants that project files cannot forge.
 6. **Credential-for-grant exchange** for trace upload, with no anonymous
    fallback.
 7. **Minimal MCP child environment** and a deprecated code interpreter that
@@ -228,8 +249,9 @@ Each item depends on how an application composes CrewAI.
    and can clear the next review [inference].
 3. **Hooks fail open**, including the documented headless approval [inference].
 4. **Peer-selected A2A destination** for the bearer token, files and history.
-5. **Agent-recorded disclosure consent** that persists for all future runs.
-6. **Timeouts and budget exhaustion reported as ordinary results.**
+5. **A coding agent can be prompted to run a command that persists disclosure
+   consent** for future runs.
+6. **Timeout is not a stop; iteration exhaustion returns a forced final answer.**
 7. **Role-string addressing** for delegation, resume and knowledge.
 8. **Silent default providers** for planning, memory extraction and embeddings.
 9. **Model-directed deletion and de-privatisation** in memory consolidation.
@@ -261,7 +283,7 @@ qualification.
 | Agent-recorded disclosure consent (5) | OD-012 human-only list; OD-014 export policy | gap: CR-3 |
 | Default providers for derived model calls (8) | OD-028 optional narrative (resolved); OD-052 egress; orchestrator ADR-0115 | gap: CR-4 |
 | Consolidation edits other entries (9) | OD-053 new writes and M-10 extraction | gap: CR-5 |
-| Store-level owner boundary for recall and reset (10) | OD-053 per-Agent scope, retrieval recheck | partial: CR-6 |
+| Store-level owner boundary for recall, ID-based delete and reset (10) | OD-053 per-Agent scope, retrieval recheck | partial: CR-6 |
 | Rejected outputs extracted as memory (11) | OD-053 M-10 extraction; orchestrator ADR-0072 | partial: CR-7 |
 
 ## Implications and limits
@@ -301,10 +323,14 @@ automation but does not say who may create or widen one.
 **CR-4. Derived model calls name their provider binding** (OD-052; OD-028
 is resolved by orchestrator ADR-0073 and supplies the compaction narrative case).
 Summary narratives, memory extraction and consolidation, retrieval query
-rewrites, plans and embeddings that the product requests each name a provider
-binding and credential generation and pass the egress checks of the content
-they carry. No built-in default provider and no fallback to another
-participant's provider; an unavailable binding is a typed refusal.
+rewrites, plans and embeddings requested by a product context resolve an
+explicit provider binding authorized for that call by the existing provider or
+authority owner, plus its credential generation where credentialed, and pass
+the same egress and source-restriction checks as the content they carry. A
+deployment may explicitly select a default binding; it is not an implicit
+fallback. An unavailable or expired binding is a typed refusal, never a silent
+switch to a built-in or another participant's provider. This does not transfer
+provider, credential or runtime ownership to Orchestrator.
 
 <a id="crewai-cr-5"></a>
 
@@ -319,10 +345,14 @@ and deletion stays under OD-029.
 <a id="crewai-cr-6"></a>
 
 **CR-6. The store enforces the memory owner boundary** (OD-053 acceptance, with
-OD-029). A qualification case: model-proposed scopes are hints intersected with
-the owner's boundary, owners match exactly rather than by prefix, and resetting
-one Agent's memory and derived indexes leaves every other Agent's entries
-intact.
+OD-029). A qualification case: model-proposed scopes and record IDs are hints,
+never authority. Every recall, update and delete is checked at the store
+boundary against a stable owner identity; hierarchical scopes use
+segment-aware containment rather than raw string-prefix. An ID-based delete
+rechecks each ID against that boundary. Scoped deletion applies all requested
+predicates conjunctively and does not include root-scope entries implicitly.
+Resetting one Agent's memory and derived indexes leaves every other Agent's
+entries intact. Retention and erasure policy remains under OD-029.
 
 <a id="crewai-cr-7"></a>
 
@@ -362,8 +392,8 @@ A route is a place to decide, not owner acceptance.
 ### Limits
 
 - Source reading only. The headless approval bypass, duplicate resume, A2A
-  redirect, consolidation de-privatisation and `forget` precedence
-  consequences are inferred from code paths, not reproduced.
+  redirect, consolidation de-privatisation, and memory-delete predicate/ID-scope
+  consequences are static code-path deductions, not reproduced.
 - The hosted platform, its review queue, OAuth proxy, trace collector and
   deployed A2A server are not in the repository and may add checks.
 - Experimental job, turn and reply modules may change.
@@ -374,6 +404,7 @@ A route is a place to decide, not owner acceptance.
 
 - [CrewAI at `048ed2d5`](https://github.com/crewAIInc/crewAI/tree/048ed2d563ef4f70936c07bb06e341d17e9cbc1b)
 - [CrewAI documentation at `048ed2d5`](https://github.com/crewAIInc/crewAI/tree/048ed2d563ef4f70936c07bb06e341d17e9cbc1b/docs)
+- [A2A Python SDK 0.3.26 client factory](https://github.com/a2aproject/a2a-python/blob/ead75f95b852810f1837248b9e9ffc5092c2d463/src/a2a/client/client_factory.py#L207-L229) (the version resolved by CrewAI's `uv.lock`)
 - [Microsoft Agent Framework audit](microsoft-agent-framework-capability-audit-2026-12-04.md)
 - [LangGraph audit](langgraph-capability-audit-2026-12-04.md)
 - [Competitor gap synthesis](competitor-gap-synthesis-2026-12-04.md)
