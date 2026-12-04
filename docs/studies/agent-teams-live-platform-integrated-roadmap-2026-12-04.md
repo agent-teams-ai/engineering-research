@@ -1201,3 +1201,57 @@ temporary Host. No additional repository-name decision is required. The
 remaining product Host gate is implementation/admission under the already
 selected Frontend plan. This gate does not block GM, EF, LMU or documentation
 work that can qualify independently.
+
+### 25.14 First extension adoption scenario — align to OD-043
+
+The Orchestrator owner has already reserved a more concrete first extension
+candidate in [OD-043](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md#first-orchestrator-adoption-journey).
+Use that candidate instead of inventing a second sample plugin:
+
+- **Contribution:** read-only sandbox-manifest inspection summary.
+- **Semantic owner:** existing Agent Context feature
+  `packages/contexts/agent-context/src/features/sandbox-manifest`,
+  package `@agent-teams/agent-context`; `SandboxManifestApi.getManifest`
+  remains the authorized source and Agent Context retains its schema/canonical
+  data.
+- **Placement:** Orchestrator's catalogued Control Host interactive composition
+  in a selected server/local application. Control Host is a composition and
+  lifecycle owner inside its process, not a physical machine or a new service
+  requirement.
+- **Adapter contract:** the feature-owned use case first performs current scope
+  checks and reduces the immutable metadata; the contribution receives only
+  that reduced projection and returns bounded plain data. The use case validates
+  the returned projection and current disclosure authority before exposing it.
+  No SQL, migrations, source resolver, credentials, grant authority, private
+  aggregate access or provider-prompt compilation crosses the contribution.
+- **Lifecycle:** verify/install A; activate and produce one useful authorized
+  summary; keep an admitted A operation coherent while qualified B serves new
+  requests; disable/remove; restart and reconcile without resurrecting the
+  disabled contribution or deleting the source manifest. The Host fences stale
+  publication and revoked disclosure at the actual receiver.
+
+This is an implementation reservation, not an accepted port, installed plugin
+or production feature. OD-043 remains OPEN and requires a narrow owning decision
+admitting the summary use case, contribution contract and lifecycle profile
+before production code. Architecture/composition must also identify the actual
+Host installation/head/attempt store, durable repository/schema owner, scope
+and CAS transaction (O3/O4). An absent store is substantive prerequisite work,
+not an adapter detail. Reuse the configured Access Control authority through
+its existing port; do not add a second grant ledger. Recovery/drain work belongs
+to the role gate, not an interactive handler.
+
+This joins existing EF artifact delivery, GM composition, LMU update operation
+and Orchestrator O2-O5/O9 adoption using actual shared artifacts. It does not
+pass by the LMU Document fixture or two configurations of one test Host.
+OD-041's GHCR/Harbor and independent-product floor, plus applicable
+Browser/Desktop/isolation exits, remain required for their respective
+production claims. Eligible built-ins use the same supported operation and
+retirement rules without fabricated OCI artifacts. A package is not an
+installed plugin.
+
+Keep this distinct from the Frontend's first UI qualification candidate (common
+member/role administration plus one Workspace view) and its renderer
+discriminator (one bounded built-in formatter/preview surface). The former is
+product UI/SDK qualification; this OD-043 journey is the first proposed
+extension contribution in the Orchestrator Control Host. Neither authorizes a
+public extension SPI, arbitrary third-party code, or a new renderer.
