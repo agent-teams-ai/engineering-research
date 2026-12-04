@@ -108,10 +108,11 @@ owner should confirm them.
 - P-9's suggested home is a one-line constraint in OD-044, which is
   `resolved` and has no portability text. H-9 names resolved OD-036 as a
   consumer; its live route is runtime ADR-0103.
-- DF-5 and the synthesis Dify table still name OD-028 as a consumer. OD-028
-  is resolved by [ADR-0073](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/c9ef64d9ccf484d9c9ff8d75ddd874272aa563d0/docs/decisions/0073-separate-agent-context-bounded-context.md).
-- The synthesis records runtime ADR-0102 and ADR-0103 as being in an open
-  pull request. Both are now on runtime main with `status: proposed`.
+- DF-5 and the synthesis Dify table named OD-028 as a consumer; this
+  revision corrects both. OD-028 is resolved by [ADR-0073](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/c9ef64d9ccf484d9c9ff8d75ddd874272aa563d0/docs/decisions/0073-separate-agent-context-bounded-context.md).
+- The synthesis recorded runtime ADR-0102 and ADR-0103 as being in an open
+  pull request. Both are now on runtime main with `status: proposed`; this
+  revision notes that in the synthesis reconciliation.
 - The Paperclip audit has no routing section; its routes come from the
   synthesis. P-2's audit text also names OD-012 question 6, which the
   synthesis route omits.

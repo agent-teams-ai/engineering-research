@@ -137,7 +137,7 @@ These gaps have a single source. They stay with their owner without a theme:
 | [OD-004](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-004-runtime-capability-ports.md), [OD-006](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-006-initial-aggregate-boundaries.md), [OD-013](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-013-partial-failure-and-compensation.md), [OD-014](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-014-observability-and-opentelemetry.md), [OD-021](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-021-local-supervisor-lifecycle-and-distribution.md), [OD-024](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-024-usage-accounting-boundaries-and-exact-quantities.md), [OD-029](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-029-data-retention-and-erasure-policy.md), [OD-042](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-042-frontend-extension-contribution-model.md), [OD-043](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md), [OD-050](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-050-execution-directory-allocation-envelope-and-release.md), [OD-051](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-051-turn-revert-semantics.md), [OD-053](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-053-agent-working-memory.md), [OD-055](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-055-plan-first-execution.md) | open | one each: P-4, P-7, T-12, O-7, O-6, P-1, O-5, H-5, P-8, T-6, T-7, P-5, T-5 |
 | [ADR-0093](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0093-interactive-steering-into-an-active-turn.md), [ADR-0094](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0094-published-person-actionable-failure-classification.md) | proposed | P-6, T-3; P-4, T-9, T-10 |
 | [ADR-0092](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0092-interactive-turn-liveness-budgets.md), [ADR-0097](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0097-interactive-queue-hold-after-interrupt-or-uncertainty.md), [ADR-0098](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0098-host-resource-containment-for-concurrent-agent-processes.md), [ADR-0099](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0099-published-provider-allowance-window-observation.md), [ADR-0100](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0100-published-native-compaction-observation.md), [ADR-0101](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0101-agent-usable-credentials-without-agent-readable-values.md) | proposed | one each: R-1, T-1, T-8, T-11, R-2, R-3 |
-| ADR-0102, ADR-0103 | in agent-runtime#280 | H-8, H-9 |
+| ADR-0102, ADR-0103 | proposed (agent-runtime#280, since merged) | H-8, H-9 |
 
 ### LangGraph addendum
 
@@ -209,7 +209,7 @@ scope.
 | [DF-2](dify-capability-audit-2026-12-04.md#dify-df-2) | C, E | OD-043 with OD-012: selected activation and development-scope rules |
 | [DF-3](dify-capability-audit-2026-12-04.md#dify-df-3) | B, E | OD-043 with OD-012: declared inbound protocol inputs and Host credential boundaries |
 | [DF-4](dify-capability-audit-2026-12-04.md#dify-df-4) | C, E | OD-012 with runtime ADR-0101: current authority for shared binding changes, including bounded automation |
-| [DF-5](dify-capability-audit-2026-12-04.md#dify-df-5) | B, F | Deferred OD-034 with OD-028/OD-053: source audience and applicable connection authority |
+| [DF-5](dify-capability-audit-2026-12-04.md#dify-df-5) | B, F | Deferred OD-034 with OD-053 (OD-028 is resolved by ADR-0073): source audience and applicable connection authority |
 | [DF-6](dify-capability-audit-2026-12-04.md#dify-df-6) | E | OD-014 with OD-029: content and retention policy for an admitted durable buffer |
 
 Development attach, external connectors and persistent telemetry remain
@@ -280,6 +280,12 @@ The original four-audit count included unrouted P-9. This revision separates
 that count, updates the LangGraph totals and retains the original owner pins.
 It removes the unsupported OpenHands pool-reuse assertion and unmeasured
 comparative-cost claims; no finding ID, adopted decision or product score changes.
+
+A later check at orchestrator `c9ef64d` and runtime `bb17ed69` found that
+agent-runtime#280 has merged: runtime ADR-0102 and ADR-0103 are on main with
+`status: proposed`. The record-status paragraph above keeps its original
+snapshot. The Dify row no longer names OD-028 as a consumer, because orchestrator
+ADR-0073 resolved it.
 
 ## Sources
 

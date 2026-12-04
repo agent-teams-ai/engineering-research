@@ -285,13 +285,13 @@ within their approved scope. A long-lived or agent-reachable token supplies
 neither its own missing authority nor proof of human presence; a change outside
 its grant needs the eligible owner's approval before activation. The owning
 feature declares the operation's authority class independently of the transport
-verb. ADR-0101 enforces destination binding at dispatch; CR-3 covers disclosure
+verb. Proposed runtime ADR-0101 would enforce destination binding at dispatch; CR-3 covers disclosure
 policy administration.
 
 <a id="dify-df-5"></a>
 
 **DF-5. Imported content keeps its source audience** (OD-034 when its deferral
-lifts; consumers OD-028 and OD-053). A selected connector names how source access
+lifts; consumer OD-053, since OD-028 is resolved by orchestrator ADR-0073). A selected connector names how source access
 maps into disclosure: imported per-item access intersected with the Project
 audience, disclosure only to principals with source access, or an explicitly
 organization-scoped connection with a declared audience. Loss of the applicable
