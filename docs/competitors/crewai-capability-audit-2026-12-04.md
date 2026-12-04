@@ -324,7 +324,9 @@ automation but does not say who may create or widen one.
 <a id="crewai-cr-4"></a>
 
 **CR-4. Derived model calls name their provider binding** (OD-052; OD-028
-is resolved by orchestrator ADR-0073 and supplies the compaction narrative case).
+is resolved by ADR-0073 and supplies the optional context-summary case.
+Provider-specific compaction mechanics remain owned by Agent Runtime under
+ADR-0073).
 Summary narratives, memory extraction and consolidation, retrieval query
 rewrites, plans and embeddings requested by a product context resolve an
 explicit provider binding authorized for that call by the existing provider or
