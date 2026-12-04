@@ -1042,3 +1042,68 @@ producer fixture only. It does not close EF #70/#75, change
 Keep #24 Draft. Rebind only after the central cohort and EF producer/consumer
 delivery are accepted, then run the final joined qualification against the
 actual accepted EF archive and resulting main.
+
+### 25.10 Execution checkpoint — 2026-12-04 20:10 Europe/Chisinau
+
+This section supersedes earlier "current" labels in this document where the
+same PR or branch has since advanced. It is a point-in-time coordination
+snapshot, not a replacement for the live owner repository or its checks.
+
+| Lane | Exact source and live state | Evidence observed in this checkpoint | Next bounded action / gate |
+|---|---|---|---|
+| Coordination / Research | PR [#55](https://github.com/agent-teams-ai/engineering-research/pull/55), head `4f432054b5b9c821465831ec4ce77df8160d1065`, open, non-Draft; main already contains the substantive roadmap. | Research Documentation run [47393152633](https://github.com/agent-teams-ai/engineering-research/actions/runs/47393152633) SUCCESS; Effect Diagnostics Qualification [47393152861](https://github.com/agent-teams-ai/engineering-research/actions/runs/47393152861) SUCCESS. No review submissions or inline review threads were returned. | Keep the Studies index PR reviewable; do not self-approve or merge without the required independent APPROVED and ordinary branch protection. |
+| Get Modular | Main `f1d30069e52af5ab832a8d84137615e3ad254e2f`; no open implementation PR was returned by the repository-scoped PR search. | Main README identifies `@get-modular/core`, `@get-modular/assembly`, optional `@get-modular/effect` and `@get-modular/lifecycle-kernel`; GM remains product-neutral. | Continue against the owner task map and existing package tests. Do not invent an M3 completion claim from the presence of a diagnostic workflow. Any new implementation must target a concrete consumer-neutral contract gap and retain two independent packed consumers. |
+| Extension Foundation | Main `d0594cc50f2165fb8cb3c6a510159ce9e0191b41`; PR [#70](https://github.com/agent-teams-ai/extension-foundation/pull/70) open/non-Draft, API head `18b283adad0faa89b2ecb63b26989284c7b68acc`. PR [#75](https://github.com/agent-teams-ai/extension-foundation/pull/75) remains Draft and dependent. | Exact PR-head runs for #70: Package conformance [47385302459](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47385302459) SUCCESS; CI [47385302547](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47385302547) SUCCESS; Documentation Protocol [47385303520](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47385303520) FAILURE. The #70 body still names a different "current head" (`972f7ded...`); API metadata/status URL identifies `18b283ad...`. | Inspect the original Docs Protocol failure and central cohort selection. Preserve the validator and package tuple; only reconcile after the central owner publishes one complete accepted cohort. #75 remains behind #70 and must be requalified on accepted resulting main. |
+| LMU | Main `08e3f668c6ab3200f545bf67a306b22a757c3355`; PR [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24) open/Draft at `971a2b4f5c80a0914b07e9118511b6dbc9bccffb`. | Native [47390947060](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47390947060) SUCCESS (131/131); packed [47390947044](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47390947044) SUCCESS (49/49); repository admission [47390947865](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47390947865) workflow SUCCESS but actual state remains `configured_not_qualified`. Its retained producer evidence is not the current accepted EF #70 artifact. | Keep #24 Draft. Preserve its exact TEST evidence; after EF #70/#75 acceptance, rebind to the accepted immutable EF archive and rerun native, packed, authority, custody and cleanup gates on the resulting source. |
+| Frontend | PR [#5](https://github.com/agent-teams-ai/agent-teams-frontend/pull/5) open/Draft at `b8baec0182039b8cbab55ac743d429ea7d28b80e`; research-only. | Documentation [47388710323](https://github.com/agent-teams-ai/agent-teams-frontend/actions/runs/47388710323) SUCCESS. No product-owned screen or selected renderer is evidenced. | Keep research advisory. Do not add a renderer/dependency or claim product parity before the consuming Host and first real surface are selected. |
+| UI Foundation | PR [#3](https://github.com/agent-teams-ai/ui-foundation/pull/3) open/non-Draft at `ee61153148b7e47fc4e2bced6a57a9fa1dfc4a19`; research-only. | Documentation [47392888801](https://github.com/agent-teams-ai/ui-foundation/actions/runs/47392888801) SUCCESS. No production component package or accepted dependency decision is evidenced. | Keep Zag + Ark as a Web behavior-spike candidate only. A neutral primitive needs one actual consumer and the same packed artifact qualified in two independently wired Hosts. |
+| Product Host / AI authoring | No joined production Host E2E is evidenced. OD-042 and OD-043 remain owner decisions in Orchestrator. | Existing Configure proof is a bounded trusted TEST authoring reference, not a production plugin install/editor, arbitrary-code sandbox, durable cross-restart customization or public UI SPI. | Continue independent foundation work. Product UI and joined install/admit/compose/execute/update/retain/disable/recover work require a named Host and accepted Host-owned contracts. |
+
+#### Seven additional execution-focused critique passes
+
+These are applied corrections to the execution plan, not claims of independent
+human or subagent approval:
+
+1. **Repository-entry pass:** each action starts from the owner repository's
+   current main and task map; a cross-repo roadmap cannot supersede that plan.
+2. **Contract pass:** name the actual public package/API before proposing a
+   change; where the exact contract is not source-verified, mark it unknown
+   rather than inventing an API.
+3. **Evidence pass:** bind every acceptance claim to exact commit, workflow,
+   artifact and runtime; keep TEST, packed, product and production evidence
+   separate.
+4. **Dependency pass:** enforce EF #70 → EF #75 → LMU #24 for the captured
+   content producer; unrelated GM and documentation work remains independent.
+5. **Authority pass:** distinguish artifact trust, product grants, effect-time
+   authorization and update publication; no manifest or AI preview grants
+   authority.
+6. **Recovery pass:** require original operation identity, truthful uncertain
+   outcomes, retained work and observed cleanup; code rollback is not a
+   business-data rollback.
+7. **Cost/UX pass:** implement only the smallest user-visible scenario that
+   proves the next missing behavior; defer universal renderer, DSL, registry,
+   arbitrary code execution and generic migration machinery until a real
+   product use case falsifies the simpler design.
+
+#### Traceable implementation packet for the first integrated slice
+
+| Step | Owner / existing seam | Bounded change to pursue when prerequisite is met | Required proof |
+|---|---|---|---|
+| 1. Neutral composition | GM: `@get-modular/core` and `@get-modular/assembly`; optional Effect integration stays separate. | Use the accepted declaration/profile/plan path and a thin consumer adapter. Fix only a demonstrated public-contract or packed-consumer defect. | Deterministic plan/digest, missing/duplicate/incompatible dependency refusals, same packed artifact in two independent Hosts, no consumer-private import in neutral packages. |
+| 2. Artifact delivery | EF: provisional contribution core and Node artifact adapter under ADR-0016. | Finish #70's exact Docs Protocol/cohort gate without downgrading packages or weakening admission; then reconcile #75's detached `copyContent()` delivery contract onto accepted main. | Exact source and artifact digests, provenance/admission receipts, corruption and alias negatives, frozen install, ordinary Docs Protocol and resulting-main consumer proof. |
+| 3. Live replacement | LMU: bounded Configure operation and existing cooperative update/generation lifecycle. | Rebind #24 to the accepted EF producer only after #70/#75; preserve the TEST/production distinction. | Native and packed evidence, actual authority/reconciliation, original operation custody, held-work behavior, retirement and physical cleanup; admission state must be explicitly accepted before production claims. |
+| 4. Host integration | Named product Host owns grants, canonical state, execution profile and recovery. | Select one actual Host and one useful headless feature; do not infer the new Frontend repository is already that Host. | Real product install → authorize → compose → execute → update while work is in flight → restart/retain → disable/recover, with effect-time revocation negatives. |
+| 5. UI contribution | Frontend owns client shell; UI Foundation owns neutral interaction primitives. | Only after Host/surface selection, qualify one Dialog or Combobox behavior; keep business logic headless and UI optional. | Same packed primitive in two independent Hosts; keyboard/screen-reader, focus/portal, localization, repeated mount/unmount, cleanup and Host-owned recovery. |
+| 6. AI authoring | Product Host and its existing authoring authority; EF/GM/LMU retain their roles. | Connect discovery, candidate creation, validation, preview and apply to the exact immutable candidate; no new authoring authority. | Candidate digest is unchanged from preview to apply; stale preview and revoked grant fail closed; user can inspect, repair and disable. |
+
+**Current critical path:** complete EF #70's central Docs Protocol/cohort
+acceptance, then EF #75 accepted-producer delivery, then LMU #24 producer
+rebind. GM package/consumer qualification and the roadmap's documentation
+maintenance can proceed independently. Product Host/UI/AI production work is
+not a global blocker: only those product-level claims wait for the owner to
+name the Host and resolve the relevant Host decisions.
+
+**Owner decision required for the UI branch only:** identify whether the legacy
+Electron application is an acceptable temporary consuming Host, or name the
+intended new Web/Desktop Host and repository. No other lane should wait for
+that decision.
