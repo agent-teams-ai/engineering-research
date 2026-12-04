@@ -64,6 +64,7 @@ The following follow-up studies preserve the dated architecture comparisons, bou
 - [Composition and Scale Evidence](composition-and-scale-evidence.md) — Reusable module-composition and scale lessons separated from consumer framework pins.
 - [Persistence Tooling Evidence](persistence-tooling-evidence.md) — Reusable persistence-tooling comparisons preserving dated evidence and current storage owners.
 - [Plugin System Research Index](plugin-system-research-index.md) — Pinned discovery of the published Extension Foundation research corpus and historical evidence.
+- [Agent Teams Live Platform — Integrated Roadmap (2026-12-04)](agent-teams-live-platform-integrated-roadmap-2026-12-04.md) — Detailed, scope-controlled sequence for GM modularity, LMU, EF plugin delivery, one joined Host lifecycle, Frontend/UI customization and AI authoring; advisory coordination only, with canonical owner plans and evidence gates linked.
 - [Headless Modules, Plugin Systems and Extension Architecture](headless-plugin-and-module-architecture-2026-11-30.md#agent-start-here) — Start with the 2026-12-01 checkpoint, seven owner-linked boundaries before dependent growth, exact source comparisons and the joined reference journey. The [PF register](headless-plugin-and-module-architecture-2026-11-30.md#maintained-evidence-and-priority-register-2026-11-30) distinguishes priorities, decisions, evidence, next tests and triggers; the historical 145 passes in six campaigns retain their original source and qualification limits.
 
 ### Cross-product architecture and historical comparisons
