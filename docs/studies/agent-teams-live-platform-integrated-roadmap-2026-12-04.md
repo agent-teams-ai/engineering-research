@@ -1089,9 +1089,9 @@ human or subagent approval:
 
 | Step | Owner / existing seam | Bounded change to pursue when prerequisite is met | Required proof |
 |---|---|---|---|
-| 1. Neutral composition | GM: `@get-modular/core` and `@get-modular/assembly`; optional Effect integration stays separate. | Use the accepted declaration/profile/plan path and a thin consumer adapter. Fix only a demonstrated public-contract or packed-consumer defect. | Deterministic plan/digest, missing/duplicate/incompatible dependency refusals, same packed artifact in two independent Hosts, no consumer-private import in neutral packages. |
-| 2. Artifact delivery | EF: provisional contribution core and Node artifact adapter under ADR-0016. | Finish #70's exact Docs Protocol/cohort gate without downgrading packages or weakening admission; then reconcile #75's detached `copyContent()` delivery contract onto accepted main. | Exact source and artifact digests, provenance/admission receipts, corruption and alias negatives, frozen install, ordinary Docs Protocol and resulting-main consumer proof. |
-| 3. Live replacement | LMU: bounded Configure operation and existing cooperative update/generation lifecycle. | Rebind #24 to the accepted EF producer only after #70/#75; preserve the TEST/production distinction. | Native and packed evidence, actual authority/reconciliation, original operation custody, held-work behavior, retirement and physical cleanup; admission state must be explicitly accepted before production claims. |
+| 1. Neutral composition | GM: public `@get-modular/core@0.8.0` (`defineModule`, `compileComposition`, `compileCompositionJson`) and `@get-modular/assembly@0.8.0` (`declareModule`, `implement`, `input`, `group`, `entriesOf`); optional `@get-modular/resources@0.2.3` and `@get-modular/lifecycle-kernel@0.1.0` stay separate. | Use Core for deterministic declaration/profile plan + digest; Assembly for Host-owned sequential construction. Core does not execute factories or manage lifecycle. The optional lifecycle kernel does not load code, grant permission, supervise async work or dispose resources. Do not add it as a duplicate LMU runtime. | Deterministic plan/digest, missing/duplicate/incompatible dependency refusals, same packed artifact in two independent Hosts, no consumer-private import in neutral packages. M3 same-generated-archive qualification is a separate manual gate and remains unrun on current main. |
+| 2. Artifact delivery | EF PR #70 branch proposes private `@extension-foundation/core@0.0.0` (`matchContributions`) and `@extension-foundation/node-artifact@0.0.0` (`createNodeArtifactVerifier`); ADR-0016 is accepted in that branch, but the package catalog on main remains empty and the Docs Protocol gate fails. | Finish #70's exact Docs Protocol/cohort gate without downgrading packages or weakening admission; then reconcile #75's detached `copyContent()` delivery contract onto accepted main. The Node artifact profile is Linux x64, trusted cooperative finite ESM, not a sandbox or arbitrary-code isolation boundary. | Exact source and artifact digests, provenance/admission receipts, corruption and alias negatives, frozen install, ordinary Docs Protocol and resulting-main consumer proof. Do not claim Windows/macOS or untrusted third-party execution from this adapter. |
+| 3. Live replacement | LMU: `createUpdateRuntime` from the root entry, with explicit `authority`, `compatibility`, `preparation`, `initial`, `limits` and optional `adoption` ports; runtime exposes `invoke`, `startUpdate`, `inspect`, `close`, `retryCleanup`. | Rebind #24 to the accepted EF producer only after #70/#75; preserve the TEST/production distinction. LMU owns asynchronous update/generation coordination; Host retains physical cleanup and effect-time authority. | Native and packed evidence, actual authority/reconciliation, original operation custody, held-work behavior, retirement and physical cleanup; admission state must be explicitly accepted before production claims. |
 | 4. Host integration | Named product Host owns grants, canonical state, execution profile and recovery. | Select one actual Host and one useful headless feature; do not infer the new Frontend repository is already that Host. | Real product install → authorize → compose → execute → update while work is in flight → restart/retain → disable/recover, with effect-time revocation negatives. |
 | 5. UI contribution | Frontend owns client shell; UI Foundation owns neutral interaction primitives. | Only after Host/surface selection, qualify one Dialog or Combobox behavior; keep business logic headless and UI optional. | Same packed primitive in two independent Hosts; keyboard/screen-reader, focus/portal, localization, repeated mount/unmount, cleanup and Host-owned recovery. |
 | 6. AI authoring | Product Host and its existing authoring authority; EF/GM/LMU retain their roles. | Connect discovery, candidate creation, validation, preview and apply to the exact immutable candidate; no new authoring authority. | Candidate digest is unchanged from preview to apply; stale preview and revoked grant fail closed; user can inspect, repair and disable. |
@@ -1307,3 +1307,89 @@ into a fractional product pass.
 Recalculate only when an exact gate changes state and cite the exact commit,
 artifact, run and Host evidence. Keep the 0/9 score even when isolated component
 checks improve; it changes only after a real product gate passes.
+
+### 25.16 Exact package and API ownership map — source-verified
+
+The following distinctions prevent package and lifecycle duplication:
+
+**Get Modular (current main)**
+
+- `@get-modular/core@0.8.0` exports `defineModule`,
+  `compileComposition`, `compileCompositionJson` and the accepted wire
+  types. It validates declarations and profiles, returns a deterministic plan
+  and digest, and snapshots/freeze-protects admitted data. Its README marks
+  this checkpoint `not-claimed`: no self-composed qualification, runtime
+  conformance or release eligibility is inferred from generated assembly.
+- `@get-modular/assembly@0.8.0` depends on Core and provides Host-owned
+  sequential construction through `declareModule`, `implement`, `input`,
+  `group` and `entriesOf`. Factories receive typed dependencies and
+  `{ signal, scope }`; Assembly does not own the scope's disposal.
+- `@get-modular/resources@0.2.3` is an optional ordered cleanup adapter.
+  `@get-modular/lifecycle-kernel@0.1.0` is optional synchronous generation/
+  lease bookkeeping only; it does not load executables, grant permissions,
+  run callbacks, supervise async work or dispose resources. It must not become
+  a second update engine alongside LMU.
+- Core/Assembly declare Node `>=24.18 <25` or `>=26.10 <27`, with Node 25
+  unsupported and TypeScript consumer floor 7.0.2. Browser secure-context
+  requirements and official browser runtime qualification remain separate.
+  The manual `m3-runtime-matrix.yml` workflow is `workflow_dispatch` only;
+  no run was found for current main. Main CI success does not replace its
+  same-generated-archive cold recovery evidence.
+
+**Extension Foundation (PR #70 branch, not yet main-admitted)**
+
+- ADR-0016 in the PR branch admits exactly two private pre-1.0 ordinary
+  libraries, `@extension-foundation/core@0.0.0` and
+  `@extension-foundation/node-artifact@0.0.0`; it does not admit a stable
+  public SPI, production Host or npm publication. The main package catalog is
+  still closed/empty until the reviewed source and qualification are merged.
+- Core `matchContributions` selects bounded inert descriptors
+  (`id`, `contract`, exact positive integer `revision`, `required`,
+  `payload`). The Host supplies trusted typed payload validators.
+  Unsupported optional contracts are explicit omissions; unsupported required
+  contracts, malformed carriers, duplicates and invalid supported payloads
+  reject. Selection grants no permission and performs no installation.
+- Node adapter `createNodeArtifactVerifier` obtains a digest-addressed OCI
+  artifact and verifies the captured manifest bytes against the Host's
+  explicitly selected trusted publisher key. Its first profile is one
+  self-contained ESM bundle with no imports, no native addons/general module
+  loader and no sandbox. It is Linux x64 only and assumes trusted cooperative
+  finite code. A signature is provenance, not authority. The Host must check
+  current authority before evaluation and again at every protected effect
+  receiver. Do not market this profile as safe execution of untrusted
+  third-party code or as a Windows/macOS adapter.
+
+**Live Module Updates (current main and PR #24)**
+
+- The root package's public `createUpdateRuntime` takes explicit owner ports:
+  `UpdateAuthority`, `CompatibilityPort`, `PreparationPort`, an initial
+  generation, bounded limits and optional useful-result adoption probe.
+  It exposes `invoke`, `startUpdate`, `inspect`, `close` and
+  `retryCleanup`. It coordinates update attempts, authority switching,
+  generation-bound invocation, retained work and cleanup debt.
+- The package README records prior qualified private Node/Chromium packed
+  operations and a signed EF artifact join in Linux x64 Node. These are
+  component qualification, not product adoption or an npm release. Current
+  PR #24 is a separate Draft extension; its native/packed tests pass but its
+  exact producer admission is still `configured_not_qualified`. It must
+  consume the exact accepted EF archive after #70/#75, not a convenient fixture
+  or stale tarball.
+
+**Orchestrator / Host boundary**
+
+- The existing `@agent-teams/agent-context` feature
+  `packages/contexts/agent-context/src/features/sandbox-manifest` exports
+  `SandboxManifestApi.getManifest` and owns immutable manifest data,
+  authorized read/seed behavior, PostgreSQL schema and outbox. It is not a
+  global plugin installation store and exposes no public mutation RPC.
+- OD-043's Control Host must separately own installation/head/attempt state,
+  lifecycle admission and publication, with the actual O3/O4 repository/schema,
+  scope and CAS transaction selected. Access Control remains the authority
+  provider; no second grant ledger is permitted. The Control Host application
+  itself is not present on Orchestrator main.
+
+**Cross-package rule:** EF verifies and selects artifacts; GM composes module
+declarations and constructs instances; LMU coordinates replacement and
+generation continuity; the product Host owns grants, routing, protected effects,
+durable installation state and physical cleanup. No package gets to absorb a
+neighbor's responsibility merely because it can technically call that API.
