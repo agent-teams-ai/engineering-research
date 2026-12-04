@@ -3,7 +3,7 @@ id: research.competitors.gap-synthesis-2026-12-04
 type: research
 status: active
 owner: research/maintainers
-summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands and LangGraph findings: recurring themes, owner routes and a conditional review order."
+summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph and Microsoft Agent Framework findings: recurring themes, owner routes and a conditional review order."
 related:
   - research.competitors.openhands-2026-12-03
 ---
@@ -23,7 +23,8 @@ This page reads the four product-capability audits of 2026-12-03 together:
 [OpenHands](openhands-capability-audit-2026-12-03.md). It adds no new source
 evidence. It groups their 45 findings (P-1 to P-9, T-1 to T-17, O-1 to O-7,
 R-1 to R-3, H-1 to H-9); 44 have owner routes, while P-9 remains conditional
-and unrouted. The LangGraph addendum contributes eight more routed questions.
+and unrouted. The LangGraph addendum contributes eight more routed questions,
+and the Microsoft Agent Framework addendum eleven.
 The four original audits are read at the [retained research baseline](https://github.com/agent-teams-ai/engineering-research/tree/419d11c9bff9c31c6532c5909bc2516c0426550e/docs/competitors).
 The grouping and review order are judgments, not demonstrated product defects
 or instructions to implement every recommendation.
@@ -155,6 +156,24 @@ Themes A to D now recur in all five audits. OD-049 gains a fifth gap (L-3),
 and OD-032 gains two (L-1, L-2), leaving both with five routed questions.
 That count is a navigation aid; it does not determine severity or priority.
 
+### Microsoft Agent Framework addendum
+
+The [Microsoft Agent Framework audit](microsoft-agent-framework-capability-audit-2026-12-04.md)
+routes eleven more gaps. They fit the existing themes and add none:
+
+| Theme | MAF gaps | Owner records |
+| --- | --- | --- |
+| A | M-4, M-9 | ADR-0091 with ADR-0102; runtime communication boundaries with OD-033 |
+| B | M-5, M-7, M-10, M-11 | OD-043, OD-052, OD-053; ADR-0093 |
+| C | M-1, M-3, M-6, M-8 | OD-032, OD-034; ADR-0102 |
+| D | M-2, M-9 | ADR-0093 with ADR-0091; OD-033 |
+| E | M-5, M-6, M-8 | OD-043, OD-032, OD-034 with ADR-0101 and ADR-0098 |
+| F | M-10 | OD-053 |
+| G | M-2, M-11 | ADR-0093 |
+
+OD-032 gains three more questions (M-1, M-3, M-6). Theme G, previously routed
+only from the first four audits, recurs here through runtime ADR-0093.
+
 ## Implications and limits
 
 ### Suggested review order
@@ -168,10 +187,10 @@ capabilities need no implementation solely to clear this list.
    capability, its five routed questions touch themes A, B, C and D. Compare
    them with the existing occurrence/authority contract before adding machinery.
 2. **Failure class and hold: ADR-0094 with OD-004.** Theme D recurs across the
-   five audits. The Runtime proposal and consumer open decision must still
+   six audits. The Runtime proposal and consumer open decision must still
    establish whether the selected slice needs a new class or hold; documentation
    coverage does not qualify an Agent-level suspension mechanism.
-3. **Authority provenance: OD-052 with OD-012.** Theme B recurs across all five
+3. **Authority provenance: OD-052 with OD-012.** Theme B recurs across all six
    audits. Resolve an applicable authority boundary before freezing a costly
    connector contract; deferred OD-034 remains deferred. Document length does
    not establish implementation cost.
@@ -191,7 +210,7 @@ which already allows an inert view).
   grouping spans different products, configurations and a framework. A route
   may already be covered or call only for a bounded acceptance scenario.
 - No audit proposes copying a competitor architecture. The OpenHands audit's
-  practical disposition applies to all five: prefer small refinements to
+  practical disposition applies to all six: prefer small refinements to
   existing owners.
 - Counts depend on how each audit split its gaps. T3 Code has more gaps
   because its audit split runtime and orchestrator questions finely, not
@@ -199,8 +218,9 @@ which already allows an inert view).
 
 ### Limits
 
-- This page derives from the four original audits, the LangGraph addendum and
-  owner records at the named snapshots. Current owners may have revised them.
+- This page derives from the four original audits, the LangGraph and Microsoft
+  Agent Framework addenda, and owner records at the named snapshots. Current
+  owners may have revised them.
 - The source-reading and deployment limits of each audit carry over; no
   execution or comparative qualification is added by this synthesis.
 - Theme assignment is a judgment. Several gaps fit two themes and are listed
@@ -220,5 +240,6 @@ comparative-cost claims; no finding ID, adopted decision or product score change
 - [OpenClaw audit, routing](openclaw-capability-audit-2026-12-03.md#routing-2026-12-04)
 - [OpenHands audit, routing](openhands-capability-audit-2026-12-03.md#routing-and-current-owner-records-2026-12-04)
 - [LangGraph audit, current owner routes](langgraph-capability-audit-2026-12-04.md#routing-2026-12-04)
+- [Microsoft Agent Framework audit, current owner routes](microsoft-agent-framework-capability-audit-2026-12-04.md#routing-2026-12-04)
 - [Orchestrator open decisions at `34bc6a0`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions)
 - [Runtime decisions at `a09439f6`](https://github.com/agent-teams-ai/agent-runtime/tree/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions)
