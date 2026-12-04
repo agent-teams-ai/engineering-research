@@ -553,3 +553,131 @@ The ten cross-cutting lenses (§5) and fifty workstream-specific checks (§13) w
 **Next actionable handoff:** do not open eight implementation PRs. First re-read current main and active branches in GM, EF and LMU. Select the smallest real Host and plugin candidate for Phase 4. In parallel, Frontend may perform the P0 renderer discriminator without selecting a public SPI. Keep the exact owner-level tasks and decisions in their existing canonical plans; this coordination document remains the cross-workstream route.
 
 Before marking any phase started, its owner must publish the bounded task with exact base SHA, files, contract, non-goals, positive/negative tests, evidence profile, commands, reviewer route and rollback point. Only then is implementation authorized within that scope.
+
+
+## 15. Executable owner crosswalk: where work actually lands
+
+This section prevents the coordination roadmap from becoming a second implementation plan. Paths are navigation into current owner plans/source inspected during this review; before a task starts, fetch the current main, verify the exact path and read the full relevant section. This is not a blanket change list.
+
+### 15.1 Get Modular
+
+| Work item | Canonical source / likely seam | Bounded output |
+|---|---|---|
+| Contract preflight | docs/architecture/mvp-implementation-roadmap.md phases 0–8; docs/architecture/current-contract.md; docs/decisions/README.md; docs/open-decisions/README.md; docs/traceability/module-system-v1.yaml | Exact accepted ADR precedence, phase status and exclusions; no code if preflight is complete |
+| Declarations and slots | packages/core/src/features/authoring/wire-types.ts and authoring tests; architecture/contracts composition schema | Only missing accepted declaration behavior and vectors; no duplicate manifest/plugin schema |
+| Deterministic compilation | packages/core/src/features composition, canonicalization, diagnostics and composition-semantics suites | One missing semantic behavior with positive, negative, permutation and resource-boundary cases |
+| Plan output / package boundary | packages/core/src/features/plan-output/factory.ts; packages/assembly/src/features/construction/run.ts; packages/core/tests/package | Public export closure, generated declarations and actual packed artifact; no empty package |
+| Independent consumers | tests/qualification and packages/core/tests/package | Same packed artifact in two independently wired consumers; one outside Agent Teams product code |
+| Plugin boundary | roadmap reserved Phase 7 and current accepted ADRs | Reopen existing owner decision only when separately built plugin/version trigger is demonstrated |
+
+GM stop conditions: if behavior and its exact qualification already exist, do not duplicate them. If a proposal conflicts with accepted authority, do not code it; provide the smallest counterexample and owner decision route.
+
+### 15.2 Extension Foundation
+
+| Work item | Canonical source / likely seam | Bounded output |
+|---|---|---|
+| Profile/admission | docs/architecture/plugin-delivery-plan.md#e0-profile-and-admission-decisions; OD-003 (verify current path) | Decision/evidence packet for exact profile; no implied public release |
+| Package evidence | plugin-delivery-plan.md#e1-package-admission-and-evidence-verification and existing verifier/tests | Missing verifier behavior only; immutable origin/digest and tamper controls |
+| Contribution admission | #e2-contribution-and-admission-core; tests/qualification/contribution-compatibility.ts; tests/qualification/contribution-admission-candidate.ts | Owner-approved compatibility gap; no second graph compiler |
+| Artifact loading | #e3-artifact-identity-and-authorized-loading; packages/node-artifact/src/features/verified-artifact/ | Bind loaded bytes to admitted digest and current Host authorization |
+| Durable installation | #e4-durable-installation-and-owner-state | Use existing canonical store/migration owner; no duplicate plugin database |
+| Invocation/removal | #e5-invocation-disable-and-removal | Prove disable stops invocation and uninstall preserves canonical data unless deletion was explicitly requested |
+| Stronger profiles | #e6-release-stronger-profiles-and-adoption | Separate Browser/Desktop/untrusted evidence; no profile promotion from Node fixtures |
+
+EF stop conditions: no public SPI or production package merely because a fixture passes. EF does not grant product permissions. Local/AI authorship does not establish trust.
+
+### 15.3 LMU
+
+| Work item | Canonical source / likely seam | Bounded output |
+|---|---|---|
+| Profile/operation | docs/plans/first-operation-implementation-plan.md#2-first-profile-packet-before-dependent-code; docs/architecture/execution-generation-model.md | Exact finite/stream/worker semantics, owners and unsupported behavior |
+| Prepare/publish/reconcile | L0–L4 in first-operation-implementation-plan.md; competitive-extension-implementation-plan.md#5-foundation-baseline-complete-the-trusted-installed-journey-a-f | Same-attempt identity, conditional publication, unknown outcome and real authority |
+| Retained work/retirement | L5 and docs/architecture/operation.md; existing Resources/Observation APIs | Old/new useful work, current receiver grants, exact cleanup and debt |
+| Renewal/stronger profiles | L6–L7 and first-operation-implementation-plan.md#11-next-profile-implementation-readiness-2026-11-27 | One selected profile, not a blanket 24/7 promise |
+| EF joined artifact | first-operation-implementation-plan.md#b7-one-signed-ef-artifact-through-the-existing-node-operation | Same operation with an actually admitted EF artifact |
+| Product integration | competitive-extension-implementation-plan.md#4-delivery-graph-and-owners and selected Host plan | Thin Host adapter and product E2E, one Host at a time |
+
+LMU stop conditions: TEST Host proves only its named profile; retained generation does not preserve revoked authority; code rollback is not data rollback; quiescent renewal does not prove continuous admission.
+
+### 15.4 Frontend and UI Foundation
+
+| Work item | Canonical source / likely seam | Bounded output |
+|---|---|---|
+| Renderer decision | Frontend docs/research/frontend-plan.md P0 renderer strategy and live customization section | Evidence-based choice or explicit open decision; no universal renderer by assumption |
+| Product UI ownership | Frontend P0 UI/SDK ownership and target/session isolation | Existing SDK/session ownership map; no duplicate client-state authority |
+| Neutral interaction | UI Foundation docs/research/ui-foundation-plan.md P0 headless widgets and neutral interaction/tokens | One neutral primitive/adapter only if independently reusable |
+| Live UI contribution | LMU docs/architecture/headless-plugins-and-ui.md section 8; Frontend author journey | One feature-owned semantic contribution in one real renderer |
+| Cross-client profile | Frontend P1 Desktop/Mobile/offline and distribution | Per-client compatibility statement; no Web-to-Mobile extrapolation |
+
+UI stop conditions: no custom renderer, UI DSL or universal Replace API before a real surface demonstrates that a semantic Host-rendered contribution is insufficient. Headless modules do not all need UI lifecycle hooks.
+
+### 15.5 AI authoring
+
+| Concern | Existing owner seam | Minimum bounded implementation |
+|---|---|---|
+| Capability discovery | Host feature contracts and Frontend author journey | Read-only current capability projection; no global registry |
+| Draft and intent | Product-owned authoring state | Draft separate from installed state and canonical data; scoped to target/principal |
+| Validation/preview | EF typed contribution checks + LMU exact candidate | No unadmitted execution; label sample data; bind preview to digest/base/target |
+| Effect review | Product Host permission owner | Revalidate current grants; authoring never grants itself permission |
+| Apply/observe | LMU operation and Host receipt | Show actual committed/refused/unknown/cleanup-pending outcome |
+| Repair/disable | Host-owned recovery | Preserve source/intent; recovery outside custom UI |
+| Durable upgrade | Product canonical store and migration owner | Preserve origin/base/contract; manual repair first, AI rebase later |
+
+## 16. Dependency graph and parallel execution lanes
+
+Parallelism follows independent owner boundaries, not speculative PR count.
+
+| Lane | Can proceed independently | Waits only for |
+|---|---|---|
+| GM | Existing Phase 0–5 work and independent packed consumer | New public contract waits for its owner ADR |
+| EF | E0/E1 verifier and current package-evidence work | Public install/activation claim waits for accepted profile and real Host |
+| LMU | Existing L0–L7 work not requiring a new EF artifact | EF joined B7 waits for actually admitted artifact; product claim waits for Host |
+| Frontend | P0 renderer research and one bounded real-surface discriminator | Renderer adoption/public UI SPI waits for owner decision and Host evidence |
+| UI Foundation | Independent accessible/headless primitive and consumer test | Product contribution waits for selected renderer/Host |
+| Joined Host | Thin adapter design and test oracle | Integrated E2E waits for actual GM, EF and LMU artifacts/profile |
+| AI authoring | Draft/validation/preview UX design against current TEST APIs | Arbitrary code authoring waits for qualified execution/trust profile |
+
+A Browser isolation question does not block trusted Node authoring; renderer selection does not block headless composition; production package admission does not block ordinary-library LMU qualification.
+
+### 16.1 Required handoff for each task
+
+1. Exact owner repository and base SHA.
+2. Accepted decision and precise owner-plan section.
+3. Exact files/packages in scope.
+4. User-visible behavior or foundation guarantee.
+5. Explicit non-goals and unsupported profile behavior.
+6. Positive, negative, race, failure and recovery cases with independent expected outcomes.
+7. Actual runtime/Host/artifact identity and commands.
+8. Dependencies and parallel tasks.
+9. Review route, rollback point and post-merge main checks.
+10. Evidence update in the canonical owner plan.
+
+A task missing its owner decision, real package seam or independent expected outcome is not ready to implement.
+
+### 16.2 Evidence-based progress accounting
+
+Track each capability separately:
+
+- 0 — not inspected;
+- 1 — source/plan inspected;
+- 2 — bounded task selected by owner;
+- 3 — implementation exists;
+- 4 — focused and negative tests pass;
+- 5 — packed/independent Host evidence passes where required;
+- 6 — selected product E2E passes;
+- 7 — merged and resulting-main checks pass;
+- 8 — operational/production evidence passes where the claim requires it.
+
+Count only the highest evidenced level for each applicable criterion. Do not average incomparable workstreams into one inflated platform percentage. Excluded profiles are N/A with a reason, not passed. This is a reporting aid, not a new CI gate.
+
+## 17. Implementation handoff and authority
+
+The roadmap coordinates; it does not replace canonical owner plans. The user's execution request authorizes work within existing owner plans, but does not accept proposed ADRs, change security policy, choose an unresolved runtime/renderer, publish an unqualified package or bypass a required owner decision.
+
+Next actions:
+1. Reconcile current owner checkpoints in GM, EF and LMU; do not replay completed phases.
+2. Select the first incomplete, independently actionable task in each owner plan and record its exact files and acceptance in that owner's plan/PR.
+3. Continue independent owner tasks in parallel where prerequisites are met.
+4. Prepare the joined Host integration as a dependent lane; do not claim it complete before actual artifacts and Host exist.
+5. Run relevant full E2E/negative controls, review and fix findings, then verify each resulting main.
+6. Update this coordination roadmap with links and truthful evidence summaries; technical decisions stay in canonical owner repositories.
