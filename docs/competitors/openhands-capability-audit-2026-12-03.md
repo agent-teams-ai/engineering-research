@@ -263,6 +263,16 @@ after authentication bound to one tenant, and each hosted profile inventories
 the identity the platform mounts into execution pods (service-account tokens,
 workload identity, node credentials) and removes or declares each.
 
+### Routing (2026-12-04)
+
+| Gap | Routed to |
+| --- | --- |
+| H-1, H-2, H-3 | OD-049 ([agent-teams-orchestrator#133](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/133)) |
+| H-4, H-6 | OD-032 (#133) |
+| H-5 | OD-042 (#133) |
+| H-7 | OD-054 (#133) |
+| H-8, H-9 | new runtime ADR-0102 and ADR-0103 ([agent-runtime#280](https://github.com/agent-teams-ai/agent-runtime/pull/280)) |
+
 ### Limits
 
 - Source reading at one commit per repository; nothing was executed. The
