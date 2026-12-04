@@ -62,6 +62,40 @@ existing studies and open PRs (including enterprise execution research)
 against the current owner plans; do not start redundant research merely
 because a prior conclusion is not yet implemented.
 
+## Cross-repository references and current authority
+
+Keep one maintained research record and the existing owner decision or plan.
+For a material finding, link the specific evidence from the affected owner
+record with its relevance and disposition; link back to that owner record from
+the research. Reuse those routes when a decision changes, rather than copying
+the finding into every repository or creating an ADR for every observation.
+
+| Reference purpose | Target and meaning |
+| --- | --- |
+| Current owner guidance | The owning repository's current document and stable document ID; read its status and any explicit consumer adoption before applying it |
+| Historical evidence | The full commit, file and useful section, with the observation date; preserve the original evidence when a later correction is added |
+| Unaccepted work | The existing proposal document and PR, visibly marked proposed/open; merging prose does not accept its design |
+
+Use relative Markdown links inside a repository and explicit repository URLs
+between repositories. Existing `related` and `blocked_by` metadata resolve IDs
+inside one catalog; do not put foreign IDs or URLs there. Keep document IDs and
+cited anchors stable. When a document moves, update its index and known callers;
+retain a small old-path forwarding note when callers cannot move together.
+
+A pinned citation records what was inspected; it does not advertise the current
+rule. Add a separate current-owner or corrected-research link when readers need
+both. An `active` research record remains evidence, not an accepted product
+contract. Preserve superseded decisions and link their successor or resolving
+ADR from the live owner record.
+
+Before a substantive decision or implementation, open the relevant owner target
+and record the revision/status used. If it is unavailable, identify the retained
+snapshot and unresolved freshness; continue independent work whose authority is
+already known. Ordinary prose edits need no organization-wide fetch, new
+registry or freshness gate. Use existing metadata checks and focused link checks
+for changed references; neither a working link nor a content hash proves semantic
+agreement with code.
+
 ## Critical research and late-refactor prevention
 
 Owner direction, 2026-12-03: use research to prevent expensive architectural mistakes, not to maximize competitor feature parity, research volume or ADR count. This is an ordinary engineering practice, not an extra admission gate. Apply it proportionally to substantive choices in the new Agent Teams products; legacy implementations are compatibility/reference evidence only when the task calls for them.
@@ -102,7 +136,7 @@ Shared evidence belongs in the existing dossier/study/lesson; concrete open ques
 
 After publishing an automated research PR or material update, re-read its actual head, complete changed-file list and diff, the changed document and the author-written PR description. Perform a separate skeptical review of claim/source alignment, current versus historical status, uncertainty, counterevidence, decision ownership, scope, links, and U/N/C rationale. Check new review findings and existing exact-head CI; a green check is not semantic approval. Fix material errors in your own research with a normal follow-up commit and verify the resulting head. Leave disputed or unsupported claims open, preserve attribution, and do not overwrite concurrent contributor work or invent independent approval. Reconcile outstanding feedback on subsequent iterations; do not create a new mandatory gate or review ritual.
 
-Label automated research prominently in the PR description and each new finding: **Automated AI-assisted research — advisory proposal for critical human/owner review; not an accepted ADR, proven product defect, implementation authorization, or qualification claim.** A verified source fact or narrowly executed test may still be reported as such, with its scope and evidence; the inferred applicability and recommendation remain proposals.
+Label automated research prominently in the PR description and once in each new or materially updated research document; keep individual evidence classes explicit without repeating the notice for every finding: **Automated AI-assisted research — advisory proposal for critical human/owner review; not an accepted ADR, proven product defect, implementation authorization, or qualification claim.** A verified source fact or narrowly executed test may still be reported as such, with its scope and evidence; the inferred applicability and recommendation remain proposals.
 
 Use the existing Docs Protocol profile for discovery, registered document types/metadata, direct indexes and structural checks. For edits to existing records use the normal edit route; for new documents use the reviewed create-only preview/apply route. Keep the decision outline and judgments as human-readable prose or tables. Do not add scoring fields, mandatory thresholds, new semantic validators, cohort changes or a custom research system merely to enforce this method.
 
@@ -123,9 +157,9 @@ The baseline cadence is weekly triage and claim-specific review windows, not wee
 
 ## Automation boundary
 
-An existing assistant task, **Обновлять технические исследования**, was enabled on 2026-11-03 UTC after central corpus publication and access verification. It performs weekly change triage on Wednesdays, beginning **2026-11-11 around 10:00 Europe/Kiev** (a flexible schedule, not an exact execution SLA). Its creation and enabled schedule were confirmed; no scheduled run has yet executed, and future execution or delivery success is not claimed.
+The historical creation checkpoint recorded **Обновлять технические исследования** as enabled on 2026-11-03 UTC after central corpus publication and access verification, with weekly Wednesday triage beginning **2026-11-11 around 10:00 Europe/Kiev** (a flexible schedule, not an execution SLA). That checkpoint confirmed task creation and scheduling, not a completed scheduled run. It is not a statement of current scheduler state; use the existing task and run records when that state matters.
 
-Each run checks actual central PR #1 disposition. After merge it uses the current default branch; while the initial PR remains open, a material update becomes a separate dependent draft from its current head. A closed-unmerged initial PR is reported rather than treated as acceptance. The task inspects relevant upstream diffs and due claims, preserves edition/commit identities and historical dates, and prepares source-linked draft updates only for material changes. It leaves scores unchanged without sufficient reviewed evidence; substantial disputes require two independent critics. If nothing material changed, it reports the inspected revisions without creating an empty PR.
+The initial corpus merged through [PR #1](https://github.com/agent-teams-ai/engineering-research/pull/1) on 2026-11-05; subsequent updates use the current default branch and reconcile existing open PRs. The historical pre-merge dependent-draft route no longer applies to that initial publication. The task inspects relevant upstream diffs and due claims, preserves edition/commit identities and historical dates, and prepares source-linked draft updates only for material changes. It leaves scores unchanged without sufficient reviewed evidence; substantial disputes require two independent critics. If nothing material changed, it reports the inspected revisions without creating an empty PR.
 
 The task may push coherent documentation commits and open draft PRs under the owner's continuing research request. By owner instruction updated **2026-11-18**, it may also merge *uncontroversial, source-linked factual documentation corrections* after reconciling existing research PRs, verifying current base/head, successful required checks on the exact PR head, no blocking review findings and GitHub mergeability, and supplying an expected-head SHA during merge. Contested conclusions, score/method revisions, unreviewed claims, production or product decisions stay out of automatic merge. It cannot adopt an ADR, change production code, promote qualification, alter access, or send messages to other people. Product decisions stay with their existing owners. This task is an existing assistant capability; no scheduler service, crawler or scoring engine is implemented in this repository.
 

@@ -1,0 +1,281 @@
+---
+id: research.competitors.multica-2026-12-03
+type: research
+status: active
+owner: research/maintainers
+summary: Pinned work lifecycle, agent runtime and extension audit; failure scenarios, coverage against current owner decisions and owner-routed gaps.
+---
+
+# Multica targeted source audit — 2026-12-03
+
+## Scope and status
+
+**Subject.** [Multica](https://github.com/multica-ai/multica) at
+[`1845e9b4`](https://github.com/multica-ai/multica/tree/1845e9b414e87de1ef80c1296a37ddb8fe853752)
+(commit 2026-12-03 08:11 UTC). Multica is a source-available shared task board
+where people and AI coding agents work issues together. A Go server owns
+issues, a task queue and workflows. A local daemon runs the user's agent CLIs
+(Claude Code, Codex and about 30 others) and reports back.
+
+**Our side.** Orchestrator `origin/main`
+[`a66e4da`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/a66e4da),
+agent-runtime `origin/main`
+[`2e4d132a`](https://github.com/agent-teams-ai/agent-runtime/tree/2e4d132a),
+this repository at `a88eec6`. This is the first Multica entry in the corpus.
+
+**Method.** Source reading only, in three dimensions: work coordination
+lifecycle, agent execution runtime, and extensibility and platform boundaries.
+No Multica build, script, test or binary was run, and no defect was exploited.
+Labels: **[S]** inspected source, **[D]** Multica documentation claim,
+**[I]** inference. Our coverage was checked by keyword search over the owner
+repositories' `docs/` plus full reads of the hit documents. A missing search
+hit is weak evidence; some of our documents are in Russian and may have been
+missed.
+
+**Status.** Research input, not an owner decision. It adopts nothing, adds no
+release gate and changes no score. Every gap below names the owner that would
+decide it.
+
+## Evidence and counterevidence
+
+Multica paths are relative to `server/` unless they start with `apps/` or
+`packages/`. Line numbers refer to the pinned commit.
+
+### Work coordination lifecycle
+
+- **Queue and claim [S].** `agent_task_queue` with statuses queued, deferred,
+  dispatched, running and terminal states (`migrations/109`, `128`). Claim uses
+  `FOR UPDATE SKIP LOCKED`, requires a fresh runtime heartbeat and the agent's
+  current runtime, and serializes per (issue, agent)
+  (`pkg/db/queries/agent.sql:877-942`). `dispatched_at` acts as a claim
+  generation, checked by compare-and-swap on start
+  (`internal/handler/daemon.go:5023-5042`).
+- **Dedup and coalescing [S].** A unique index allows one pending task per
+  (issue, agent, thread) (`migrations/452`). New comments merge into the
+  pending task (`agent.sql:1908`, `:2009`), and the delivered-comment receipt
+  uses a generation compare-and-swap (`agent.sql:944-967`).
+- **Liveness [S].** A running task has no lease of its own. The runtime
+  heartbeat (15 s [D]) is the signal. The sweeper fails running work only after
+  a 3 h reconnect grace (`cmd/server/runtime_sweeper.go:38-47`). A restarting
+  daemon fails its own leftover tasks, which then retry as new rows
+  (`agent.sql:1371`).
+- **Side-effect fencing [S].** Each task gets a token that stops working when
+  the task row is terminal, checked at query time
+  (`pkg/db/queries/task_token.sql:6-21`). Late completions of a superseded row
+  are fenced by `WHERE status='running'` (`agent.sql:1151-1173`).
+- **Workflow handoff [S].** Statuses carry handlers (agent, squad, member,
+  lead, creator). Entering a status reassigns and enqueues, keyed by issue
+  revision, so a replay is a no-op (`internal/issueworkflow/issueworkflow.go`,
+  `pkg/db/queries/workflow_handoff.sql:9-11`). Blockers are consumed inside the
+  enqueue transaction (`pkg/db/queries/issue_blocker.sql:40-60`).
+- **Autopilot [S].** Scheduled runs are unique on (trigger, planned time)
+  (`migrations/124`). Webhook runs are deduplicated only when the provider
+  supplies an ID (`migrations/093`). The first concurrency policy was removed:
+  "skip had orphan bug, queue didn't actually queue, replace didn't cancel
+  running tasks" (`migrations/043_fix_orphaned_autopilot_runs.up.sql`).
+- **Completion [S].** Run success does not change issue status: "the agent
+  manages it via the CLI" (`internal/service/task.go:4940`).
+
+### Agent execution runtime
+
+- **Adapters [S].** One broad `Backend.Execute` interface with optional
+  capability fields on `Session` (`pkg/agent/agent.go:19`, `:221-271`) and a
+  31-way constructor switch (`agent.go:522-600`). Provider names still appear
+  in about 84 places in the daemon and execution environment, and `Result`
+  carries provider-private fields.
+- **Supervision and liveness [S].** Process-group SIGTERM/SIGKILL on Unix and
+  Job Objects on Windows (`internal/daemon/processtree/`). No wall-clock cap
+  by default; instead an idle budget (2 h), a tool budget, a Codex semantic
+  inactivity budget (10 min) and handshake/first-turn budgets
+  (`internal/daemon/config.go:30-64`). Idle time uses an awake clock, so host
+  sleep is not silence (`pkg/agent/agent.go:243`). Comments record the idle
+  limit rising from 5 min to 2 h after it killed real work.
+- **Resume [S].** The provider session id is stored on the task row
+  mid-flight. Resume refusal is classified permanent, transient or
+  undetectable per provider (`agent.go:367-520`). A fresh session after a
+  refused resume shows the user a continuity notice
+  (`internal/daemon/daemon.go:10175`).
+- **Warm processes [S].** Claude and Codex processes stay alive between turns.
+  Per-task credentials never enter the long-lived process: they pass through a
+  whitelisted per-turn environment file (`pkg/agent/warm_pool.go:62-67`,
+  `task_env_file.go:19-33`).
+- **Workspace [S].** A bare repo cache plus one git worktree per task, reused
+  per issue. Local-directory mode replays the user's uncommitted work into the
+  worktree, never writes the user's directory, saves leftovers to commits or
+  hidden refs, and keeps the worktree when that save fails
+  (`internal/daemon/execenv/local_worktree.go`).
+- **Isolation [S].** None by design. Claude runs with
+  `--permission-mode bypassPermissions` (`pkg/agent/claude.go:1545`), Codex
+  with `danger-full-access`, and the child inherits the daemon environment.
+  The documented boundary is the OS user, container or VM [D].
+- **Upgrades [S].** The daemon advertises capability strings that the server
+  checks before using a feature (`pkg/protocol/messages.go`). Self-update
+  verifies only the SHA-256 from the same release's `checksums.txt`, without a
+  signature (`internal/cli/update.go:203-260`).
+
+### Extensibility and platform boundaries
+
+- **Plugin contract [S].** Manifest v1 with a closed scope list plus
+  parameterized `net:<host>` scopes (`pkg/plugincontract/manifest.go:90-131`).
+  A hook URL must be HTTPS on a host that exactly matches a `net:` scope
+  (`:755-781`). A host capability table rejects manifests that declare
+  anything the build cannot run, listing all missing items.
+- **Install and consent [S].** Bundles become immutable versions. Install is a
+  preview (manifest, scopes, digest, added scopes on upgrade) followed by an
+  install bound to the same version id (`internal/service/plugin.go:155-176`).
+  The code states there is no signature, trust tier or publisher verification.
+  Multica never runs third-party backend code: hooks are HMAC-signed HTTP or
+  MCP calls to the author's infrastructure through an SSRF-guarded client.
+- **MCP tool pinning [S].** MCP tools are adopted only after a human approval
+  that pins tool names and a schema digest
+  (`internal/service/plugin_mcp_transport.go:24,85,214`).
+- **UI plugins [S].** Dedicated content origin, nested iframe with
+  `sandbox="allow-scripts"` and no same-origin, 2-minute launch tokens, CSP
+  `connect-src` built from the `net:` scopes
+  (`internal/service/plugin_surface.go:160-291`).
+- **Human and agent actors [S].** Plugin administration requires owner/admin
+  and `RequireHumanActor` (`cmd/server/router.go:2021-2083`). A request is
+  machine only when it presents a task token; unknown sources stay
+  human-equivalent (`internal/handler/actor_guards.go:40-49`).
+- **Skills [S].** Imports resolve the default branch of GitHub, skills.sh or
+  ClawHub sources and record no commit or digest; refresh pulls the current
+  head (`internal/service/skill_refresh.go:26-29`). Skill routes do not require
+  a human actor (`router.go:2747-2765`).
+- **Open core and tenancy [S].** `server/ee` registers through an extension
+  package, and `TestOpenSourceCodeDoesNotImportEE` enforces import direction.
+  Entitlement limits fail open when the cloud entitlement service is
+  unavailable (`internal/entitlement/doc.go`). Tenant isolation rests on
+  `workspace_id` predicates; no migration enables row-level security [I].
+
+### Strengths worth studying
+
+| ID | Pattern | Evidence |
+| --- | --- | --- |
+| MU-S1 | Database-enforced one-pending-task dedup with comment coalescing and a generation-fenced delivery receipt | `migrations/452`, `agent.sql:944-967` |
+| MU-S2 | Revision-keyed workflow handoffs and lease-token-fenced scheduler jobs; replays are no-ops | `workflow_handoff.sql`, `internal/scheduler/db_ops.go` |
+| MU-S3 | Task credential valid only while its task row is live, checked at query time | `task_token.sql:6-21` |
+| MU-S4 | Liveness by silence and tool budgets on a sleep-aware clock, not wall time | `internal/daemon/config.go:30-64`, `agent.go:243` |
+| MU-S5 | Resume refusal classified permanent, transient or undetectable, with a user-visible continuity notice | `agent.go:367-520`, `daemon.go:10175` |
+| MU-S6 | Warm processes without stale credentials through a per-turn environment file | `warm_pool.go`, `task_env_file.go` |
+| MU-S7 | The inspected normal finalization path saves selected work in commits or hidden refs and leaves the worktree in place if that save fails | `execenv/local_worktree.go`, `LocalWorktree.Finalize` |
+| MU-S8 | Install fails on unsupported contributions; consent bound to an immutable version and digest with added-scope display | `pkg/plugincontract`, `service/plugin.go:155-176` |
+| MU-S9 | One `net:` declaration drives consent text, hook URL validation and iframe CSP | `manifest.go:755-781`, `plugin_surface.go:271-291` |
+| MU-S10 | MCP tools pinned by name and schema digest; changed tools stay inert until re-approved | `plugin_mcp_transport.go` |
+
+### Defects and risks
+
+| ID | Finding | Basis | Failure scenario |
+| --- | --- | --- | --- |
+| MU-D1 | Owner credential reachable by agents | [S] token in `~/.multica/config.json` (`internal/cli/config.go:13-27`); agents run as the same user with the real HOME; [I] exploit | A prompt-injected run reads the file and calls admin routes; the server treats the owner token as human, so `RequireHumanActor` and plugin consent no longer separate agents from people |
+| MU-D2 | Unauthenticated daemon shutdown | [S] `POST /shutdown` on `127.0.0.1` checks only the method (`internal/daemon/health.go`, `shutdownHandler`) | Any local process, and possibly a browser page through a simple cross-origin POST unless private network access checks block it, stops the daemon; in-flight runs fail on restart and are paid for again |
+| MU-D3 | Unpinned skill supply chain | [S] default-branch import, no commit or digest recorded | An upstream force-push or account takeover reaches every bound agent on the next refresh with no record of what changed |
+| MU-D4 | Shared skills writable through agent runs | [S] skill routes accept task tokens; [I] reach | An admin-originated run rewrites a workspace skill; the change reaches all agents bound to it |
+| MU-D5 | One runtime identity per machine | [S] `internal/daemon/identity.go:20-27`, no boot id or epoch on runtime rows; [I] scenario | A second profile or a cloned home directory starts, recovers "orphans" and fails the live tasks of the first daemon, whose agents keep running until their next poll |
+| MU-D6 | Blind status writes | [S] the CLI status update sends no expected revision although the query supports one | Concurrent forward and back transitions from two agents: last writer wins, each write triggers its own handoff |
+| MU-D7 | Generation checked only on start | [S] fail and complete paths are not generation-fenced; the legacy start path skips the check | A stale attempt can still complete or fail a row it no longer owns |
+| MU-D8 | Adapter interface erosion | [S] provider-private result fields, provider branches in the daemon | Adding a CLI changes daemon code, not just an adapter |
+| MU-D9 | Deliberate tradeoffs | [S] no sandbox and full inherited environment; entitlement fails open; app-only rollback because down migrations destroy data | Record as context, not as defects to copy |
+
+### Coverage against our current owner decisions
+
+Here, covered means coverage in the cited design or contract, not implemented
+or qualified product behavior. Partial and gap identify the bounded owner
+question or missing witness found in this audit, not the absence of an entire
+architectural mechanism. MU-S7 concerns the inspected normal finalization path;
+it does not prove retention across preparation, replay, cancellation or stale
+cleanup. ADR-0062 already owns allocation identity and cleanup, so the remaining
+retention question belongs there, without a new snapshot service.
+
+| Multica item | Ours | Evidence (ours) |
+| --- | --- | --- |
+| Claim generation, stale output rejection, boot identity | Covered, stronger | runtime `docs/architecture/execution-generation-model.md`; ADR-0090 |
+| Runtime success is not work completion | Covered | orchestrator ADR-0072, work-coordination context |
+| Expected revision on status transitions | Covered | orchestrator OD-027, ADR-0020 |
+| Realtime outbox and resumable events | Covered | orchestrator `docs/architecture/eventing-and-reliability.md`, ADR-0019, ADR-0058 |
+| Signed extension artifacts and publisher identity | Covered, stronger | orchestrator ADR-0096 |
+| No ambient owner credential in agent environment | Covered for the contained Codex profile | runtime ADR-0010, ADR-0090 |
+| Heartbeat-timeout auto-fail and retry | Deliberately different | orchestrator ADR-0101 ("Occupancy is not a timeout lease"); recovery path for blocked occupancy unspecified |
+| Comment coalescing while an agent is busy | Partial | orchestrator agent-attention context (proposed), OD-026, OD-033 |
+| Post-commit workflow handoff semantics | Partial | OD-027 ("post-commit actions" undefined), OD-006 |
+| Resume refusal classification and continuity notice | Partial | runtime session-store spike results; OD-004 open |
+| Unsupported-capability install failure and upgrade scope delta | Partial (research only) | `docs/studies/headless-plugin-and-module-architecture-2026-11-30.md`; OD-043 open |
+| Retention and safe release of workspace output | Partial | orchestrator ADR-0062 owns allocation and cleanup; retained, disposable and unknown output disposition still needs an explicit witness |
+| Trigger-originated work (scheduled, webhook) | **Gap** | no product decision; ADR-0074 and OD-034 defer webhook ingress, OD-035 covers engine timers |
+| Long-turn liveness (silence, tool budgets, host sleep) | **Gap** | only accepted turn deadline is 45 s in ADR-0090's first Codex profile |
+| Mid-turn steering into a live operation | **Gap** | no decision; conflicts with one command authority per binding |
+| Idempotency key for agent-initiated mutations across resume and successor activation | **Gap/partial** | OD-032 covers orchestrator-dispatched intents only |
+| Principal classification for consent, install, grant and governance edits | **Gap/partial** | OD-012 open ("delegation facts") |
+| Skill artifact trust, pinning and provenance | **Gap** | research notes only (`docs/technologies/modularity-and-extension-contracts.md`) |
+| MCP tool-set approval pinned by schema digest | **Gap** | MCP policy exists; no approval record shape |
+| Localhost control routes: cross-origin and same-user credential reads | Principle only | runtime architecture foundation §Security; no conformance test named |
+
+## Implications and limits
+
+Each item names the owner and the smallest scenario that would show the gap is
+real. They are proposals for owner review, ordered by expected refactoring cost
+if found late.
+
+1. **MU-G1 Trigger-originated work.** Owner: orchestrator work-coordination
+   (new OD or OD-027 annex). Decide the plan-time dedup key, missed-fire policy,
+   overlap with an open predecessor and the quota reservation key before any
+   table exists. Scenario: hourly trigger, two replicas, a 3 h controller
+   outage, previous work still open — state exactly how many work items exist
+   afterward. Multica needed a policy removal and about ten corrective
+   migrations here.
+2. **MU-G2 Long-turn liveness.** Owner: agent-runtime agent execution (ADR).
+   Silence budget, tool budget, a terminal-result-observed cutoff and host sleep
+   handling, expressed in execution-generation states. Scenario: a 40-minute
+   silent test run on a laptop that sleeps for 10 minutes must be neither
+   killed as hung nor left running forever after the provider wedges.
+3. **MU-G3 Principal classification and reachable owner credentials.** Owners:
+   orchestrator OD-012 and runtime security. Unknown credential provenance
+   cannot authorize human-only consent, install, grant or governance edits.
+   Qualify that human-governance and administrative credentials are unreachable
+   from the claimed isolated agent profile; deliberately scoped machine grants
+   remain usable for their authorized operations. A same-OS-user profile alone
+   does not establish OS-level isolation, and a reused human bearer alone does
+   not identify which process presented it. The qualification must cover the
+   actual enforcement boundary and relevant localhost request protections.
+4. **MU-G4 Agent-initiated mutation idempotency.** Owners: OD-032 and the
+   runtime tool bridge. Retain a durable operation identity across recovery
+   and validate its current authority at the owning boundary. A semantic
+   fingerprint checks consistency; equal content alone does not establish the
+   same logical mutation. An intentional repeat gets a new operation identity.
+   Scenario: recovery redelivers one acknowledged comment and later an actor
+   intentionally posts the same text; the original appears once and the new
+   authorized operation remains possible.
+5. **MU-G5 Skill and MCP tool trust.** Owners: OD-043 and the orchestrator
+   policy/approval context. Skills as extension artifacts pinned by digest with
+   recorded source and commit, updated only after an approved diff; MCP tool
+   sets approved by server, name and schema digest, inert when changed.
+   Scenario: upstream force-pushes a skill, or an MCP server changes a tool
+   description under the same name — the bound agent keeps the approved
+   version until re-approval.
+6. **MU-G6 Busy-agent trigger admission.** Owner: agent-attention (OD-026,
+   OD-033). One deferred orientation per busy agent with a generation-fenced
+   delivery receipt. Scenario: three mentions arrive during a run and a
+   reclaim happens mid-delivery — exactly one orientation with all three.
+7. **MU-G7 Smaller follow-ups.** Resume refusal classes and a continuity
+   notice in the provider capability port (OD-004); an explicit steering model
+   before the binding authority is final; a no-silent-discard rule in
+   ADR-0062; an operator recovery path for blocked occupancy under ADR-0101;
+   a duplicate-enrollment fixture under OD-038.
+
+**Limits.** No Multica test or binary was executed, so MU-D1, MU-D2, MU-D4 and
+MU-D5 scenarios are unverified inference built on inspected source. Multica's
+hosted edition and `ee` behavior beyond the inspected paths were not assessed.
+Coverage judgments reflect the pinned owner commits and may already be handled
+in work outside them.
+
+## Sources
+
+- Multica source at
+  [`1845e9b4`](https://github.com/multica-ai/multica/tree/1845e9b414e87de1ef80c1296a37ddb8fe853752);
+  paths and line numbers above refer to this commit.
+- Orchestrator decisions and contexts at
+  [`a66e4da`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/a66e4da/docs).
+- Agent-runtime architecture, decisions and spikes at
+  [`2e4d132a`](https://github.com/agent-teams-ai/agent-runtime/tree/2e4d132a/docs).
+- Related research: [competitor watchlist](competitor-watchlist.md),
+  [headless plugin and module architecture](../studies/headless-plugin-and-module-architecture-2026-11-30.md),
+  [modularity and extension contracts](../technologies/modularity-and-extension-contracts.md).
