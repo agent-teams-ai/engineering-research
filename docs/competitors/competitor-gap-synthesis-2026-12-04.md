@@ -3,12 +3,16 @@ id: research.competitors.gap-synthesis-2026-12-04
 type: research
 status: active
 owner: research/maintainers
-summary: "Cross-audit synthesis of the Paperclip, T3 Code, OpenClaw and OpenHands gaps: recurring themes, owner routes, record status and a suggested review order."
+summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands and LangGraph findings: recurring themes, owner routes and a conditional review order."
 related:
   - research.competitors.openhands-2026-12-03
 ---
 
 # Competitor gap synthesis — 2026-12-04
+
+**Automated AI-assisted research — advisory proposal for critical human/owner
+review; not an accepted ADR, proven product defect, implementation authorization
+or qualification claim.**
 
 ## Scope and status
 
@@ -17,10 +21,12 @@ This page reads the four product-capability audits of 2026-12-03 together:
 [T3 Code](t3code-capability-audit-2026-12-03.md),
 [OpenClaw](openclaw-capability-audit-2026-12-03.md) and
 [OpenHands](openhands-capability-audit-2026-12-03.md). It adds no new source
-evidence. It groups their 45 owner-routed gaps (P-1 to P-9, T-1 to T-17, O-1 to
-O-7, R-1 to R-3, H-1 to H-9) by the failure shape they share. It records where
-each gap went and the status of that record. It then suggests an order for
-owner review.
+evidence. It groups their 45 findings (P-1 to P-9, T-1 to T-17, O-1 to O-7,
+R-1 to R-3, H-1 to H-9); 44 have owner routes, while P-9 remains conditional
+and unrouted. The LangGraph addendum contributes eight more routed questions.
+The four original audits are read at the [retained research baseline](https://github.com/agent-teams-ai/engineering-research/tree/419d11c9bff9c31c6532c5909bc2516c0426550e/docs/competitors).
+The grouping and review order are judgments, not demonstrated product defects
+or instructions to implement every recommendation.
 
 Record status was read on 2026-12-04 at orchestrator `34bc6a0` and runtime
 `a09439f6`. Every routed open decision is still `open`. Runtime ADR-0092 to
@@ -28,7 +34,11 @@ ADR-0094 and ADR-0097 to ADR-0101 are `proposed`. ADR-0102 and ADR-0103 are in
 the open [agent-runtime#280](https://github.com/agent-teams-ai/agent-runtime/pull/280).
 The OpenHands sections are in the open
 [agent-teams-orchestrator#133](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/133).
-A route is a place to decide, not an adopted decision.
+A route is a place to decide, not an adopted decision. The tables preserve
+those dated snapshots; use the [current Orchestrator decision index](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/README.md)
+and [current Runtime decision index](https://github.com/agent-teams-ai/agent-runtime/blob/main/docs/decisions/README.md)
+for disposition and qualification. A merged research or proposal PR supplies
+neither acceptance nor implementation evidence.
 
 ## Evidence and counterevidence
 
@@ -53,14 +63,14 @@ otherwise quite different: a company-style governance board, a single-user
 coding desktop, a personal multi-channel gateway, and an automation and
 sandbox platform.
 
-**A. Uncertain outcomes keep their identity.** A timeout, restart, overflow or
-interrupted claim leaves an effect unknown. Each product then either repeats the
-effect or rewrites it as skipped. Examples: Paperclip resumes after a budget
-stop; T3 Code reorders a revert; OpenClaw skips occurrences; OpenHands re-sends
-a delivery and returns an uncertain sandbox claim to its pool. The shared rule:
-an unknown outcome stays unknown and keeps its identity until an owner
-reconciles it. Neither a timeout nor a restart authorizes a duplicate, a replay
-or a reclassification as skipped.
+**A. Uncertain outcomes keep their identity.** The audits examine budget-stop
+recovery, revert ordering, skipped occurrences, delivery retries and hosted
+claims. These are distinct source observations and candidate failure scenarios,
+not proof that every product repeats effects. In particular, OpenHands H-9
+proposes a pool-claim qualification question; it does not establish an executed
+return of an uncertain claim to the pool. The owner-level question is whether
+unknown acceptance keeps its identity until reconciliation. A timeout or restart
+alone must not authorize duplicate effects or classify admitted work as skipped.
 
 **B. Acting authority is separate from provenance.** The author, forwarder,
 editor, trigger owner and acting principal blur into one identity. Examples:
@@ -75,8 +85,9 @@ standing or broader grant. Examples: an upgrade with added permissions; a
 device that enrols when its owner signs in; a worker that offers new surfaces;
 a restore that revives revoked authority; a UI extension activated without its
 reviewed digest; a provider's "allow always" picked by position. The shared
-rule: widening needs current authority for exactly the new scope, and the grant
-is recorded where the owner can see and revoke it.
+question: widening needs current authority for exactly the new scope. The
+owning record must state the actual inspection and revocation guarantees;
+visible grant metadata alone does not prove provider-side revocation.
 
 **D. Classified failure, scoped hold, governed resume.** Repeated failures with
 one cause surface one by one. Examples: an expired login, an exhausted
@@ -106,16 +117,16 @@ These gaps have a single source. They stay with their owner without a theme:
 
 | Record | Status | Gaps |
 | --- | --- | --- |
-| [OD-049](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-049-trigger-originated-work.md) | open | O-3, H-1, H-2, H-3 |
-| [OD-026](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-026-communication-notification-and-attention.md) | open | T-2, T-15, O-1 |
-| [OD-032](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-032-last-mile-side-effect-safety.md) | open | P-2, H-4, H-6 |
-| [OD-052](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-052-source-trust-containment.md) | open | P-3, T-13, T-16 |
-| [OD-012](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-012-identity-authorization-tenant-isolation.md) | open | T-4, O-2 |
-| [OD-038](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-038-runtime-worker-connectivity-and-enrollment.md) | open | T-17, O-4 |
-| [OD-054](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-054-rendering-agent-produced-active-content.md) | open | T-14, H-7 |
-| [OD-004](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-004-runtime-capability-ports.md), [OD-006](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-006-initial-aggregate-boundaries.md), [OD-013](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-013-partial-failure-and-compensation.md), [OD-014](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-014-observability-and-opentelemetry.md), [OD-021](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-021-local-supervisor-lifecycle-and-distribution.md), [OD-024](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-024-usage-accounting-boundaries-and-exact-quantities.md), [OD-029](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-029-data-retention-and-erasure-policy.md), [OD-042](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-042-frontend-extension-contribution-model.md), [OD-043](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md), [OD-050](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-050-execution-directory-allocation-envelope-and-release.md), [OD-051](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-051-turn-revert-semantics.md), [OD-053](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-053-agent-working-memory.md), [OD-055](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-055-plan-first-execution.md) | open | one each: P-4, P-7, T-12, O-7, O-6, P-1, O-5, H-5, P-8, T-6, T-7, P-5, T-5 |
-| [ADR-0093](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0093-interactive-steering-into-an-active-turn.md), [ADR-0094](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0094-published-person-actionable-failure-classification.md) | proposed | P-6, T-3; P-4, T-9, T-10 |
-| [ADR-0092](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0092-interactive-turn-liveness-budgets.md), [ADR-0097](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0097-interactive-queue-hold-after-interrupt-or-uncertainty.md), [ADR-0098](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0098-host-resource-containment-for-concurrent-agent-processes.md), [ADR-0099](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0099-published-provider-allowance-window-observation.md), [ADR-0100](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0100-published-native-compaction-observation.md), [ADR-0101](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0101-agent-usable-credentials-without-agent-readable-values.md) | proposed | one each: R-1, T-1, T-8, T-11, R-2, R-3 |
+| [OD-049](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-049-trigger-originated-work.md) | open | O-3, H-1, H-2, H-3 |
+| [OD-026](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-026-communication-notification-and-attention.md) | open | T-2, T-15, O-1 |
+| [OD-032](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-032-last-mile-side-effect-safety.md) | open | P-2, H-4, H-6 |
+| [OD-052](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-052-source-trust-containment.md) | open | P-3, T-13, T-16 |
+| [OD-012](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-012-identity-authorization-tenant-isolation.md) | open | T-4, O-2 |
+| [OD-038](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-038-runtime-worker-connectivity-and-enrollment.md) | open | T-17, O-4 |
+| [OD-054](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-054-rendering-agent-produced-active-content.md) | open | T-14, H-7 |
+| [OD-004](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-004-runtime-capability-ports.md), [OD-006](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-006-initial-aggregate-boundaries.md), [OD-013](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-013-partial-failure-and-compensation.md), [OD-014](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-014-observability-and-opentelemetry.md), [OD-021](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-021-local-supervisor-lifecycle-and-distribution.md), [OD-024](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-024-usage-accounting-boundaries-and-exact-quantities.md), [OD-029](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-029-data-retention-and-erasure-policy.md), [OD-042](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-042-frontend-extension-contribution-model.md), [OD-043](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md), [OD-050](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-050-execution-directory-allocation-envelope-and-release.md), [OD-051](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-051-turn-revert-semantics.md), [OD-053](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-053-agent-working-memory.md), [OD-055](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-055-plan-first-execution.md) | open | one each: P-4, P-7, T-12, O-7, O-6, P-1, O-5, H-5, P-8, T-6, T-7, P-5, T-5 |
+| [ADR-0093](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0093-interactive-steering-into-an-active-turn.md), [ADR-0094](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0094-published-person-actionable-failure-classification.md) | proposed | P-6, T-3; P-4, T-9, T-10 |
+| [ADR-0092](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0092-interactive-turn-liveness-budgets.md), [ADR-0097](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0097-interactive-queue-hold-after-interrupt-or-uncertainty.md), [ADR-0098](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0098-host-resource-containment-for-concurrent-agent-processes.md), [ADR-0099](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0099-published-provider-allowance-window-observation.md), [ADR-0100](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0100-published-native-compaction-observation.md), [ADR-0101](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0101-agent-usable-credentials-without-agent-readable-values.md) | proposed | one each: R-1, T-1, T-8, T-11, R-2, R-3 |
 | ADR-0102, ADR-0103 | in agent-runtime#280 | H-8, H-9 |
 
 ### LangGraph addendum
@@ -134,26 +145,33 @@ none:
 | F | L-6, L-7 | OD-053 |
 
 Themes A to D now recur in all five audits. OD-049 gains a fifth gap (L-3),
-and OD-032 gains two (L-1, L-2). The suggested review order is unchanged.
+and OD-032 gains two (L-1, L-2), leaving both with five routed questions.
+That count is a navigation aid; it does not determine severity or priority.
 
 ## Implications and limits
 
 ### Suggested review order
 
-This is a research suggestion. Owners decide order and scope.
+This is a research suggestion. Owners choose order from the selected product
+slice, current accepted constraints and cost of a late change. A refinement
+already covered by an owner may need only a qualification case; deferred
+capabilities need no implementation solely to clear this list.
 
-1. **OD-049, trigger-originated work.** It holds four gaps from two audits and
-   touches themes A, B and D at once. It is the single record where one
-   resolution settles the most recurring questions.
-2. **Failure class and hold: ADR-0094 with OD-004.** Theme D recurs in all four
-   audits. The runtime side is already drafted as a proposed ADR. OD-004 is the
-   consumer that turns a class into an Agent-level hold.
-3. **Authority provenance: OD-052 with OD-012.** Theme B recurs in all four
-   audits. OD-052 is new and small, so it is cheaper to settle before
-   connectors (deferred OD-034) widen the set of senders.
-4. **Interactive session refinements: ADR-0093 and ADR-0097.** They extend the
-   accepted ADR-0091 and are closest to existing implementation. Theme G is
-   narrower, but these drafts are the cheapest to accept or reject.
+1. **OD-049, trigger-originated work.** For a selected unattended-trigger
+   capability, its five routed questions touch themes A, B, C and D. Compare
+   them with the existing occurrence/authority contract before adding machinery.
+2. **Failure class and hold: ADR-0094 with OD-004.** Theme D recurs across the
+   five audits. The Runtime proposal and consumer open decision must still
+   establish whether the selected slice needs a new class or hold; documentation
+   coverage does not qualify an Agent-level suspension mechanism.
+3. **Authority provenance: OD-052 with OD-012.** Theme B recurs across all five
+   audits. Resolve an applicable authority boundary before freezing a costly
+   connector contract; deferred OD-034 remains deferred. Document length does
+   not establish implementation cost.
+4. **Interactive session refinements: ADR-0092, ADR-0093 and ADR-0097.** Review
+   the selected provider profile against accepted ADR-0091. Preserve its control
+   uncertainty and restart boundaries; choose the smallest necessary refinement.
+   Relative implementation cost has not been measured by this synthesis.
 
 These are conditional on product scope and can wait: hosted pools (ADR-0103,
 ADR-0098), connector replies (H-4, deferred under OD-034), extension activation
@@ -162,11 +180,11 @@ which already allows an inert view).
 
 ### What not to conclude
 
-- Recurrence is not severity. A theme seen in four products shows a common
-  design trap, not that our design has the defect. Most routes ask for an
-  acceptance scenario on a decision that already holds the rule.
+- Recurrence is not severity or independent proof of the same defect. The
+  grouping spans different products, configurations and a framework. A route
+  may already be covered or call only for a bounded acceptance scenario.
 - No audit proposes copying a competitor architecture. The OpenHands audit's
-  practical disposition applies to all four: prefer small refinements to
+  practical disposition applies to all five: prefer small refinements to
   existing owners.
 - Counts depend on how each audit split its gaps. T3 Code has more gaps
   because its audit split runtime and orchestrator questions finely, not
@@ -174,13 +192,19 @@ which already allows an inert view).
 
 ### Limits
 
-- This page derives only from the four audits and the owner records at the
-  named commits. Owners may already have revised the routes in records not
-  re-read here.
-- All four audits are source readings without execution; their limits carry
-  over unchanged.
+- This page derives from the four original audits, the LangGraph addendum and
+  owner records at the named snapshots. Current owners may have revised them.
+- The source-reading and deployment limits of each audit carry over; no
+  execution or comparative qualification is added by this synthesis.
 - Theme assignment is a judgment. Several gaps fit two themes and are listed
   under both.
+
+### Follow-up reconciliation (2026-12-04)
+
+The original four-audit count included unrouted P-9. This revision separates
+that count, updates the LangGraph totals and retains the original owner pins.
+It removes the unsupported OpenHands pool-reuse assertion and unmeasured
+comparative-cost claims; no finding ID, adopted decision or product score changes.
 
 ## Sources
 
@@ -188,5 +212,6 @@ which already allows an inert view).
 - [T3 Code audit, routing](t3code-capability-audit-2026-12-03.md#routing-2026-12-04)
 - [OpenClaw audit, routing](openclaw-capability-audit-2026-12-03.md#routing-2026-12-04)
 - [OpenHands audit, routing](openhands-capability-audit-2026-12-03.md#routing-and-current-owner-records-2026-12-04)
-- [Orchestrator open decisions at `34bc6a0`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/34bc6a0/docs/open-decisions)
-- [Runtime decisions at `a09439f6`](https://github.com/agent-teams-ai/agent-runtime/tree/a09439f6/docs/decisions)
+- [LangGraph audit, current owner routes](langgraph-capability-audit-2026-12-04.md#routing-2026-12-04)
+- [Orchestrator open decisions at `34bc6a0`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions)
+- [Runtime decisions at `a09439f6`](https://github.com/agent-teams-ai/agent-runtime/tree/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions)

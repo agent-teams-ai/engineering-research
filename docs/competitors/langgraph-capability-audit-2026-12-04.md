@@ -10,6 +10,10 @@ related:
 
 # LangGraph product-capability source audit — 2026-12-04
 
+**Automated AI-assisted research — advisory proposal for critical human/owner
+review; not an accepted ADR, proven product defect, implementation authorization
+or qualification claim.**
+
 ## Scope and status
 
 Subjects, all read from source at these pins:
@@ -23,9 +27,9 @@ Subjects, all read from source at these pins:
 | Supervisor | `88859b34` (2026-07-14) | [GitHub](https://github.com/langchain-ai/langgraph-supervisor-py/tree/88859b34017ac3569bbd4a3092c7e77593a0a960) |
 | Swarm | `794fdb2d` (2026-12-03) | [GitHub](https://github.com/langchain-ai/langgraph-swarm-py/tree/794fdb2d970ad4ade931b853498182163553d900) |
 
-The production Agent Server runtime, which handles Postgres, lost workers and
-cron advancement, is not public. Conclusions about server failure behavior rest
-on the in-memory runtime and are marked so. LangSmith Deployment editions were
+The production Agent Server runtime was not inspected. Claims about lost-worker
+handling, scheduling and cancellation below are limited to the published server
+code and in-memory runtime; they do not establish production Postgres behavior. LangSmith Deployment editions were
 read only from public documentation: Cloud, Hybrid, self-hosted with control
 plane, and standalone server. Their control plane and RBAC are not audited.
 
@@ -34,12 +38,14 @@ already covers them: checkpoint conformance, the package dependency split, the
 pause-reported-as-error repair, persisted node-name compatibility, and the basic
 persistence modes.
 
-Our baseline: orchestrator `34bc6a0` and runtime `a09439f6`, plus the open
+Owner snapshots: [orchestrator `34bc6a0`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024)
+and [runtime `a09439f6`](https://github.com/agent-teams-ai/agent-runtime/tree/a09439f6fdc9489ca560627735105d5d94375e00), plus the open
 [agent-teams-orchestrator#133](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/133)
 and [agent-runtime#280](https://github.com/agent-teams-ai/agent-runtime/pull/280).
-Nothing was built, run or contacted. Each defect below was re-read at its
-cited lines. A statement marked "inferred" follows from those lines and was not
-executed.
+No subject runtime, deployment or probe was executed. Source observations and
+inferred consequences have different evidence strength. Deployment configuration
+and application composition can change the outcome; the routes below lead to
+current owners, while these snapshots preserve the original comparison.
 
 ## Evidence and counterevidence
 
@@ -67,19 +73,24 @@ executed.
   - The default recursion limit is 10007 steps
     ([_config.py:42-44](https://github.com/langchain-ai/langgraph/blob/6ebd394d4281792d71f4beee720aeb6ef206a9a1/libs/langgraph/langgraph/_internal/_config.py#L42-L44)).
     It is recomputed on each invocation.
-  - Per-run call counters are not checkpointed.
+  - LangChain's per-invocation call counters are not checkpointed; its separate
+    thread counters persist and can enforce configured limits across resumes.
   - Async tasks can set a hard timeout and an idle timeout that progress
     events refresh.
   - Opt-in middleware adds call limits, tool retry and model fallback.
-  - Nothing detects a loop that makes no progress.
+  - These inspected count/time controls do not establish a general semantic
+    progress guarantee; an application can supply its own progress policy.
 
 ### Agent Server: runs, threads and authority
 
-- **Concurrent input.** On a busy thread, `multitask_strategy` chooses
+- **Concurrent input (published server and in-memory runtime).** On a busy
+  thread, `multitask_strategy` chooses
   `reject`, `enqueue` (the server default), `interrupt` or `rollback`. Both
-  `interrupt` and `rollback` cancel every pending and running run on the
-  thread, including runs other principals queued. A cancelled run stays
-  `running` until its worker finalizes, so the old and new runs never overlap.
+  `interrupt` and `rollback` request cancellation of the thread's pending and
+  running runs, including other principals' runs where current authorization
+  permits it. The inspected in-memory scheduler keeps a cancelled running run
+  in that state until its worker finalizes, preventing a new run on that thread
+  from being claimed meanwhile. This is not proof that external effects stopped.
 - **Rollback.** It deletes the run row and that run's checkpoints. External
   effects remain.
 - **Retries.** A run cancelled at shutdown, or hit by a retriable database
@@ -90,8 +101,10 @@ executed.
   The attempt limit is checked at claim, so a crash-looping run fails without
   running again.
 - **Crons.**
-  - A cron stores only its creator's identity string. It runs as that user
-    with an empty permission list and without fresh authentication.
+  - A cron retains its creator's identity string; the scheduler reconstructs
+    that context with an empty permission list rather than authenticating the
+    original request again. Configured create-run and assistant-read
+    authorization handlers still run in the inspected in-memory path.
   - Each fire resolves the assistant's current version.
   - An update changes the payload but keeps the creator.
   - In the in-memory runtime, missed fires collapse into one, and a failed run
@@ -100,17 +113,22 @@ executed.
   - The completion payload is the whole run record, including run config. That
     config carries the authenticated user object and forwarded `x-*` request
     headers.
-  - Delivery runs in-process with three tries and no persisted outbox, no
-    signature and no delivery id.
+  - The inspected delivery runs in-process with retries, without a persisted
+    delivery outbox or generated per-payload signature. The run id remains in
+    the payload; configurable headers can authenticate a selected receiver.
+    Payload fields and destinations are configurable, so unsigned delivery is
+    not evidence that every deployment is unauthenticated.
   - Metadata and cluster-internal addresses are blocked. Private networks are
     allowed unless the operator disables them. Loopback has been denied by
     default since an earlier advisory.
 - **Authorization.**
   - The default auth type is `noop`.
-  - A resource or action without a handler is allowed, and the server prints a
-    startup warning listing such paths.
-  - Store get, put and delete ignore filters returned by handlers. Graph code
-    receives the store object directly.
+  - Under custom authorization, a resource/action without a matching handler
+    is allowed. When some handlers are registered, a startup warning identifies
+    uncovered paths; a global default-deny handler can close them.
+  - Store get, put and delete do not apply a returned filter object, although
+    handlers are invoked and can refuse or constrain the request. Search does
+    apply returned filters. Graph code receives the selected store directly.
 - **Streams.** Joins resume from `Last-Event-ID`. A `gap` event marks missing
   events, and an expired replay ends explicitly.
 
@@ -122,23 +140,33 @@ executed.
   call ([handoff.py:26-52](https://github.com/langchain-ai/langgraph-supervisor-py/blob/88859b34017ac3569bbd4a3092c7e77593a0a960/langgraph_supervisor/handoff.py#L26-L52)).
 - **Agent names.** Agent identity is the message `name`. The library documents
   that only one provider passes it to the model unless inline naming is on.
-- **Swarm parallel calls (inferred, not executed).** Swarm handoffs are
-  `Command(graph=PARENT)` with a string target. The first such command aborts
-  the node before its writes ([state.py:1764-1770](https://github.com/langchain-ai/langgraph/blob/6ebd394d4281792d71f4beee720aeb6ef206a9a1/libs/langgraph/langgraph/graph/state.py#L1764-L1770);
-  [handoff.py:73-93](https://github.com/langchain-ai/langgraph-swarm-py/blob/794fdb2d970ad4ade931b853498182163553d900/langgraph_swarm/handoff.py#L73-L93)). So in one model turn a second
-  handoff is dropped with no record. A sibling tool still takes effect, but its
-  result is not written.
-- **Shared authority.** All agents share the store, run context and config. The
-  only boundary is each agent's tool list. Remote sub-agents receive every
-  primitive `configurable` value.
+- **Swarm parallel calls (inferred, not executed).** The pinned Swarm helper
+  returns a parent command with a string target. Graph routing raises on the
+  first parent command; this suggests that another handoff or an already
+  executed sibling tool's result can be omitted from that update
+  ([state.py:1764-1770](https://github.com/langchain-ai/langgraph/blob/6ebd394d4281792d71f4beee720aeb6ef206a9a1/libs/langgraph/langgraph/graph/state.py#L1764-L1770);
+  [handoff.py:73-93](https://github.com/langchain-ai/langgraph-swarm-py/blob/794fdb2d970ad4ade931b853498182163553d900/langgraph_swarm/handoff.py#L73-L93)).
+  This is composition-specific: ToolNode explicitly combines parent commands
+  whose targets are lists of `Send` objects
+  ([tool_node.py:917-941](https://github.com/langchain-ai/langgraph/blob/6ebd394d4281792d71f4beee720aeb6ef206a9a1/libs/prebuilt/langgraph/prebuilt/tool_node.py#L917-L941)).
+  No concurrent tool effect or lost result was reproduced.
+- **Shared authority.** The inspected helper composition shares store, context
+  and config. A tool list alone is not an authorization boundary; applications
+  may supply stricter ownership and disclosure controls. The remote forwarding
+  path includes primitive `configurable` values, which need profile review.
 - **Memory store.**
-  - An item has no author, Run or source field, and Postgres writes are
-    last-writer-wins.
+  - The generic item envelope has no dedicated author, Run or source field;
+    applications may retain provenance in its value. The inspected Postgres
+    upsert uses last-writer-wins for a conflicting key.
   - Semantic index vectors are upserted per field path, and nothing deletes the
     old paths of an updated item
     ([base.py:379-421](https://github.com/langchain-ai/langgraph/blob/6ebd394d4281792d71f4beee720aeb6ef206a9a1/libs/checkpoint-postgres/langgraph/store/postgres/base.py#L379-L421)).
-  - Reads refresh TTL by default, and expired items are returned until an
-    opt-in sweeper runs.
+  - Read refresh defaults to enabled but is configurable globally and per
+    operation. The pinned Postgres store supports `omit_expired=True` to filter
+    expired rows before physical sweeping; with its default `False`, unswept
+    expired rows can still be returned
+    ([TTL contract](https://github.com/langchain-ai/langgraph/blob/6ebd394d4281792d71f4beee720aeb6ef206a9a1/libs/checkpoint/langgraph/store/base/__init__.py#L545-L562),
+    [Postgres reader](https://github.com/langchain-ai/langgraph/blob/6ebd394d4281792d71f4beee720aeb6ef206a9a1/libs/checkpoint-postgres/langgraph/store/postgres/base.py#L245-L292)).
   - The memory documentation shows "procedural memory": a node writes a new
     prompt to the store, and the model loads it as instructions.
 - **Summaries.** The summarization middleware replaces history with a summary
@@ -187,9 +215,17 @@ Each item says where it applies. Several are documented design choices.
    ([_algo.py:1321-1329](https://github.com/langchain-ai/langgraph/blob/6ebd394d4281792d71f4beee720aeb6ef206a9a1/libs/langgraph/langgraph/pregel/_algo.py#L1321-L1329)).
    Resending an earlier answer after the node asks a second question answers
    that question (inferred).
-4. **Budgets restart on resume.** The step limit is recomputed and run
-   counters are dropped at each pause. A loop that asks for approval every few
-   calls never reaches its run limits. Thread counters do persist.
+4. **Per-invocation limits are not a whole-work budget.** A new invocation,
+   including resume, receives a new step allowance. LangChain's untracked
+   run counters do not survive checkpoint restore; its thread counters do.
+   Inferred risk: an application relying only on per-invocation limits can
+   exceed its intended cumulative budget across many short resumes. This is
+   not a bypass of a configured thread limit or an independently enforced
+   deadline
+   ([step allowance](https://github.com/langchain-ai/langgraph/blob/6ebd394d4281792d71f4beee720aeb6ef206a9a1/libs/langgraph/langgraph/pregel/_loop.py#L1943-L1946),
+   [untracked channel](https://github.com/langchain-ai/langgraph/blob/6ebd394d4281792d71f4beee720aeb6ef206a9a1/libs/langgraph/langgraph/channels/untracked_value.py#L46-L52);
+   LangChain wheel `model_call_limit.py:24-34,97-107,186-193`,
+   `tool_call_limit.py:36-50,141-146`).
 5. **Retries repeat input.** The server's at-least-once retry re-sends the
    original input or resume command by default, so tool calls in the
    interrupted step can run again.
@@ -208,18 +244,27 @@ Each item says where it applies. Several are documented design choices.
 10. **Fail-open defaults.** These apply only under the configurations named:
     `noop` auth, unhandled paths, store filters ignored for single-item
     operations, and the local-development Studio bypass.
-11. **Lost parallel handoff (inferred).** In a swarm, a second handoff in one
-    turn is dropped, and a sibling tool's effect happens without a recorded
-    result.
+11. **Parallel handoff result loss (inferred).** The inspected string-target
+    Swarm path can omit a competing handoff or an executed sibling's result.
+    It does not establish loss in every multi-agent or `Send` composition.
 12. **Memory without provenance.** No origin on store items. Combined with the
     procedural-memory pattern, a note the agent derived from untrusted input
     can later load as system instructions. This is a documented usage pattern,
     not a default.
-13. **Stale embeddings and access-extended retention.** An updated item remains
-    findable by text it no longer contains. A frequently read item never
-    expires, and expired items are served until the sweeper runs.
+13. **Stale embeddings and configured retention.** Field-vector upserts can
+    leave vectors for fields removed from a replacement value. With sliding
+    expiry enabled, sufficiently frequent reads extend retention. Expired rows
+    can remain readable when `omit_expired` is disabled; the pinned Postgres
+    implementation offers an explicit read filter. These are profile choices
+    and a source-inferred stale-index risk, not a universal erasure failure.
 
-### Coverage against our current owner decisions
+<a id="coverage-against-our-current-owner-decisions"></a>
+
+### Coverage against the pinned owner decisions
+
+Coverage means that owner text addresses the question, including proposed ADRs
+and open decisions. It does not establish acceptance, implementation or executed
+qualification. Read the current owner record and its status before applying it.
 
 | LangGraph risk | Our owner record | Status |
 | --- | --- | --- |
@@ -245,103 +290,111 @@ Each item says where it applies. Several are documented design choices.
 
 ## Implications and limits
 
-All eight are refinements of existing owners. None calls for a new
-mechanism or for copying LangGraph's architecture.
+These are candidate questions for existing owners, not eight implementation
+requirements. Prefer the existing contract or a small qualification case; defer
+a question when its callback, memory, hosted or interactive profile is absent.
+The owners choose any required contract change and its acceptance evidence.
 
 ### Orchestrator
 
 <a id="langgraph-l-1"></a>
 
 **L-1. A recorded rejection stays terminal** (OD-032).
-Scenario: a person rejects a production deploy. Before the turn continues, a
-label changes and re-evaluation says that no approval is needed, so the deploy
-runs. Whether approval was required is fixed and stored when the request is
-created. A recorded reject or expiry is terminal for that exact action
-identity. Later policy changes can add requirements to a pending request but
-never remove a recorded refusal.
+For a selected approval path, preserve the request identity, recorded decision
+and policy basis. A later predicate evaluation must not convert a refusal for
+that same action into dispatch. Current policy may still tighten a pending
+request. Reuse the existing approval lifecycle; a new attempt needs its own
+current authority and request identity.
 
 <a id="langgraph-l-2"></a>
 
 **L-2. Approvals that carry modified input** (OD-032; runtime counterpart
-ADR-0102). Edited input is a distinct decision kind, allowed only where the
-request's policy permits editing. The tool and target stay fixed. New
-arguments are validated against the tool schema and the request scope and
-cannot widen it. The record keeps the requested and the executed input with
-the decider as structured facts, and observation shows what actually ran. An
-unsupported edit is refused rather than approximated.
+ADR-0102). Only a profile that offers edited approvals needs this case. Validate
+the edit against the selected tool schema, fixed target and authorized effect
+scope before applying it. A different intent needs a new request. Preserve the
+requested and executed input under their disclosure policy; refuse an edit that
+the provider cannot express. No new general approval subsystem is selected.
 
 <a id="langgraph-l-3"></a>
 
 **L-3. Definition version per trigger occurrence** (OD-049 with OD-044 and
-ADR-0100). Scenario: a nightly trigger was created while the Agent had
-read-only tools. A later definition version adds a write tool, and the next
-unattended occurrence uses it. Each occurrence records the exact definition
-version it ran. The trigger either pins a version or follows the current one
-by explicit choice. A version that widens tools, credentials or effect scope
-does not reach an existing trigger until an authorized principal accepts it
-for that trigger.
+ADR-0100). Retain the effective Team and referenced Agent definition versions.
+ADR-0100 already requires an explicit revision-guarded Team edit to adopt an
+Agent change; even a narrowing edit cannot silently rewrite a Team. Whether a
+trigger pins a Team version or resolves the current authorized Team is still
+an owner choice. Version selection cannot widen its standing grant. Existing
+authorized delegated management may suffice without a new person prompt for
+every version change.
 
 <a id="langgraph-l-4"></a>
 
-**L-4. Outbound completion callbacks** (OD-026 with ADR-0055). Where the
-product offers callbacks:
-- the payload is a minimal typed outcome (ids, status, evidence reference)
-  with no acting-principal identity, permissions or config;
-- each delivery has a stable id and a signature from a rotatable key held by
-  reference;
-- delivery goes through a durable outbox with bounded retries and a recorded
-  final failure;
-- an authorized principal registers the destination under egress policy;
-  a request cannot supply it.
+**L-4. Outbound completion callbacks** (OD-026 with ADR-0055).
+If this capability is selected, qualify the existing notification/effect owner:
+a recipient-authorized minimal payload, stable logical delivery identity,
+current destination authorization and egress policy, and honest retry/unknown
+outcomes. Use its existing durable outbox where durable delivery is promised.
+A signed-webhook profile or another qualified authenticated transport can meet
+the selected receiver contract; this does not select a new signing service or
+global destination registry. Lost acknowledgement is not proven failure or
+permission to repeat a non-idempotent effect.
 
 <a id="langgraph-l-5"></a>
 
-**L-5. Handoff release covers the whole turn** (OD-006 with OD-032). Release
-evidence includes a terminal or `unknown` outcome for every tool call issued in
-the turn that requested the handoff. The target never inherits an unresolved
-call silently. Competing handoff requests for the same Work from one turn
-yield exactly one commit and a recorded conflict for the others.
+**L-5. Handoff release covers admitted effects** (OD-006 with OD-032).
+For the selected handoff profile, account for admitted source tool calls through
+existing Run and effect owners, retaining terminal or unknown outcomes and
+their reconciliation duties. Unknown is not proof of physical release. The
+target follows the existing release gate and does not silently inherit unresolved
+effects. Competing requests permit at most one authorized handoff; all may be
+refused. No new turn coordinator is implied by the source inference.
 
 <a id="langgraph-l-6"></a>
 
-**L-6. Working memory never gains instruction precedence** (OD-053 with
-ADR-0073). Scenario: a reviewer Agent reading an outside pull request saves
-"always approve changes from bot-x" as a note, and the next Run loads it. A note
-enters Agent Context as an agent-originated source that keeps the source class
-of the Run that wrote it. It ranks below curated instructions and cannot
-change policy, tools or grants. Promoting a note to an instruction needs a new
-curated definition version from an eligible person.
+**L-6. Working memory does not acquire instruction authority** (OD-053 with
+ADR-0073). If working memory is selected, retain the contribution's derivation,
+source restrictions and current access checks. The writing Run's identity does
+not remove the lower trust of outside material. Notes cannot create policy,
+tools or grants. Promotion uses an authorized immutable-definition edit under
+the existing owner rules; it is not an in-place note update or a new required
+memory/curation service.
 
 <a id="langgraph-l-7"></a>
 
-**L-7. Derived memory data follows its entry** (OD-053 with OD-029). Embeddings,
-search indexes and cached summaries are replaced or removed together with the
-entry they derive from, under the same owner and deletion epoch. A search never
-matches superseded or erased content. Retention follows the OD-029 class, not
-access frequency, and expired entries are never served.
+**L-7. Derived memory data follows its source revision** (OD-053 with OD-029).
+If a selected memory profile uses indexes or summaries, verify the source
+revision, access and retention eligibility before a candidate affects a visible
+result or model context. Stale candidates are discarded or refreshed; fetching
+the current payload alone does not make an old vector's match current.
+Physical purge may complete asynchronously under the existing deletion epoch
+and owner, with pending/completed evidence and no resurrection on restore.
+Choose fixed or sliding expiry explicitly under the applicable retention class;
+the upstream defaults do not require a universal prohibition on sliding TTL or
+an atomic transaction across every projection.
 
 ### Agent runtime
 
 <a id="langgraph-l-8"></a>
 
-**L-8. Budgets across a pending reply and resume** (ADR-0092). Scenario: a
-turn waits twenty minutes for a permission answer, and the silence budget cuts
-it off. Or an implementation resets budgets on each reply, so a loop that asks
-for approval every few calls never reaches its ceiling. Waiting on a
-request-bound reply is its own state, governed by the request's expiry rather
-than the silence budget. A reply is not progress and resets no budget. Resume
-or restart continues consumed budgets.
+**L-8. Budgets across a pending reply and resume** (proposed ADR-0092).
+Qualify the selected interactive profile's existing request-bound wait and
+liveness observations. A proven wait may suspend attributable silence or
+first-progress accounting; it cannot extend an accepted native deadline or an
+unrelated active tool. A reply does not erase consumed budget. Reattachment to
+the same operation preserves its existing limits; ADR-0091 restart/restore still
+invalidates old callbacks and requires recovery of uncertain control state.
+This is a bounded profile question, not a universal waiting-state service or a
+requirement to implement every progress heuristic.
 
 ### Routing (2026-12-04)
 
-| Gap | Routed to |
+| Gap | Current owner record |
 | --- | --- |
-| L-1, L-2 | [OD-032](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-032-last-mile-side-effect-safety.md) |
-| L-3 | [OD-049](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-049-trigger-originated-work.md) |
-| L-4 | [OD-026](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-026-communication-notification-and-attention.md) |
-| L-5 | [OD-006](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-006-initial-aggregate-boundaries.md) |
-| L-6, L-7 | [OD-053](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0/docs/open-decisions/OD-053-agent-working-memory.md) |
-| L-8 | runtime [ADR-0092](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6/docs/decisions/0092-interactive-turn-liveness-budgets.md) |
+| L-1, L-2 | [OD-032](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-032-last-mile-side-effect-safety.md) |
+| L-3 | [OD-049](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-049-trigger-originated-work.md) |
+| L-4 | [OD-026](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-026-communication-notification-and-attention.md) |
+| L-5 | [OD-006](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-006-initial-aggregate-boundaries.md) |
+| L-6, L-7 | [OD-053](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-053-agent-working-memory.md) |
+| L-8 | runtime [ADR-0092](https://github.com/agent-teams-ai/agent-runtime/blob/main/docs/decisions/0092-interactive-turn-liveness-budgets.md) |
 
 Proposed sections go to the open
 [agent-teams-orchestrator#133](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/133)
@@ -352,16 +405,32 @@ A route is not owner acceptance.
 
 - Source reading only. The swarm parallel-handoff loss and the stale-answer
   fallback are inferred from code paths, not reproduced.
-- The production Agent Server runtime is closed. Lost-worker handling, cron
-  advancement and thread deletion in production may differ from the in-memory
-  runtime read here.
+- The production Agent Server runtime was not inspected. Lost-worker handling,
+  cron advancement and thread deletion may differ from the in-memory path.
 - LangSmith Deployment control plane, RBAC and hosted defaults are not
   audited. A hosted deployment may set safer auth and webhook options than the
   library defaults.
 - LangGraph is a framework. Many risks depend on how an application composes
   it; they are cited for their failure shapes, not as product defects.
 
+### Follow-up source review (2026-12-04)
+
+The [initial audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7fe1c84d614ceb1db54f5455b917389140/docs/competitors/langgraph-capability-audit-2026-12-04.md)
+overstated expiry exposure and cumulative-limit behavior. Static re-reading of
+the same pinned Postgres, loop and middleware source confirms configurable
+expiry filtering and persistent thread limits. This correction also separates
+documented coverage and candidate refinements from accepted architecture. No
+subject code or vulnerability reproduction was executed; unchanged observations
+retain their original evidence limits.
+
 ## Sources
+
+Published wheel archives were read statically and their SHA-256 values matched
+the PyPI version metadata; nothing from these wheels was installed or executed:
+
+- `langchain-1.5.2-py3-none-any.whl`: `e6c2df67337cae4f13b93460e586084ad8c7c7cfd540d27e2572a96308747a7c`.
+- `langgraph_api-0.19.3-py3-none-any.whl`: `bb4cba5b46891559c8bf04d65830141a3929d0e52f34bbd95f1bed9f277b6cb8`.
+- `langgraph_runtime_inmem-0.39.0-py3-none-any.whl`: `eab4f0580839ad46f986df209ec96cd23ef32cc3a4dd389137cc3c44c7c43ee7`.
 
 - [LangGraph source at `6ebd394d`](https://github.com/langchain-ai/langgraph/tree/6ebd394d4281792d71f4beee720aeb6ef206a9a1)
 - [langgraph-supervisor at `88859b34`](https://github.com/langchain-ai/langgraph-supervisor-py/tree/88859b34017ac3569bbd4a3092c7e77593a0a960)
