@@ -1057,7 +1057,7 @@ snapshot, not a replacement for the live owner repository or its checks.
 | LMU | Main `08e3f668c6ab3200f545bf67a306b22a757c3355`; PR [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24) open/Draft at `971a2b4f5c80a0914b07e9118511b6dbc9bccffb`. | Native [47390947060](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47390947060) SUCCESS (131/131); packed [47390947044](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47390947044) SUCCESS (49/49); repository admission [47390947865](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47390947865) workflow SUCCESS but actual state remains `configured_not_qualified`. Its retained producer evidence is not the current accepted EF #70 artifact. | Keep #24 Draft. Preserve its exact TEST evidence; after EF #70/#75 acceptance, rebind to the accepted immutable EF archive and rerun native, packed, authority, custody and cleanup gates on the resulting source. |
 | Frontend | PR [#5](https://github.com/agent-teams-ai/agent-teams-frontend/pull/5) open/Draft at `b8baec0182039b8cbab55ac743d429ea7d28b80e`; research-only. | Documentation [47388710323](https://github.com/agent-teams-ai/agent-teams-frontend/actions/runs/47388710323) SUCCESS. No product-owned screen or selected renderer is evidenced. | Keep research advisory. Do not add a renderer/dependency or claim product parity before the consuming Host and first real surface are selected. |
 | UI Foundation | PR [#3](https://github.com/agent-teams-ai/ui-foundation/pull/3) open/non-Draft at `ee61153148b7e47fc4e2bced6a57a9fa1dfc4a19`; research-only. | Documentation [47392888801](https://github.com/agent-teams-ai/ui-foundation/actions/runs/47392888801) SUCCESS. No production component package or accepted dependency decision is evidenced. | Keep Zag + Ark as a Web behavior-spike candidate only. A neutral primitive needs one actual consumer and the same packed artifact qualified in two independently wired Hosts. |
-| Product Host / AI authoring | No joined production Host E2E is evidenced. OD-042 and OD-043 remain owner decisions in Orchestrator. | Existing Configure proof is a bounded trusted TEST authoring reference, not a production plugin install/editor, arbitrary-code sandbox, durable cross-restart customization or public UI SPI. | Continue independent foundation work. Product UI and joined install/admit/compose/execute/update/retain/disable/recover work require a named Host and accepted Host-owned contracts. |
+| Product Host / AI authoring | The new `agent-teams-frontend` repository is the owner-selected product UI and Host-composition boundary, but remains architecture/research-only; no production Host or renderer is implemented. The legacy `777genius/agent-teams-ai` Desktop is a behavior reference, not a source baseline or migration target. OD-042/OD-043 remain Orchestrator owner decisions. | Existing Configure proof is a bounded trusted TEST authoring reference, not a production plugin install/editor, arbitrary-code sandbox, durable cross-restart customization or public UI SPI. | Continue independent foundation work. Once the first Frontend Host slice is admitted, use the Frontend plan's common member/role administration + Workspace candidate and one bounded built-in formatter/preview contribution; no renderer or broad plugin SPI is implied. |
 
 #### Seven additional execution-focused critique passes
 
@@ -1103,10 +1103,14 @@ maintenance can proceed independently. Product Host/UI/AI production work is
 not a global blocker: only those product-level claims wait for the owner to
 name the Host and resolve the relevant Host decisions.
 
-**Owner decision required for the UI branch only:** identify whether the legacy
-Electron application is an acceptable temporary consuming Host, or name the
-intended new Web/Desktop Host and repository. No other lane should wait for
-that decision.
+**Host selection is no longer an open repository-name question:** the owner
+selected `agent-teams-frontend` as the product UI/Host-composition repository on
+2026-12-02. Its own README and architecture plan explicitly keep it in
+architecture/research initialization: no renderer, production Host, package,
+or supported runtime is yet admitted. The legacy Electron app is a behavioral
+reference only, not a migration baseline. The next Host gate is therefore an
+implementation/admission decision inside the selected Frontend owner plan, not
+another repository selection. EF, GM and LMU work must continue independently.
 
 ### 25.11 Exact-head follow-up — 2026-12-04 20:18 Europe/Chisinau
 
@@ -1165,3 +1169,35 @@ No implementation completion is inferred from these diagnostic findings.
   to merge #70/#75 or rebind LMU #24 until one full accepted producer contract
   is available and the downstream consumers qualify against that exact
   immutable artifact.
+
+### 25.13 Product Host ownership clarification — 2026-12-04
+
+A fresh source read of the selected owner repositories resolves the ambiguity
+in earlier checkpoints:
+
+- [Agent Teams Frontend](https://github.com/agent-teams-ai/agent-teams-frontend)
+  was selected by the owner as the open product frontend repository. Its README
+  and architecture vision assign it Workspace, team/task/run/chat views,
+  navigation, target selection, client state/preferences, Web/Desktop/Mobile
+  entrypoints and Host composition.
+- The same owner documents explicitly state that this repository is still in
+  architecture/research initialization: no production frontend, renderer,
+  published package, supported native profile or production Host is admitted.
+  Its research plan names the first qualification candidate as a common
+  member/role administration flow plus one Workspace view using owner SDK
+  contracts, then a bounded built-in formatter/preview surface for live
+  customization feasibility.
+- The legacy [777genius/agent-teams-ai Desktop](https://github.com/777genius/agent-teams-ai)
+  has real extension/plugin code, but the new Frontend README explicitly
+  classifies it as a behavior/UX reference, not a source baseline or instruction
+  to migrate it. Therefore it must not be used to claim the new product Host
+  integration is complete or to bypass the new owner boundary.
+- Orchestrator remains headless and owns Teams/Tasks/Runs/policies/API/SDK;
+  Runtime owns execution/custody/technical permissions; Management owns the
+  candidate reusable product authority. The UI never becomes an authority.
+
+This supersedes the earlier suggestion to choose the legacy Electron app as a
+temporary Host. No additional repository-name decision is required. The
+remaining product Host gate is implementation/admission under the already
+selected Frontend plan. This gate does not block GM, EF, LMU or documentation
+work that can qualify independently.
