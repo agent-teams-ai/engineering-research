@@ -681,3 +681,41 @@ Next actions:
 4. Prepare the joined Host integration as a dependent lane; do not claim it complete before actual artifacts and Host exist.
 5. Run relevant full E2E/negative controls, review and fix findings, then verify each resulting main.
 6. Update this coordination roadmap with links and truthful evidence summaries; technical decisions stay in canonical owner repositories.
+
+
+## 18. Live owner-state snapshot and execution reality — 2026-12-04
+
+This snapshot was added after checking current default branches and the exact open owner PRs. It supersedes no owner checkpoint. PR descriptions often contain older dated checkpoints; the exact head/base and latest workflow runs listed here take precedence for this snapshot. Re-fetch before acting.
+
+| Owner | Current main / open work | Verified current interpretation | What can proceed next |
+|---|---|---|---|
+| Get Modular | main f1d30069; current MVP roadmap says full M3 proof remains pending; Phase 6 product dogfooding is optional; Phase 7 plugin boundary is explicitly reserved, not an implementation phase | GM is a static composition foundation. Do not turn it into a plugin runtime or dynamic lifecycle. The roadmap's M3 proof and release/qualification claims remain distinct. | Inspect the exact current phase ledger and missing M3 acceptance rows; continue only the next authorized Core/conformance task. Do not implement product lifecycle in GM. |
+| Extension Foundation | main 78ac788a; #70 open on old base 65233d07; #75 Draft/open based on #70; #76 docs proposal open | #70 CI and package conformance succeeded on its head, but Docs Protocol failed before consumer qualification. Its log binds old Central snapshot 6621fe57 and rejects generation-3 cohort coordinates. #75 CI/package conformance succeeded but its Docs Protocol also failed; it depends on #70 acceptance. #76 is advisory documentation, not production SPI admission. | Compare current Central main 32647c31 with the failed snapshot and current validator schema. If the current policy genuinely supports the exact cohort, use the normal new PR synchronization/authorized workflow path and re-run the complete required gate. If not, continue only the existing authorized Central policy transition; do not edit local gates, waive admission or claim EF release. |
+| Live Module Updates | main 916a8236; #24 remains Draft/open on base aabc9a80 | #24 current described head is c6fa82b4; native 131/131 and packed 49/49 passed for the private TEST preparation; repository admission reports configured_not_qualified, not accepted production admission. Its producer dependency remains EF #70 → #75; do not merge against an unaccepted/pre-adoption artifact. | Preserve the completed TEST evidence. After EF #70/#75 are accepted, rebind to the exact accepted producer artifact, reconcile to current LMU main, rerun native/packed/admission/cleanup checks, then perform review, ordinary merge and resulting-main verification. |
+| Frontend | main plan still selects no renderer or production implementation | P0 renderer/UX comparison and one bounded live-customization surface are the next discriminator. | Research and qualify one real Host-owned surface; do not select a universal renderer or public SPI from a docs proposal. |
+| UI Foundation | main plan selects no UI framework/package implementation | Neutral interaction and first independent accessible fixture remain planned. | Qualify one reusable interaction in two independent Hosts; reuse a mature library if it fits. Do not create a renderer or generic plugin lifecycle. |
+| Coordination roadmap | PR #55 on branch docs/live-platform-integrated-roadmap-2026-12-04 | Documentation/Docs Protocol, Effect diagnostics, CodeQL and four language analyses passed on the current exact head; PR is open, not merged, and awaits its normal review/protection requirements. | Complete the required review path and merge only through normal protection; then verify resulting main. This merge does not itself implement GM/EF/LMU phases. |
+
+### 18.1 Confirmed blocker boundaries and parallel work
+
+- The EF Docs failure is an authorization-policy mismatch in the pinned Central snapshot, not a local Markdown error. The latest failed authorization log names the exact schema fields rejected. Do not weaken the consumer gate. First compare the current Central main to the snapshot used by the failed run; then re-run only through the repository's supported event/refresh mechanism.
+- EF #75 is dependent on the accepted producer from #70. Its source-level producer/consumer tests do not replace accepted-main artifact provenance or package admission.
+- LMU #24's native and packed TEST evidence is useful and should be retained; configured_not_qualified is not production admission. Rebase/rebind only after the exact EF producer is accepted.
+- GM M3 work is independent of EF's Docs authorization. Continue the next existing authorized M3/conformance task without importing plugin runtime or LMU lifecycle into Core.
+- Frontend renderer research and UI Foundation's neutral accessibility fixture can proceed independently of EF production admission. Their result does not imply a public plugin renderer.
+- The joined EF→GM→LMU→Host product E2E remains dependent on an actually accepted EF artifact and a selected Host; do not simulate those prerequisites and call the joined journey complete.
+
+### 18.2 No duplicate implementation streams
+
+There is already substantive open work in EF #70/#75, LMU #24 and EF #76. New work must extend or close these exact owner streams, not create parallel replacement PRs. GM has its own accepted M3 roadmap and authority record. Frontend/UI work must use their existing research plans. This coordination snapshot does not authorize rewriting another active branch or changing protected Central policy.
+
+### 18.3 Immediate next actions
+
+1. Refresh EF #70's required Docs Protocol authorization against the current Central main, preserving the exact cohort and security boundary. If current policy supports it, re-run the existing failed job using the normal supported trigger; otherwise identify the exact owner-controlled policy change and continue independent work.
+2. Once EF #70 is accepted and merged, reconcile EF #75 onto its resulting main, preserve its existing exact producer evidence, run package conformance, Docs Protocol, full CI and post-merge verification.
+3. Reconcile LMU #24 against the accepted EF75 artifact and current LMU main; preserve 131/131 and 49/49 historical TEST results and add fresh exact-head runs. Do not claim production admission from the current configured_not_qualified result.
+4. In parallel, inspect GM's exact M3 ledger and select its next authorized missing proof; keep the task inside Core's accepted scope.
+5. Frontend/UI owners independently complete their P0 discriminators and record the selected surface/interaction only after source and runtime evidence.
+6. After the owner prerequisites pass, run one joined Host journey and update this roadmap with actual evidence, not planned status.
+
+No independent subagent approval is claimed in this snapshot. The ten review lenses and workstream checks above are author-side critique; any required independent approval remains governed by the target repository's normal review rules.
