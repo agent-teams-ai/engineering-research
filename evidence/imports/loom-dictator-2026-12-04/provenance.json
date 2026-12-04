@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "subject": "Loom, Dictator, Telegram macOS and Agent Teams live customization",
+  "observationDate": "2026-12-04",
+  "origin": {
+    "kind": "owner-requested-session-research",
+    "filename": "Loom-Dictator-Agent-Teams-Research-2026-12-04.md",
+    "byteLength": 103041,
+    "sha256": "43c913ac5da0ab839b168ae164896f2b878ebcf0708b32c8ed94f1d20aea4b18"
+  },
+  "retainedOriginal": "original-report.md",
+  "canonicalDocument": "../../../docs/competitors/loom-dictator-live-customization-2026-12-04.md",
+  "transformation": "Preserve raw original bytes. Retain the complete original body after its first title line unchanged in the canonical dossier; add repository metadata, dossier title and a separate current owner handoff before it.",
+  "evidenceLimit": "Primary documents, source and upstream tests were inspected. No Telegram, Loom or Dictator execution or matched competitor benchmark was performed. The new Configure TEST witness remains pending at consolidation.",
+  "docsProtocol": {
+    "version": "0.6.2",
+    "creationPlanDigest": "sha256:f871abd72b83634b7c1e5136d9382beb6bfaded3a8cbf547c362b5b73f211530"
+  }
+}
