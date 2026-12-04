@@ -72,29 +72,36 @@ return of an uncertain claim to the pool. The owner-level question is whether
 unknown acceptance keeps its identity until reconciliation. A timeout or restart
 alone must not authorize duplicate effects or classify admitted work as skipped.
 
-**B. Acting authority is separate from provenance.** The author, forwarder,
-editor, trigger owner and acting principal blur into one identity. Examples:
-Paperclip runs low-trust Work with full grants; T3 Code injects forwarded team
-results; OpenClaw resolves senders by display name; in OpenHands a commit
-identity selects the acting user. The shared rule: these are separate recorded
-facts. Forwarding, summarizing, committing or editing a definition never widens
-the authority the work acts with.
+**B. Acting authority is separate from provenance.** The audits raise
+profile-specific questions about low-trust Work grants, forwarded team results,
+sender resolution and imported trigger definitions; they do not establish that
+every product collapses all identities. OpenHands retains organization
+management checks and requires an active service account in the same
+organization for the inspected run-as route. Corrected H-2 asks how the selected
+profile distinguishes editor, import provenance, delegated management,
+activating authority and acting principal within those controls. A commit
+identity alone is not an execution grant. Existing owners should qualify the
+applicable boundary before adding another binding mechanism; forwarding or
+editing provenance does not itself authorize a wider grant.
 
-**C. A grant never widens without current consent.** A one-time act becomes a
-standing or broader grant. Examples: an upgrade with added permissions; a
-device that enrols when its owner signs in; a worker that offers new surfaces;
-a restore that revives revoked authority; a UI extension activated without its
-reviewed digest; a provider's "allow always" picked by position. The shared
-question: widening needs current authority for exactly the new scope. The
-owning record must state the actual inspection and revocation guarantees;
-visible grant metadata alone does not prove provider-side revocation.
+**C. A grant never widens without current consent.** Candidate failure shapes
+include an upgrade adding permissions, a device enrolling at sign-in, a worker
+exposing new surfaces, a restore reviving revoked authority, an extension
+activating without its reviewed digest, or an "allow always" reply selected by
+position. Their evidence and applicability differ by audit; this list is not a
+finding that every inspected implementation permits these outcomes. The owning
+record should qualify whether its selected profile binds any wider grant to
+current authority for that scope and state the actual inspection and revocation
+guarantees. Visible grant metadata alone does not prove provider-side revocation.
 
-**D. Classified failure, scoped hold, governed resume.** Repeated failures with
-one cause surface one by one. Examples: an expired login, an exhausted
-allowance, an input too large, a stalled loop. Release is then either automatic
-or impossible. The shared rule: the runtime publishes a bounded, secret-free
-class; the Orchestrator holds at the right scope; release needs current
-authority and evidence and never retries an uncertain effect by itself.
+**D. Classified failure, scoped hold, governed resume.** Expired credentials,
+exhausted allowance, excessive input and stalled loops motivate a possible
+owner refinement for recurring failures. They do not establish a universal
+failure loop or an already implemented Runtime class and Orchestrator hold.
+Proposed ADR-0094 and open OD-004/OD-049 should decide whether the selected slice
+needs a bounded, secret-free class or scoped hold, reusing existing dispositions
+when sufficient. Any chosen resume policy needs current authority and evidence;
+it must not treat an uncertain effect as permission to retry it automatically.
 
 Themes E to H come from fewer audits and are narrower. E becomes relevant only
 for hosted or credential-mediating profiles. H is the same question from two

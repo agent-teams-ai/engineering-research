@@ -181,8 +181,10 @@ current owners, while these snapshots preserve the original comparison.
 2. **Typed answers validated before saving.** In per-call mode an edit cannot
    switch tools, and its arguments must match the tool schema before the answer
    is stored.
-3. **No overlap on supersession.** A cancelled run holds the thread until its
-   worker finalizes. This matches ADR-0091's single active operation.
+3. **Claim serialization in the inspected in-memory scheduler.** A cancelled
+   run retains the scheduler's thread claim until its worker finalizes. This is
+   evidence for local claim serialization, not a physical-stop guarantee for
+   external effects or qualification of ADR-0091 across deployment profiles.
 4. **Server-owned keys.** Reserved config keys are stripped from requests, and
    assistant and cron ids are stamped by the server. A deployment agent identity
    is kept separate from the user principal.
@@ -247,10 +249,12 @@ Each item says where it applies. Several are documented design choices.
 11. **Parallel handoff result loss (inferred).** The inspected string-target
     Swarm path can omit a competing handoff or an executed sibling's result.
     It does not establish loss in every multi-agent or `Send` composition.
-12. **Memory without provenance.** No origin on store items. Combined with the
-    procedural-memory pattern, a note the agent derived from untrusted input
-    can later load as system instructions. This is a documented usage pattern,
-    not a default.
+12. **Application-owned memory provenance.** The store envelope has no dedicated
+    origin field; an application can preserve provenance in the stored value.
+    A procedural-memory composition that discards that origin and later promotes
+    derived notes to system instructions needs profile-specific qualification.
+    The documented pattern does not establish that every store application loses
+    provenance or grants those notes instruction authority by default.
 13. **Stale embeddings and configured retention.** Field-vector upserts can
     leave vectors for fields removed from a replacement value. With sliding
     expiry enabled, sufficiently frequent reads extend retention. Expired rows
