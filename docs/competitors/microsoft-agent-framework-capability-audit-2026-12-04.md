@@ -131,7 +131,9 @@ composition can change every outcome below.
   ([ApprovalNotRequiredFunctionBypassingChatClient.cs](https://github.com/microsoft/agent-framework/blob/ceb98a7ac8b24d7a6ea24df255f1cfafbf710317/dotnet/src/Microsoft.Agents.AI/ChatClient/ApprovalNotRequiredFunctionBypassingChatClient.cs#L14-L41)).
   Python documents the opposite: "Changing a tool's `approval_mode` before resume
   does not revoke that recorded allowance"
-  ([_tools.py](https://github.com/microsoft/agent-framework/blob/ceb98a7ac8b24d7a6ea24df255f1cfafbf710317/python/packages/core/agent_framework/_tools.py#L2002-L2008)).
+  ([_tools.py](https://github.com/microsoft/agent-framework/blob/ceb98a7ac8b24d7a6ea24df255f1cfafbf710317/python/packages/core/agent_framework/_tools.py#L2002-L2010)).
+  This applies only to the recorded mixed-batch call; current function and
+  security middleware still apply. It is not a general policy-revocation bypass.
 - **Waiting time counts against the Python duration budget**
   (`elapsed += time() - paused_at`, [_tools.py](https://github.com/microsoft/agent-framework/blob/ceb98a7ac8b24d7a6ea24df255f1cfafbf710317/python/packages/core/agent_framework/_tools.py#L4975-L5018)).
 
@@ -251,9 +253,10 @@ Each item names its stack and condition. Several are documented choices.
    supplies the id. .NET throws.
 2. **Late answers after new input (Python graph)** may apply to moved-on state;
    only a warning is logged.
-3. **Implicit allowances survive tightening in Python**; .NET rejects them.
-4. **Python checkpoint save failure is silent**, so a later resume can repeat
-   effects since the last good checkpoint [inference].
+3. **Recorded mixed-batch allowances survive an approval-mode change in Python**;
+   .NET re-checks them. Python's current function and security middleware still apply.
+4. **Python checkpoint save failure is logged but non-fatal**, so a later resume
+   can repeat effects since the last good checkpoint [inference].
 5. **Checkpoint compatibility ignores code, prompts and tool policy**
    [inference].
 6. **Host values reach MCP servers by parameter name** when they travel in
@@ -313,12 +316,13 @@ acceptance evidence.
 
 <a id="maf-m-1"></a>
 
-**M-1. Any input change after the decision needs a new decision** (OD-032;
+**M-1. Changed approved canonical input needs a new decision** (OD-032;
 runtime counterpart ADR-0102). An approval covers the exact canonical input it
-was shown. A later change by a hook, repair or normalization step, a provider
-callback that returns updated input, or template re-evaluation needs a new
-request identity; the changed input never runs under the old decision. L-2
-covers reviewer edits only.
+was shown. If a hook, repair, normalization step, provider callback or template
+re-evaluation changes that canonical input, use a new request identity; the
+changed input never runs under the old decision. A representation change that
+preserves the approved canonical input does not itself require another approval.
+L-2 covers reviewer edits only.
 
 <a id="maf-m-3"></a>
 
@@ -340,10 +344,12 @@ later. T-13 covers only where host-tool egress goes.
 
 <a id="maf-m-5"></a>
 
-**M-5. Host context reaches a tool only by explicit grant** (OD-043 with runtime
-ADR-0101). A host-held value such as a credential, identity or tenant id reaches
-a tool only through a grant that names the value and the tool's current catalog
-digest. A matching parameter name in a server-declared schema never routes it.
+**M-5. Host context uses an explicit owner-controlled binding** (OD-043 with
+runtime ADR-0101). A credential, identity or tenant value reaches a tool only
+through the selected tool or connection's trusted binding and current authority.
+A matching parameter name in a server-declared schema never selects host-held
+data. Reuse the existing catalog-change and credential-binding contracts; this
+question does not prescribe a separate per-parameter grant mechanism.
 
 <a id="maf-m-7"></a>
 
@@ -356,10 +362,12 @@ verdicted form. O-7 covers redaction, not ordering.
 <a id="maf-m-8"></a>
 
 **M-8. Missing delegated consent is a typed pause** (OD-034 when its deferral
-lifts, with runtime ADR-0101 and ADR-0091). When a tool needs the acting
-principal's delegated grant and it is absent, the run yields a typed
-consent-required outcome addressed only to that principal; the remaining calls
-in that step do not run, and no token value enters agent context.
+lifts, with runtime ADR-0101 and ADR-0091). For a selected delegated-consent
+profile, a missing grant yields a typed consent-required outcome for the
+principal authorized to supply it and blocks calls that require that grant.
+The existing owner decides whether the selected step is indivisible or whether
+independent calls may continue; no new scheduler is implied. No token value
+enters agent context.
 
 <a id="maf-m-9"></a>
 
