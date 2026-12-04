@@ -1107,3 +1107,37 @@ name the Host and resolve the relevant Host decisions.
 Electron application is an acceptable temporary consuming Host, or name the
 intended new Web/Desktop Host and repository. No other lane should wait for
 that decision.
+
+### 25.11 Exact-head follow-up — 2026-12-04 20:18 Europe/Chisinau
+
+The roadmap update itself is now qualified on its exact current PR head
+`98e44d284a2640b14ffb00ac59045a3a07790b3d`:
+
+- Research Documentation [47395487046](https://github.com/agent-teams-ai/engineering-research/actions/runs/47395487046): SUCCESS.
+- Effect Diagnostics Qualification [47395487020](https://github.com/agent-teams-ai/engineering-research/actions/runs/47395487020): SUCCESS.
+- PR aggregate [47395474089](https://github.com/agent-teams-ai/engineering-research/actions/runs/47395474089): SUCCESS.
+
+The separate GM open issue [#266](https://github.com/agent-teams-ai/get-modular/issues/266)
+is now included in the implementation inventory. It records a historical
+Windows Node 26 failure in the retained legacy-provenance refusal control.
+The original job log confirms the test's outer Foundation CLI ran and
+returned a structured `UNEXPECTED_PROCESS_FAILURE` for
+`public-api-compatibility-execution`, instead of the expected
+`UNEXPECTED_FAILURE`; the qualification's normal 161 preceding tests passed.
+A later Windows Node 26 rollback run on a nearby commit passed, so this is an
+intermittent defect, not an established platform-wide failure. The missing
+failure artifact means the underlying nested process-start cause is not yet
+identified. Do not weaken the expected refusal or mark this historical exact
+main unqualified result as repaired without a new exact-main receipt.
+
+The EF #70 Docs Protocol log has also been narrowed: trusted authorization and
+trusted structural validation succeeded; portable package resolution/install
+succeeded; the qualification then failed at **“Verify portable native lock and
+producer qualification”** with
+`DOCS_GATE_POLICY_REJECTED: Producer invocation/eligibility must match one
+complete reviewed contract` (`0 !== 1`). This confirms a producer-policy
+contract mismatch, not a Markdown authoring error, package install failure or
+reason to bypass central governance. The Central #434/#508 cohort work remains
+separate owner-controlled work and must be accepted through its normal gates.
+
+No implementation completion is inferred from these diagnostic findings.
