@@ -185,8 +185,8 @@ gaps. They fit the existing themes and add none:
 | A | CR-7 | OD-053 with orchestrator ADR-0072 |
 | B | CR-2 | runtime communication boundaries |
 | C | CR-1, CR-3 | OD-032, OD-012 with OD-014 |
-| E | CR-2, CR-3, CR-4 | runtime communication boundaries; OD-012, OD-028 |
-| F | CR-4, CR-5, CR-6, CR-7 | OD-028, OD-053 |
+| E | CR-2, CR-3, CR-4 | runtime communication boundaries; OD-012, OD-052 |
+| F | CR-4, CR-5, CR-6, CR-7 | OD-052, OD-053 |
 
 OD-053 gains three questions (CR-5 to CR-7), all conditional on model-assisted
 memory or automatic extraction being admitted. Theme F, previously the thinnest

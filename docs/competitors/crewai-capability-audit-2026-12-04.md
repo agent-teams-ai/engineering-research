@@ -259,7 +259,7 @@ qualification.
 | Empty, default or classified reply as a grant (1) | OD-032 lists outcome kinds only; runtime ADR-0102 covers provider options | gap: CR-1 |
 | Peer card selects destination and payload (4) | runtime communication boundaries question 9 (identities, cancel) | gap: CR-2 |
 | Agent-recorded disclosure consent (5) | OD-012 human-only list; OD-014 export policy | gap: CR-3 |
-| Default providers for derived model calls (8) | OD-028 optional narrative; orchestrator ADR-0115 | gap: CR-4 |
+| Default providers for derived model calls (8) | OD-028 optional narrative (resolved); OD-052 egress; orchestrator ADR-0115 | gap: CR-4 |
 | Consolidation edits other entries (9) | OD-053 new writes and M-10 extraction | gap: CR-5 |
 | Store-level owner boundary for recall and reset (10) | OD-053 per-Agent scope, retrieval recheck | partial: CR-6 |
 | Rejected outputs extracted as memory (11) | OD-053 M-10 extraction; orchestrator ADR-0072 | partial: CR-7 |
@@ -298,7 +298,8 @@ automation but does not say who may create or widen one.
 
 <a id="crewai-cr-4"></a>
 
-**CR-4. Derived model calls name their provider binding** (OD-028, with OD-052).
+**CR-4. Derived model calls name their provider binding** (OD-052; OD-028
+is resolved by orchestrator ADR-0073 and supplies the compaction narrative case).
 Summary narratives, memory extraction and consolidation, retrieval query
 rewrites, plans and embeddings that the product requests each name a provider
 binding and credential generation and pass the egress checks of the content
@@ -353,7 +354,7 @@ only.
 | CR-1 | [OD-032](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-032-last-mile-side-effect-safety.md) |
 | CR-2 | runtime [communication boundaries](https://github.com/agent-teams-ai/agent-runtime/blob/main/docs/architecture/communication-boundaries.md) |
 | CR-3 | [OD-012](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-012-identity-authorization-tenant-isolation.md), with [OD-014](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-014-observability-and-opentelemetry.md) |
-| CR-4 | [OD-028](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-028-agent-context-lifecycle.md) |
+| CR-4 | [OD-052](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-052-source-trust-containment.md) |
 | CR-5, CR-6, CR-7 | [OD-053](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-053-agent-working-memory.md) |
 
 A route is a place to decide, not owner acceptance.
