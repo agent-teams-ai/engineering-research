@@ -3,7 +3,7 @@ id: research.competitors.gap-synthesis-2026-12-04
 type: research
 status: active
 owner: research/maintainers
-summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands and LangGraph findings: recurring themes, owner routes and a conditional review order."
+summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph and Microsoft Agent Framework findings: recurring themes, owner routes and a conditional review order."
 related:
   - research.competitors.openhands-2026-12-03
 ---
@@ -23,7 +23,8 @@ This page reads the four product-capability audits of 2026-12-03 together:
 [OpenHands](openhands-capability-audit-2026-12-03.md). It adds no new source
 evidence. It groups their 45 findings (P-1 to P-9, T-1 to T-17, O-1 to O-7,
 R-1 to R-3, H-1 to H-9); 44 have owner routes, while P-9 remains conditional
-and unrouted. The LangGraph addendum contributes eight more routed questions.
+and unrouted. The LangGraph addendum contributes eight more routed questions,
+and the Microsoft Agent Framework addendum eleven.
 The four original audits are read at the [retained research baseline](https://github.com/agent-teams-ai/engineering-research/tree/419d11c9bff9c31c6532c5909bc2516c0426550e/docs/competitors).
 The grouping and review order are judgments, not demonstrated product defects
 or instructions to implement every recommendation.
@@ -154,6 +155,24 @@ none:
 Themes A to D now recur in all five audits. OD-049 gains a fifth gap (L-3),
 and OD-032 gains two (L-1, L-2), leaving both with five routed questions.
 That count is a navigation aid; it does not determine severity or priority.
+
+### Microsoft Agent Framework addendum
+
+The [Microsoft Agent Framework audit](microsoft-agent-framework-capability-audit-2026-12-04.md)
+routes eleven more gaps. They fit the existing themes and add none:
+
+| Theme | MAF gaps | Owner records |
+| --- | --- | --- |
+| A | M-4, M-9 | ADR-0091 with ADR-0102; runtime communication boundaries with OD-033 |
+| B | M-5, M-7, M-10, M-11 | OD-043, OD-052, OD-053; ADR-0093 |
+| C | M-1, M-3, M-6, M-8 | OD-032, OD-034; ADR-0102 |
+| D | M-2, M-9 | ADR-0093 with ADR-0091; OD-033 |
+| E | M-5, M-6, M-8 | OD-043, OD-032, OD-034 with ADR-0101 and ADR-0098 |
+| F | M-10 | OD-053 |
+| G | M-2, M-11 | ADR-0093 |
+
+OD-032 gains three more questions (M-1, M-3, M-6). Theme G, previously routed
+only from the first four audits, recurs here through runtime ADR-0093.
 
 ## Implications and limits
 
