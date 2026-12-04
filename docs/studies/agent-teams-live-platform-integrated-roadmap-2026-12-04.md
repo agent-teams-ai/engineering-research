@@ -778,3 +778,19 @@ Current EF #70 delivery state:
 - merge: not ready.
 
 Do not continue EF #75 or LMU #24 to a production claim until #70 is reconciled with current main, all exact-head gates pass and the accepted producer artifact is identified. Independent GM M3 analysis and Frontend/UI P0 research remain separate lanes.
+
+
+## 22. Latest EF main #78 dependency refresh — 2026-12-04
+
+The current Extension Foundation main advanced to d0594cc50f2165fb8cb3c6a510159ce9e0191b41 through PR #78 after the #77 Docs reconciliation. #78 refreshed five existing dependency edges and their native pnpm lock resolutions, preserving direct declarations and the rest of the tracked graph.
+
+The EF #70 branch's reconciliation merge commit dcd180545f345a3d7f8641f7b4f9c554cb5e321d includes #77 (78ac788a) but not #78 (d0594cc5). The remaining conflict is specifically the dependency graph: pnpm-workspace.yaml overrides and pnpm-lock.yaml. The #70 branch also adds the EF package/workspace graph. Copying either lockfile wholesale would discard one side's required resolutions.
+
+Required next action:
+1. Start from current EF main d0594cc5 and integrate the EF #70 package manifests/workspace declarations and code, preserving the exact #78 overrides.
+2. Run the repository's pinned Node 26 and pnpm 11 toolchain to regenerate/reconcile the lockfile; no temporary resolution hints or weaker install modes.
+3. Verify every direct dependency and all five #78 transitive security refreshes remain represented, while the EF package importers and package graph are present.
+4. Run frozen install, complete native CI on Linux/macOS/Windows, package conformance, ordinary Docs Protocol, identity, CodeQL and any required source/admission checks on the exact new head.
+5. Re-inspect the diff and independent review, then update the existing #70 branch/PR through the normal workflow. Do not merge or advance #75 until this result passes.
+
+This session has no local checkout/network/package-manager execution path for the repository and the available GitHub API tools cannot run pnpm or dispatch a custom lockfile-generation job. The lockfile merge is therefore not claimed complete. Independent LMU, GM and UI research/qualification lanes remain available and must continue separately.
