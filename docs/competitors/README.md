@@ -23,6 +23,8 @@ Grouped by research purpose.
 - [Loom Dictator live customization 2026-12-04](loom-dictator-live-customization-2026-12-04.md) — Full pinned source comparison, integrated-versus-standalone cohort, eight conditional owner priorities and a bounded Configure TEST handoff; execution evidence remains pending.
 - [Waku Agent source audit — 2026-11-23](waku-agent-2026-11-23.md) — Pinned loop, graph, memory, inbox/approval/hosted analysis; current-versus-target scorecard, owner-specific ideas and risk cases.
 - [Multica targeted source audit — 2026-12-03](multica-targeted-source-audit-2026-12-03.md) — Pinned work lifecycle, agent runtime and extension audit; failure scenarios, coverage against current owner decisions and owner-routed gaps.
+- [OpenClaw product-capability source audit — 2026-12-03](openclaw-capability-audit-2026-12-03.md) — Pinned channel, execution and gateway source observations; trust-model limits, owner coverage and candidate refinements.
+- [T3 Code product-capability source audit — 2026-12-03](t3code-capability-audit-2026-12-03.md) — Pinned session control, provider runtime and remote-access audit; source findings, owner decision coverage and candidate refinements.
 - [Waku Agent second-pass source audit — 2026-11-23](waku-agent-second-pass-2026-11-23.md) — Dated exact-head CI and Docker evidence, defensive risk review and bounded owner follow-through; historical scores remain unchanged.
 
 ### Comparison and follow-up

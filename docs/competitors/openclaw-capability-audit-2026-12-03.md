@@ -1,0 +1,433 @@
+---
+id: research.competitors.openclaw-2026-12-03
+type: research
+status: active
+owner: research/maintainers
+summary: Pinned channel, execution and gateway source observations, trust-model limits and candidate refinements routed to existing owners, excluding earlier plugin research.
+related:
+  - research.studies.runtime-industry
+  - research.competitors.t3code-2026-12-03
+---
+
+# OpenClaw product-capability source audit — 2026-12-03
+
+## Scope and status
+
+**Subject.** [OpenClaw](https://github.com/openclaw/openclaw) `main` at
+[`48535381`](https://github.com/openclaw/openclaw/tree/485353819af52f29785bbbd964618bf8f56f217d)
+(commit 2026-12-03). OpenClaw is a personal assistant gateway: it connects
+chat channels (WhatsApp, Telegram, Slack, Discord and others) to agents, runs
+scheduled automation and sub-agents, and pairs companion device nodes.
+
+**Relation to earlier OpenClaw research.** Earlier studies cover the plugin
+manifest, registry, reload and turn handover
+([headless plugin study](../studies/headless-plugin-and-module-architecture-2026-11-30.md),
+[composition and scale evidence](../studies/composition-and-scale-evidence.md)),
+the single-operator trust model
+([runtime industry study](../studies/agent-runtime-industry-architecture-research.md)),
+and, in the orchestrator's harness research, queue steering, memory provenance
+and command-queue lanes. This audit does **not** revisit them. OpenClaw
+supports one operator or a mutually trusting team per gateway. Its pinned
+[security policy](https://github.com/openclaw/openclaw/blob/485353819af52f29785bbbd964618bf8f56f217d/SECURITY.md)
+treats authenticated Gateway callers, host/config access and authorized shell
+changes as trusted-operator authority; session routing is not per-user host
+authorization. Findings below distinguish that deliberate policy from source
+risks. They do not establish a bypass of the documented trust boundary.
+
+**Our side.** Orchestrator `origin/main`
+[`816c6d2`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/816c6d2),
+agent-runtime `origin/main`
+[`a845ed7a`](https://github.com/agent-teams-ai/agent-runtime/tree/a845ed7a).
+The original audit also names proposals in orchestrator #129, #130 and #131
+and runtime #279, including the routing of the
+[T3 Code audit](t3code-capability-audit-2026-12-03.md). Coverage below means
+decision or proposal coverage at those snapshots, not implementation, acceptance
+of an open proposal, or runtime-v3 production adoption. The follow-up review
+credits existing ownership and narrows the candidate refinements; it does not
+require all of them to be adopted.
+
+**Method.** Source reading only, in three dimensions: channels and inbound
+routing, automation and agent execution, and gateway, nodes and operational
+security. No OpenClaw build, script, test or binary was run, no service was
+contacted and no defect was exploited. Labels: **[S]** inspected source,
+**[D]** OpenClaw documentation claim, **[I]** inference or candidate scenario.
+A second source-reading pass checked key claims and counterevidence; it does
+not turn an inferred failure into an executed or verified defect.
+
+**Status.** Research input, not an owner decision. It adopts nothing, adds no
+release gate and changes no score.
+
+## Evidence and counterevidence
+
+OpenClaw paths are relative to the repository root at the pinned commit.
+
+### Channels and inbound routing
+
+- **Sender admission [S][D].** DM policies are disabled, open, allowlist or
+  pairing; an unknown sender under pairing gets a one-hour code and nothing is
+  processed until an owner approves (`docs/channels/pairing.md:20-35`;
+  `src/channels/message-access/sender-gates.ts:44-122`). Each sender identifier
+  carries a strength (verified, asserted, unverified, mutable) and a policy may
+  require a minimum (`src/channels/message-access/identifier-authentication.ts:1-48`).
+- **Trigger versus visibility [D].** Who may start a run is separate from what
+  enters the prompt; by default history, quotes and forwards from senders who
+  may not trigger the agent still reach it, labelled untrusted
+  (`docs/channels/groups.md:191-205`).
+- **Sessions [S].** The DM session scope defaults to one shared `main`
+  session; `per-peer` omits the channel from the key, and identity links match a
+  bare peer ID on every channel (`src/routing/session-key.ts:179-272`).
+- **Multi-agent rooms [S].** One root message gets up to 16 agents, 1–4 rounds
+  and 1–32 turns, reserved before launch. Later rounds see sibling replies as a
+  size-capped digest labelled "not instructions", an agent may pass with
+  `NO_REPLY`, and the exchange ends when all pass
+  (`src/auto-reply/group-thread.ts:26-197`). The budget lives in memory.
+- **Duplicates and uncertain sends [S].** Inbound dedupe holds a claim, then
+  commits or releases (`src/auto-reply/reply/inbound-dedupe.ts:12-110`). An
+  outbound send of unknown outcome is reconciled with the channel first; without
+  proof only a plain-text final reply is resent once, then the user gets an
+  uncertainty notice (`src/infra/outbound/delivery-queue-recovery-policy.ts:17-111`).
+- **Bot loops [S].** Bot-to-bot protection is an in-memory rate limit per bot
+  pair, 20 events per minute by default, subject to configuration and channel
+  gates (`src/channels/turn/bot-loop-protection.ts:20-34`;
+  `src/plugin-sdk/pair-loop-guard-runtime.ts:85-150`).
+
+### Automation and agent execution
+
+- **Cron [S][D].** One run per job at a time; a bounded, staggered catch-up of
+  missed jobs with agent work deferred after startup
+  (`src/cron/service/timer-constants.ts:17-21`). After a restart a recorded
+  terminal result is restored, and one retry happens only if delivery had not
+  started and the job's configuration revision is unchanged
+  (`src/cron/store/run-recovery.kernel.ts:212-226`).
+- **Unattended grants [S].** The standing-grant path binds a job and its
+  configuration revision to command, working directory and environment, and
+  rechecks current occurrence and host policy
+  (`src/agents/bash-tools.exec-cron-grant.ts:28-110`). An existing valid grant
+  is distinct from a request that still needs approval; this excerpt does not
+  establish that every unattended action needs a connected human.
+- **Sub-agents [S][D].** The defaults include depth 5, a five-child limit and
+  per-session concurrency. The same module also defines top-level concurrency
+  configuration (`src/config/agent-limits.ts:5-45`;
+  `docs/tools/subagents/operations.md:352`). These settings alone do not prove
+  an aggregate simultaneous descendant count or absence of every wider bound.
+- **Liveness and loops [D].** The tool-repeat guard compares name and
+  canonical arguments, not results. It warns on the third identical call and
+  blocks matching calls on the twentieth; a turn ends only when all calls in
+  that batch are blocked. Different calls, new input and declared repeatable
+  tools affect this heuristic (`docs/tools/loop-detection.md:16-43`).
+- **Compaction [S].** An eligible non-manual summary timeout can select a
+  deterministic fallback that commits a prepared cut without a new summary,
+  with a warning in this path
+  (`src/agents/embedded-agent-runner/compaction-session-execution.ts:568-602`;
+  `src/agents/compaction-summary-refusal.ts:98-114`). Other branches refuse or
+  retain degradation provenance. This excerpt does not prove that no caller,
+  persisted event or UI exposes a notice.
+- **Failover [D].** Auth-profile rotation, a model fallback chain and an
+  automatic retry of refused requests under an elevated access program are on by
+  default (`docs/concepts/model-failover.md:130-213`). Our compared runtime
+  contracts do not grant those automatic transitions; record the different
+  authority model without importing it.
+
+### Gateway, nodes and operations
+
+- **Exposure [S].** The gateway refuses to start on a non-loopback bind
+  without a secret, Tailscale exposure without a loopback bind, or a trusted
+  proxy without a proxy list (`src/gateway/server-runtime-config.ts:86-133`).
+- **Scopes [S][D].** Direct HTTP surfaces that opt into shared-secret
+  authorization receive trusted-operator defaults; declared scopes and role
+  ceilings use a different path (`src/gateway/http-auth-utils.ts:635-677`).
+  This is explicit operator-secret policy, not evidence that any authenticated
+  end-user or an unauthenticated request acquires that authority.
+- **Devices and nodes [D].** Device pairing and capability-surface approval
+  are separate; widening creates a pending request and queued work rechecks the
+  pairing identity and generation. Previously approved commands may remain
+  effective while widening waits. The docs also say already-started work may
+  finish (`docs/gateway/pairing.md:27-61,256-289`); revocation must not be read
+  as a proved instantaneous stop of every external effect.
+- **Configuration [D].** Invalid changes keep the last accepted configuration,
+  accidental clobbers are blocked, a verified last-good copy is kept, and the
+  saved revision is shown apart from the applied one
+  (`docs/gateway/configuration.md:122-156`).
+- **Posture audit [S][D].** `openclaw security audit` reports stable check IDs,
+  keeps suppressions visible, and `--fix` applies only safe repairs
+  (`docs/gateway/security/audit-checks.md:10-160`).
+- **Secrets [D].** A default-off egress proxy puts sentinels in eligible
+  Gateway-hosted exec environments and substitutes protected store values for
+  authorized HTTPS hosts. Other execution paths differ; store values are not
+  encrypted at rest. This documents one mediation path, not complete isolation
+  from a process with trusted host access
+  (`docs/gateway/secrets/secret-store-and-egress.md:16-24,47-66,100-130`).
+
+### Strengths worth studying
+
+These are source or documentation observations above, not qualified guarantees
+for our product or reasons to duplicate their architecture.
+
+1. A local turn budget for multi-agent rooms, labelled sibling output and an
+   explicit pass; useful input to an owner-selected conversation policy.
+2. Ranked sender-identifier strength and explicit account-link evidence.
+3. A typed reconciliation policy for sends of unknown outcome; its permitted
+   resend is a product policy, not proof that an earlier effect did not occur.
+4. Automation grants bound to a revision and operation context, with current
+   authority checks; useful for authorized unattended work.
+5. Enrollment separate from capability-surface authorization, with generation
+   rechecks; neither per-command human approval nor instant physical stop follows.
+6. Startup exposure checks and documented configuration/audit behavior with
+   visible suppressions; qualification would still need the selected profile.
+7. Optional credential mediation with an explicit execution-path scope.
+
+### Defects and risks
+
+The items below are source observations, documented trust tradeoffs and inferred
+risks; no executed defect or authorization-boundary bypass is claimed.
+
+1. **Mutable sender selectors [S][I].** Tool and elevated-mode policy includes
+   mutable-name selectors (`src/config/tools-by-sender.ts:153-166`;
+   `src/auto-reply/reply/reply-elevated.ts:186-215`). Such selectors need care if
+   identity-bearing authorization is intended. The audit warns about them;
+   this review does not demonstrate an unauthorized transition or a bypass.
+2. **Elevated-mode default needs precise documentation [S][I].** The inspected
+   enablement expression is default-on unless explicitly disabled
+   (`reply-elevated.ts:232-237`), while the cited prose describes explicit
+   enablement. The allowlist and other applicable policy still gate execution;
+   default enablement alone does not prove granted host access.
+3. **Shared DM context is a trust-policy choice [S][D][I].** The default `main`
+   session is shared, while narrower session keys and identity links have
+   different scopes (`src/routing/session-key.ts:179-272`). This can conflict
+   with a consumer's expected conversation privacy, but the documented gateway
+   model does not promise mutually untrusted-user isolation. Cross-channel
+   identity-link collisions are a mapping scenario to qualify, not an observed
+   disclosure in this review.
+4. **Rate protection is not a total causal-work budget [S][I].** The bot-pair
+   guard retains an in-memory event window. That mechanism alone does not prove
+   a total bound across time or restart; neither does it prove a real exchange
+   continues indefinitely when other policies, replies or limits intervene.
+5. **Summaryless compaction needs observable meaning [S][I].** The inspected
+   timeout branch can commit a deterministic cut without a new summary. The
+   refusal-floor path separately records degradation. Whether every consumer
+   sees adequate compaction information requires wider contract qualification;
+   loss of a particular instruction and global absence of notice are unproven.
+6. **Admission retirement and native cleanup differ [S][I].** The cancellation
+   path returns separate `drained` and `forceCleared` facts and notes that fenced
+   admission may retire while the exact native attachment still owns cleanup
+   (`src/agents/embedded-agent-runner/runs.ts:768-790`). This is useful evidence
+   for keeping physical completion separate from authority fencing. It does
+   not by itself establish unsafe overlapping authority or a lost cleanup owner.
+7. **Per-lineage limits do not establish aggregate occupancy [S][D][I].** The
+   depth and child defaults are not evidence of thousands of simultaneously
+   active descendants. The module also defines top-level concurrency settings;
+   tracing all scheduler/capacity paths would be needed to characterize an
+   overall bound. Our existing capacity and custody owners remain the first fit.
+8. **Operator-secret defaults require the stated deployment model [S][D].**
+   The shared-secret HTTP branch explicitly grants trusted-operator defaults;
+   the other path applies declared-scope and role constraints. This is a
+   documented policy choice. It does not show that every SSO user becomes an
+   owner; a product requiring distinct principals must qualify its actual
+   authentication and authorization mapping.
+9. **Custom redaction composition is policy-sensitive [S][I].** In the
+   inspected resolver, a valid nonempty custom list need not include every
+   built-in pattern; malformed entries cause defaults to be retained, and the
+   AWS matcher is always added (`src/logging/redact.ts:231-277`). This supports
+   reviewing the effective policy, not a claim that every log, bundle and
+   telemetry path was traced or that a credential was disclosed.
+10. **Device surfaces use different privacy policies [S][I].** `sms.search`
+    is in an explicit high-risk list while several other personal-data reads
+    occur in platform defaults (`src/gateway/node-command-policy.ts:59-136`).
+    Availability still depends on enrollment, advertised surface, normal command
+    policy and platform permissions. Different defaults invite product review;
+    they do not prove a missing authorization boundary.
+11. **Backup export has an intentional secret-bearing mode [S][D][I].** The
+    manual Git-backup path warns when push is requested without secret
+    exclusion (`src/commands/backup-git.ts:143-145`); the docs describe retained
+    credential rows and require an appropriate private destination
+    (`docs/cli/backup.md:565-600`). This is an operator-selected disclosure risk,
+    not evidence of an unauthorized upload or a universal backup policy.
+12. **Restore needs current-authority reconciliation [D][I].** The docs warn
+    that approvals and delivery state roll back, list credential/device records
+    in backup scope, and require a separate offline activation step
+    (`docs/cli/backup.md:347-365,565-600`). They do not establish that a revoked
+    device actually regains access. Treat that as a recovery scenario to qualify
+    against the current owners and authority state.
+13. **Suppression changes follow host authority [D][I].** Suppression edits by
+    agent-run shell commands follow ordinary exec policy; the docs preserve
+    suppressed findings and a visible filtering indicator
+    (`docs/cli/security.md:95-118`). Trusted host/config write authority is
+    explicit in the security model. Our governance requirements may be narrower,
+    but a new human approval for every edit is not established by this evidence.
+
+### Coverage against our current owner decisions
+
+This table separates existing contract ownership from candidate refinements.
+“Specified” and “proposed” are document states, not production readiness. A
+search that found no explicit scenario does not prove that a capability is absent.
+
+| OpenClaw capability | Our current owner position | Candidate follow-up |
+| --- | --- | --- |
+| Unknown-sender pairing and allowlists | ADR-0074 and OD-034 defer connectors; proposed OD-052 governs provenance, current authority and optional containment | deferred; qualify a selected connector |
+| Routing to one agent; conversation audience | Orchestrator ADR-0101 rosters and Agent Communication specify audience ownership | decision coverage; no comparative implementation claim |
+| Inbound dedupe; acknowledgement versus admission | ADR-0074, OD-049 and runtime ADR-0006/0091 specify relevant boundaries | decision/proposal coverage |
+| Uncertain outbound sends and successor orientation | OD-032 and proposed OD-013 refine reconciliation; accepted ADR-0073 resolves OD-028 | existing ownership and proposal coverage |
+| Provenance and authority narrowing | Proposed OD-052 retains origin and reauthorizes delivery | proposal coverage |
+| Several agents in one conversation; causal work | ADR-0101 coordinator, OD-026 attention and OD-033 work graph | O-1: selected budget/addressing refinement |
+| Sender identity strength, link proof and absent scope data | Proposed Identity Registry and OD-012 own linking and authority | O-2: connector mapping/qualification |
+| Unattended trigger-originated Work | OD-049 separates trigger occurrence from Work; OD-032 and governance own durable grants | O-3: missing-authority disposition |
+| Enrollment and capability surfaces | OD-038 and OD-004 own worker admission and dispatch eligibility | O-4: widening and generation scenarios |
+| Restored enrollment and credentials | OD-029, OD-038 and current authorization/credential owners | O-5: recovery revalidation scenario |
+| Runtime posture audit and suppressions | OD-021 `host doctor` and OD-039 attestations | O-6: optional existing diagnostic surface |
+| Redaction and diagnostic destinations | OD-014 specifies testable redaction | O-7: selected export-policy refinement |
+| Saved versus applied configuration revision | ADR-0063 supplies a run policy snapshot | O-7 note; justify separately if needed |
+| Repeated tools and semantic progress | Runtime ADR-0092 already allows a provider-specific semantic inactivity budget | R-1: optional outcome-aware qualification |
+| Native compaction observations | Accepted ADR-0073 resolves OD-028; runtime ADR-0091 preserves uncertain attribution | R-2: optional provider observation detail |
+| Mediated credential use | Runtime ADR-0001 specifies exact Runtime Security egress and Provider Access generations; ADR-0090 specifies a scoped broker | R-3: qualify optional tool-credential mediation |
+| Session fencing versus physical cleanup | Runtime ADR-0006/0091, process custody and capacity contracts distinguish unresolved outcomes | existing decision coverage; qualification still separate |
+| Sub-agent fan-out and resource use | OD-033, existing runtime capacity/custody and proposed ADR-0098 | already owned; no additional supervisor implied |
+| Automatic model/profile fallback or refusal escalation | Compared runtime ADR-0006, ADR-0010 and ADR-0090 do not grant these transitions | deliberately different; do not adopt from analogy |
+
+## Implications and limits
+
+### Orchestrator
+
+The following are owner-routed questions and acceptance scenarios. Prefer a
+small addition to an existing policy or contract when it resolves an actual
+product need; this audit does not mandate ten new mechanisms.
+
+**O-1. Several Agents in one conversation** (Agent Communication with Agent
+Attention; OD-026, ADR-0101 and OD-033). Decide how a selected conversation
+policy addresses Agents and records a pass/no-reply outcome. Where amplification
+is a product risk, bind a bounded work budget to existing message/Work causation
+and reserve it within the owning consistency boundary. Restart must not erase an
+already-used reservation. Reuse existing identities and keyed handoffs; do not
+require a new causal-root registry, a universal field on every historical
+message or an atomic transaction across owners. Rate limits can remain enough
+for a simpler supported mode.
+
+**O-2. External sender identity strength** (Identity Registry with OD-012;
+OD-034 and ADR-0074). For a selected connector, retain the installation/account
+namespace, stable native identity where available, transport authentication
+strength and link evidence. Mutable display names alone do not establish a new
+principal or widen its authority. Missing authorization evidence must not invent
+broader authority; a shared credential has exactly the policy-bound authority
+of its authenticated principal. This refines the existing identity/governance
+owners rather than introducing another identity registry.
+
+**O-3. Missing authority in unattended Work** (OD-049 with OD-032). Existing
+valid grants can authorize automation without a human at every action. If an
+operation needs authority that is absent, the owning policy may wait with a
+bounded expiry or refuse it. Distinguish a trigger occurrence that never created
+Work from an already-created Work/Run with known or uncertain effects; the
+latter is not retroactively “skipped.” Reusable authorization remains bound to
+its actual operation, scope, revision and validity, with owner-policy
+revalidation after relevant changes, not indiscriminate invalidation after any
+edit.
+
+**O-4. Worker capability widening** (OD-038 with OD-004). Enrollment alone
+must not silently authorize a newly offered surface. Compare declared surfaces
+with the current approved capability scope and revalidate relevant enrollment
+and dispatch generations. Existing policy may authorize a class of changes or
+require a new decision for a widening. Keep previous valid capabilities usable
+where allowed; do not require a separate human approval for every offered tool
+or infer physical completion from revocation alone.
+
+**O-5. Authority after restore** (OD-029 with OD-038 and current credential
+owners). Reconcile restored enrollment/grant state against current authority
+before use. Reuse existing revocation/generation and recovery records; refuse
+or retain uncertainty when current authority cannot be established. An external
+epoch store is one possible implementation only if existing ownership cannot
+satisfy the selected recovery scenario, not a mandatory global service or a
+cross-owner atomic restore transaction.
+
+**O-6. Runtime posture observations** (OD-021 `host doctor`, with OD-039).
+If needed, extend the existing read-only diagnostic surface with stable check
+identities, scope/provenance and visible suppressions. Suppression changes must
+have current authority under existing governance; policy may delegate bounded
+machine actions. A diagnostic finding or agent suggestion does not authorize
+repair. Any repair mode remains explicit and scoped; a new audit subsystem or
+human approval for every suppression is not implied.
+
+**O-7. Redaction and diagnostic export** (OD-014). A selected disclosure policy
+should make its effective redaction rules and destination visible, prevent
+configuration from silently weakening required protection, and authorize the
+actual data scope and destination. Existing grants may cover recurring exports;
+a fresh human consent per upload is not universal. An intentionally different
+profile must be explicit and authorized, and redaction is not proof that all
+sensitive information was removed. Exposing saved versus applied configuration
+revision is a separate low-priority usability question, not a new service.
+
+### Agent runtime
+
+**R-1. Outcome-aware repetition evidence** (ADR-0092). Identical tool arguments
+can be useful polling or repeated work with new results; identity alone is not
+proof of a stall. If an exact provider profile can qualify repetition without
+new relevant results or other progress, feed that evidence into the existing
+provider-specific semantic inactivity budget. The silence budget is not a
+substitute while tools are active. Polling exceptions must not convert stale
+results or heartbeats into semantic progress. Keep this optional and bounded,
+with an honest unknown when evidence is insufficient; no new global registry or
+automatic retry authority follows.
+
+**R-2. Native compaction observations** (runtime observation owner, consumed by
+Agent Context under accepted ADR-0073, which resolves OD-028). A provider's
+compaction signal can become an attributed observation with provider-reported
+mode/grade and explicit unknowns. A summary or a grade does not prove that a
+particular constraint survived or was lost. A profile that cannot observe the
+event says so; unresolved session/turn attribution stays unknown under
+ADR-0091. This is an optional contract refinement, not a new context subsystem
+or permission to replay work, switch provider or fabricate missing content.
+
+**R-3. Optional tool-credential mediation** (ADR-0001 credential custody and
+Runtime Security egress, with the Orchestrator's current grants). The existing
+contracts already specify exact egress authority and credential generations;
+ADR-0090 describes a scoped provider broker. A tool profile may additionally
+qualify placeholder substitution through those owners. Host/scheme matching
+alone is insufficient: final-dispatch/redirect authority, credential storage,
+other execution paths and observable responses must fit the declared boundary.
+A placeholder in an environment is not proof of complete unreadability under
+ordinary same-user host access. Rotation must not silently rebind an old grant
+to a new credential generation. An unqualified capability is reported
+unavailable, and an operation requiring its guarantee is refused. This proposes
+neither a universal proxy nor instantaneous revocation of external effects.
+
+### Routing (2026-12-04)
+
+| Gap | Routed to |
+| --- | --- |
+| O-1 | OD-026 ([agent-teams-orchestrator#131](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/131)) |
+| O-2 | OD-012 (#131) |
+| O-3 | OD-049 (#131) |
+| O-4 | OD-038 (#131) |
+| O-5 | OD-029 (#131) |
+| O-6 | OD-021 (#131) |
+| O-7 | OD-014 (#131) |
+| R-1 | runtime ADR-0092 ([agent-runtime#279](https://github.com/agent-teams-ai/agent-runtime/pull/279)) |
+| R-2, R-3 | new runtime ADR-0100 and ADR-0101 (#279) |
+
+### Limits
+
+- Source reading at one pinned OpenClaw commit; no behavior, defect, exposure or
+  exploit was reproduced. Source observations, documentation and inferences
+  remain separate even after a second reading.
+- OpenClaw explicitly trusts one operator or a mutually trusting team, with
+  host/config write authority inside that boundary. Defaults may be unsuitable
+  for another product without being breaches of OpenClaw's stated policy.
+- Coverage began with keyword search and reads of matching owner documents;
+  some are in Russian. Absence from those hits is not a complete absence proof.
+- Proposed follow-through in orchestrator #131 and runtime #279 remains subject
+  to owner acceptance and separate implementation/qualification. The audit does
+  not claim those proposals are adopted or production-ready.
+
+## Sources
+
+- OpenClaw at
+  [`48535381`](https://github.com/openclaw/openclaw/tree/485353819af52f29785bbbd964618bf8f56f217d):
+  `docs/channels/`, `docs/concepts/`, `docs/automation/`, `docs/tools/`,
+  `docs/gateway/`, `docs/nodes/`, `docs/cli/`, and the source paths cited above
+  under `src/`.
+- Orchestrator at
+  [`816c6d2`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/816c6d2)
+  and the named #129–#131 proposal snapshots; agent runtime at
+  [`a845ed7a`](https://github.com/agent-teams-ai/agent-runtime/tree/a845ed7a)
+  and the named #279 proposal snapshot.
+- The pinned OpenClaw `SECURITY.md`, especially Deployment Assumptions,
+  One-User Trust Model and Gateway and Node Trust Concept, is counterevidence
+  for claims that deliberate operator powers are authorization defects.
+- Earlier OpenClaw research in this repository, linked under scope.
