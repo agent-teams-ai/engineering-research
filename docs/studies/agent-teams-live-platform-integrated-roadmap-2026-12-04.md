@@ -1255,3 +1255,55 @@ discriminator (one bounded built-in formatter/preview surface). The former is
 product UI/SDK qualification; this OD-043 journey is the first proposed
 extension contribution in the Orchestrator Control Host. Neither authorizes a
 public extension SPI, arbitrary third-party code, or a new renderer.
+
+### 25.15 Measurable product E2E progress — 2026-12-04
+
+Do not average subjective component maturity percentages into a platform
+readiness claim. Measure the target first full product journey with nine
+equal-weight gates. A gate counts as complete only when the exact accepted
+artifact and resulting source are exercised in the real product Host; a green
+unit test, TEST Host, documentation statement or workflow wrapper alone is
+not a product pass.
+
+| # | Product acceptance gate | Current evidence | Score |
+|---|---|---|---:|
+| 1 | EF admits one exact immutable plugin artifact under the accepted central Docs Protocol contract. | EF #70 package conformance and signed artifact proof pass, but exact-head Docs Protocol fails on producer eligibility/cohort contract. | 0/1 |
+| 2 | GM composes that exact artifact and its dependencies into the selected product Host. | GM core/assembly implementation and main CI pass; no accepted EF artifact is consumed by a product Host. The dedicated M3 same-generated-archive workflow is manual-only (`workflow_dispatch`) and no run was found. | 0/1 |
+| 3 | The product Host owns durable installation, identity, authority and operation state. | Orchestrator Control Host adoption remains a reserved proposal in open OD-043; no Control Host app or admitted O3/O4 installation/head/attempt store exists. | 0/1 |
+| 4 | A user-visible or supported headless contribution executes through that Host with only Host-granted capabilities. | Configure and Agent Context evidence remain TEST/reference-level; no admitted product contribution exists. | 0/1 |
+| 5 | LMU changes A → B for new work while already admitted A work remains coherent. | LMU native 131/131 and packed 49/49 are TEST-level; PR #24 admission remains `configured_not_qualified` and is not bound to the accepted EF artifact. | 0/1 |
+| 6 | Disable/remove, restart and recovery reconcile without resurrecting the contribution or losing valid work. | Lifecycle/recovery tests exist in bounded test consumers; no durable product Host lifecycle is admitted. | 0/1 |
+| 7 | AI can discover, create, validate, preview, apply and repair the same immutable candidate under current Host authority. | Configure demonstrates only a bounded TEST authoring reference; durable product authoring and the full lifecycle are absent. | 0/1 |
+| 8 | Product/Host updates preserve permitted user customization without overwriting user-owned state. | Architecture and migration rules are documented; no real product upgrade/persistence E2E. | 0/1 |
+| 9 | A second independently wired supported client consumes the same artifact/contract without private imports. | Frontend and UI Foundation remain research-only; no two-product Host acceptance. | 0/1 |
+
+**Measured first-product-E2E completion: 0/9 = 0%.** This is not a claim that
+the foundations are empty: GM, EF and LMU contain substantial implemented
+mechanisms and successful test evidence. It means none of the nine gates has
+yet passed as the complete, joined product journey. Report foundation
+qualification separately from product integration; never convert TEST evidence
+into a fractional product pass.
+
+#### Foundation evidence (not included in the 0/9 product score)
+
+- **GM:** main commit `f1d30069e52af5ab832a8d84137615e3ad254e2f`; main CI
+  [47101438207](https://github.com/agent-teams-ai/get-modular/actions/runs/47101438207)
+  and release-version [47101437873](https://github.com/agent-teams-ai/get-modular/actions/runs/47101437873)
+  succeeded. The dedicated M3 generated-archive matrix is a separate manual
+  workflow, not covered by that CI result; no run was found in the repository's
+  Actions history. GM #269 is an independent test-only diagnostic PR, not an
+  M3 product integration.
+- **EF:** #70 exact head `18b283adad0faa89b2ecb63b26989284c7b68acc`;
+  package conformance and CI succeeded, Docs Protocol failed as recorded above.
+  One accepted central cohort and exact artifact remain outstanding.
+- **LMU:** #24 exact head `971a2b4f5c80a0914b07e9118511b6dbc9bccffb`;
+  native and packed TEST suites pass, admission is still
+  `configured_not_qualified`.
+- **Host / Frontend / UI / AI:** the owner-selected Frontend repository is
+  research-only; Orchestrator OD-043 is still OPEN. The legacy Desktop is a
+  behavioral reference, not the new product source baseline. No production
+  authoring or UI contribution claim is admitted.
+
+Recalculate only when an exact gate changes state and cite the exact commit,
+artifact, run and Host evidence. Keep the 0/9 score even when isolated component
+checks improve; it changes only after a real product gate passes.
