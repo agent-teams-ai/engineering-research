@@ -1413,3 +1413,34 @@ The PR description has been corrected to the exact current state:
 Do not convert the successful admission workflow wrapper into a qualification
 claim. The exact accepted EF producer must exist first; then LMU must rebind,
 rerun and produce a new accepted admission receipt on the resulting source.
+
+### 25.18 Current coordination state — 2026-12-04 20:40 Europe/Chisinau
+
+This is the newest point-in-time coordination snapshot. Earlier dated
+checkpoints remain historical and must not be read as current state.
+
+| Lane | Exact current source | Verified state | Next action / gate |
+|---|---|---|---|
+| Engineering Research #55 | PR head `a9d6f6eba1b6219e04fb516f85c4247b92325518`, base `505c49828dab172e5e4b2719b8d5d00eec3f8f9a`, open/non-Draft/mergeable. | Research Documentation [47401792535](https://github.com/agent-teams-ai/engineering-research/actions/runs/47401792535), Effect Diagnostics Qualification [47401792664](https://github.com/agent-teams-ai/engineering-research/actions/runs/47401792664) and PR aggregate [47401781681](https://github.com/agent-teams-ai/engineering-research/actions/runs/47401781681) all SUCCESS on this exact head. No independent APPROVED review or inline thread exists. The `main-maintainer` team review is requested; that team has only the owner as its member. | Keep the PR ready and do not self-approve or merge. The remaining gate is the owner's independent review/approval under the configured governance policy. |
+| Get Modular #269 | PR head `e12e7fef206a21423c79ba15bd0ca457950ab055`, base main `f1d30069e52af5ab832a8d84137615e3ad254e2f`, open/Draft. | The change is test-only: the existing legacy provenance refusal now retains sanitized bounded evidence on assertion failure and rethrows the original assertion; a dedicated regression proves the evidence is retained before rethrow. Commit identity and PR-specific qualification pass. Full CI [47399564168](https://github.com/agent-teams-ai/get-modular/actions/runs/47399564168) is still queued with multiple jobs running/queued; no full CI result is claimed. | Wait for exact-head CI. Inspect any terminal failures; retry only a failed job when the log establishes a transient runner/process-start failure. Keep Draft until all exact-head checks pass and independent review is obtained. This PR does not implement M3 cold recovery or product integration. |
+| Get Modular M3 | Main `f1d30069e52af5ab832a8d84137615e3ad254e2f`. | Main CI and release-version workflows pass. The dedicated `.github/workflows/m3-runtime-matrix.yml` is manual-only and explicitly disclaims a complete qualification claim; no run for current main was found in the inspected Actions history. | Continue the owner roadmap's cold recovery, retained-archive custody, generated-only closure and full same-archive runtime proof. Do not treat ordinary CI or #269 as M3 acceptance. The connected GitHub action surface here exposes read-only workflow inspection and rerun operations, not workflow dispatch. |
+| Extension Foundation #70/#75 | #70 head `18b283adad0faa89b2ecb63b26989284c7b68acc`; #75 head `04f44f822944d35f2f42cc3479bab0eaa4606c85`. | #70 Package conformance and CI pass; Docs Protocol fails with `DOCS_GATE_POLICY_REJECTED` because producer invocation/eligibility does not match one complete reviewed central contract. #75 remains Draft and stacked behind #70. Central #434 and #508 remain Draft on main `07b28fdc6e799094a95e5c8312fcde05a67f3afe`. | Preserve the exact package tuple and trusted validator. The Central cohort/controller transitions are owner-controlled; do not edit or bypass those PRs. After one accepted full cohort exists, reconcile #70, rerun Docs Protocol, then qualify #75 on resulting main. |
+| LMU #24 | Head `15bb7b48fe0b2eb4a1707cba984c885d38404d53`, open/Draft. | Native 131/131 and packed 49/49 pass. The successful repository-admission workflow emits `configured_not_qualified`, `acceptedProducer=false`, `missing_accepted_producer`, `runtimeQualified=false`. No independent APPROVED review is present. | Do not promote TEST evidence. Rebind to the exact accepted EF #70/#75 artifact only after the upstream producer is accepted; rerun authority, custody, cleanup and resulting-main evidence. |
+| Frontend #5 / UI Foundation #3 | Frontend #5 head `b8baec0182039b8cbab55ac743d429ea7d28b80e`; UI Foundation #3 head `ee61153148b7e47fc4e2bced6a57a9fa1dfc4a19`. | Both are research-only. Frontend has no product screen/renderer; UI Foundation has no production component package. | Keep framework and public SPI choices open. First product Host contribution remains gated by the owner decisions in Orchestrator OD-042/OD-043. |
+| Orchestrator OD-043 | Orchestrator main `b3fdfd62492e8b0256dcdbc2a110dffbaf2281fb`; OD-043 remains OPEN. | The reserved first extension scenario is the read-only sandbox-manifest inspection summary, owned semantically by Agent Context and hosted in the catalogued Control Host. Orchestrator main has the feature-owned manifest API/storage, but not the durable Host installation/head/attempt store or admitted contribution contract. | Do not implement a guessed public SPI. The Orchestrator owner must admit the bounded contribution and select the actual O3/O4 Host persistence/CAS scope before production implementation. Independent GM/EF/LMU and documentation work continues. |
+
+#### Progress measurement
+
+The first joined product journey remains **0/9 gates (0%)**. This is a
+strict end-to-end measure, not an estimate of codebase maturity. Component
+evidence remains separately recorded: GM's existing package/consumer tests,
+EF's package conformance, LMU's native/packed TEST suites and Configure's
+bounded TEST Host proof are meaningful, but none substitutes for a joined
+product Host install → authorize → compose → execute → update while work is
+in flight → restart/retain → disable/recover journey.
+
+Do not raise the score for documentation, a green package workflow, a test
+fixture, a successful wrapper around an unqualified admission result, or a
+Draft PR. Change a gate only when the same exact product-owned Host evidence
+proves its complete acceptance condition. Record the source SHA, immutable
+artifact identity, run, runtime/Host, positive result and negative controls.
