@@ -188,10 +188,12 @@ gaps. They fit the existing themes and add none:
 | E | CR-2, CR-3, CR-4 | runtime communication boundaries; OD-012, OD-052 |
 | F | CR-4, CR-5, CR-6, CR-7 | OD-052, OD-053 |
 
-OD-053 gains three questions (CR-5 to CR-7), all conditional on model-assisted
-memory or automatic extraction being admitted. Theme F, previously the thinnest
-recurring theme, now recurs through memory consolidation, store-level owner
-boundaries and derived model calls.
+OD-053 gains three questions (CR-5 to CR-7). CR-6 is a baseline owner-boundary
+qualification for any admitted working-memory store; CR-5 applies only if
+model-assisted consolidation is admitted, and CR-7 only if automatic extraction
+is admitted. Theme F, previously the thinnest recurring theme, now recurs
+through memory consolidation, store-level owner boundaries and derived model
+calls.
 
 ## Implications and limits
 
