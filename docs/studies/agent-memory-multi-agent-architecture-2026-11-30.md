@@ -8,6 +8,16 @@ summary: Source-pinned decision research for shared, continuously updated memory
 
 # Agent Memory for Multi-Agent Systems — 2026-11-30
 
+## Owner direction, 2026-12-05
+
+Plan memory as a separate, universal, independently reusable SDK/library. Its
+repository, name, API, engine, storage and deployment remain open. This owner
+clarification does not adopt a candidate, authorize implementation, or change
+the dated evidence and research recommendations below. The
+[always-on questions](always-on-agents-open-questions-2026-12-05.md#questions-to-revisit)
+retain consumer-independence, continuity and lifecycle questions for later work.
+The new follow-up is automated AI-assisted research for critical owner review.
+
 ## Executive decision
 
 **Do not select a final memory architecture yet.** For the next research phase, compare four profiles:
