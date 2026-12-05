@@ -3,7 +3,7 @@ id: research.competitors.gap-synthesis-2026-12-04
 type: research
 status: active
 owner: research/maintainers
-summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph, Microsoft Agent Framework, CrewAI and Dify findings: recurring themes, owner routes and a conditional review order."
+summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph, Microsoft Agent Framework, CrewAI, Dify and Mastra findings: recurring themes, owner routes and a conditional review order."
 related:
   - research.competitors.openhands-2026-12-03
 ---
@@ -25,7 +25,7 @@ evidence. It groups their 45 findings (P-1 to P-9, T-1 to T-17, O-1 to O-7,
 R-1 to R-3, H-1 to H-9); 44 have owner routes, while P-9 remains conditional
 and unrouted. The LangGraph addendum contributes eight more routed questions,
 the Microsoft Agent Framework addendum eleven, the CrewAI addendum seven,
-and the Dify addendum six. These additions retain the original finding counts
+the Dify addendum six, and the Mastra addendum five. These additions retain the original finding counts
 and dated theme comparisons rather than turning recurrence into a severity score.
 The four original audits are read at the [retained research baseline](https://github.com/agent-teams-ai/engineering-research/tree/419d11c9bff9c31c6532c5909bc2516c0426550e/docs/competitors).
 The grouping and review order are judgments, not demonstrated product defects
@@ -137,7 +137,7 @@ These gaps have a single source. They stay with their owner without a theme:
 | [OD-004](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-004-runtime-capability-ports.md), [OD-006](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-006-initial-aggregate-boundaries.md), [OD-013](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-013-partial-failure-and-compensation.md), [OD-014](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-014-observability-and-opentelemetry.md), [OD-021](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-021-local-supervisor-lifecycle-and-distribution.md), [OD-024](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-024-usage-accounting-boundaries-and-exact-quantities.md), [OD-029](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-029-data-retention-and-erasure-policy.md), [OD-042](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-042-frontend-extension-contribution-model.md), [OD-043](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md), [OD-050](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-050-execution-directory-allocation-envelope-and-release.md), [OD-051](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-051-turn-revert-semantics.md), [OD-053](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-053-agent-working-memory.md), [OD-055](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions/OD-055-plan-first-execution.md) | open | one each: P-4, P-7, T-12, O-7, O-6, P-1, O-5, H-5, P-8, T-6, T-7, P-5, T-5 |
 | [ADR-0093](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0093-interactive-steering-into-an-active-turn.md), [ADR-0094](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0094-published-person-actionable-failure-classification.md) | proposed | P-6, T-3; P-4, T-9, T-10 |
 | [ADR-0092](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0092-interactive-turn-liveness-budgets.md), [ADR-0097](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0097-interactive-queue-hold-after-interrupt-or-uncertainty.md), [ADR-0098](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0098-host-resource-containment-for-concurrent-agent-processes.md), [ADR-0099](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0099-published-provider-allowance-window-observation.md), [ADR-0100](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0100-published-native-compaction-observation.md), [ADR-0101](https://github.com/agent-teams-ai/agent-runtime/blob/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions/0101-agent-usable-credentials-without-agent-readable-values.md) | proposed | one each: R-1, T-1, T-8, T-11, R-2, R-3 |
-| ADR-0102, ADR-0103 | in agent-runtime#280 | H-8, H-9 |
+| ADR-0102, ADR-0103 | proposed (agent-runtime#280, since merged) | H-8, H-9 |
 
 ### LangGraph addendum
 
@@ -209,7 +209,7 @@ scope.
 | [DF-2](dify-capability-audit-2026-12-04.md#dify-df-2) | C, E | OD-043 with OD-012: selected activation and development-scope rules |
 | [DF-3](dify-capability-audit-2026-12-04.md#dify-df-3) | B, E | OD-043 with OD-012: declared inbound protocol inputs and Host credential boundaries |
 | [DF-4](dify-capability-audit-2026-12-04.md#dify-df-4) | C, E | OD-012 with runtime ADR-0101: current authority for shared binding changes, including bounded automation |
-| [DF-5](dify-capability-audit-2026-12-04.md#dify-df-5) | B, F | Deferred OD-034 with OD-028/OD-053: source audience and applicable connection authority |
+| [DF-5](dify-capability-audit-2026-12-04.md#dify-df-5) | B, F | Deferred OD-034 with OD-053 (OD-028 is resolved by ADR-0073): source audience and applicable connection authority |
 | [DF-6](dify-capability-audit-2026-12-04.md#dify-df-6) | E | OD-014 with OD-029: content and retention policy for an admitted durable buffer |
 
 Development attach, external connectors and persistent telemetry remain
@@ -218,12 +218,29 @@ or implementation requirement; an existing contract or qualification case
 may already answer the question. Use each audit's current owner navigation
 for disposition while retaining its immutable source and comparison snapshots.
 
+### Mastra addendum
+
+The [Mastra audit](mastra-capability-audit-2026-12-05.md) routes five more
+candidate questions. They fit the existing themes and add none:
+
+| Gap | Themes | Existing owner question |
+| --- | --- | --- |
+| [MS-1](mastra-capability-audit-2026-12-05.md#mastra-ms-1) | B, C | OD-032 item 2: a decision lends none of the decider's authority to the continued action |
+| [MS-2](mastra-capability-audit-2026-12-05.md#mastra-ms-2) | B, F | OD-026 with OD-012: a non-starter participant's turn uses that participant's grants |
+| [MS-3](mastra-capability-audit-2026-12-05.md#mastra-ms-3) | G, D | Runtime ADR-0093 with ADR-0092: steering that restarts the model request is declared and bounded |
+| [MS-4](mastra-capability-audit-2026-12-05.md#mastra-ms-4) | B, F | OD-052: delegation text written by another Agent keeps that Agent's source class |
+| [MS-5](mastra-capability-audit-2026-12-05.md#mastra-ms-5) | C, E | OD-014 with OD-012 and OD-029: an owner for product analytics and identifier disclosure |
+
+Theme G gains a runtime question for the first time since the Microsoft Agent
+Framework addendum. MS-5 is the first route for identifiers, as distinct from
+content, leaving the deployment.
+
 ## Implications and limits
 
 ### Suggested review order
 
-The order below retains the six-audit comparison preceding the CrewAI and Dify
-addenda; their added questions do not strengthen those historical frequency
+The order below retains the six-audit comparison preceding the CrewAI, Dify and
+Mastra addenda; their added questions do not strengthen those historical frequency
 claims.
 
 This is a research suggestion. Owners choose order from the selected product
@@ -267,7 +284,7 @@ which already allows an inert view).
 ### Limits
 
 - This page derives from the four original audits, the LangGraph, Microsoft
-  Agent Framework, CrewAI and Dify addenda, and owner records at the named
+  Agent Framework, CrewAI, Dify and Mastra addenda, and owner records at the named
   snapshots. Current owners may have revised them.
 - The source-reading and deployment limits of each audit carry over; no
   execution or comparative qualification is added by this synthesis.
@@ -281,6 +298,12 @@ that count, updates the LangGraph totals and retains the original owner pins.
 It removes the unsupported OpenHands pool-reuse assertion and unmeasured
 comparative-cost claims; no finding ID, adopted decision or product score changes.
 
+A later check at orchestrator `c9ef64d` and runtime `bb17ed69` found that
+agent-runtime#280 has merged: runtime ADR-0102 and ADR-0103 are on main with
+`status: proposed`. The record-status paragraph above keeps its original
+snapshot. The Dify row no longer names OD-028 as a consumer, because orchestrator
+ADR-0073 resolved it.
+
 ## Sources
 
 - [Paperclip audit, implications](paperclip-capability-audit-2026-12-03.md#implications-and-limits)
@@ -291,5 +314,6 @@ comparative-cost claims; no finding ID, adopted decision or product score change
 - [Microsoft Agent Framework audit, current owner routes](microsoft-agent-framework-capability-audit-2026-12-04.md#routing-2026-12-04)
 - [CrewAI audit, current owner routes](crewai-capability-audit-2026-12-04.md#routing-2026-12-04)
 - [Dify audit, current owner routes](dify-capability-audit-2026-12-04.md#routing-2026-12-04)
+- [Mastra audit, current owner routes](mastra-capability-audit-2026-12-05.md#routing-2026-12-05)
 - [Orchestrator open decisions at `34bc6a0`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions)
 - [Runtime decisions at `a09439f6`](https://github.com/agent-teams-ai/agent-runtime/tree/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions)
