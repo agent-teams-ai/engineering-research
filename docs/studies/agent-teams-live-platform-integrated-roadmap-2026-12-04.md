@@ -1604,7 +1604,7 @@ because its tests pass in a private fixture. The required sequence is:
 | Portable feature/library | Domain/application behavior, typed semantic ports, reusable data contracts | Product credentials, host framework, global plugin registry, another product's private domain |
 | Get Modular | Inert declarations, complete profiles, dependency graph, deterministic immutable composition plan/digest, diagnostics, optional bounded construction helper | Artifact trust, install/admission, product grants/state, generations, routing, recovery |
 | Extension Foundation | Artifact identity, provenance/signature verification, compatibility/admission facts, OCI distribution and extension-neutral delivery contracts | Product grants, business data, duplicate module graph, product installation authority, arbitrary-code sandbox claims |
-| LMU | One reusable update operation, attempt identity, conditional publication/reconciliation protocol, generation continuity, retention/retirement coordination and cleanup debt | Canonical product state, grant decisions, a second authority database, product business migrations |
+| LMU | One reusable update operation, stable attempt identity, orchestration of publication through the Host-provided authority, reconciliation, generation continuity, retention/retirement coordination and cleanup debt | Canonical product state, grant decisions, the Host's authoritative active-head/CAS store, a second authority database, product business migrations |
 | Product Host / Orchestrator | Durable desired installation state, target/principal scope, grants, effect-time authorization, loader selection, canonical state/transactions, command custody, migrations and recovery | Reimplementing GM/EF/LMU algorithms or trusting a manifest as a grant |
 | Frontend | Product shell, feature-owned screens/contribution contracts, client state and renderer adapters | Artifact admission, backend authority, universal renderer, global plugin manager |
 | UI Foundation | Neutral accessible interaction behavior, tokens and optional renderer adapters | Product navigation/screens, product state, plugin loader, authorization or mandatory framework |
@@ -1625,7 +1625,8 @@ authorization are distinct facts.
 | P0-B | EF producer/admission: resolve central reader compatibility and one complete reviewed cohort; finish #70 then #75 against accepted resulting main | Yes, but preserve central owner/automation as sole writer | Exact producer tuple, profile, caller, package closure and receipt accepted on protected main; Docs Protocol and package conformance pass on exact consumer head |
 | P0-C | LMU reusable operation and public package boundary: retain current native/packed/authority evidence; rebind only to the accepted EF artifact | Yes; ordinary library work is independent, producer join is gated | Same packed LMU artifact passes independent Hosts; accepted producer identity is exact; publication/reconciliation, in-flight retention, cleanup and recovery are proven for the selected profile |
 | P0-D | Product Host minimum authority seam: identify durable owner for install/head/attempt state and explicit OD-042/043 decisions | Design and narrow prerequisite only; no guessed SPI | Owner-approved contract, schema/transaction/CAS owner, current grant/effect checks and independent recovery route |
-| P0-E | Frontend/UI Foundation library boundary and independent-consumer fixture | Yes; no framework selection by assumption | Neutral package/export closure; same packed artifact consumed by two independently wired Hosts; actual keyboard/a11y/focus/portal/cleanup behavior |
+| P0-E | UI Foundation neutral interaction package and independent-consumer fixture | Yes; no framework selection by assumption | Neutral package/export closure; same packed artifact consumed by two independently wired Hosts; actual keyboard/a11y/focus/portal/cleanup behavior |
+| P0-F | Frontend product-app foundation: feature/SDK ownership, target/session isolation, shell and renderer boundary | Yes, as architecture and small consuming fixtures; production renderer selection remains gated | Same feature contract in independently wired managed/standalone Web Hosts; explicit target/principal isolation, no private imports, and a separately qualified Desktop/native profile |
 | P1 | One bounded read-only Agent Context/sandbox-manifest projection through an existing Host-owned use case | Only after P0-D contract is accepted | Authorized useful result, revocation at receiver, no SQL/credentials/grant authority in contribution, and real install/disable/restart proof |
 | P2 | Catalog/marketplace, arbitrary custom code, general editor, broad public UI SPI, cross-product transfer UX | No, defer | Separate owner decisions, threat model, isolation proof, durable migration and product demand |
 
@@ -1731,3 +1732,25 @@ approval and branch protection.
 This priority change deliberately makes foundational libraries and their
 independent consumers the critical early deliverable. The product UI and
 catalog are downstream adopters, not reasons to overbuild the foundations.
+
+
+### 26.8 Seven-pass critique record — 2026-12-05
+
+Seven adversarial passes were applied to this foundation-first change. These
+are the author's architecture reviews, not independent GitHub approvals or
+delegated subagent reports.
+
+| Pass | Strongest counterexample found | Correction / disposition |
+|---|---|---|
+| Ownership and DDD | Saying LMU owns publication could accidentally transfer the Host's active-head authority into the shared update library. | Clarified: LMU orchestrates through Host-provided authority; Host owns canonical active-head/CAS state and current grants. |
+| Dependency direction | Treating Frontend and UI Foundation as one "library" would let product shell concerns leak into neutral UI packages. | Split P0-E neutral UI package proof from P0-F Frontend product-app/SDK/target-isolation proof. |
+| Security and trust | A passing signed-artifact fixture could be misread as a hostile-code sandbox or product grant. | Retained separate provenance, admission, grant and effect-time authorization facts; explicitly deferred arbitrary AI code. |
+| Runtime and failure semantics | A green update workflow could hide lost acknowledgement, duplicate attempts, stale completion or unfinished physical cleanup. | Require original operation identity, explicit unknown/reconcile state, retained in-flight work and owner-proven cleanup/recovery. |
+| Package and consumer reality | Source-level imports and monorepo tests can pass while packed artifacts leak private paths or dev-only dependencies. | Require exact packed artifact consumption, emitted declaration/export closure and independently wired Hosts. |
+| Frontend and accessibility | A headless package can be technically portable yet unusable or unsafe after renderer unmount, focus/portal disposal or target switching. | Keep renderer-specific behavior separately qualified; require actual keyboard/touch, a11y, focus, lifecycle and Host recovery evidence. |
+| Operations and governance | The roadmap could mutate Central's active writer or accidentally transfer old CI evidence to a new HEAD. | Preserve Central as owner-controlled; require exact-head evidence, one PR per repo, ordinary protection and explicit independent review. |
+
+**Remaining review limitation:** no delegated subagent execution or independent
+human review is claimed in this record. The seven passes are distinct critical
+lenses and corrections, not a substitute for the repository's required
+independent APPROVED review.
