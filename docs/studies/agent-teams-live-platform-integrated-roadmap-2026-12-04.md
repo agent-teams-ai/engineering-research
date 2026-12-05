@@ -1558,3 +1558,176 @@ stable38 main admission → EF #70 Docs Protocol → EF #75 accepted artifact �
 LMU #24 exact producer rebind → first admitted Orchestrator Control Host
 contribution. GM M3 and the Windows launch diagnostic PR remain independent
 workstreams and must continue without waiting for that central chain.
+
+
+## 26. Foundation-first execution contract — 2026-12-05
+
+This section supersedes the earlier stage ordering wherever it appears to
+prioritize broad user-facing Plugin Platform features ahead of reusable
+architecture and library readiness. It does **not** supersede any owner ADR,
+package contract, security gate, or owner implementation plan.
+
+### 26.1 Priority rule
+
+The first priority is the reusable foundation on which multiple applications
+will depend: stable ownership boundaries, minimal public contracts, package
+dependency closure, independent consumption, lifecycle/authority seams and
+recovery obligations. Implement a user-visible feature only when it is the
+smallest executable proof of a foundation contract or an unavoidable
+prerequisite for another foundation layer.
+
+Do not delay a sound, independently useful library because a full product
+application is not ready. Conversely, do not publish a library/API merely
+because its tests pass in a private fixture. The required sequence is:
+
+1. **Boundary correctness:** owners, allowed dependencies, forbidden imports,
+   data/authority ownership, and exact responsibility for failures.
+2. **Contract correctness:** smallest public contracts, compatibility and
+   refusal semantics, immutable identity, versioning and error behavior.
+3. **Independent package correctness:** build, exports, declaration closure,
+   install, runtime closure, platform profile and consumer conformance from
+   the packed artifact.
+4. **Composition correctness:** real adapters join existing owners without
+   copying their algorithms or moving authority.
+5. **Lifecycle correctness:** only the selected supported profile proves
+   operation identity, generations, in-flight work, cleanup, restart and
+   recovery.
+6. **Product proof:** one small useful Host-owned scenario exercises the
+   already-qualified foundations end-to-end.
+7. **Expansion:** catalog UX, authoring UX, richer contributions and additional
+   platforms proceed only when the prior evidence identifies a real need.
+
+### 26.2 Non-negotiable layer boundaries
+
+| Layer | Owns | Must not own |
+|---|---|---|
+| Portable feature/library | Domain/application behavior, typed semantic ports, reusable data contracts | Product credentials, host framework, global plugin registry, another product's private domain |
+| Get Modular | Inert declarations, complete profiles, dependency graph, deterministic immutable composition plan/digest, diagnostics, optional bounded construction helper | Artifact trust, install/admission, product grants/state, generations, routing, recovery |
+| Extension Foundation | Artifact identity, provenance/signature verification, compatibility/admission facts, OCI distribution and extension-neutral delivery contracts | Product grants, business data, duplicate module graph, product installation authority, arbitrary-code sandbox claims |
+| LMU | One reusable update operation, attempt identity, conditional publication/reconciliation protocol, generation continuity, retention/retirement coordination and cleanup debt | Canonical product state, grant decisions, a second authority database, product business migrations |
+| Product Host / Orchestrator | Durable desired installation state, target/principal scope, grants, effect-time authorization, loader selection, canonical state/transactions, command custody, migrations and recovery | Reimplementing GM/EF/LMU algorithms or trusting a manifest as a grant |
+| Frontend | Product shell, feature-owned screens/contribution contracts, client state and renderer adapters | Artifact admission, backend authority, universal renderer, global plugin manager |
+| UI Foundation | Neutral accessible interaction behavior, tokens and optional renderer adapters | Product navigation/screens, product state, plugin loader, authorization or mandatory framework |
+| Engineering Research | Evidence, cross-owner dependency map, falsifiable options and critiques | Accepting ADRs, changing product scope or claiming implementation ownership |
+
+GM and EF neutral cores remain independent. The product-owned adapter is the
+only join between their declarations/artifact facts and the Host. A reusable
+library, a GM module, an npm package and an installed plugin are different
+things; do not collapse them into one universal abstraction. A signature,
+admission receipt, entitlement, permission request and current effect-time
+authorization are distinct facts.
+
+### 26.3 Work priority and exit gates
+
+| Priority | Work | Proceed now? | Exit evidence |
+|---|---|---|---|
+| P0-A | GM M3: cold recovery, retained-archive identity/custody, generated-only runtime closure, same-archive direct/generated runtime matrix | Yes; independent of EF/LMU | One exact retained archive and source-bound witnesses pass all required cold-start/runtime rows; no manual diagnostic with `claim: not-claimed` is promoted to qualification |
+| P0-B | EF producer/admission: resolve central reader compatibility and one complete reviewed cohort; finish #70 then #75 against accepted resulting main | Yes, but preserve central owner/automation as sole writer | Exact producer tuple, profile, caller, package closure and receipt accepted on protected main; Docs Protocol and package conformance pass on exact consumer head |
+| P0-C | LMU reusable operation and public package boundary: retain current native/packed/authority evidence; rebind only to the accepted EF artifact | Yes; ordinary library work is independent, producer join is gated | Same packed LMU artifact passes independent Hosts; accepted producer identity is exact; publication/reconciliation, in-flight retention, cleanup and recovery are proven for the selected profile |
+| P0-D | Product Host minimum authority seam: identify durable owner for install/head/attempt state and explicit OD-042/043 decisions | Design and narrow prerequisite only; no guessed SPI | Owner-approved contract, schema/transaction/CAS owner, current grant/effect checks and independent recovery route |
+| P0-E | Frontend/UI Foundation library boundary and independent-consumer fixture | Yes; no framework selection by assumption | Neutral package/export closure; same packed artifact consumed by two independently wired Hosts; actual keyboard/a11y/focus/portal/cleanup behavior |
+| P1 | One bounded read-only Agent Context/sandbox-manifest projection through an existing Host-owned use case | Only after P0-D contract is accepted | Authorized useful result, revocation at receiver, no SQL/credentials/grant authority in contribution, and real install/disable/restart proof |
+| P2 | Catalog/marketplace, arbitrary custom code, general editor, broad public UI SPI, cross-product transfer UX | No, defer | Separate owner decisions, threat model, isolation proof, durable migration and product demand |
+
+**Important sequencing correction:** EF #70's package conformance is not Docs
+Protocol admission. Central stable38 branch qualification is not protected-main
+reader compatibility. LMU's green native/packed workflows are not accepted
+producer admission. GM's M3 diagnostic workflow is not full M3 qualification.
+Keep each distinction visible in PR descriptions and scorecards.
+
+### 26.4 Seven adversarial review passes
+
+Before a new shared abstraction, public API, package split or product adapter
+is merged, review it through all seven lenses below. Each pass must record:
+the claim, concrete source/contract, strongest counterexample, smallest
+corrective action, and whether the result is accepted, proposed or unresolved.
+
+1. **Ownership / DDD:** Can two components mutate or authorize the same fact?
+   Does a neutral library import product policy? Can the owning product enforce
+   the rule without calling a second authority? Reject duplicated ledgers,
+   global service locators and product models in foundations.
+2. **Dependency direction / Clean Architecture:** Can a lower-level package
+   import UI, Electron, provider SDKs, EF/GM/LMU peers or Engineering
+   Foundation tooling accidentally? Inspect emitted declarations, package
+   exports and packed dependency closure, not just source imports.
+3. **Security / trust:** Is immutable artifact identity preserved from
+   provenance through the exact executed bytes? Are signature, admission,
+   grants and effect-time authorization separate? What happens on revoked
+   authority, stale artifact, malformed metadata, compromised publisher and
+   unsupported isolation? Never call cooperative in-process code sandboxed.
+4. **Runtime / failure semantics:** What happens on crash, timeout, lost
+   acknowledgement, duplicate delivery, partial publication, held work,
+   stale completion and cleanup failure? Preserve original operation identity;
+   unknown is reconciled, not silently retried as a new operation.
+5. **Package / application consumers:** Can a clean independent consumer
+   install the packed artifact without repository aliases, private paths,
+   monorepo hoisting or test-only dependencies? Are Web, Node, Desktop and
+   native support claims separately evidenced? Does the app consume rather
+   than fork the foundation?
+6. **Frontend / usability / accessibility:** Does the headless behavior work
+   without a renderer? Does the Host retain layout, navigation, theme,
+   localization and a11y? Test actual keyboard/touch, focus, portal disposal,
+   mount/unmount, target switching and recovery; do not infer UX from unit
+   tests or select one renderer for all platforms.
+7. **Operations / governance / evolution:** Is there one PR per repository,
+   explicit owner and versioned contract, reproducible provenance, bounded
+   rollback, offline/refusal behavior, no secret leakage, exact-head evidence
+   and an ordinary protected merge? Can the next release be qualified without
+   redoing the entire historical audit?
+
+A pass is not an agent approval. Record independent reviewer findings
+separately; do not claim subagent review unless actual delegated reviews were
+performed and their outputs are attached.
+
+### 26.5 Explicit exclusions for the foundation phase
+
+Until its owner decision and acceptance criteria exist, do not add:
+- a second module graph, loader, lifecycle engine, scheduler, catalog writer,
+  permissions database, installation store or recovery framework;
+- a universal `PluginContext`, arbitrary service locator or cross-product
+  domain model;
+- automatic state migration, transparent rollback of committed effects,
+  guaranteed 24/7 replacement, or universal hot-update support;
+- arbitrary AI-generated JavaScript execution through the current trusted
+  Node adapter;
+- a mandatory React/Zag/Ark/Radix/native renderer dependency in neutral UI
+  packages;
+- a public contribution SPI based only on a proposed OD-042/OD-043 document;
+- a marketplace, publisher economy or generalized plugin editor as a
+  prerequisite for reusable foundation packages.
+
+### 26.6 Required implementation packet for each bounded task
+
+Every implementation PR must identify: (a) owning repository and exact owner
+plan/ADR; (b) exact base and head; (c) included and excluded paths/behaviors;
+(d) public API and dependency changes, or explicit "none"; (e) predecessor
+and successor gates; (f) positive, negative, failure, recovery and packed
+consumer tests; (g) platform/trust profile and unsupported cases; (h) LOC
+estimate and complexity/reliability/confidence ratings with assumptions;
+(i) evidence IDs bound to the exact head; and (j) the next independently
+executable task.
+
+Keep one coherent PR per repository. Do not wait on unrelated CI to continue
+independent work, but do not call queued, skipped or in-progress checks PASS.
+No independent review may be invented; preserve the repository's required
+approval and branch protection.
+
+### 26.7 Current first actions
+
+1. Continue GM M3 and its exact retained-archive proof without waiting for EF.
+2. Continue central reader compatibility under the central owner; do not edit
+   its active owner-controlled automation from this roadmap task.
+3. Preserve EF #70's current package PASS and Docs Protocol failure as separate
+   outcomes; resolve the complete cohort/reader contract before #75 rebind.
+4. Keep LMU #24 TEST-only until it consumes the accepted immutable EF artifact;
+   continue independent operation and recovery work that does not assume it.
+5. Complete the Frontend and UI Foundation independent package/consumer
+   discriminators without selecting a framework or inventing product UI.
+6. Refresh OD-042/OD-043 and select the first consuming Host only through the
+   product owner's decision process. Then implement the smallest useful
+   read-only projection, not a general plugin manager.
+7. Re-score the joined product gates only from executed product-Host evidence.
+
+This priority change deliberately makes foundational libraries and their
+independent consumers the critical early deliverable. The product UI and
+catalog are downstream adopters, not reasons to overbuild the foundations.
