@@ -1609,7 +1609,7 @@ because its tests pass in a private fixture. The required sequence is:
 | Get Modular | Inert declarations, complete profiles, dependency graph, deterministic immutable composition plan/digest, diagnostics, optional bounded construction helper | Artifact trust, install/admission, product grants/state, generations, routing, recovery |
 | Extension Foundation | Artifact identity, provenance/signature verification, compatibility/admission facts, OCI distribution and extension-neutral delivery contracts | Product grants, business data, duplicate module graph, product installation authority, arbitrary-code sandbox claims |
 | LMU | One reusable update operation, stable attempt identity, orchestration of publication through the Host-provided authority, reconciliation, generation continuity, retention/retirement coordination and cleanup debt | Canonical product state, grant decisions, the Host's authoritative active-head/CAS store, a second authority database, product business migrations |
-| Product Host / Orchestrator | Durable desired installation state, target/principal scope, grants, effect-time authorization, loader selection, canonical state/transactions, command custody, migrations and recovery | Reimplementing GM/EF/LMU algorithms or trusting a manifest as a grant |
+| Product Host / Orchestrator | Durable desired installation state, target/principal scope, configured-authority binding and current grant checks, effect-time authorization, loader selection, canonical state/transactions, command custody, migrations and recovery | Reimplementing GM/EF/LMU algorithms, creating a second grant writer or trusting a manifest as a grant |
 | Frontend | Product shell, feature-owned screens/contribution contracts, client state and renderer adapters | Artifact admission, backend authority, universal renderer, global plugin manager |
 | UI Foundation | Neutral accessible interaction behavior, tokens and optional renderer adapters | Product navigation/screens, product state, plugin loader, authorization or mandatory framework |
 | Engineering Research | Evidence, cross-owner dependency map, falsifiable options and critiques | Accepting ADRs, changing product scope or claiming implementation ownership |
@@ -1625,8 +1625,8 @@ authorization are distinct facts.
 
 | Priority | Work | Proceed now? | Exit evidence |
 |---|---|---|---|
-| P0-A | GM M3: cold recovery, retained-archive identity/custody, generated-only runtime closure, same-archive direct/generated runtime matrix | Yes; independent of EF/LMU | One exact retained archive and source-bound witnesses pass all required cold-start/runtime rows; no manual diagnostic with `claim: not-claimed` is promoted to qualification |
-| P0-B | EF package/producer delivery: satisfy the existing portable Docs producer contract; finish #70 then #75 against accepted resulting main | Yes; a consumer-owned portable artifact/lock update is independent of the managed stable38/V15 route | Exact portable artifact, producer execution contract, caller, native lock and package closure verified; Docs Protocol and package conformance pass on the final consumer head, followed by accepted resulting-main evidence |
+| P0-A | GM M3: finite cold construction/recovery and parity joined to one retained archive; separately qualify generated runtime and release claims | Yes; independent of EF/LMU | Apply accepted ADR 0018 gate by gate: complete construction/parity and the packed Node, four-TypeScript and type-scale baseline permit only the bounded generated `not-claimed` state; the full runtime matrix gates stronger runtime claims. Do not promote a diagnostic automatically or make a proposed release-custody protocol a prerequisite for the accepted construction gate. |
+| P0-B | EF package/producer delivery: preserve accepted #70 → #75 portable-consumer evidence; qualify each later producer artifact independently | Completed for the exact #75 artifact; later source/artifact changes need fresh evidence | Exact portable artifact, producer execution contract, caller, native lock and package closure verified; Docs Protocol and package conformance pass on the final consumer head, followed by accepted resulting-main evidence |
 | P0-C | LMU reusable operation and public package boundary: retain current native/packed/authority evidence; rebind only to the accepted EF artifact | Yes; ordinary library work is independent, producer join is gated | Same packed LMU artifact passes independent Hosts; accepted producer identity is exact; publication/reconciliation, in-flight retention, cleanup and recovery are proven for the selected profile |
 | P0-D | Product Host minimum authority seam: identify durable owner for install/head/attempt state and explicit OD-042/043 decisions | Design and narrow prerequisite only; no guessed SPI | Owner-approved contract, schema/transaction/CAS owner, current grant/effect checks and independent recovery route |
 | P0-E | UI Foundation neutral interaction package and independent-consumer fixture | Yes; no framework selection by assumption | Neutral package/export closure; same packed artifact consumed by two independently wired Hosts; actual keyboard/a11y/focus/portal/cleanup behavior |
@@ -1644,12 +1644,17 @@ is `portable-v1`. That pinned source's
 already accepts a complete reviewed profile-producer contract at
 `3b9567633362e31834536c43a430389151481e5b`, whose
 [Docs manifest](https://github.com/agent-teams-ai/engineering-foundation/blob/3b9567633362e31834536c43a430389151481e5b/packages/docs-protocol/package.json)
-is version `0.7.1`. The next bounded candidate is the exact portable Docs
-`0.7.1` consumer upgrade with a natively regenerated lock, followed by frozen
-installation and original exact-head Docs Protocol/package checks. This is a
-source-backed next action, not a claim that the upgrade or admission has passed.
-Do not wait for or alter the separate managed stable38/V15 reader transition
-to perform that ordinary portable-consumer work.
+is version `0.7.1`. That bounded portable-consumer correction is now delivered:
+[#70](https://github.com/agent-teams-ai/extension-foundation/pull/70) merged
+before [#75](https://github.com/agent-teams-ai/extension-foundation/pull/75),
+whose resulting main is `d1a711d8772c2c7498c1710d7837552ef3fc0975`.
+The native lock, frozen installation, Docs Protocol and package checks passed
+on the accepted artifact; all four resulting-main workflows passed. LMU then
+qualified its exact producer join in
+[#34](https://github.com/agent-teams-ai/live-module-updates/pull/34).
+Retain the earlier failed run as historical evidence, not as an active gate.
+This work did not require or alter the separate managed stable38/V15 reader
+transition.
 
 EF #70's package conformance does not replace its portable Docs gate. Central
 stable38 branch qualification remains distinct from protected-main managed
@@ -1734,27 +1739,74 @@ independent work, but do not call queued, skipped or in-progress checks PASS.
 No independent review may be invented; preserve the repository's required
 approval and branch protection.
 
-### 26.7 Current first actions
+### 26.7 Current checkpoint and next owner proofs — 2026-12-06
 
-1. Continue GM M3 and its exact retained-archive proof without waiting for EF.
-2. Qualify EF #70's portable Docs artifact/lock update through its existing
-   reviewed caller. Preserve the producer verifier and leave the separate
-   central managed-reader automation with its owner.
-3. Preserve EF #70's package PASS and portable Docs failure as separate
-   outcomes until its final checks pass; accept #70 before reconciling #75
-   and qualifying the exact immutable producer artifact for LMU.
-4. Keep LMU #24 TEST-only until it consumes the accepted immutable EF artifact;
-   continue independent operation and recovery work that does not assume it.
-5. Complete the Frontend and UI Foundation independent package/consumer
-   discriminators without selecting a framework or inventing product UI.
-6. Refresh OD-042/OD-043 and select the first consuming Host only through the
-   product owner's decision process. Then implement the smallest useful
-   read-only projection, not a general plugin manager.
-7. Re-score the joined product gates only from executed product-Host evidence.
+The following are delivered bounded proofs. Their exact source identities
+prevent a green private fixture from being mistaken for a completed product
+journey or transferred silently to a later implementation.
 
-This priority change deliberately makes foundational libraries and their
-independent consumers the critical early deliverable. The product UI and
-catalog are downstream adopters, not reasons to overbuild the foundations.
+| Owner / accepted change | Immutable resulting main | Executed proof and claim boundary |
+|---|---|---|
+| EF [#75](https://github.com/agent-teams-ai/extension-foundation/pull/75), after #70 | `d1a711d8772c2c7498c1710d7837552ef3fc0975` | All four resulting-main workflows passed. The Node adapter remains a finite trusted cooperative Linux x64 profile; it does not isolate arbitrary AI-generated code. |
+| LMU [#34](https://github.com/agent-teams-ai/live-module-updates/pull/34) and [#36](https://github.com/agent-teams-ai/live-module-updates/pull/36) | `ff06a530902338e3f90806e37df600aee57b3cd9` → `00c016643237934f529f48fa6131a474c155c569` | The accepted producer join and real Page/BrowserWindow close path pass 132 native and 49 packed tests; all three #36 resulting-main workflows passed. Retain the earlier Desktop reopen timeout without inferring its precise cause. The integration remains private TEST evidence. |
+| UI Foundation [#7](https://github.com/agent-teams-ai/ui-foundation/pull/7) and SDK navigation [#6](https://github.com/agent-teams-ai/ui-foundation/pull/6) | `1df1b900c6ec8599a1e44e34554b0699df20fce5` → `de92fa0b1570dc43024de2188f5949fe377ed0c4` | The same packed neutral Combobox candidate is consumed by two independently wired Web Hosts: 11 real-browser cases and 12 remounts per Host. All three #6 resulting-main workflows passed. No public SDK or production renderer is admitted. |
+| Frontend [#6](https://github.com/agent-teams-ai/agent-teams-frontend/pull/6) | `307040fa7ee57c4256e39e04687cd1607dff5732` | Both resulting-main workflows and the retained browser artifact passed: 17 cases, two independent Web Hosts, target/session isolation, held stale completion, revocation, recovery and a physical fence-removal counterfactual. This is a private client boundary, not an authority provider. |
+| Orchestrator [#146](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/146) and [#147](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/147) | `0f59e235c18456cf999cb4232f4b1cd11191eba2` → `054929950b92fa4b97f6762660b6a8a349c8787a` | Fourteen private summary-contract cases exercise the real manifest API. ADR 0121 accepts the three product choices below; all three #147 resulting-main workflows passed. It does not accept ADR 0118/0120, a provider wire contract or a durable activation schema. |
+
+**Accepted product choices:**
+
+1. The read-only summary may consume only `name`, `workspace`,
+   `agentProfileVersion`, `runPolicySnapshot`, optional `roleKey`, and
+   `createdAt`; input is bounded to 4096 UTF-8 bytes and output to 2048 bytes
+   of plain text.
+2. The first product profile has one authoritative active Host on Linux x64,
+   PostgreSQL reconciliation and no automatic failover. Authorized calls in
+   generation A may finish after B is published. An unknown publication
+   result closes new ingress until reconciliation against the original
+   durable receipt.
+3. A human confirms activation, each new executable version and any widening
+   of requested effects. Each protected action still checks current authority;
+   ordinary sign-in or session assurance alone is not action-bound approval.
+
+These choices are already accepted by the product owner. Do not ask for them
+again, infer permission for arbitrary generated code, or treat them as
+acceptance of still-proposed implementation contracts.
+
+**Next independently executable work:**
+
+1. Finish GM's accepted construction/parity census and exact retained-archive
+   join. Apply the [accepted ADR 0018](https://github.com/agent-teams-ai/get-modular/blob/2b81678c6652dd57d8a1052d9142dd9d74e69ad9/docs/decisions/0018-close-implementation-readiness-rules.md)
+   separately to construction, generated `not-claimed`, full runtime and
+   release claims; record an actual missing row rather than one blanket M3
+   label. Proposed release-custody work must not block an already-satisfied
+   construction gate.
+2. Complete Orchestrator's real nested-feature source checks (F2), then prove
+   the existing manifest use case through two independent installed GM Hosts
+   (F3). Continue Resources, Observation and Effect integration (F4–F6), then
+   the hard nested 100/500 scale gate (F7). GM's flat 500-feature fixture is
+   useful package evidence but does not satisfy Orchestrator F7.
+3. Deliver the exact shared-tooling releases and consumer adoption required
+   by those gates. An accepted producer release does not silently update
+   Orchestrator's pins or accept the proposed production profile in ADR 0118.
+4. Qualify the private current-authority binding against the real manifest
+   API, including revocation after the read and stale/wrong invocation
+   refusal. Close the owning OD-012 provider, action-bound presence and
+   freshness contracts, and OD-043 O3/O4 durable schema/CAS/receipt,
+   single-owner exclusion and restart/reconciliation contracts before their
+   production implementation. Keep one existing authority owner; do not add
+   a second grant ledger or infer grants from project membership.
+5. Implement the first useful server journey after its applicable common
+   foundation, role-materialization (F8) and admission gates are accepted. Join
+   actual EF/LMU artifacts (F9) to the Host-owned transaction and test held A/live
+   B, revocation, disable, restart and uncertain-publication recovery.
+6. Connect the qualified Web target/session boundary to those real Host
+   contracts, then prove AI draft → preview → human review/authorization →
+   apply. Expand product UI only when that journey identifies a concrete
+   missing capability.
+
+Product completion remains open until the joined journey executes against
+the actual selected Host and durable state. The delivered fixtures above
+remove specific uncertainties; they do not substitute for that evidence.
 
 
 ### 26.8 Seven-pass critique record — 2026-12-05
