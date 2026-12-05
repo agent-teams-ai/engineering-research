@@ -10,6 +10,8 @@ summary: Integrated, scope-controlled execution roadmap for modularity, live mod
 
 **Planning snapshot: 2026-12-04, Europe/Kyiv.** This is a detailed cross-repository coordination plan and advisory proposal. It is not an accepted ADR, a new product authority, a package-admission decision, or permission to implement every future capability. Existing owner decisions and plans remain authoritative. A stage becomes implementation work only when its owning repository selects the bounded task and its prerequisites are met.
 
+**Agent start:** use [§26](#26-foundation-first-execution-contract--2026-12-05) for current priorities, dependency corrections and the bounded implementation packet, then read the named owner's live sources. Earlier checkpoints retain dated observations, including superseded dependency interpretations; they are not current merge or admission instructions. Keep future updates in this execution contract rather than adding another status chronology.
+
 ## 1. Executive direction
 
 The intended platform has three mutually reinforcing capabilities:
@@ -929,7 +931,7 @@ The exact current mismatch is source-backed:
 - EF #70 uses @agent-teams/docs-protocol 0.6.9, @agent-teams/docs-protocol-agent-teams 0.8.0 and @agent-teams/engineering-foundation 4.0.3; its consumer profile remains schemaVersion 3.
 - Central .github main's currently selected EF policy remains bound to docs-2026-10-03-stable31, with Docs 0.6.2 / Foundation 1.7.2 and profile/cohort/managed-state coordinates from that older contract.
 - [Central PR #434](https://github.com/agent-teams-ai/.github/pull/434) is the Draft desired-selection change for the stable37 Node 26 cohort, matching EF's current package tuple. It is not yet an accepted main policy selection.
-- [Central PR #508](https://github.com/agent-teams-ai/agent-teams-central/pull/498) is a separate stable38 candidate using Docs 0.7.1 / adapter 0.10.1 / Foundation 4.2.1. Its candidate/A1 evidence is not an accepted consumer contract or policy selection; its A1-to-B and EF enrollment steps remain separate.
+- [Central PR #508](https://github.com/agent-teams-ai/.github/pull/508) is a separate stable38 candidate using Docs 0.7.1 / adapter 0.10.1 / Foundation 4.2.1. Its candidate/A1 evidence is not an accepted consumer contract or policy selection; its A1-to-B and EF enrollment steps remain separate.
 
 The trusted validator correctly refuses a mixed contract. The consumer must move only when one complete reviewed central contract is selected and qualified. That transition must include the matching package tuple, profile schema, reusable caller revision, qualification evidence, managed state and cohort receipt. The central .github policy/cohort work is under its owner-controlled Docs automation; this roadmap review is read-only with respect to those PRs. No central policy or required check was changed here.
 
@@ -1564,8 +1566,10 @@ workstreams and must continue without waiting for that central chain.
 
 This section supersedes the earlier stage ordering wherever it appears to
 prioritize broad user-facing Plugin Platform features ahead of reusable
-architecture and library readiness. It does **not** supersede any owner ADR,
-package contract, security gate, or owner implementation plan.
+architecture and library readiness. Its source-backed portable Docs correction
+also supersedes the earlier stable38/V15 dependency assigned to EF #70.
+It does **not** supersede any owner ADR, package contract, security gate, or
+owner implementation plan.
 
 ### 26.1 Priority rule
 
@@ -1622,7 +1626,7 @@ authorization are distinct facts.
 | Priority | Work | Proceed now? | Exit evidence |
 |---|---|---|---|
 | P0-A | GM M3: cold recovery, retained-archive identity/custody, generated-only runtime closure, same-archive direct/generated runtime matrix | Yes; independent of EF/LMU | One exact retained archive and source-bound witnesses pass all required cold-start/runtime rows; no manual diagnostic with `claim: not-claimed` is promoted to qualification |
-| P0-B | EF producer/admission: resolve central reader compatibility and one complete reviewed cohort; finish #70 then #75 against accepted resulting main | Yes, but preserve central owner/automation as sole writer | Exact producer tuple, profile, caller, package closure and receipt accepted on protected main; Docs Protocol and package conformance pass on exact consumer head |
+| P0-B | EF package/producer delivery: satisfy the existing portable Docs producer contract; finish #70 then #75 against accepted resulting main | Yes; a consumer-owned portable artifact/lock update is independent of the managed stable38/V15 route | Exact portable artifact, producer execution contract, caller, native lock and package closure verified; Docs Protocol and package conformance pass on the final consumer head, followed by accepted resulting-main evidence |
 | P0-C | LMU reusable operation and public package boundary: retain current native/packed/authority evidence; rebind only to the accepted EF artifact | Yes; ordinary library work is independent, producer join is gated | Same packed LMU artifact passes independent Hosts; accepted producer identity is exact; publication/reconciliation, in-flight retention, cleanup and recovery are proven for the selected profile |
 | P0-D | Product Host minimum authority seam: identify durable owner for install/head/attempt state and explicit OD-042/043 decisions | Design and narrow prerequisite only; no guessed SPI | Owner-approved contract, schema/transaction/CAS owner, current grant/effect checks and independent recovery route |
 | P0-E | UI Foundation neutral interaction package and independent-consumer fixture | Yes; no framework selection by assumption | Neutral package/export closure; same packed artifact consumed by two independently wired Hosts; actual keyboard/a11y/focus/portal/cleanup behavior |
@@ -1630,11 +1634,28 @@ authorization are distinct facts.
 | P1 | One bounded read-only Agent Context/sandbox-manifest projection through an existing Host-owned use case | Only after P0-D contract is accepted | Authorized useful result, revocation at receiver, no SQL/credentials/grant authority in contribution, and real install/disable/restart proof |
 | P2 | Catalog/marketplace, arbitrary custom code, general editor, broad public UI SPI, cross-product transfer UX | No, defer | Separate owner decisions, threat model, isolation proof, durable migration and product demand |
 
-**Important sequencing correction:** EF #70's package conformance is not Docs
-Protocol admission. Central stable38 branch qualification is not protected-main
+**Portable Docs correction, source inspected 2026-12-05:** EF #70's
+[caller](https://github.com/agent-teams-ai/extension-foundation/blob/e3b66fe0bfc07a037c5912f1670ca1e87f8dcdd7/.github/workflows/docs-protocol.yml)
+already selects `docs-protocol-authoring.yml` at
+`3f83ff6bed739c35aa730416f31af9031bc81ecb`; its
+[profile](https://github.com/agent-teams-ai/extension-foundation/blob/e3b66fe0bfc07a037c5912f1670ca1e87f8dcdd7/architecture/foundation/docs-protocol.yaml)
+is `portable-v1`. That pinned source's
+[producer verifier](https://github.com/agent-teams-ai/.github/blob/3f83ff6bed739c35aa730416f31af9031bc81ecb/scripts/docs-portable-consumer.ts)
+already accepts a complete reviewed profile-producer contract at
+`3b9567633362e31834536c43a430389151481e5b`, whose
+[Docs manifest](https://github.com/agent-teams-ai/engineering-foundation/blob/3b9567633362e31834536c43a430389151481e5b/packages/docs-protocol/package.json)
+is version `0.7.1`. The next bounded candidate is the exact portable Docs
+`0.7.1` consumer upgrade with a natively regenerated lock, followed by frozen
+installation and original exact-head Docs Protocol/package checks. This is a
+source-backed next action, not a claim that the upgrade or admission has passed.
+Do not wait for or alter the separate managed stable38/V15 reader transition
+to perform that ordinary portable-consumer work.
+
+EF #70's package conformance does not replace its portable Docs gate. Central
+stable38 branch qualification remains distinct from protected-main managed
 reader compatibility. LMU's green native/packed workflows are not accepted
-producer admission. GM's M3 diagnostic workflow is not full M3 qualification.
-Keep each distinction visible in PR descriptions and scorecards.
+EF producer admission, and GM's M3 diagnostic workflow is not full M3
+qualification. Keep these evidence boundaries visible.
 
 ### 26.4 Seven adversarial review passes
 
@@ -1716,10 +1737,12 @@ approval and branch protection.
 ### 26.7 Current first actions
 
 1. Continue GM M3 and its exact retained-archive proof without waiting for EF.
-2. Continue central reader compatibility under the central owner; do not edit
-   its active owner-controlled automation from this roadmap task.
-3. Preserve EF #70's current package PASS and Docs Protocol failure as separate
-   outcomes; resolve the complete cohort/reader contract before #75 rebind.
+2. Qualify EF #70's portable Docs artifact/lock update through its existing
+   reviewed caller. Preserve the producer verifier and leave the separate
+   central managed-reader automation with its owner.
+3. Preserve EF #70's package PASS and portable Docs failure as separate
+   outcomes until its final checks pass; accept #70 before reconciling #75
+   and qualifying the exact immutable producer artifact for LMU.
 4. Keep LMU #24 TEST-only until it consumes the accepted immutable EF artifact;
    continue independent operation and recovery work that does not assume it.
 5. Complete the Frontend and UI Foundation independent package/consumer
@@ -1750,7 +1773,11 @@ delegated subagent reports.
 | Frontend and accessibility | A headless package can be technically portable yet unusable or unsafe after renderer unmount, focus/portal disposal or target switching. | Keep renderer-specific behavior separately qualified; require actual keyboard/touch, a11y, focus, lifecycle and Host recovery evidence. |
 | Operations and governance | The roadmap could mutate Central's active writer or accidentally transfer old CI evidence to a new HEAD. | Preserve Central as owner-controlled; require exact-head evidence, one PR per repo, ordinary protection and explicit independent review. |
 
-**Remaining review limitation:** no delegated subagent execution or independent
-human review is claimed in this record. The seven passes are distinct critical
-lenses and corrections, not a substitute for the repository's required
-independent APPROVED review.
+**Review record boundary:** the seven passes above record the author's
+architecture critiques, not delegated subagent execution or independent human
+approval. Record any actual independent technical review separately with its
+exact head and findings. The applicable approval route follows the live
+repository rules and the organization's
+[GitHub plugin merge route](https://github.com/agent-teams-ai/.github/blob/main/GOVERNANCE.md#github-plugin-merge-route);
+an existing owner approval bypass is not an independent approval and does not
+waive source identity, required checks or unresolved findings.
