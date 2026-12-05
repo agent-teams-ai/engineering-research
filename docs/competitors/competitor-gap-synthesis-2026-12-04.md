@@ -3,7 +3,7 @@ id: research.competitors.gap-synthesis-2026-12-04
 type: research
 status: active
 owner: research/maintainers
-summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph, Microsoft Agent Framework, CrewAI and Dify findings: recurring themes, owner routes and a conditional review order."
+summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph, Microsoft Agent Framework, CrewAI, Dify and Mastra findings: recurring themes, owner routes and a conditional review order."
 related:
   - research.competitors.openhands-2026-12-03
 ---
@@ -25,7 +25,7 @@ evidence. It groups their 45 findings (P-1 to P-9, T-1 to T-17, O-1 to O-7,
 R-1 to R-3, H-1 to H-9); 44 have owner routes, while P-9 remains conditional
 and unrouted. The LangGraph addendum contributes eight more routed questions,
 the Microsoft Agent Framework addendum eleven, the CrewAI addendum seven,
-and the Dify addendum six. These additions retain the original finding counts
+the Dify addendum six, and the Mastra addendum five. These additions retain the original finding counts
 and dated theme comparisons rather than turning recurrence into a severity score.
 The four original audits are read at the [retained research baseline](https://github.com/agent-teams-ai/engineering-research/tree/419d11c9bff9c31c6532c5909bc2516c0426550e/docs/competitors).
 The grouping and review order are judgments, not demonstrated product defects
@@ -218,12 +218,29 @@ or implementation requirement; an existing contract or qualification case
 may already answer the question. Use each audit's current owner navigation
 for disposition while retaining its immutable source and comparison snapshots.
 
+### Mastra addendum
+
+The [Mastra audit](mastra-capability-audit-2026-12-05.md) routes five more
+candidate questions. They fit the existing themes and add none:
+
+| Gap | Themes | Existing owner question |
+| --- | --- | --- |
+| [MS-1](mastra-capability-audit-2026-12-05.md#mastra-ms-1) | B, C | OD-032 item 2: a decision lends none of the decider's authority to the continued action |
+| [MS-2](mastra-capability-audit-2026-12-05.md#mastra-ms-2) | B, F | OD-026 with OD-012: a non-starter participant's turn uses that participant's grants |
+| [MS-3](mastra-capability-audit-2026-12-05.md#mastra-ms-3) | G, D | Runtime ADR-0093 with ADR-0092: steering that restarts the model request is declared and bounded |
+| [MS-4](mastra-capability-audit-2026-12-05.md#mastra-ms-4) | B, F | OD-052: delegation text written by another Agent keeps that Agent's source class |
+| [MS-5](mastra-capability-audit-2026-12-05.md#mastra-ms-5) | C, E | OD-014 with OD-012 and OD-029: an owner for product analytics and identifier disclosure |
+
+Theme G gains a runtime question for the first time since the Microsoft Agent
+Framework addendum. MS-5 is the first route for identifiers, as distinct from
+content, leaving the deployment.
+
 ## Implications and limits
 
 ### Suggested review order
 
-The order below retains the six-audit comparison preceding the CrewAI and Dify
-addenda; their added questions do not strengthen those historical frequency
+The order below retains the six-audit comparison preceding the CrewAI, Dify and
+Mastra addenda; their added questions do not strengthen those historical frequency
 claims.
 
 This is a research suggestion. Owners choose order from the selected product
@@ -267,7 +284,7 @@ which already allows an inert view).
 ### Limits
 
 - This page derives from the four original audits, the LangGraph, Microsoft
-  Agent Framework, CrewAI and Dify addenda, and owner records at the named
+  Agent Framework, CrewAI, Dify and Mastra addenda, and owner records at the named
   snapshots. Current owners may have revised them.
 - The source-reading and deployment limits of each audit carry over; no
   execution or comparative qualification is added by this synthesis.
@@ -297,5 +314,6 @@ ADR-0073 resolved it.
 - [Microsoft Agent Framework audit, current owner routes](microsoft-agent-framework-capability-audit-2026-12-04.md#routing-2026-12-04)
 - [CrewAI audit, current owner routes](crewai-capability-audit-2026-12-04.md#routing-2026-12-04)
 - [Dify audit, current owner routes](dify-capability-audit-2026-12-04.md#routing-2026-12-04)
+- [Mastra audit, current owner routes](mastra-capability-audit-2026-12-05.md#routing-2026-12-05)
 - [Orchestrator open decisions at `34bc6a0`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/docs/open-decisions)
 - [Runtime decisions at `a09439f6`](https://github.com/agent-teams-ai/agent-runtime/tree/a09439f6fdc9489ca560627735105d5d94375e00/docs/decisions)
