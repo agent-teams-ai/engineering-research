@@ -94,8 +94,12 @@ they also run after a failed foreground turn
 "last processed" message cursor before issuing the background run
 ([`sleeptime_multi_agent_v4.py:152-154`](https://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/letta/groups/sleeptime_multi_agent_v4.py#L152-L154)), and the run is an
 in-process task whose failure only marks its own run record
-([`sleeptime_multi_agent_v4.py:281-289`](https://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/letta/groups/sleeptime_multi_agent_v4.py#L281-L289)). A failed or lost run
-therefore drops its window for good. The background prompt flattens the
+([`sleeptime_multi_agent_v4.py:281-289`](https://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/letta/groups/sleeptime_multi_agent_v4.py#L281-L289)). The cursor is not rolled back on failure, so a failure before
+the transcript checkpoint can leave that window out of later scheduled input.
+A successful step persists the transcript; a later failure can retain that
+transcript or partial memory updates without a guaranteed replay
+([`letta_agent_v3.py:1402-1410`](https://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/letta/agents/letta_agent_v3.py#L1402-L1410),
+[`letta_agent_v3.py:1500-1540`](https://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/letta/agents/letta_agent_v3.py#L1500-L1540)). The background prompt flattens the
 transcript, including tool output, into plain `user:` and `assistant:` lines
 ([`helpers.py:89-166`](https://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/letta/groups/helpers.py#L89-L166)). In the voice variant, a memory insert
 coroutine appears not to be awaited before success is reported (strong
@@ -199,8 +203,9 @@ Each item depends on deployment and configuration.
 
 1. **Shared memory is last-write-wins** for agents, background agents and
    people, including the git-backed path.
-2. **A failed background memory run loses its window** and can report
-   success without persisting.
+2. **A background failure can skip a window before its transcript checkpoint;**
+   a later failure can retain persisted transcript or partial memory. The voice
+   variant may report success without persisting (inference, not reproduced).
 3. **Agent deletion leaves memory, history and indexes,** and does not stop a
    pending background write.
 4. **Memory history keeps superseded and deleted text.**
@@ -288,9 +293,9 @@ recorded so that a crash, failure, cancellation or partial write neither marks
 its source as processed nor reports success before the memory owner commits.
 Scenario: extraction over Run 5 fails after one of three entries; Run 5 stays
 not fully extracted, a bounded retry does not duplicate the written entry,
-extraction for Run 6 does not mark Run 5 covered, and the owner can see that
-Run 5 contributed nothing. A cursor over source Runs is library-shaped; the
-retry and visibility policy stays with the consumer.
+extraction for Run 6 does not mark Run 5 covered, and the owner can see the
+one committed entry and Run 5's incomplete extraction. A cursor over source
+Runs is library-shaped; the retry and visibility policy stays with the consumer.
 
 <a id="letta-lt-4"></a>
 
@@ -321,11 +326,14 @@ nothing reaches the Agent as the deploy's outcome.
 request identity, with runtime ADR-0006 and ADR-0092; themes A, D). When a
 mediated call times out, is cancelled or loses its acknowledgement inside a
 turn that continues, the Agent receives a typed "outcome unknown, being
-reconciled" result with no retry advice, and an equal call in the same
-generation maps to the existing operation. A call refused before dispatch is
-"not performed" and may be issued again. Scenario: a mediated comment call
-times out after dispatch; the Agent repeats it; no second comment is
-dispatched.
+reconciled" result with no retry advice. A repeated call maps to the existing
+operation only through a verified recovery binding to its durable identity;
+equal payload in the same generation is insufficient. Without that binding,
+an ambiguous call stays pending for reconciliation. Distinct admitted additive
+operations remain distinct. A call refused before dispatch is "not performed"
+and may be issued again. Scenario: a mediated comment call times out after
+dispatch; recovery reuses its durable operation through the verified binding,
+and no second comment is dispatched.
 
 ### Multi-agent and portability
 
@@ -403,6 +411,16 @@ precedence. This is evidence for the always-on question, not a selection.
   durably and never expires them. Both can hold.
 - Security-relevant classes are summarized without detail on purpose; see the
   disclosure note.
+
+### Review corrections (2026-12-05)
+
+The [initial audit snapshot](https://github.com/agent-teams-ai/engineering-research/blob/287ca35012538560cfc82a04430b452c1702a070/docs/competitors/letta-capability-audit-2026-12-05.md)
+overstated failed-window loss, described one committed entry as no contribution,
+and treated equal calls in one generation as replay identity. The source
+checkpoints cited above support the bounded failure description; LT-3 now
+reports partial contribution, and LT-6 follows the
+[pinned OD-032 recovery-binding distinction](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/2036153d0588b2c67d4c41f00b926a7bf0f96278/docs/open-decisions/OD-032-last-mile-side-effect-safety.md#agent-originated-commands-and-request-identity-2026-12-03).
+No scores or owner routes change; LT-3 and LT-6 remain advisory questions.
 
 ## Sources
 
