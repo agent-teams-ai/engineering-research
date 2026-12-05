@@ -3,7 +3,7 @@ id: research.competitors.gap-synthesis-2026-12-04
 type: research
 status: active
 owner: research/maintainers
-summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph, Microsoft Agent Framework, CrewAI, Dify and Mastra findings: recurring themes, owner routes and a conditional review order."
+summary: "Advisory synthesis of Paperclip, T3 Code, OpenClaw, OpenHands, LangGraph, Microsoft Agent Framework, CrewAI, Dify, Mastra and Letta findings: recurring themes, owner routes and a conditional review order."
 related:
   - research.competitors.openhands-2026-12-03
 ---
@@ -235,13 +235,34 @@ Theme G gains a runtime question for the first time since the Microsoft Agent
 Framework addendum. MS-5 is the first route for identifiers, as distinct from
 content, leaving the deployment.
 
+### Letta addendum
+
+The [Letta audit](letta-capability-audit-2026-12-05.md) routes nine more
+candidate questions. They fit the existing themes and add none:
+
+| Gap | Themes | Existing owner question |
+| --- | --- | --- |
+| [LT-1](letta-capability-audit-2026-12-05.md#letta-lt-1) | G, F, A | OD-053: what an active Run sees when its memory changes mid-Run |
+| [LT-2](letta-capability-audit-2026-12-05.md#letta-lt-2) | F, D, A | OD-053 with OD-029: Agent retirement disposes of memory and fences pending writers |
+| [LT-3](letta-capability-audit-2026-12-05.md#letta-lt-3) | D, A, F | OD-053: a background memory writer's outcome is durable and classified |
+| [LT-4](letta-capability-audit-2026-12-05.md#letta-lt-4) | F, C | OD-029 with OD-053: memory revisions stay inside erasure scope |
+| [LT-5](letta-capability-audit-2026-12-05.md#letta-lt-5) | A, B | OD-032: a reply to a pending approval never supplies the action's outcome |
+| [LT-6](letta-capability-audit-2026-12-05.md#letta-lt-6) | A, D | OD-032: a cut-off tool call reaches the Agent as outcome-unknown |
+| [LT-7](letta-capability-audit-2026-12-05.md#letta-lt-7) | B, C | OD-026 with OD-012 and OD-052: authority for a turn another Agent's message started |
+| [LT-8](letta-capability-audit-2026-12-05.md#letta-lt-8) | B, C | OD-026 with OD-012: multi-recipient messages resolve under the sender's scope |
+| [LT-9](letta-capability-audit-2026-12-05.md#letta-lt-9) | C, E | OD-043 with OD-012: an imported definition package never changes definitions in place |
+
+Four of the nine concern working memory, the subject of the owner's
+2026-12-05 universal memory library direction. LT-9 gives the previously
+unrouted Paperclip P-9 a conditional route, because OD-044 is resolved.
+
 ## Implications and limits
 
 ### Suggested review order
 
-The order below retains the six-audit comparison preceding the CrewAI, Dify and
-Mastra addenda; their added questions do not strengthen those historical frequency
-claims.
+The order below retains the six-audit comparison preceding the CrewAI, Dify,
+Mastra and Letta addenda; their added questions do not strengthen those
+historical frequency claims.
 
 This is a research suggestion. Owners choose order from the selected product
 slice, current accepted constraints and cost of a late change. A refinement
