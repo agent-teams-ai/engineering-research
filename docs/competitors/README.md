@@ -31,6 +31,7 @@ Grouped by research purpose.
 - [T3 Code product-capability source audit — 2026-12-03](t3code-capability-audit-2026-12-03.md) — Pinned session control, provider runtime and remote-access audit; source findings, owner decision coverage and candidate refinements.
 - [Waku Agent second-pass source audit — 2026-11-23](waku-agent-second-pass-2026-11-23.md) — Dated exact-head CI and Docker evidence, defensive risk review and bounded owner follow-through; historical scores remain unchanged.
 - [Dify product-capability source audit — 2026-12-04](dify-capability-audit-2026-12-04.md) — Pinned workflow, human-input, trigger, plugin, credential, tenancy, knowledge and telemetry audit; security-relevant classes summarized without detail, coverage against owner decisions and six routed gaps.
+- [Mastra product-capability source audit — 2026-12-05](mastra-capability-audit-2026-12-05.md) — Pinned workflow, approval, schedule, tool, MCP, auth, channel, sandbox, delegation, signal and memory audit; security-relevant classes summarized without detail, coverage against owner decisions and five routed gaps.
 
 ### Comparison and follow-up
 
