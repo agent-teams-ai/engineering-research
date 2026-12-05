@@ -10,6 +10,8 @@ summary: Integrated, scope-controlled execution roadmap for modularity, live mod
 
 **Planning snapshot: 2026-12-04, Europe/Kyiv.** This is a detailed cross-repository coordination plan and advisory proposal. It is not an accepted ADR, a new product authority, a package-admission decision, or permission to implement every future capability. Existing owner decisions and plans remain authoritative. A stage becomes implementation work only when its owning repository selects the bounded task and its prerequisites are met.
 
+**Agent start:** use [§26](#26-foundation-first-execution-contract--2026-12-05) for current priorities, dependency corrections and the bounded implementation packet, then read the named owner's live sources. Earlier checkpoints retain dated observations, including superseded dependency interpretations; they are not current merge or admission instructions. Keep future updates in this execution contract rather than adding another status chronology.
+
 ## 1. Executive direction
 
 The intended platform has three mutually reinforcing capabilities:
@@ -861,13 +863,13 @@ The following state was read from GitHub on 2026-12-04. Commit identities are ex
 
 | Workstream | Current main / active PR | Verified state | Next bounded action |
 |---|---|---|---|
-| Coordination roadmap | Engineering Research main includes roadmap commit `5260e1d1e7910fc63ab80b84cbd8bc1fc342ce86`; PR #55 HEAD `e63383204f351a14b6a4bae9dee60998aa364fbc` | The full roadmap document is now on main; the PR branch carries the same document and still adds the Studies index entry. PR #55 remains open, non-Draft and mergeable; no independent review or review thread is present. The current PR head has no fresh workflow result confirmed in this pass. | Keep the index change under normal review; do not merge without the required independent APPROVED. Do not transfer the old HEAD's checks to the newer PR head. |
+| Coordination roadmap | Engineering Research main `1c1533987dea141b19dcda665a75434a9280457c`; PR #55 HEAD `6d0a20116de4b299432a0eaae65d5b4cc38d670c` | The roadmap content is already on main; PR #55 now contains only the one-line Studies index addition. The branch was reconciled with current main by a non-forced two-parent merge; it is 18 commits ahead and 0 behind, mergeable and non-Draft. Exact-head Research Documentation #370 and Effect Diagnostics #310 are SUCCESS. No independent APPROVED or review thread exists. | Keep the index-only PR open for the required independent review; do not merge without APPROVED. The substantive roadmap itself is already published on main. |
 | Get Modular | Main `f1d30069e52af5ab832a8d84137615e3ad254e2f` | Current main CI and release-version workflows are SUCCESS. The M3 production generator and integration tests exist. The owner roadmap still says full M3 cold recovery, retained-archive qualification and runtime proof are pending; generated publication is not claimed qualified. | Continue source/test review independently. The existing `.github/workflows/m3-runtime-matrix.yml` is a manually dispatched **partial same-generated-archive diagnostic**: it records six Node/Chromium/Electron rows, explicitly emits `claim: not-claimed`, and disclaims custody, conformance and publication. Run it when dispatch is available, but do not treat it as the complete M3 proof. Separately close the owner-plan requirements for P0/P1 and W0/W1 parity, direct/generated vectors and witnesses, generated-only closure, cold recovery, retained-archive identity and the full required runtime proof before any qualification or publication claim. |
 | Extension Foundation | Main `d0594cc50f2165fb8cb3c6a510159ce9e0191b41`; PR #70 HEAD `18b283adad0faa89b2ecb63b26989284c7b68acc` | PR #70 is open, non-Draft and mergeable. Reconciled lockfile is committed; frozen install and exact-head Package conformance PR run #173 pass, including `package-admission`. CI #531 is still in progress. Docs Protocol #1103 FAILED with `DOCS_GATE_POLICY_REJECTED`: the consumer's tuple/profile does not match one complete currently reviewed central cohort. Current EF packages are Docs 0.6.9 / adapter 0.8.0 / Foundation 4.0.3; central main still observes stable31 (Docs 0.6.2 / Foundation 1.7.2), while the stable37 selection PR #434 and stable38 candidate PR #508 remain Draft. This is a governance/contract-selection gate, not a reason to downgrade the consumer or weaken the validator. | Preserve the current EF checks and wait for the central owner-controlled cohort/selection work to finish. Only then update the EF consumer as one complete reviewed contract (package tuple, profile schema, caller workflow, qualification evidence and managed state) and rerun Docs Protocol. Do not modify the central `.github` PRs while their owner-controlled Docs automation is the sole writer; do not merge EF #70 without independent APPROVED. Keep #75 behind accepted producer evidence. |
 | Extension Foundation follow-ups | PR #75 HEAD `04f44f822944d35f2f42cc3479bab0eaa4606c85`; PR #76 HEAD `3d5f9e2a7a7cd1b3545cf5e33ed2536b56aa6cfa`; PR #78 merged at `d0594cc50f2165fb8cb3c6a510159ce9e0191b41` | #75 remains Draft and stacked on #70. #76 remains open and is planning/decision material, not package admission. #78 is already merged and is part of current main. | Preserve the dependency order. Reconcile #75 only after #70's accepted resulting-main producer evidence; keep #76 advisory until its owner decisions are accepted. |
-| Live Module Updates | Main source `916a8236e802565feeb192c51f13b0f13d84641e`; PR #24 HEAD `518caf0669d4cece8100ca3ad829acfad1084e26` | The bounded Configure authoring reference is a separate completed lane: PR #32 and H1 fix PR #33 are merged, and resulting-main Native library run #47354812899 passed Node and real Chromium (60 positive cases, 11 rejecting controls, eight Configure cases in each). This is trusted TEST-reference evidence only. PR #24 remains a separate Draft (34 ahead, 2 behind) with its own `configured_not_qualified` repository-admission state; it does not contain the two current-main Configure commits. | Preserve the lane distinction. The Configure reference is qualified for its bounded TEST Host; production Host/durable authoring remain unproved. Reconcile PR #24's two missing main commits only if its own scope requires them, then rerun its exact-head producer/cohort checks. Keep the admitted EF artifact prerequisite explicit for joined B7. |
-| Frontend | Main `94317a69f37aa034987cc68a36544db3353b1f66`; PR #5 HEAD `5328b0d3a9523f4fc7e053073649c223a96b5683` | PR #5 is Draft, one commit ahead of main, and its Documentation workflow is SUCCESS. The change is a source-pinned research comparison; no renderer or public SPI is selected. | Choose one real Host-owned surface and run the bounded behavior/adapter discriminator. Do not install a framework or claim cross-client support from research alone. |
-| UI Foundation | Main `5052fd1695c1597b352055f70ca476fa3e534c15`; PR #5 HEAD `a1464875d54c2a144fb950f098a3b3c4620ef2f7` | PR #5 is Draft, one commit ahead of main, and its Documentation workflow is SUCCESS. It cross-references Frontend research; no dependency or renderer is selected. | Qualify one accessible interaction in two independent Hosts, including focus/portal/resource cleanup and Host-owned recovery, before promoting a neutral public primitive. |
+| Live Module Updates | Main `08e3f668c6ab3200f545bf67a306b22a757c3355`; PR #24 HEAD `971a2b4f5c80a0914b07e9118511b6dbc9bccffb` | PR #32 and #33 are merged; resulting-main Native run #47354812899 passed Node and real Chromium (60 positive cases, 11 rejecting controls, eight Configure cases per Host). This is trusted TEST-reference evidence only. PR #24 was reconciled with current main by a non-forced two-parent merge; it is now 35 commits ahead, 0 behind, still Draft and mergeable. Exact-head Native #129 and Packed #121 are SUCCESS (131/131 and 49/49, zero skips); Repository admission #129 is a successful checker but its actual result remains `configured_not_qualified`. The retained EF producer still binds to old source `592344ee15f4483f0f27ba8ed81f1dfb2f19d2f9` / artifact `15538369108`, not current EF #70. The producer is provisional pending accepted EF #70/#75 and exact archive rebind. | Wait for the three exact-head runs, inspect original logs/artifacts, preserve `configured_not_qualified`, and keep Draft. After the EF producer/cohort gates pass, rebind the actual accepted producer and rerun the full joined LMU gates. Do not claim production admission from TEST evidence. |
+| Frontend | Main `94317a69f37aa034987cc68a36544db3353b1f66`; PR #5 HEAD `b8baec0182039b8cbab55ac743d429ea7d28b80e` | PR #5 consolidates five research documents and remains Draft; its exact-head Documentation workflow #17 is SUCCESS. The repository currently contains research/configuration and a package manifest, but no product UI implementation or real Frontend-owned screen. No renderer, framework, public SPI or plugin execution model is selected. | Select the actual first product surface and host owner before implementation. Do not treat the legacy Electron app as the new Frontend architecture by default; if it is chosen as a temporary consumer, state that boundary and qualify it separately. |
+| UI Foundation | Main `5052fd1695c1597b352055f70ca476fa3e534c15`; PR #3 HEAD `ee61153148b7e47fc4e2bced6a57a9fa1dfc4a19` | PR #3 was reconciled with current main by a non-forced two-parent merge; it is 5 commits ahead, 0 behind, open, non-Draft and mergeable. Fresh Documentation workflow #17 is SUCCESS on the merged head. No independent review is present. The previous PR #5 is closed unmerged and superseded. UI Foundation still has no production package/component implementation; Zag is only a bounded Web behavior-spike candidate, not a dependency decision or native renderer. | Keep the research PR open for independent review. Select one real Dialog or Combobox use case only after a consuming Host is identified. Qualify the same packed artifact in two independent Hosts, including keyboard/screen-reader behavior, focus/portal lifecycle, localization, repeated mount/unmount, cleanup and Host recovery. |
 | Joined product Host and AI authoring | No joined production Host E2E is evidenced by the above PRs. | The TEST Configure journey is bounded authoring evidence, not production plugin installation, durable user customization, arbitrary code execution or a cross-client production journey. | Once owner prerequisites pass, select one Host-owned surface and complete the joined install/admit/compose/execute/update/retain/disable/recover journey. Keep AI draft, validation, preview and apply bound to the exact reviewed candidate and current authority. |
 
 ### 25.3 Corrections to earlier status language
@@ -970,3 +972,812 @@ LMU while preserving in-flight work, retained across product restart/update,
 and recovered after a deliberately faulty customization. That remains the
 next integrated acceptance target; do not substitute the isolated TEST Host,
 diagnostic matrix, or green package workflows for it.
+
+
+### 25.8 Implementation readiness and owner decision boundaries
+
+The latest source review distinguishes **available implementation work** from
+decisions that must remain with the product owners.
+
+| Area | Current implementation substrate | Work that can proceed now | Work not yet authorized or evidenced |
+|---|---|---|---|
+| Get Modular M3 | Generator, direct/generated integration vectors and a six-row same-archive diagnostic workflow exist. | Continue source review, exact artifact identity checks and owner-plan closure; use existing diagnostics when the authorized workflow dispatcher is available. | Full cold recovery, retained-archive custody, generated-only closure and full M3 qualification. The diagnostic workflow explicitly says `claim: not-claimed`. |
+| EF producer | EF package and admission code are implemented; #70 package conformance and CI passed. | Preserve exact package evidence and prepare the consumer transition against one selected central cohort. | Docs Protocol acceptance while the central controller still rejects a mixed package/profile/cohort contract. Do not downgrade packages or weaken the trusted validator. |
+| LMU | The cooperative operation and private TEST Configure Host are implemented and qualified. PR #24 contains the separate trusted-process/EF/PG continuation. | Continue exact-head native/packed checks and original-evidence inspection; preserve source lineage and recovery evidence. | Production admission, accepted EF producer, product Run/ResumeGate authority, hostile-code isolation and production receiver adoption. |
+| Frontend | New Frontend repository is currently a research/configuration shell; its consolidated PR #5 is advisory research. | Identify a real product surface and define the smallest renderer discriminator without choosing a universal framework. | Production UI implementation in the new Frontend repository until a product surface/owner is selected. |
+| UI Foundation | Current repository is research/configuration only; PR #3 proposes a narrow neutral Web/native/plugin seam. | Prepare one neutral interaction contract and two-host test plan, using the shared Frontend source inventory. | Public package/dependency or production component before two independent Hosts prove the same packed artifact and its lifecycle. |
+| Orchestrator Host | Main contains product-owned ADRs and open decisions OD-042 and OD-043. | Continue bounded critique and route the exact decision questions to the Orchestrator owner. | Public Frontend contribution SPI, arbitrary plugin UI execution, lifecycle/catalog semantics or new isolation tiers while OD-042/OD-043 remain Open. |
+
+#### Product Host selection
+
+The new `agent-teams-frontend` repository currently contains no product UI
+screen or renderer implementation; the new `ui-foundation` repository also
+contains no production package. The existing legacy Electron application is
+available separately under `777genius/agent-teams-ai`, but it is not silently
+promoted to the new canonical Frontend or universal product Host.
+
+Before starting the first production UI discriminator, the product owner must
+select whether that legacy application is an acceptable **temporary consuming
+Host**, or name the intended new Web/Desktop Host and its repository. This
+choice affects the correct UI surface, supported renderer, test environment
+and whether the result can count toward the new Frontend roadmap. It does not
+block the independent EF, GM, LMU or documentation work above.
+
+#### Orchestrator decision boundary
+
+The current Orchestrator main is `b3fdfd62492e8b0256dcdbc2a110dffbaf2281fb`.
+OD-042 (`18db9bd4b5dd89877a4e8d209fb9b5a03c414d4c`) and OD-043
+(`600d2e7cbbc1e2c0378bd0740a0a3835fbd4def1`) both remain Open. The merged
+Orchestrator #111 is a TypeScript/tooling handoff, not a Frontend contribution
+or plugin lifecycle implementation. Do not interpret its merge as resolution
+of OD-042/OD-043.
+
+The first useful product path should therefore reuse the current private
+Configure and cooperative LMU mechanisms, but the next product-level
+installation/custom-UI step must wait for the actual Host selection and
+owner-approved OD-042/OD-043 contracts. Meanwhile, keep the five implementation
+lanes moving independently; no one repository may absorb the others' authority.
+
+
+### 25.9 LMU #24 exact-head evidence after current-main reconciliation
+
+The non-forced two-parent reconciliation produced LMU #24 HEAD
+`971a2b4f5c80a0914b07e9118511b6dbc9bccffb` on current main
+`08e3f668c6ab3200f545bf67a306b22a757c3355`. The branch is 35 commits ahead,
+0 behind, mergeable and remains Draft.
+
+The original exact-head workflows completed:
+
+- [Native library checks #129](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47390947060): SUCCESS; original job log reports 131/131, zero failures, cancellations, skips or TODO. It includes Node and real Chromium composed Hosts (60 positive cases and 11 entered rejecting controls per Host), complete-operation Node/Chromium (30 positive rows and six rejecting controls per Host), EF signed-artifact operation (15 positive rows plus two intended loader rejections), PostgreSQL authority (58 rows: 48 passed and 10 expected rejected; eight public authority laws), native Electron/Desktop management and successful display stop/cleanup.
+- Native artifact `15871595405` ZIP SHA-256 verified as `866420a0507c61f24f1bc3159c34f7448253c86f43e36b2f96dda7a6891203ed`. Both composed reports bind exact source `971a2b4f...` and installed-input inventory `3f52bc6832b89c70d395cd3949dd409b8d77187be3402a980db9795b5f650413`. Node report SHA-256 `88adf806a0da9dfc27feb34d4a254d569711ebecaa47df4796327c1e00e87462`; Chromium `17d152dfde98b24c553149d16866c0dba7a2db209261e203af950b844d69f473`.
+- [Packed headless fixture #121](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47390947044): SUCCESS; original log reports 49/49, zero failures, cancellations, skips or TODO. Packed artifact `15869701651` ZIP SHA-256 verified as `82b04133dfe6f503998611999490089685c13dbe90e4f8a702c47a85706a1c35`.
+- [Repository admission #129](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47390947865): workflow SUCCESS, but actual JSON is still `configured_not_qualified` with no issues. This is inert configuration validation, not accepted admission.
+
+The EF producer evidence retained by the native report still binds to EF source
+`592344ee15f4483f0f27ba8ed81f1dfb2f19d2f9`, original producer run
+`46743433913` and artifact `15538369108`. It is not the current EF #70 source
+and is not an accepted current producer. Therefore this exact-head 131/131 and
+49/49 checkpoint qualifies the bounded LMU TEST/reference and its retained
+producer fixture only. It does not close EF #70/#75, change
+`configured_not_qualified`, or authorize production admission.
+
+Keep #24 Draft. Rebind only after the central cohort and EF producer/consumer
+delivery are accepted, then run the final joined qualification against the
+actual accepted EF archive and resulting main.
+
+### 25.10 Execution checkpoint — 2026-12-04 20:10 Europe/Chisinau
+
+This section supersedes earlier "current" labels in this document where the
+same PR or branch has since advanced. It is a point-in-time coordination
+snapshot, not a replacement for the live owner repository or its checks.
+
+| Lane | Exact source and live state | Evidence observed in this checkpoint | Next bounded action / gate |
+|---|---|---|---|
+| Coordination / Research | PR [#55](https://github.com/agent-teams-ai/engineering-research/pull/55), head `4f432054b5b9c821465831ec4ce77df8160d1065`, open, non-Draft; main already contains the substantive roadmap. | Research Documentation run [47393152633](https://github.com/agent-teams-ai/engineering-research/actions/runs/47393152633) SUCCESS; Effect Diagnostics Qualification [47393152861](https://github.com/agent-teams-ai/engineering-research/actions/runs/47393152861) SUCCESS. No review submissions or inline review threads were returned. | Keep the Studies index PR reviewable; do not self-approve or merge without the required independent APPROVED and ordinary branch protection. |
+| Get Modular | Main `f1d30069e52af5ab832a8d84137615e3ad254e2f`; no open implementation PR was returned by the repository-scoped PR search. | Main README identifies `@get-modular/core`, `@get-modular/assembly`, optional `@get-modular/effect` and `@get-modular/lifecycle-kernel`; GM remains product-neutral. | Continue against the owner task map and existing package tests. Do not invent an M3 completion claim from the presence of a diagnostic workflow. Any new implementation must target a concrete consumer-neutral contract gap and retain two independent packed consumers. |
+| Extension Foundation | Main `d0594cc50f2165fb8cb3c6a510159ce9e0191b41`; PR [#70](https://github.com/agent-teams-ai/extension-foundation/pull/70) open/non-Draft, API head `18b283adad0faa89b2ecb63b26989284c7b68acc`. PR [#75](https://github.com/agent-teams-ai/extension-foundation/pull/75) remains Draft and dependent. | Exact PR-head runs for #70: Package conformance [47385302459](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47385302459) SUCCESS; CI [47385302547](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47385302547) SUCCESS; Documentation Protocol [47385303520](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47385303520) FAILURE. The #70 body still names a different "current head" (`972f7ded...`); API metadata/status URL identifies `18b283ad...`. | Inspect the original Docs Protocol failure and central cohort selection. Preserve the validator and package tuple; only reconcile after the central owner publishes one complete accepted cohort. #75 remains behind #70 and must be requalified on accepted resulting main. |
+| LMU | Main `08e3f668c6ab3200f545bf67a306b22a757c3355`; PR [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24) open/Draft at `15bb7b48fe0b2eb4a1707cba984c885d38404d53`. | Native [47395985175](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47395985175) SUCCESS (131/131); packed [47395985165](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47395985165) SUCCESS (49/49); repository admission [47395985698](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47395985698) workflow SUCCESS but emitted state is `configured_not_qualified`, `acceptedProducer=false`, `missing_accepted_producer`, `runtimeQualified=false`. | Keep #24 Draft. Preserve exact TEST evidence; after EF #70/#75 acceptance, rebind to the accepted immutable EF archive and rerun native, packed, authority, custody and cleanup gates on the resulting source. |
+| Frontend | PR [#5](https://github.com/agent-teams-ai/agent-teams-frontend/pull/5) open/Draft at `b8baec0182039b8cbab55ac743d429ea7d28b80e`; research-only. | Documentation [47388710323](https://github.com/agent-teams-ai/agent-teams-frontend/actions/runs/47388710323) SUCCESS. No product-owned screen or selected renderer is evidenced. | Keep research advisory. Do not add a renderer/dependency or claim product parity before the consuming Host and first real surface are selected. |
+| UI Foundation | PR [#3](https://github.com/agent-teams-ai/ui-foundation/pull/3) open/non-Draft at `ee61153148b7e47fc4e2bced6a57a9fa1dfc4a19`; research-only. | Documentation [47392888801](https://github.com/agent-teams-ai/ui-foundation/actions/runs/47392888801) SUCCESS. No production component package or accepted dependency decision is evidenced. | Keep Zag + Ark as a Web behavior-spike candidate only. A neutral primitive needs one actual consumer and the same packed artifact qualified in two independently wired Hosts. |
+| Product Host / AI authoring | The new `agent-teams-frontend` repository is the owner-selected product UI and Host-composition boundary, but remains architecture/research-only; no production Host or renderer is implemented. The legacy `777genius/agent-teams-ai` Desktop is a behavior reference, not a source baseline or migration target. OD-042/OD-043 remain Orchestrator owner decisions. | Existing Configure proof is a bounded trusted TEST authoring reference, not a production plugin install/editor, arbitrary-code sandbox, durable cross-restart customization or public UI SPI. | Continue independent foundation work. Once the first Frontend Host slice is admitted, use the Frontend plan's common member/role administration + Workspace candidate and one bounded built-in formatter/preview contribution; no renderer or broad plugin SPI is implied. |
+
+#### Seven additional execution-focused critique passes
+
+These are applied corrections to the execution plan, not claims of independent
+human or subagent approval:
+
+1. **Repository-entry pass:** each action starts from the owner repository's
+   current main and task map; a cross-repo roadmap cannot supersede that plan.
+2. **Contract pass:** name the actual public package/API before proposing a
+   change; where the exact contract is not source-verified, mark it unknown
+   rather than inventing an API.
+3. **Evidence pass:** bind every acceptance claim to exact commit, workflow,
+   artifact and runtime; keep TEST, packed, product and production evidence
+   separate.
+4. **Dependency pass:** enforce EF #70 → EF #75 → LMU #24 for the captured
+   content producer; unrelated GM and documentation work remains independent.
+5. **Authority pass:** distinguish artifact trust, product grants, effect-time
+   authorization and update publication; no manifest or AI preview grants
+   authority.
+6. **Recovery pass:** require original operation identity, truthful uncertain
+   outcomes, retained work and observed cleanup; code rollback is not a
+   business-data rollback.
+7. **Cost/UX pass:** implement only the smallest user-visible scenario that
+   proves the next missing behavior; defer universal renderer, DSL, registry,
+   arbitrary code execution and generic migration machinery until a real
+   product use case falsifies the simpler design.
+
+#### Traceable implementation packet for the first integrated slice
+
+| Step | Owner / existing seam | Bounded change to pursue when prerequisite is met | Required proof |
+|---|---|---|---|
+| 1. Neutral composition | GM: public `@get-modular/core@0.8.0` (`defineModule`, `compileComposition`, `compileCompositionJson`) and `@get-modular/assembly@0.8.0` (`declareModule`, `implement`, `input`, `group`, `entriesOf`); optional `@get-modular/resources@0.2.3` and `@get-modular/lifecycle-kernel@0.1.0` stay separate. | Use Core for deterministic declaration/profile plan + digest; Assembly for Host-owned sequential construction. Core does not execute factories or manage lifecycle. The optional lifecycle kernel does not load code, grant permission, supervise async work or dispose resources. Do not add it as a duplicate LMU runtime. | Deterministic plan/digest, missing/duplicate/incompatible dependency refusals, same packed artifact in two independent Hosts, no consumer-private import in neutral packages. M3 same-generated-archive qualification is a separate manual gate and remains unrun on current main. |
+| 2. Artifact delivery | EF PR #70 branch proposes private `@extension-foundation/core@0.0.0` (`matchContributions`) and `@extension-foundation/node-artifact@0.0.0` (`createNodeArtifactVerifier`); ADR-0016 is accepted in that branch, but the package catalog on main remains empty and the Docs Protocol gate fails. | Finish #70's exact Docs Protocol/cohort gate without downgrading packages or weakening admission; then reconcile #75's detached `copyContent()` delivery contract onto accepted main. The Node artifact profile is Linux x64, trusted cooperative finite ESM, not a sandbox or arbitrary-code isolation boundary. | Exact source and artifact digests, provenance/admission receipts, corruption and alias negatives, frozen install, ordinary Docs Protocol and resulting-main consumer proof. Do not claim Windows/macOS or untrusted third-party execution from this adapter. |
+| 3. Live replacement | LMU: `createUpdateRuntime` from the root entry, with explicit `authority`, `compatibility`, `preparation`, `initial`, `limits` and optional `adoption` ports; runtime exposes `invoke`, `startUpdate`, `inspect`, `close`, `retryCleanup`. | Rebind #24 to the accepted EF producer only after #70/#75; preserve the TEST/production distinction. LMU owns asynchronous update/generation coordination; Host retains physical cleanup and effect-time authority. | Native and packed evidence, actual authority/reconciliation, original operation custody, held-work behavior, retirement and physical cleanup; admission state must be explicitly accepted before production claims. |
+| 4. Host integration | Named product Host owns grants, canonical state, execution profile and recovery. | Select one actual Host and one useful headless feature; do not infer the new Frontend repository is already that Host. | Real product install → authorize → compose → execute → update while work is in flight → restart/retain → disable/recover, with effect-time revocation negatives. |
+| 5. UI contribution | Frontend owns client shell; UI Foundation owns neutral interaction primitives. | Only after Host/surface selection, qualify one Dialog or Combobox behavior; keep business logic headless and UI optional. | Same packed primitive in two independent Hosts; keyboard/screen-reader, focus/portal, localization, repeated mount/unmount, cleanup and Host-owned recovery. |
+| 6. AI authoring | Product Host and its existing authoring authority; EF/GM/LMU retain their roles. | Connect discovery, candidate creation, validation, preview and apply to the exact immutable candidate; no new authoring authority. | Candidate digest is unchanged from preview to apply; stale preview and revoked grant fail closed; user can inspect, repair and disable. |
+
+**Current critical path:** complete EF #70's central Docs Protocol/cohort
+acceptance, then EF #75 accepted-producer delivery, then LMU #24 producer
+rebind. GM package/consumer qualification and the roadmap's documentation
+maintenance can proceed independently. Product Host/UI/AI production work is
+not a global blocker: only those product-level claims wait for the owner to
+name the Host and resolve the relevant Host decisions.
+
+**Host selection is no longer an open repository-name question:** the owner
+selected `agent-teams-frontend` as the product UI/Host-composition repository on
+2026-12-02. Its own README and architecture plan explicitly keep it in
+architecture/research initialization: no renderer, production Host, package,
+or supported runtime is yet admitted. The legacy Electron app is a behavioral
+reference only, not a migration baseline. The next Host gate is therefore an
+implementation/admission decision inside the selected Frontend owner plan, not
+another repository selection. EF, GM and LMU work must continue independently.
+
+### 25.11 Exact-head follow-up — 2026-12-04 20:18 Europe/Chisinau
+
+The roadmap update itself is now qualified on its exact current PR head
+`98e44d284a2640b14ffb00ac59045a3a07790b3d`:
+
+- Research Documentation [47395487046](https://github.com/agent-teams-ai/engineering-research/actions/runs/47395487046): SUCCESS.
+- Effect Diagnostics Qualification [47395487020](https://github.com/agent-teams-ai/engineering-research/actions/runs/47395487020): SUCCESS.
+- PR aggregate [47395474089](https://github.com/agent-teams-ai/engineering-research/actions/runs/47395474089): SUCCESS.
+
+The separate GM open issue [#266](https://github.com/agent-teams-ai/get-modular/issues/266)
+is now included in the implementation inventory. It records a historical
+Windows Node 26 failure in the retained legacy-provenance refusal control.
+The original job log confirms the test's outer Foundation CLI ran and
+returned a structured `UNEXPECTED_PROCESS_FAILURE` for
+`public-api-compatibility-execution`, instead of the expected
+`UNEXPECTED_FAILURE`; the qualification's normal 161 preceding tests passed.
+A later Windows Node 26 rollback run on a nearby commit passed, so this is an
+intermittent defect, not an established platform-wide failure. The missing
+failure artifact means the underlying nested process-start cause is not yet
+identified. Do not weaken the expected refusal or mark this historical exact
+main unqualified result as repaired without a new exact-main receipt.
+
+The EF #70 Docs Protocol log has also been narrowed: trusted authorization and
+trusted structural validation succeeded; portable package resolution/install
+succeeded; the qualification then failed at **“Verify portable native lock and
+producer qualification”** with
+`DOCS_GATE_POLICY_REJECTED: Producer invocation/eligibility must match one
+complete reviewed contract` (`0 !== 1`). This confirms a producer-policy
+contract mismatch, not a Markdown authoring error, package install failure or
+reason to bypass central governance. The Central #434/#508 cohort work remains
+separate owner-controlled work and must be accepted through its normal gates.
+
+No implementation completion is inferred from these diagnostic findings.
+
+### 25.12 Latest cross-owner checkpoint — 2026-12-04 20:24 Europe/Chisinau
+
+- Research PR #55's latest source is
+  `0c6a8d70b8af2c8dc25773b8a19cacb7bf17e151`; its Research Documentation,
+  Effect Diagnostics Qualification and aggregate PR workflows all completed
+  SUCCESS (runs 47396119557, 47396119448 and 47396107359 respectively).
+  The PR description has been refreshed to this exact head. Independent
+  APPROVED remains absent, so no merge is claimed.
+- The GM follow-up is now [PR #269](https://github.com/agent-teams-ai/get-modular/pull/269),
+  current head `8cad3e743637e584fa022acdf9e4f24b34f672d5`, Draft. It reuses
+  the existing bounded retention helper only when one of the legacy refusal
+  assertions fails, and rethrows the original assertion. Existing retention
+  tests prove sanitization, size bounds, exclusive creation, symlink refusal
+  and metadata handling. New exact-head CI is queued/in progress; no pass is
+  claimed yet. The change does not identify the nested process-start cause.
+- EF #70's description now records its API-observed head
+  `18b283adad0faa89b2ecb63b26989284c7b68acc` and the exact failed Docs
+  Protocol qualification step. Its package conformance and CI successes are
+  separate from the failed central producer-contract gate.
+- The central cohort work remains owner-controlled and Draft. It is not safe
+  to merge #70/#75 or rebind LMU #24 until one full accepted producer contract
+  is available and the downstream consumers qualify against that exact
+  immutable artifact.
+
+### 25.13 Product Host ownership clarification — 2026-12-04
+
+A fresh source read of the selected owner repositories resolves the ambiguity
+in earlier checkpoints:
+
+- [Agent Teams Frontend](https://github.com/agent-teams-ai/agent-teams-frontend)
+  was selected by the owner as the open product frontend repository. Its README
+  and architecture vision assign it Workspace, team/task/run/chat views,
+  navigation, target selection, client state/preferences, Web/Desktop/Mobile
+  entrypoints and Host composition.
+- The same owner documents explicitly state that this repository is still in
+  architecture/research initialization: no production frontend, renderer,
+  published package, supported native profile or production Host is admitted.
+  Its research plan names the first qualification candidate as a common
+  member/role administration flow plus one Workspace view using owner SDK
+  contracts, then a bounded built-in formatter/preview surface for live
+  customization feasibility.
+- The legacy [777genius/agent-teams-ai Desktop](https://github.com/777genius/agent-teams-ai)
+  has real extension/plugin code, but the new Frontend README explicitly
+  classifies it as a behavior/UX reference, not a source baseline or instruction
+  to migrate it. Therefore it must not be used to claim the new product Host
+  integration is complete or to bypass the new owner boundary.
+- Orchestrator remains headless and owns Teams/Tasks/Runs/policies/API/SDK;
+  Runtime owns execution/custody/technical permissions; Management owns the
+  candidate reusable product authority. The UI never becomes an authority.
+
+This supersedes the earlier suggestion to choose the legacy Electron app as a
+temporary Host. No additional repository-name decision is required. The
+remaining product Host gate is implementation/admission under the already
+selected Frontend plan. This gate does not block GM, EF, LMU or documentation
+work that can qualify independently.
+
+### 25.14 First extension adoption scenario — align to OD-043
+
+The Orchestrator owner has already reserved a more concrete first extension
+candidate in [OD-043](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md#first-orchestrator-adoption-journey).
+Use that candidate instead of inventing a second sample plugin:
+
+- **Contribution:** read-only sandbox-manifest inspection summary.
+- **Semantic owner:** existing Agent Context feature
+  `packages/contexts/agent-context/src/features/sandbox-manifest`,
+  package `@agent-teams/agent-context`; `SandboxManifestApi.getManifest`
+  remains the authorized source and Agent Context retains its schema/canonical
+  data.
+- **Placement:** Orchestrator's catalogued Control Host interactive composition
+  in a selected server/local application. Control Host is a composition and
+  lifecycle owner inside its process, not a physical machine or a new service
+  requirement.
+- **Adapter contract:** the feature-owned use case first performs current scope
+  checks and reduces the immutable metadata; the contribution receives only
+  that reduced projection and returns bounded plain data. The use case validates
+  the returned projection and current disclosure authority before exposing it.
+  No SQL, migrations, source resolver, credentials, grant authority, private
+  aggregate access or provider-prompt compilation crosses the contribution.
+- **Lifecycle:** verify/install A; activate and produce one useful authorized
+  summary; keep an admitted A operation coherent while qualified B serves new
+  requests; disable/remove; restart and reconcile without resurrecting the
+  disabled contribution or deleting the source manifest. The Host fences stale
+  publication and revoked disclosure at the actual receiver.
+
+This is an implementation reservation, not an accepted port, installed plugin
+or production feature. OD-043 remains OPEN and requires a narrow owning decision
+admitting the summary use case, contribution contract and lifecycle profile
+before production code. Architecture/composition must also identify the actual
+Host installation/head/attempt store, durable repository/schema owner, scope
+and CAS transaction (O3/O4). An absent store is substantive prerequisite work,
+not an adapter detail. Reuse the configured Access Control authority through
+its existing port; do not add a second grant ledger. Recovery/drain work belongs
+to the role gate, not an interactive handler.
+
+This joins existing EF artifact delivery, GM composition, LMU update operation
+and Orchestrator O2-O5/O9 adoption using actual shared artifacts. It does not
+pass by the LMU Document fixture or two configurations of one test Host.
+OD-041's GHCR/Harbor and independent-product floor, plus applicable
+Browser/Desktop/isolation exits, remain required for their respective
+production claims. Eligible built-ins use the same supported operation and
+retirement rules without fabricated OCI artifacts. A package is not an
+installed plugin.
+
+Keep this distinct from the Frontend's first UI qualification candidate (common
+member/role administration plus one Workspace view) and its renderer
+discriminator (one bounded built-in formatter/preview surface). The former is
+product UI/SDK qualification; this OD-043 journey is the first proposed
+extension contribution in the Orchestrator Control Host. Neither authorizes a
+public extension SPI, arbitrary third-party code, or a new renderer.
+
+### 25.15 Measurable product E2E progress — 2026-12-04
+
+Do not average subjective component maturity percentages into a platform
+readiness claim. Measure the target first full product journey with nine
+equal-weight gates. A gate counts as complete only when the exact accepted
+artifact and resulting source are exercised in the real product Host; a green
+unit test, TEST Host, documentation statement or workflow wrapper alone is
+not a product pass.
+
+| # | Product acceptance gate | Current evidence | Score |
+|---|---|---|---:|
+| 1 | EF admits one exact immutable plugin artifact under the accepted central Docs Protocol contract. | EF #70 package conformance and signed artifact proof pass, but exact-head Docs Protocol fails on producer eligibility/cohort contract. | 0/1 |
+| 2 | GM composes that exact artifact and its dependencies into the selected product Host. | GM core/assembly implementation and main CI pass; no accepted EF artifact is consumed by a product Host. The dedicated M3 same-generated-archive workflow is manual-only (`workflow_dispatch`) and no run was found. | 0/1 |
+| 3 | The product Host owns durable installation, identity, authority and operation state. | Orchestrator Control Host adoption remains a reserved proposal in open OD-043; no Control Host app or admitted O3/O4 installation/head/attempt store exists. | 0/1 |
+| 4 | A user-visible or supported headless contribution executes through that Host with only Host-granted capabilities. | Configure and Agent Context evidence remain TEST/reference-level; no admitted product contribution exists. | 0/1 |
+| 5 | LMU changes A → B for new work while already admitted A work remains coherent. | LMU native 131/131 and packed 49/49 are TEST-level; PR #24 admission remains `configured_not_qualified` and is not bound to the accepted EF artifact. | 0/1 |
+| 6 | Disable/remove, restart and recovery reconcile without resurrecting the contribution or losing valid work. | Lifecycle/recovery tests exist in bounded test consumers; no durable product Host lifecycle is admitted. | 0/1 |
+| 7 | AI can discover, create, validate, preview, apply and repair the same immutable candidate under current Host authority. | Configure demonstrates only a bounded TEST authoring reference; durable product authoring and the full lifecycle are absent. | 0/1 |
+| 8 | Product/Host updates preserve permitted user customization without overwriting user-owned state. | Architecture and migration rules are documented; no real product upgrade/persistence E2E. | 0/1 |
+| 9 | A second independently wired supported client consumes the same artifact/contract without private imports. | Frontend and UI Foundation remain research-only; no two-product Host acceptance. | 0/1 |
+
+**Measured first-product-E2E completion: 0/9 = 0%.** This is not a claim that
+the foundations are empty: GM, EF and LMU contain substantial implemented
+mechanisms and successful test evidence. It means none of the nine gates has
+yet passed as the complete, joined product journey. Report foundation
+qualification separately from product integration; never convert TEST evidence
+into a fractional product pass.
+
+#### Foundation evidence (not included in the 0/9 product score)
+
+- **GM:** main commit `f1d30069e52af5ab832a8d84137615e3ad254e2f`; main CI
+  [47101438207](https://github.com/agent-teams-ai/get-modular/actions/runs/47101438207)
+  and release-version [47101437873](https://github.com/agent-teams-ai/get-modular/actions/runs/47101437873)
+  succeeded. The dedicated M3 generated-archive matrix is a separate manual
+  workflow, not covered by that CI result; no run was found in the repository's
+  Actions history. GM #269 is an independent test-only diagnostic PR, not an
+  M3 product integration.
+- **EF:** #70 exact head `18b283adad0faa89b2ecb63b26989284c7b68acc`;
+  package conformance and CI succeeded, Docs Protocol failed as recorded above.
+  One accepted central cohort and exact artifact remain outstanding.
+- **LMU:** #24 exact head `971a2b4f5c80a0914b07e9118511b6dbc9bccffb`;
+  native and packed TEST suites pass, admission is still
+  `configured_not_qualified`.
+- **Host / Frontend / UI / AI:** the owner-selected Frontend repository is
+  research-only; Orchestrator OD-043 is still OPEN. The legacy Desktop is a
+  behavioral reference, not the new product source baseline. No production
+  authoring or UI contribution claim is admitted.
+
+Recalculate only when an exact gate changes state and cite the exact commit,
+artifact, run and Host evidence. Keep the 0/9 score even when isolated component
+checks improve; it changes only after a real product gate passes.
+
+### 25.16 Exact package and API ownership map — source-verified
+
+The following distinctions prevent package and lifecycle duplication:
+
+**Get Modular (current main)**
+
+- `@get-modular/core@0.8.0` exports `defineModule`,
+  `compileComposition`, `compileCompositionJson` and the accepted wire
+  types. It validates declarations and profiles, returns a deterministic plan
+  and digest, and snapshots/freeze-protects admitted data. Its README marks
+  this checkpoint `not-claimed`: no self-composed qualification, runtime
+  conformance or release eligibility is inferred from generated assembly.
+- `@get-modular/assembly@0.8.0` depends on Core and provides Host-owned
+  sequential construction through `declareModule`, `implement`, `input`,
+  `group` and `entriesOf`. Factories receive typed dependencies and
+  `{ signal, scope }`; Assembly does not own the scope's disposal.
+- `@get-modular/resources@0.2.3` is an optional ordered cleanup adapter.
+  `@get-modular/lifecycle-kernel@0.1.0` is optional synchronous generation/
+  lease bookkeeping only; it does not load executables, grant permissions,
+  run callbacks, supervise async work or dispose resources. It must not become
+  a second update engine alongside LMU.
+- Core/Assembly declare Node `>=24.18 <25` or `>=26.10 <27`, with Node 25
+  unsupported and TypeScript consumer floor 7.0.2. Browser secure-context
+  requirements and official browser runtime qualification remain separate.
+  The manual `m3-runtime-matrix.yml` workflow is `workflow_dispatch` only;
+  no run was found for current main. Main CI success does not replace its
+  same-generated-archive cold recovery evidence.
+
+**Extension Foundation (PR #70 branch, not yet main-admitted)**
+
+- ADR-0016 in the PR branch admits exactly two private pre-1.0 ordinary
+  libraries, `@extension-foundation/core@0.0.0` and
+  `@extension-foundation/node-artifact@0.0.0`; it does not admit a stable
+  public SPI, production Host or npm publication. The main package catalog is
+  still closed/empty until the reviewed source and qualification are merged.
+- Core `matchContributions` selects bounded inert descriptors
+  (`id`, `contract`, exact positive integer `revision`, `required`,
+  `payload`). The Host supplies trusted typed payload validators.
+  Unsupported optional contracts are explicit omissions; unsupported required
+  contracts, malformed carriers, duplicates and invalid supported payloads
+  reject. Selection grants no permission and performs no installation.
+- Node adapter `createNodeArtifactVerifier` obtains a digest-addressed OCI
+  artifact and verifies the captured manifest bytes against the Host's
+  explicitly selected trusted publisher key. Its first profile is one
+  self-contained ESM bundle with no imports, no native addons/general module
+  loader and no sandbox. It is Linux x64 only and assumes trusted cooperative
+  finite code. A signature is provenance, not authority. The Host must check
+  current authority before evaluation and again at every protected effect
+  receiver. Do not market this profile as safe execution of untrusted
+  third-party code or as a Windows/macOS adapter.
+
+**Live Module Updates (current main and PR #24)**
+
+- The root package's public `createUpdateRuntime` takes explicit owner ports:
+  `UpdateAuthority`, `CompatibilityPort`, `PreparationPort`, an initial
+  generation, bounded limits and optional useful-result adoption probe.
+  It exposes `invoke`, `startUpdate`, `inspect`, `close` and
+  `retryCleanup`. It coordinates update attempts, authority switching,
+  generation-bound invocation, retained work and cleanup debt.
+- The package README records prior qualified private Node/Chromium packed
+  operations and a signed EF artifact join in Linux x64 Node. These are
+  component qualification, not product adoption or an npm release. Current
+  PR #24 is a separate Draft extension; its native/packed tests pass but its
+  exact producer admission is still `configured_not_qualified`. It must
+  consume the exact accepted EF archive after #70/#75, not a convenient fixture
+  or stale tarball.
+
+**Orchestrator / Host boundary**
+
+- The existing `@agent-teams/agent-context` feature
+  `packages/contexts/agent-context/src/features/sandbox-manifest` exports
+  `SandboxManifestApi.getManifest` and owns immutable manifest data,
+  authorized read/seed behavior, PostgreSQL schema and outbox. It is not a
+  global plugin installation store and exposes no public mutation RPC.
+- OD-043's Control Host must separately own installation/head/attempt state,
+  lifecycle admission and publication, with the actual O3/O4 repository/schema,
+  scope and CAS transaction selected. Access Control remains the authority
+  provider; no second grant ledger is permitted. The Control Host application
+  itself is not present on Orchestrator main.
+
+**Cross-package rule:** EF verifies and selects artifacts; GM composes module
+declarations and constructs instances; LMU coordinates replacement and
+generation continuity; the product Host owns grants, routing, protected effects,
+durable installation state and physical cleanup. No package gets to absorb a
+neighbor's responsibility merely because it can technically call that API.
+
+### 25.17 LMU exact-head status — 2026-12-04
+
+The current LMU #24 head is `15bb7b48fe0b2eb4a1707cba984c885d38404d53`.
+The PR description has been corrected to the exact current state:
+
+- Native 131/131 and packed headless 49/49 pass on that exact head.
+- The repository-admission workflow itself is green, but its signed
+  qualification output explicitly says `configured_not_qualified`,
+  `acceptedProducer=false`, `acceptedProducerReason=missing_accepted_producer`
+  and `runtimeQualified=false`.
+- EF #70's current API head is `18b283adad0faa89b2ecb63b26989284c7b68acc`;
+  its package-conformance and CI checks pass, but its Docs Protocol producer
+  cohort gate fails. Historical EF #70 head `3d8a0f7...` is not current.
+- No independent APPROVED review or inline review thread is present on LMU #24.
+  It remains Draft. Historical review/evidence notes are not current approval.
+
+Do not convert the successful admission workflow wrapper into a qualification
+claim. The exact accepted EF producer must exist first; then LMU must rebind,
+rerun and produce a new accepted admission receipt on the resulting source.
+
+### 25.18 Current coordination state — 2026-12-04 20:40 Europe/Chisinau
+
+This is the newest point-in-time coordination snapshot. Earlier dated
+checkpoints remain historical and must not be read as current state.
+
+| Lane | Exact current source | Verified state | Next action / gate |
+|---|---|---|---|
+| Engineering Research #55 | PR head `a9d6f6eba1b6219e04fb516f85c4247b92325518`, base `505c49828dab172e5e4b2719b8d5d00eec3f8f9a`, open/non-Draft/mergeable. | Research Documentation [47401792535](https://github.com/agent-teams-ai/engineering-research/actions/runs/47401792535), Effect Diagnostics Qualification [47401792664](https://github.com/agent-teams-ai/engineering-research/actions/runs/47401792664) and PR aggregate [47401781681](https://github.com/agent-teams-ai/engineering-research/actions/runs/47401781681) all SUCCESS on this exact head. No independent APPROVED review or inline thread exists. The `main-maintainer` team review is requested; that team has only the owner as its member. | Keep the PR ready and do not self-approve or merge. The remaining gate is the owner's independent review/approval under the configured governance policy. |
+| Get Modular #269 | PR head `e12e7fef206a21423c79ba15bd0ca457950ab055`, base main `f1d30069e52af5ab832a8d84137615e3ad254e2f`, open/Draft. | The change is test-only: the existing legacy provenance refusal now retains sanitized bounded evidence on assertion failure and rethrows the original assertion; a dedicated regression proves the evidence is retained before rethrow. Commit identity and PR-specific qualification pass. Full CI [47399564168](https://github.com/agent-teams-ai/get-modular/actions/runs/47399564168) is still queued with multiple jobs running/queued; no full CI result is claimed. | Wait for exact-head CI. Inspect any terminal failures; retry only a failed job when the log establishes a transient runner/process-start failure. Keep Draft until all exact-head checks pass and independent review is obtained. This PR does not implement M3 cold recovery or product integration. |
+| Get Modular M3 | Main `f1d30069e52af5ab832a8d84137615e3ad254e2f`. | Main CI and release-version workflows pass. The dedicated `.github/workflows/m3-runtime-matrix.yml` is manual-only and explicitly disclaims a complete qualification claim; no run for current main was found in the inspected Actions history. | Continue the owner roadmap's cold recovery, retained-archive custody, generated-only closure and full same-archive runtime proof. Do not treat ordinary CI or #269 as M3 acceptance. The connected GitHub action surface here exposes read-only workflow inspection and rerun operations, not workflow dispatch. |
+| Extension Foundation #70/#75 | #70 head `18b283adad0faa89b2ecb63b26989284c7b68acc`; #75 head `04f44f822944d35f2f42cc3479bab0eaa4606c85`. | #70 Package conformance and CI pass; Docs Protocol fails with `DOCS_GATE_POLICY_REJECTED` because producer invocation/eligibility does not match one complete reviewed central contract. #75 remains Draft and stacked behind #70. Central #434 and #508 remain Draft on main `07b28fdc6e799094a95e5c8312fcde05a67f3afe`. | Preserve the exact package tuple and trusted validator. The Central cohort/controller transitions are owner-controlled; do not edit or bypass those PRs. After one accepted full cohort exists, reconcile #70, rerun Docs Protocol, then qualify #75 on resulting main. |
+| LMU #24 | Head `15bb7b48fe0b2eb4a1707cba984c885d38404d53`, open/Draft. | Native 131/131 and packed 49/49 pass. The successful repository-admission workflow emits `configured_not_qualified`, `acceptedProducer=false`, `missing_accepted_producer`, `runtimeQualified=false`. No independent APPROVED review is present. | Do not promote TEST evidence. Rebind to the exact accepted EF #70/#75 artifact only after the upstream producer is accepted; rerun authority, custody, cleanup and resulting-main evidence. |
+| Frontend #5 / UI Foundation #3 | Frontend #5 head `b8baec0182039b8cbab55ac743d429ea7d28b80e`; UI Foundation #3 head `ee61153148b7e47fc4e2bced6a57a9fa1dfc4a19`. | Both are research-only. Frontend has no product screen/renderer; UI Foundation has no production component package. | Keep framework and public SPI choices open. First product Host contribution remains gated by the owner decisions in Orchestrator OD-042/OD-043. |
+| Orchestrator OD-043 | Orchestrator main `b3fdfd62492e8b0256dcdbc2a110dffbaf2281fb`; OD-043 remains OPEN. | The reserved first extension scenario is the read-only sandbox-manifest inspection summary, owned semantically by Agent Context and hosted in the catalogued Control Host. Orchestrator main has the feature-owned manifest API/storage, but not the durable Host installation/head/attempt store or admitted contribution contract. | Do not implement a guessed public SPI. The Orchestrator owner must admit the bounded contribution and select the actual O3/O4 Host persistence/CAS scope before production implementation. Independent GM/EF/LMU and documentation work continues. |
+
+#### Progress measurement
+
+The first joined product journey remains **0/9 gates (0%)**. This is a
+strict end-to-end measure, not an estimate of codebase maturity. Component
+evidence remains separately recorded: GM's existing package/consumer tests,
+EF's package conformance, LMU's native/packed TEST suites and Configure's
+bounded TEST Host proof are meaningful, but none substitutes for a joined
+product Host install → authorize → compose → execute → update while work is
+in flight → restart/retain → disable/recover journey.
+
+Do not raise the score for documentation, a green package workflow, a test
+fixture, a successful wrapper around an unqualified admission result, or a
+Draft PR. Change a gate only when the same exact product-owned Host evidence
+proves its complete acceptance condition. Record the source SHA, immutable
+artifact identity, run, runtime/Host, positive result and negative controls.
+
+### 25.19 Central cohort reference correction — 2026-12-04
+
+The central governance repository is `agent-teams-ai/.github`, not a separate
+`agent-teams-central` repository. The EF #70 description has been corrected
+to remove stale references:
+
+- [Central #508](https://github.com/agent-teams-ai/.github/pull/508) is the
+  current EF-specific stable38 cohort candidate. It remains Draft and
+  `PUBLISHED_UNQUALIFIED` pending its own original full hosted trusted
+  validation; it cannot yet authorize EF #70.
+- [Central #434](https://github.com/agent-teams-ai/.github/pull/434) is an
+  older stable33 desired-selection proposal. It is not the stable38
+  qualification and does not admit the current EF producer.
+- Engineering Foundation #508 is a different PR, closed as superseded by
+  Engineering Foundation #507; neither should be confused with Central #508.
+- The old reference `agent-teams-central#498` is stale. The similarly
+  numbered [Central #498](https://github.com/agent-teams-ai/.github/pull/498)
+  is closed and concerns finite recovery binding, not current EF producer
+  qualification.
+
+Therefore EF #70 remains gated by the accepted stable38 central cohort,
+then exact consumer tuple/profile/caller reconciliation and a fresh Docs
+Protocol run. Preserve the central owner-controlled writer boundary.
+
+### 25.20 GM diagnostic PR exact-head completion — 2026-12-04
+
+Get Modular [#269](https://github.com/agent-teams-ai/get-modular/pull/269)
+is now **Ready for review**, not Draft, at exact head
+`e12e7fef206a21423c79ba15bd0ca457950ab055`.
+
+- Full CI [47399564168](https://github.com/agent-teams-ai/get-modular/actions/runs/47399564168),
+  attempt 3: SUCCESS; all 30 jobs in the final attempt passed across Windows
+  Node 24/26 rollback, macOS, Linux, static, governance, core, assembly,
+  packaging and observation.
+- Commit-author identity and PR-specific qualification checks passed.
+- Scope remains test-only: preserve sanitized failure evidence for the legacy
+  provenance refusal before rethrowing the original assertion.
+- The PR does not identify or fix the underlying intermittent nested
+  process-start cause. Issue #266 remains open for that separate root-cause
+  investigation. No raw stderr or untrusted process message is retained.
+- No independent APPROVED review is present; the PR is unmerged and must
+  follow normal branch protection.
+
+The central EF cohort remains a separate dependency. The authoritative
+repository is `agent-teams-ai/.github`; its current EF-specific stable38
+candidate [#508](https://github.com/agent-teams-ai/.github/pull/508) remains
+Draft and `PUBLISHED_UNQUALIFIED`. Central #434 is the older stable33
+selection proposal, not the current stable38 qualification. EF #70's Docs
+Protocol failure and LMU #24's `configured_not_qualified` state are therefore
+unchanged.
+
+### 25.21 EF #70 package admission after input-boundary fix — 2026-12-04
+
+Extension Foundation #70 now carries a bounded runtime input-validation
+improvement in the Node artifact verifier: malformed request/options records
+and non-byte signature bundles return typed `artifact.input` failures rather
+than incidental JavaScript `TypeError`. The new negative controls are part of
+the package conformance suite.
+
+Current EF #70 head:
+`e3b66fe0bfc07a037c5912f1670ca1e87f8dcdd7`.
+
+Exact evidence:
+- Push Package conformance [47417433597](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417433597): SUCCESS, including independent installed core consumers, signed OCI artifact qualification and same-artifact Node 24 consumer.
+- PR Package conformance [47417885389](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417885389): SUCCESS.
+- PR package-admission [145338349726](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417885389/job/145338349726): SUCCESS. Both package receipts now match the exact collected push proof and source-input binding.
+- PR CI [47417885450](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417885450): still running at this checkpoint.
+- Docs Protocol [47417887319](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417887319): FAILURE. Trusted authorization, structural validation, caller checkout identity and portable frozen install passed; the final producer eligibility check still rejects the tuple because it does not match one complete reviewed central contract.
+
+The current central EF-specific stable38 candidate remains
+[agent-teams-ai/.github #508](https://github.com/agent-teams-ai/.github/pull/508),
+Draft and `PUBLISHED_UNQUALIFIED`. The package admission pass does not
+supersede the separate Docs Protocol cohort gate or admit the producer for
+downstream production use. Keep EF #75 Draft and LMU #24
+`configured_not_qualified` until the central cohort is accepted and the
+downstream exact artifact is rebound.
+
+Get Modular #269 is now Ready for review at
+`e12e7fef206a21423c79ba15bd0ca457950ab055`; full CI
+[47399564168](https://github.com/agent-teams-ai/get-modular/actions/runs/47399564168)
+passed on attempt 3 (30/30 final-attempt jobs). Its scope is only sanitized
+diagnostic retention for the legacy provenance refusal; the underlying
+intermittent Windows process-start cause remains open in GM #266.
+
+### 25.22 Current execution checkpoint — 2026-12-04 23:55 Europe/Chisinau
+
+This section supersedes the earlier "current" labels in 25.18–25.21. Those
+sections remain historical evidence and must not be read as the live state.
+
+| Lane | Exact current source | Verified state | Next bounded gate |
+|---|---|---|---|
+| Get Modular | Main `0a1adaa92ea504b5f1586bec7c93c49424ffff69`; PR [#269](https://github.com/agent-teams-ai/get-modular/pull/269) merged at that main SHA. | #269 full CI [47399564168](https://github.com/agent-teams-ai/get-modular/actions/runs/47399564168), final attempt 3: all 30 jobs PASS. Scope was test-only sanitized failure retention for the legacy provenance refusal. It does not complete M3 or prove cold recovery/retained archive. | Continue M3 cold recovery, retained-archive custody, generated-only closure and same-archive runtime qualification. The manual-only M3 workflow has no current-main run in the inspected Actions history; its dispatch is not exposed by the connected GitHub action surface here. |
+| Get Modular / Foundation process diagnostics | Engineering Foundation PR [#518](https://github.com/agent-teams-ai/engineering-foundation/pull/518), head `2e62ecde60d04a0c9ed829ac1a9443a455e83262`, Draft. | Adds bounded Windows wrapper-stderr draining and finite launch-code/phase projection; Windows regression asserts safe `ENOENT/managed-command` facts without exposing paths. Exact-head commit identity PASS; full CI [47434148647](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/47434148647) is queued/running. Local tests were unavailable in this environment (Node 22 only, no Bun/pnpm); no local PASS is claimed. | Wait for hosted strict typecheck, focused tests and Node 24/26 Windows lanes. This is diagnostic evidence capture, not a fix for the intermittent OS process-start cause. |
+| Extension Foundation #70 | PR head `e3b66fe0bfc07a037c5912f1670ca1e87f8dcdd7`. | Push Package conformance [47417433597](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417433597), PR Package conformance [47417885389](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417885389), package-admission job [145338349726](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417885389/job/145338349726), and CI [47417885450](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417885450): SUCCESS. Docs Protocol [47417887319](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47417887319): FAILURE because producer invocation/eligibility does not match one complete reviewed central contract. | Preserve the trusted validator and exact package tuple. Do not weaken admission. Reconcile only after the stable38 reader/producer contract is admitted on protected central main, then rerun Docs Protocol on the resulting source. |
+| Central stable38 candidate | [agent-teams-ai/.github #508](https://github.com/agent-teams-ai/.github/pull/508), head `ea10715083ae099c7c2b7f58a986a10d0741c939`; central main `0a6fe97888879398f227dc92bff5938b86c62342`. | Candidate branch now has Qualified Docs Cohort Trusted Validation [47423994995](https://github.com/agent-teams-ai/.github/actions/runs/47423994995), V22 source successor [47423994970](https://github.com/agent-teams-ai/.github/actions/runs/47423994970), admission evidence [47423994804](https://github.com/agent-teams-ai/.github/actions/runs/47423994804), authority evolution [47423994951](https://github.com/agent-teams-ai/.github/actions/runs/47423994951), CI [47421525795](https://github.com/agent-teams-ai/.github/actions/runs/47421525795) and Node 24 [47421525621](https://github.com/agent-teams-ai/.github/actions/runs/47421525621): SUCCESS. It remains Draft and is not on protected main. | Do not call a branch-qualified candidate a main-admitted producer. The observed B304 Runtime/Token reader `1abb3d62e359b93920360b664bbcc43975954ca1` rejects policy 3.2. A compatible reader must be qualified and observed before stable38 is selected/published. |
+| Central reader installation / guard | Central [#517](https://github.com/agent-teams-ai/.github/pull/517) head `c253559db59f5a69cdda1e56c77c4d79cf175760`; Central [#510](https://github.com/agent-teams-ai/.github/pull/510) head `bb1df93f27c95c2accad9ee8148616918d681fc5`. | V15 source run [46984702830](https://github.com/agent-teams-ai/.github/actions/runs/46984702830) completed qualify/source/publish SUCCESS, but #517 is not merged and has no independent review. #517 base `d807964...` is stale versus current main `0a6fe978...`; its delta overlaps current-main changes in the B304 source, tests, admission workflow and retained fixture, so a blind update/rebase is unsafe. #510 is Draft; its exact-head Node 26 [46887973516](https://github.com/agent-teams-ai/.github/actions/runs/46887973516) and Node 24 [46887973496](https://github.com/agent-teams-ai/.github/actions/runs/46887973496) full checks passed, but it is based on the older #501 merge base and is not activated. | Reconcile V15 against current main with exact source-image review and fresh qualification; preserve the no-bypass reader guard. Do not merge the positive-control canary [#518](https://github.com/agent-teams-ai/.github/pull/518), which is explicitly evidence-only. |
+| EF #75 | PR head `04f44f822944d35f2f42cc3479bab0eaa4606c85`, Draft, stacked on older producer base. | Package conformance and CI were green on its historical exact head; Docs Protocol was not accepted and no independent APPROVED exists. | Rebase/reconcile only after #70 is accepted on protected main; then rebind and qualify the same immutable producer artifact. |
+| LMU #24 | PR head `d59cf54c0fba6b996bdd1ab14b545cfad5e14f47`, Draft. | Native [47423582504](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47423582504) and packed [47423582306](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47423582306): SUCCESS. Repository admission [47423582708](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47423582708) workflow: SUCCESS, but emitted state remains `configured_not_qualified`, `acceptedProducer=false`, `missing_accepted_producer`, `runtimeQualified=false`. | Keep TEST-only. Bind the exact accepted EF archive only after #70/#75 main admission; rerun native, packed, authority, custody, drain and physical cleanup gates. |
+| Frontend / UI Foundation / Orchestrator | Frontend #5 and UI Foundation #3 remain research-only; OD-042/OD-043 remain OPEN. | No production renderer, neutral component package, durable Control Host installation/head/attempt store, or admitted first extension contribution is evidenced. | Continue independent foundation work. Do not create a public SPI or product Host implementation by guessing the still-open owner decisions. |
+
+#### Product integration score
+
+The joined product journey remains **0/9 gates (0%)**. This is deliberately
+separate from substantial component implementation and TEST evidence. No full
+product-owned Host has yet proven install → authorize → compose → execute →
+update during in-flight work → restart/retain → disable/recover on the same
+immutable artifact and durable installation state.
+
+The next actual critical path is central reader compatibility/adoption → central
+stable38 main admission → EF #70 Docs Protocol → EF #75 accepted artifact →
+LMU #24 exact producer rebind → first admitted Orchestrator Control Host
+contribution. GM M3 and the Windows launch diagnostic PR remain independent
+workstreams and must continue without waiting for that central chain.
+
+
+## 26. Foundation-first execution contract — 2026-12-05
+
+This section supersedes the earlier stage ordering wherever it appears to
+prioritize broad user-facing Plugin Platform features ahead of reusable
+architecture and library readiness. Its source-backed portable Docs correction
+also supersedes the earlier stable38/V15 dependency assigned to EF #70.
+It does **not** supersede any owner ADR, package contract, security gate, or
+owner implementation plan.
+
+### 26.1 Priority rule
+
+The first priority is the reusable foundation on which multiple applications
+will depend: stable ownership boundaries, minimal public contracts, package
+dependency closure, independent consumption, lifecycle/authority seams and
+recovery obligations. Implement a user-visible feature only when it is the
+smallest executable proof of a foundation contract or an unavoidable
+prerequisite for another foundation layer.
+
+Do not delay a sound, independently useful library because a full product
+application is not ready. Conversely, do not publish a library/API merely
+because its tests pass in a private fixture. The required sequence is:
+
+1. **Boundary correctness:** owners, allowed dependencies, forbidden imports,
+   data/authority ownership, and exact responsibility for failures.
+2. **Contract correctness:** smallest public contracts, compatibility and
+   refusal semantics, immutable identity, versioning and error behavior.
+3. **Independent package correctness:** build, exports, declaration closure,
+   install, runtime closure, platform profile and consumer conformance from
+   the packed artifact.
+4. **Composition correctness:** real adapters join existing owners without
+   copying their algorithms or moving authority.
+5. **Lifecycle correctness:** only the selected supported profile proves
+   operation identity, generations, in-flight work, cleanup, restart and
+   recovery.
+6. **Product proof:** one small useful Host-owned scenario exercises the
+   already-qualified foundations end-to-end.
+7. **Expansion:** catalog UX, authoring UX, richer contributions and additional
+   platforms proceed only when the prior evidence identifies a real need.
+
+### 26.2 Non-negotiable layer boundaries
+
+| Layer | Owns | Must not own |
+|---|---|---|
+| Portable feature/library | Domain/application behavior, typed semantic ports, reusable data contracts | Product credentials, host framework, global plugin registry, another product's private domain |
+| Get Modular | Inert declarations, complete profiles, dependency graph, deterministic immutable composition plan/digest, diagnostics, optional bounded construction helper | Artifact trust, install/admission, product grants/state, generations, routing, recovery |
+| Extension Foundation | Artifact identity, provenance/signature verification, compatibility/admission facts, OCI distribution and extension-neutral delivery contracts | Product grants, business data, duplicate module graph, product installation authority, arbitrary-code sandbox claims |
+| LMU | One reusable update operation, stable attempt identity, orchestration of publication through the Host-provided authority, reconciliation, generation continuity, retention/retirement coordination and cleanup debt | Canonical product state, grant decisions, the Host's authoritative active-head/CAS store, a second authority database, product business migrations |
+| Product Host / Orchestrator | Durable desired installation state, target/principal scope, grants, effect-time authorization, loader selection, canonical state/transactions, command custody, migrations and recovery | Reimplementing GM/EF/LMU algorithms or trusting a manifest as a grant |
+| Frontend | Product shell, feature-owned screens/contribution contracts, client state and renderer adapters | Artifact admission, backend authority, universal renderer, global plugin manager |
+| UI Foundation | Neutral accessible interaction behavior, tokens and optional renderer adapters | Product navigation/screens, product state, plugin loader, authorization or mandatory framework |
+| Engineering Research | Evidence, cross-owner dependency map, falsifiable options and critiques | Accepting ADRs, changing product scope or claiming implementation ownership |
+
+GM and EF neutral cores remain independent. The product-owned adapter is the
+only join between their declarations/artifact facts and the Host. A reusable
+library, a GM module, an npm package and an installed plugin are different
+things; do not collapse them into one universal abstraction. A signature,
+admission receipt, entitlement, permission request and current effect-time
+authorization are distinct facts.
+
+### 26.3 Work priority and exit gates
+
+| Priority | Work | Proceed now? | Exit evidence |
+|---|---|---|---|
+| P0-A | GM M3: cold recovery, retained-archive identity/custody, generated-only runtime closure, same-archive direct/generated runtime matrix | Yes; independent of EF/LMU | One exact retained archive and source-bound witnesses pass all required cold-start/runtime rows; no manual diagnostic with `claim: not-claimed` is promoted to qualification |
+| P0-B | EF package/producer delivery: satisfy the existing portable Docs producer contract; finish #70 then #75 against accepted resulting main | Yes; a consumer-owned portable artifact/lock update is independent of the managed stable38/V15 route | Exact portable artifact, producer execution contract, caller, native lock and package closure verified; Docs Protocol and package conformance pass on the final consumer head, followed by accepted resulting-main evidence |
+| P0-C | LMU reusable operation and public package boundary: retain current native/packed/authority evidence; rebind only to the accepted EF artifact | Yes; ordinary library work is independent, producer join is gated | Same packed LMU artifact passes independent Hosts; accepted producer identity is exact; publication/reconciliation, in-flight retention, cleanup and recovery are proven for the selected profile |
+| P0-D | Product Host minimum authority seam: identify durable owner for install/head/attempt state and explicit OD-042/043 decisions | Design and narrow prerequisite only; no guessed SPI | Owner-approved contract, schema/transaction/CAS owner, current grant/effect checks and independent recovery route |
+| P0-E | UI Foundation neutral interaction package and independent-consumer fixture | Yes; no framework selection by assumption | Neutral package/export closure; same packed artifact consumed by two independently wired Hosts; actual keyboard/a11y/focus/portal/cleanup behavior |
+| P0-F | Frontend product-app foundation: feature/SDK ownership, target/session isolation, shell and renderer boundary | Yes, as architecture and small consuming fixtures; production renderer selection remains gated | Same feature contract in independently wired managed/standalone Web Hosts; explicit target/principal isolation, no private imports, and a separately qualified Desktop/native profile |
+| P1 | One bounded read-only Agent Context/sandbox-manifest projection through an existing Host-owned use case | Only after P0-D contract is accepted | Authorized useful result, revocation at receiver, no SQL/credentials/grant authority in contribution, and real install/disable/restart proof |
+| P2 | Catalog/marketplace, arbitrary custom code, general editor, broad public UI SPI, cross-product transfer UX | No, defer | Separate owner decisions, threat model, isolation proof, durable migration and product demand |
+
+**Portable Docs correction, source inspected 2026-12-05:** EF #70's
+[caller](https://github.com/agent-teams-ai/extension-foundation/blob/e3b66fe0bfc07a037c5912f1670ca1e87f8dcdd7/.github/workflows/docs-protocol.yml)
+already selects `docs-protocol-authoring.yml` at
+`3f83ff6bed739c35aa730416f31af9031bc81ecb`; its
+[profile](https://github.com/agent-teams-ai/extension-foundation/blob/e3b66fe0bfc07a037c5912f1670ca1e87f8dcdd7/architecture/foundation/docs-protocol.yaml)
+is `portable-v1`. That pinned source's
+[producer verifier](https://github.com/agent-teams-ai/.github/blob/3f83ff6bed739c35aa730416f31af9031bc81ecb/scripts/docs-portable-consumer.ts)
+already accepts a complete reviewed profile-producer contract at
+`3b9567633362e31834536c43a430389151481e5b`, whose
+[Docs manifest](https://github.com/agent-teams-ai/engineering-foundation/blob/3b9567633362e31834536c43a430389151481e5b/packages/docs-protocol/package.json)
+is version `0.7.1`. The next bounded candidate is the exact portable Docs
+`0.7.1` consumer upgrade with a natively regenerated lock, followed by frozen
+installation and original exact-head Docs Protocol/package checks. This is a
+source-backed next action, not a claim that the upgrade or admission has passed.
+Do not wait for or alter the separate managed stable38/V15 reader transition
+to perform that ordinary portable-consumer work.
+
+EF #70's package conformance does not replace its portable Docs gate. Central
+stable38 branch qualification remains distinct from protected-main managed
+reader compatibility. LMU's green native/packed workflows are not accepted
+EF producer admission, and GM's M3 diagnostic workflow is not full M3
+qualification. Keep these evidence boundaries visible.
+
+### 26.4 Seven adversarial review passes
+
+Before a new shared abstraction, public API, package split or product adapter
+is merged, review it through all seven lenses below. Each pass must record:
+the claim, concrete source/contract, strongest counterexample, smallest
+corrective action, and whether the result is accepted, proposed or unresolved.
+
+1. **Ownership / DDD:** Can two components mutate or authorize the same fact?
+   Does a neutral library import product policy? Can the owning product enforce
+   the rule without calling a second authority? Reject duplicated ledgers,
+   global service locators and product models in foundations.
+2. **Dependency direction / Clean Architecture:** Can a lower-level package
+   import UI, Electron, provider SDKs, EF/GM/LMU peers or Engineering
+   Foundation tooling accidentally? Inspect emitted declarations, package
+   exports and packed dependency closure, not just source imports.
+3. **Security / trust:** Is immutable artifact identity preserved from
+   provenance through the exact executed bytes? Are signature, admission,
+   grants and effect-time authorization separate? What happens on revoked
+   authority, stale artifact, malformed metadata, compromised publisher and
+   unsupported isolation? Never call cooperative in-process code sandboxed.
+4. **Runtime / failure semantics:** What happens on crash, timeout, lost
+   acknowledgement, duplicate delivery, partial publication, held work,
+   stale completion and cleanup failure? Preserve original operation identity;
+   unknown is reconciled, not silently retried as a new operation.
+5. **Package / application consumers:** Can a clean independent consumer
+   install the packed artifact without repository aliases, private paths,
+   monorepo hoisting or test-only dependencies? Are Web, Node, Desktop and
+   native support claims separately evidenced? Does the app consume rather
+   than fork the foundation?
+6. **Frontend / usability / accessibility:** Does the headless behavior work
+   without a renderer? Does the Host retain layout, navigation, theme,
+   localization and a11y? Test actual keyboard/touch, focus, portal disposal,
+   mount/unmount, target switching and recovery; do not infer UX from unit
+   tests or select one renderer for all platforms.
+7. **Operations / governance / evolution:** Is there one PR per repository,
+   explicit owner and versioned contract, reproducible provenance, bounded
+   rollback, offline/refusal behavior, no secret leakage, exact-head evidence
+   and an ordinary protected merge? Can the next release be qualified without
+   redoing the entire historical audit?
+
+A pass is not an agent approval. Record independent reviewer findings
+separately; do not claim subagent review unless actual delegated reviews were
+performed and their outputs are attached.
+
+### 26.5 Explicit exclusions for the foundation phase
+
+Until its owner decision and acceptance criteria exist, do not add:
+- a second module graph, loader, lifecycle engine, scheduler, catalog writer,
+  permissions database, installation store or recovery framework;
+- a universal `PluginContext`, arbitrary service locator or cross-product
+  domain model;
+- automatic state migration, transparent rollback of committed effects,
+  guaranteed 24/7 replacement, or universal hot-update support;
+- arbitrary AI-generated JavaScript execution through the current trusted
+  Node adapter;
+- a mandatory React/Zag/Ark/Radix/native renderer dependency in neutral UI
+  packages;
+- a public contribution SPI based only on a proposed OD-042/OD-043 document;
+- a marketplace, publisher economy or generalized plugin editor as a
+  prerequisite for reusable foundation packages.
+
+### 26.6 Required implementation packet for each bounded task
+
+Every implementation PR must identify: (a) owning repository and exact owner
+plan/ADR; (b) exact base and head; (c) included and excluded paths/behaviors;
+(d) public API and dependency changes, or explicit "none"; (e) predecessor
+and successor gates; (f) positive, negative, failure, recovery and packed
+consumer tests; (g) platform/trust profile and unsupported cases; (h) LOC
+estimate and complexity/reliability/confidence ratings with assumptions;
+(i) evidence IDs bound to the exact head; and (j) the next independently
+executable task.
+
+Keep one coherent PR per repository. Do not wait on unrelated CI to continue
+independent work, but do not call queued, skipped or in-progress checks PASS.
+No independent review may be invented; preserve the repository's required
+approval and branch protection.
+
+### 26.7 Current first actions
+
+1. Continue GM M3 and its exact retained-archive proof without waiting for EF.
+2. Qualify EF #70's portable Docs artifact/lock update through its existing
+   reviewed caller. Preserve the producer verifier and leave the separate
+   central managed-reader automation with its owner.
+3. Preserve EF #70's package PASS and portable Docs failure as separate
+   outcomes until its final checks pass; accept #70 before reconciling #75
+   and qualifying the exact immutable producer artifact for LMU.
+4. Keep LMU #24 TEST-only until it consumes the accepted immutable EF artifact;
+   continue independent operation and recovery work that does not assume it.
+5. Complete the Frontend and UI Foundation independent package/consumer
+   discriminators without selecting a framework or inventing product UI.
+6. Refresh OD-042/OD-043 and select the first consuming Host only through the
+   product owner's decision process. Then implement the smallest useful
+   read-only projection, not a general plugin manager.
+7. Re-score the joined product gates only from executed product-Host evidence.
+
+This priority change deliberately makes foundational libraries and their
+independent consumers the critical early deliverable. The product UI and
+catalog are downstream adopters, not reasons to overbuild the foundations.
+
+
+### 26.8 Seven-pass critique record — 2026-12-05
+
+Seven adversarial passes were applied to this foundation-first change. These
+are the author's architecture reviews, not independent GitHub approvals or
+delegated subagent reports.
+
+| Pass | Strongest counterexample found | Correction / disposition |
+|---|---|---|
+| Ownership and DDD | Saying LMU owns publication could accidentally transfer the Host's active-head authority into the shared update library. | Clarified: LMU orchestrates through Host-provided authority; Host owns canonical active-head/CAS state and current grants. |
+| Dependency direction | Treating Frontend and UI Foundation as one "library" would let product shell concerns leak into neutral UI packages. | Split P0-E neutral UI package proof from P0-F Frontend product-app/SDK/target-isolation proof. |
+| Security and trust | A passing signed-artifact fixture could be misread as a hostile-code sandbox or product grant. | Retained separate provenance, admission, grant and effect-time authorization facts; explicitly deferred arbitrary AI code. |
+| Runtime and failure semantics | A green update workflow could hide lost acknowledgement, duplicate attempts, stale completion or unfinished physical cleanup. | Require original operation identity, explicit unknown/reconcile state, retained in-flight work and owner-proven cleanup/recovery. |
+| Package and consumer reality | Source-level imports and monorepo tests can pass while packed artifacts leak private paths or dev-only dependencies. | Require exact packed artifact consumption, emitted declaration/export closure and independently wired Hosts. |
+| Frontend and accessibility | A headless package can be technically portable yet unusable or unsafe after renderer unmount, focus/portal disposal or target switching. | Keep renderer-specific behavior separately qualified; require actual keyboard/touch, a11y, focus, lifecycle and Host recovery evidence. |
+| Operations and governance | The roadmap could mutate Central's active writer or accidentally transfer old CI evidence to a new HEAD. | Preserve Central as owner-controlled; require exact-head evidence, one PR per repo, ordinary protection and explicit independent review. |
+
+**Review record boundary:** the seven passes above record the author's
+architecture critiques, not delegated subagent execution or independent human
+approval. Record any actual independent technical review separately with its
+exact head and findings. The applicable approval route follows the live
+repository rules and the organization's
+[GitHub plugin merge route](https://github.com/agent-teams-ai/.github/blob/main/GOVERNANCE.md#github-plugin-merge-route);
+an existing owner approval bypass is not an independent approval and does not
+waive source identity, required checks or unresolved findings.
