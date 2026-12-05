@@ -57,6 +57,7 @@ The following follow-up studies preserve the dated architecture comparisons, bou
 
 ### Coordination, identity, composition and persistence
 
+- [Always-on Agents Open Questions 2026-12-05](always-on-agents-open-questions-2026-12-05.md) — Advisory owner-linked questions on recovery, deferred approval, independent memory, durable results, bounded consumption and useful local operation; no new architecture selection or gate.
 - [Effect Diagnostics and Foundation Qualification 2026-11-24](effect-diagnostics-and-foundation-qualification-2026-11-24.md) — Foundation-first follow-through, pinned native diagnostic experiment, incompatible launcher finding and owner-specific next decisions.
 - [Effect Architecture and Reusable Mechanisms 2026-11-14](effect-architecture-and-reusable-mechanisms-2026-11-14.md) — Critical source research on frontend/backend execution, modularity, existing Foundation capabilities and owner-specific reuse proposals.
 - [Asynchronous Questions and Independent Progress 2026-11-21](asynchronous-questions-and-independent-progress-2026-11-21.md) — Source evidence and open questions for optional replies, required decisions, scoped waiting and authorized fallback within existing owners.
