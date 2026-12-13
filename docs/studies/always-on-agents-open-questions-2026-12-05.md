@@ -222,6 +222,12 @@ Raw historical comments retain the original wording and evidence limitations;
 relative links refer to their source context. No new provider execution,
 automatic gate or accepted architecture decision follows from their import.
 
+The original executable research bundles are also preserved:
+[IV control models and results](../../evidence/experiments/proactive-work-2026-12-13/proactive-research-iv.zip)
+and [V delegation and judge models](../../evidence/experiments/proactive-work-2026-12-13/proactive-research-v.zip).
+Their Git blob identities match the original files; the provenance manifest
+records their hashes. Their historical experimental limits are unchanged.
+
 ### Next research and stop criteria
 
 1. Compare one qualified native execution/outcome profile against explicit

@@ -72,5 +72,21 @@
     "sourceLocalSha256": "23279feb060216b0c949a6db6c71055f2d859ab37d8f11200b3658523491ecfc",
     "resultLocalSha256": "95c5447c6b6f14a7ce70d2e61d470373ccde3846121fb300a9f0f70a4a81b2b6"
   },
-  "limitations": "Historical research comment bodies and initial source retained as retrieved; old relative links retain their original source context. Earlier ZIP experiment archives are not included in this import. New experiment is disposable SQLite, no product or provider test. New research is non-normative. Existing governed study metadata unchanged. Full repository checks not executed locally."
+  "limitations": "Historical research comment bodies and initial source retained as retrieved; old relative links retain their original source context. The two original earlier experiment ZIP archives are retained byte-for-byte with their local SHA-256 and Git blob identities. No new execution of their contents is claimed by this preservation step. New experiment is disposable SQLite, no product or provider test. New research is non-normative. Existing governed study metadata unchanged. Full repository checks not executed locally.",
+  "historicalExperiments": [
+    {
+      "report": "04-b-durability.md",
+      "archive": "evidence/experiments/proactive-work-2026-12-13/proactive-research-iv.zip",
+      "byteLength": 5602,
+      "sha256": "60db298211b90ef5bf7e6357bf978c5fa30bda07a15591843ff2abc309af349d",
+      "gitBlobSha": "31348770667bc0f3a37a6a65972a1d9350b9d0ac"
+    },
+    {
+      "report": "05-delegation.md",
+      "archive": "evidence/experiments/proactive-work-2026-12-13/proactive-research-v.zip",
+      "byteLength": 4771,
+      "sha256": "cacf37469a1b4b373642435ed1346d7cf4393ad98ca713a397481ecc0c8bc54c",
+      "gitBlobSha": "a402febea300bfc43d0a1b438250201538ced36a"
+    }
+  ]
 }
