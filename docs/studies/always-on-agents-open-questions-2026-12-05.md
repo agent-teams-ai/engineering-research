@@ -177,6 +177,70 @@ new service, memory package, dependency change or implementation is established
 by this note. The article is an input to critical review, not an acceptance
 checklist for Agent Teams.
 
+## Proactive execution research follow-through — 2026-12-13
+
+**Current checkpoint:** shared research now compares native goal/outcome loops,
+durable continuation, task assessment and optional standing responsibility as
+independent choices. This is an evidence route, not a selected implementation
+or broad admission. The owner decisions remain in Orchestrator. The Runtime
+pause and the Task Verification prospective-pilot limits still apply.
+
+### Findings worth revisiting first
+
+| Finding | Why it matters | Existing owner route |
+| --- | --- | --- |
+| Native Goals and Outcomes already perform multi-turn continuation; some providers include an artifact grader | Compare the native baseline before building another agent loop or evaluator. | OD-004, OD-027, OD-033 |
+| Foreground idle, native workflow end, actual artifact availability and Work completion differ | Avoid false completion, lost pending work and premature release. | ADR-0072, ADR-0101, OD-013 |
+| A budget enforced between requests is not necessarily a strict spend bound | Separate provable exposure reservation from threshold, actual usage and late settlement. | OD-024, OD-033, Consumption Governance |
+| Frozen replay evidence and fresh action eligibility are different | Revalidate applicable current owner facts before a new effect, without rewriting historical evidence. | OD-032, OD-033 |
+| Scheduled occurrence, admitted obligation and native session are distinct | Disabling intake is not cancellation or revocation; missed occurrences need an explicit disposition. | OD-049 |
+| Native helpers, product participants and independent graders have different lifecycles | Use ordinary Work only for genuine independent obligations; no mandatory global coordinator or wait-all gate. | ADR-0101, OD-006, OD-027 |
+
+The [new comparative report](../../evidence/imports/proactive-work-2026-12-13/06-native-outcomes-and-custody.md)
+records official provider documentation, counterexamples, exact owner routes,
+comparison hypotheses and limitations. The disposable
+[reservation probe](../../evidence/experiments/proactive-work-2026-12-13/reservation_probe.py)
+and [result](../../evidence/experiments/proactive-work-2026-12-13/results.json)
+exercise actual SQLite transactions and late settlement, not production
+PostgreSQL, provider billing or product E2E.
+
+### Preserved earlier research
+
+The [provenance manifest](../../evidence/imports/proactive-work-2026-12-13/provenance.json)
+retains original PR #176 source and each historical research comment exactly
+as retrieved. Read the current summary and use these full dated reports for
+their specific comparison or negative control, not as new implementation
+instructions. [Original baseline](../../evidence/imports/proactive-work-2026-12-13/01-original-study.md),
+[follow-up](../../evidence/imports/proactive-work-2026-12-13/02-follow-up.md),
+[ownership](../../evidence/imports/proactive-work-2026-12-13/03-a-ownership.md),
+[assessment](../../evidence/imports/proactive-work-2026-12-13/03-b-assessment.md),
+[qualification plan](../../evidence/imports/proactive-work-2026-12-13/03-c-qualification.md),
+[native goals](../../evidence/imports/proactive-work-2026-12-13/04-a-native-goals.md),
+[durability](../../evidence/imports/proactive-work-2026-12-13/04-b-durability.md),
+[delegation](../../evidence/imports/proactive-work-2026-12-13/05-delegation.md).
+Raw historical comments retain the original wording and evidence limitations;
+relative links refer to their source context. No new provider execution,
+automatic gate or accepted architecture decision follows from their import.
+
+### Next research and stop criteria
+
+1. Compare one qualified native execution/outcome profile against explicit
+   existing-owner continuation, on identical authentic requirements and
+   comparable budgets. Reject duplicate continuation or unobservable custody.
+2. Test actual owning completion, placement, waiting and effect admission
+   boundaries. Reject stale result application, lost obligations and duplicate
+   uncontrolled effects. Preserve uncertain outcomes.
+3. Reuse Hassan's prospective supplied-criteria pilot and independent oracle.
+   Compare native grader, deterministic readback and advisory assessment;
+   do not add another grader or mandatory gate until qualified.
+4. Compare real independent delegation and standing obligations only after
+   the finite Work profile is understood. Add no context, package, scheduler
+   or provider abstraction merely to make all alternatives look uniform.
+
+Exact production scope, provider pins, thresholds and policies remain open.
+Update the owning Orchestrator PR with concise links and evidence questions;
+the full research corpus remains here.
+
 ## Sources
 
 Inspected on 2026-12-05. GitHub links below pin the evidence snapshots; their
