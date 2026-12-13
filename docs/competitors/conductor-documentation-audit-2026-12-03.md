@@ -278,16 +278,18 @@ subheadings identify the evidence, not immutable source commits.
 
 **Current owner:** accepted Runtime
 [ADR-0091](https://github.com/agent-teams-ai/agent-runtime/blob/d885694b5cabe1f09b3df9f137b36cedd23ff8a4/docs/decisions/0091-interactive-agent-session-synthetic-vertical-slice.md)
-admits scoped input with command ID, fingerprint, binding and queue order;
+specifies admission of scoped input with command ID, fingerprint, binding and queue order;
 exact replay returns original receipt/state, conflict refuses, ambiguous
-handoff blocks the next handoff and does not silently replay; close rejects
-queued undispatched input. Open Orchestrator
+handoff must block the next handoff without silent replay; close must reject
+queued undispatched input. These are accepted scoped design requirements,
+not an implementation or qualification assertion. Open Orchestrator
 [OD-026](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/c54a4d40bd6c8b471e30620e5ae3aac34425d5e1/docs/open-decisions/OD-026-communication-notification-and-attention.md)
 separates delivery acceptance/application and unknown outcomes. Actual
 [#171 OD-026 patch](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/171/files)
 at head `c3fb4e2d33170a6f1724534e687077a8e04f9af6` adds adaptive-delivery
-research and explicitly preserves stable input identity and late-delivery
-after Stop; it is not proof of a durable offline discard implementation.
+research, calls for preserving stable input identity, and includes late
+delivery after user Stop as a scenario to investigate; it is not proof of a
+durable offline discard implementation.
 Adjacent paused Runtime [#273](https://github.com/agent-teams-ai/agent-runtime/pull/273/files)
 at `b0f235b20de215a236a09c5fad1c156c5be9314d`: inspected the research worker
 and parent test patches (2 of 4 files). Their assertions exercise a different
