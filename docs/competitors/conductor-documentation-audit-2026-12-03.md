@@ -195,3 +195,136 @@ was assessed only from its documentation.
   and agent-runtime decisions at
   [`2e4d132a`](https://github.com/agent-teams-ai/agent-runtime/tree/2e4d132a/docs).
 - Related: [competitor watchlist](competitor-watchlist.md).
+
+## Interrupted archive and offline intent follow-up — 2026-12-13 UTC
+
+Subject: Conductor coding-workspace application (conductor.build), not either
+Conductor workflow engine. Review of vendor release notes as observed on
+2026-12-13; the original audit above is retained as historical. No source,
+fix diff, upstream tests, deployed binary or original user report was
+available for these closed-source cases. The vendor reports fixes in named
+releases; affected version ranges, internal cause and actual installed-release
+behavior remain unknown. Neither independent execution nor product qualification
+was attempted.
+
+### CO-R4 / CO-G5 — interruption during retention materialization (E1, E5, D5)
+
+**Status:** Automated AI-assisted research — advisory proposal for critical human/owner review; not an accepted ADR, proven product defect, implementation authorization, or qualification claim.
+
+**Disposition:** already covered in direction / prove a specific cut point.
+P0 before promising retained workspace material across archive/restart; P1
+before freezing retention references and release receipts. Vendor's
+[0.102.0 release, 2026-12-01](https://www.conductor.build/changelog/0.102.0-muse-code-in-conductor)
+reports partial loss of the archived workspace's `.context` directory if the
+application stopped or restarted during compression [C]. This is stronger
+historical evidence than documentation silence about dirty/unpushed files, but
+does not establish loss of Git data, an entire workspace, or a currently
+unfixed bug. [Restore troubleshooting](https://www.conductor.build/docs/troubleshooting/issues)
+promises restoration of saved state, not that every file was saved. The
+[0.105.0 rolling changelog](https://www.conductor.build/changelog) also
+describes intentionally unretained scratch material; omission of disposable
+files alone is not a defect.
+
+**Current owner:** accepted [ADR-0062](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/c54a4d40bd6c8b471e30620e5ae3aac34425d5e1/docs/decisions/0062-workspace-materialization-and-runtime-isolation.md)
+separates allocation and runtime custody; open
+[OD-050 acceptance 5–7](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/c54a4d40bd6c8b471e30620e5ae3aac34425d5e1/docs/open-decisions/OD-050-execution-directory-allocation-envelope-and-release.md#acceptance-criteria)
+requires authorized classification, retention or refusal, uncertain cleanup
+out of reuse, generation-bound release and per-member outcomes. It does not
+select an archive mechanism. Related prior unmerged evidence (not main):
+[#45 exact head, CO-G5](https://github.com/agent-teams-ai/engineering-research/blob/2938e6ea4a80a06340d4eef5e566bda8a5f16845/docs/lessons/preimplementation-decisions.md#dec-4-a-durable-allocation-record-is-not-durable-workspace-material--co-g5--e2--e6--od-050)
+covers material survival on replacement without release. This case adds the
+cut *during* an authorized preservation operation, not a new retention owner
+or duplicate finding ID.
+
+| Alternative | U/N/C | Rationale |
+| --- | --- | --- |
+| Existing OD-050 directory-only option: retain in current custody or refuse release until preservation/disposal is confirmed | 9/8/3 | Fits existing owner and avoids a second service; conservative refusal protects bytes but may delay release; scoped verification only. |
+| Existing OD-050 archived-snapshot choice, if selected by owner: stage and validate retained material before destructive release | 7/8/6 | Can support restorable archive and reclaim, but crash consistency, partial members, storage pressure and secret exclusion need proof. |
+
+Retain existing option estimates in OD-050; no additional implementation
+estimate for an unselected archive mechanism. Pass 1 (diagnosis): compression
+may be the observed interruption point rather than the root cause; no evidence
+of the vendor's actual write order or fix. Pass 2 (necessity): do not add a
+backup subsystem or impose archiving on disposable allocations. A simple
+refusal is adequate if reclaim is not promised. Late change would affect
+durable retention references, lifecycle/disposition and restore semantics.
+Prerequisites: selected retention policy, authorized material class, failure
+scope, adapter and existing custody. Smallest falsifier: write a retained
+tracked and untracked fixture plus intentionally disposable scratch; request
+release using selected preservation mechanism; kill/restart between beginning
+preservation and confirmed completion. Required retained bytes remain
+discoverable with original digests or release stays refused/unknown with
+original custody intact; no completed archive or successor reuse solely from
+a partial snapshot. Repeat without interruption as positive control. Route to
+OD-050, not a new acceptance system.
+
+### CO-R5 — a queued message cancelled offline must not regain dispatch authority (E2, E4, E5)
+
+**Status:** Automated AI-assisted research — advisory proposal for critical human/owner review; not an accepted ADR, proven product defect, implementation authorization, or qualification claim.
+
+**Disposition:** already covered in direction / prove the joined case, with
+offline discard semantics an open tactical choice. P0 before promising
+cancellation of accepted but undispatched input, P1 before publishing offline
+retry/receipt semantics. The vendor's
+[0.104.0 release page, 0.104.2 subsection](https://www.conductor.build/changelog/0.104.0-free-muse-ember-through-conductor)
+reports a cancelled or failed message being queued anew on phone retry [C].
+The [0.105.0 changelog, 2026-12-11](https://www.conductor.build/changelog)
+separately reports offline discard/cancel having no effect or a message
+returning on reconnect; reopened Codex chats could also retain queued input
+indefinitely [C]. These are historical vendor-described failures, not proof
+that a resurrected message executed, duplicated a tool call or incurred cost.
+Release page redirects to the rolling changelog as observed; version
+subheadings identify the evidence, not immutable source commits.
+
+**Current owner:** accepted Runtime
+[ADR-0091](https://github.com/agent-teams-ai/agent-runtime/blob/d885694b5cabe1f09b3df9f137b36cedd23ff8a4/docs/decisions/0091-interactive-agent-session-synthetic-vertical-slice.md)
+specifies admission of scoped input with command ID, fingerprint, binding and queue order;
+exact replay returns original receipt/state, conflict refuses, ambiguous
+handoff must block the next handoff without silent replay; close must reject
+queued undispatched input. These are accepted scoped design requirements,
+not an implementation or qualification assertion. Open Orchestrator
+[OD-026](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/c54a4d40bd6c8b471e30620e5ae3aac34425d5e1/docs/open-decisions/OD-026-communication-notification-and-attention.md)
+separates delivery acceptance/application and unknown outcomes. Actual
+[#171 OD-026 patch](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/171/files)
+at head `c3fb4e2d33170a6f1724534e687077a8e04f9af6` adds adaptive-delivery
+research, calls for preserving stable input identity, and includes late
+delivery after user Stop as a scenario to investigate; it is not proof of a
+durable offline discard implementation.
+Adjacent paused Runtime [#273](https://github.com/agent-teams-ai/agent-runtime/pull/273/files)
+at `b0f235b20de215a236a09c5fad1c156c5be9314d`: inspected the research worker
+and parent test patches (2 of 4 files). Their assertions exercise a different
+contained-turn dispatch claim: second boot gets observed_claim/stale,
+no new proof and unchanged original claim. They do not exercise queued
+interactive cancellation, real egress, or the M08 RED oracle. No Runtime
+work or qualification is authorized by this research; owner pause respected.
+
+| Alternative | U/N/C | Rationale |
+| --- | --- | --- |
+| Existing scoped command/receipt and owner-local queue; exact retry observes original disposition | 9/8/3 | Fits accepted identity, minimizes new mechanisms; reliability conditional on durable admission and supported cancellation profile. |
+| For initial profile without offline mutation support, discard only unsent client draft; show accepted/unknown input until owner confirms cancellation | 8/7/2 | Simpler honest limitation, avoids promising remote cancellation without authority; less convenient during disconnection. |
+| Client hides queued row and retries it on reconnect without reconciling owner outcome | 2/2/2 | Easy to implement but risks reviving accepted cancelled intent; reject for a promised durable cancellation profile. |
+
+No new queue, tombstone protocol field, retry service or general gate.
+Pass 1: a display/projection bug could account for some reports; no evidence
+of duplicate model execution. Distinguish a never-sent draft, authoritative
+cancelled accepted input, unknown admission and already claimed/consumed input.
+Pass 2: do not build offline mutation merely to match competitor; if supported,
+use existing receipt/owner semantics. Late cost lies in stable input identity,
+terminal disposition lifetime and public retry meaning; changing these after
+clients persist offline queues is costly. Prerequisites: OD-026 selects
+supported discard/cancel and offline scope; ADR-0091's actual implementation
+and dedup retention are verified under that profile. Smallest falsifier:
+admit input B behind held A, obtain accepted receipt for B, cancel B before
+claim, lose cancellation response, restart the relevant owner/client and
+retry B with identical ID/bytes after reconnect. B cannot obtain a dispatch
+claim and the original disposition remains observable; changed bytes under
+same ID refuse; deliberately new authorized input C still progresses. If B
+was already claimed, the outcome remains uncertain until reconciled, not
+retroactively labelled never executed. Route only to existing OD-026 and
+Runtime acceptance when the owner resumes applicable work.
+
+Both sets of U/N/C are ordinal scenario judgments, not probabilities or
+measured reliability. The third candidate (0.103.0 earlier Codex conversation
+missing) is deferred: persisted loss versus display/reopen failure cannot be
+distinguished from the release note, and existing transcript/replay research
+already addresses the general class. No score changes to the product board.
