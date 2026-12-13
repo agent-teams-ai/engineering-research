@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "observationDate": "2026-12-13",
+  "subject": "Proactive work, continuation, outcome verification and provider-independent custody",
+  "canonicalDocument": "../../../docs/studies/always-on-agents-open-questions-2026-12-05.md",
+  "origin": {
+    "repository": "agent-teams-ai/agent-teams-orchestrator",
+    "pullRequest": 176,
+    "head": "e0019cbd511537deea1a516fc84593ce7a5bf1e8",
+    "original": {
+      "path": "docs/research/proactive-work-and-assessment-boundaries-2026-12-13.md",
+      "blobSha": "f99321ca9bb4202196c9a9ab4faebd6a6910b8a2",
+      "retained": "01-original-study.md"
+    },
+    "comments": [
+      {
+        "id": 7677033151,
+        "url": "https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/176#issuecomment-7677033151",
+        "updatedAt": "2026-12-13T17:38:24Z",
+        "retained": "02-follow-up.md",
+        "characters": 15133
+      },
+      {
+        "id": 7677547866,
+        "url": "https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/176#issuecomment-7677547866",
+        "updatedAt": "2026-12-13T18:11:20Z",
+        "retained": "03-a-ownership.md",
+        "characters": 27754
+      },
+      {
+        "id": 7677576419,
+        "url": "https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/176#issuecomment-7677576419",
+        "updatedAt": "2026-12-13T18:13:05Z",
+        "retained": "03-b-assessment.md",
+        "characters": 24695
+      },
+      {
+        "id": 7677623374,
+        "url": "https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/176#issuecomment-7677623374",
+        "updatedAt": "2026-12-13T18:15:56Z",
+        "retained": "03-c-qualification.md",
+        "characters": 40283
+      },
+      {
+        "id": 7677995365,
+        "url": "https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/176#issuecomment-7677995365",
+        "updatedAt": "2026-12-13T18:38:35Z",
+        "retained": "04-a-native-goals.md",
+        "characters": 18034
+      },
+      {
+        "id": 7678022952,
+        "url": "https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/176#issuecomment-7678022952",
+        "updatedAt": "2026-12-13T18:40:22Z",
+        "retained": "04-b-durability.md",
+        "characters": 24993
+      },
+      {
+        "id": 7679991936,
+        "url": "https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/176#issuecomment-7679991936",
+        "updatedAt": "2026-12-13T20:42:00Z",
+        "retained": "05-delegation.md",
+        "characters": 36736
+      }
+    ]
+  },
+  "currentReport": "06-native-outcomes-and-custody.md",
+  "newExperiment": {
+    "python": "3.13.5",
+    "path": "../../experiments/proactive-work-2026-12-13",
+    "command": "python reservation_probe.py",
+    "sourceLocalSha256": "23279feb060216b0c949a6db6c71055f2d859ab37d8f11200b3658523491ecfc",
+    "resultLocalSha256": "95c5447c6b6f14a7ce70d2e61d470373ccde3846121fb300a9f0f70a4a81b2b6"
+  },
+  "limitations": "Historical research comment bodies and initial source retained as retrieved; old relative links retain their original source context. The two original earlier experiment ZIP archives are retained byte-for-byte with their local SHA-256 and Git blob identities. No new execution of their contents is claimed by this preservation step. New experiment is disposable SQLite, no product or provider test. New research is non-normative. Existing governed study metadata unchanged. Full repository checks not executed locally.",
+  "historicalExperiments": [
+    {
+      "report": "04-b-durability.md",
+      "archive": "evidence/experiments/proactive-work-2026-12-13/proactive-research-iv.zip",
+      "byteLength": 5602,
+      "sha256": "60db298211b90ef5bf7e6357bf978c5fa30bda07a15591843ff2abc309af349d",
+      "gitBlobSha": "31348770667bc0f3a37a6a65972a1d9350b9d0ac"
+    },
+    {
+      "report": "05-delegation.md",
+      "archive": "evidence/experiments/proactive-work-2026-12-13/proactive-research-v.zip",
+      "byteLength": 4771,
+      "sha256": "cacf37469a1b4b373642435ed1346d7cf4393ad98ca713a397481ecc0c8bc54c",
+      "gitBlobSha": "a402febea300bfc43d0a1b438250201538ced36a"
+    }
+  ]
+}
