@@ -491,7 +491,7 @@ Two self-critique passes above; independent reviewer and exact selected-profile 
 
 ## Follow-up: bounded authoritative reads versus bounded response pages — 2026-12-14 UTC
 
-**E4/E5/C4/C5; existing GP-07/08 recovery route. Status: open question needing targeted research in the existing owner profile; retain the current ownership split.** Automated AI-assisted research — advisory proposal for critical human/owner review; not an accepted ADR, proven product defect, implementation authorization, or qualification claim.
+**E4/E5/C4/C5; existing GP-07/08 recovery route. Status: open question needing targeted research in the existing owner profile; P1 for history-dependent control/recovery progress, conditional P0 only if the admitted profile cannot settle required operations or preserve outstanding-effect truth. Retain the current ownership split.** Automated AI-assisted research — advisory proposal for critical human/owner review; not an accepted ADR, proven product defect, implementation authorization, or qualification claim.
 
 **Report/discovery.** [OpenHands SDK #7561](https://github.com/OpenHands/software-agent-sdk/issues/7561) (open; no issue comments at inspection) is an attributed AI-assisted inventory, not an independently observed production outage. It reports conversations with 60,000 events and unbounded materialization in pending-action, latest-event and model-context callers. This is SDK OSS main, not the hosted product/Enterprise or a benchmark. Latest visible release [v1.69.0](https://github.com/OpenHands/software-agent-sdk/releases/tag/v1.69.0) was published December 12; the two candidates below were open and unmerged on December 14; first fixed release not established.
 
