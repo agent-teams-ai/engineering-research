@@ -34,7 +34,7 @@ This map routes readers and agents by task. The repository separates shared sour
 
 ## Research selection and decision follow-through
 
-Use the [Foundation-first ecosystem vision](https://github.com/agent-teams-ai/.github/blob/029f9ca0d719646d826f388c32f0571ff0d3270c/docs/architecture/ecosystem-vision.md) as the product-owner
+Use the [Foundation-first ecosystem vision](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md) as the product-owner
 context for selecting research, not as evidence that a proposed technology
 works. Existing collections stay canonical; use the
 [claim classification and review route](methodology/research-maintenance.md#foundation-first-evidence-to-decision-route)
@@ -58,4 +58,16 @@ A handoff must be usable without the original chat: retain the active objective,
 
 ## Delivery boundary
 
-The initial central corpus was published in [PR #1](https://github.com/agent-teams-ai/engineering-research/pull/1) and merged to `main` on **2026-11-05**; its [source-pinned evidence snapshot](https://github.com/agent-teams-ai/engineering-research/tree/12c40892e805944719d6fbec14d2c26874803b2c) remains unchanged. The product integration PRs were still open drafts at the 2026-11-11 triage:  [Runtime #248](https://github.com/agent-teams-ai/agent-runtime/pull/248), [Orchestrator #94](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/94), and [Platform #59](https://github.com/agent-teams-ai/agent-teams-platform/pull/59). Historical source bodies are retained. The [migration ledger](methodology/research-migration.md) records the immutable central snapshot, reciprocal product routes and their verification.
+The [initial corpus](https://github.com/agent-teams-ai/engineering-research/pull/1)
+merged on 2026-11-05. Use the current owner plan for an implementation question.
+The [migration ledger](methodology/research-migration.md) retains the
+[original snapshot](https://github.com/agent-teams-ai/engineering-research/tree/12c40892e805944719d6fbec14d2c26874803b2c),
+draft heads and merge evidence.
+
+| Owner plan | Publication history |
+| --- | --- |
+| [Runtime execution and capacity](https://github.com/agent-teams-ai/agent-runtime/blob/main/docs/spikes/shared-research-integration-plan.md) | [#248](https://github.com/agent-teams-ai/agent-runtime/pull/248) merged. Observe the [development pause](https://github.com/agent-teams-ai/agent-runtime/blob/main/README.md). |
+| [Orchestrator coordination and authority](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/research/shared-research-integration-plan.md) | [#94](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/94) closed without merging. [#106](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/106) delivered the consolidated plan. |
+| [Platform deployment and commerce](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/architecture/shared-research-integration-plan.md) | [#59](https://github.com/agent-teams-ai/agent-teams-platform/pull/59) merged. Follow [ADR-0011](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/decisions/0011-gettok-commerce-commercial-authority.md) for commercial-record ownership. |
+
+Publishing research leaves product approval, implementation and qualification with each owner.

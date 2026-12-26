@@ -4,7 +4,7 @@ Shared technical research for Agent Teams: competitor assessments, reusable engi
 
 **Start here:** [Documentation map](docs/README.md) · [Studies by topic](docs/studies/README.md) · [Competitor research](docs/competitors/README.md) · [Technology and Library Catalog](docs/technologies/README.md).
 
-The initial corpus was merged through [PR #1](https://github.com/agent-teams-ai/engineering-research/pull/1) on 2026-11-05. Its pinned evidence and historical product integration status are recorded in the [migration ledger](docs/methodology/research-migration.md). Consult the live product PRs for current status; that historical qualification is not a current release claim.
+The initial corpus was merged through [PR #1](https://github.com/agent-teams-ai/engineering-research/pull/1) on 2026-11-05. Its pinned evidence and historical product integration status are recorded in the [migration ledger](docs/methodology/research-migration.md). Use the [current product plans](docs/README.md#delivery-boundary) for follow-through and the [review queue](docs/methodology/research-maintenance.md#initial-review-queue) for the next research pass.
 
 ## How to do research
 
