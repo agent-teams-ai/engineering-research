@@ -142,15 +142,21 @@ Use the existing Docs Protocol profile for discovery, registered document types/
 
 ## Initial review queue
 
-These dates are claim-review windows. A separate weekly triage task is enabled as described below; enabling it does not constitute a completed review. The initial review anchor is 2026-11-03. The initial corpus was assembled on 2026-11-04. A historical imported study keeps its original review date even when this queue requests a new review.
+Review dates apply to individual claims. The original queue started on
+2026-11-03. Imported studies retain their source dates. Before starting a
+pass, compare the last dated section in the dossier with the
+[open research PRs](https://github.com/agent-teams-ai/engineering-research/pulls?q=is%3Apr+is%3Aopen).
+Continue an existing review when it covers the same change. The
+[automation history](#automation-boundary) describes the intended cadence.
+Check run records separately before reporting that a scheduled review ran.
 
 | Scope | Next review / trigger | Concrete action |
 | --- | --- | --- |
-| Paperclip lock, queue, native cursor and deployment findings | 2026-12-03, or an earlier relevant implementation/release | Inspect diffs at the named files; test whether the current mechanism or only a proposal changed |
-| Agent Teams selected plans and open-owner links | Relevant owner decision/merged PR; routine check by 2026-12-03 | Reconcile OD-004/006/012/024/032 and Runtime #245/#246 without interpreting central research as closure |
+| Paperclip lock, queue, native cursor and deployment findings | Relevant source or release change, then the full review below | Start with [trigger recovery](../competitors/paperclip.md#trigger-recovery-and-missed-fire-semantics--2026-12-03) and the [capability audit](../competitors/paperclip-capability-audit-2026-12-03.md). Check the remaining claims individually. |
+| Agent Teams selected plans and open-owner links | Relevant decision or merge, then the full review below | The [December 9 review](../competitors/agent-teams.md#targeted-owner-plan-follow-up--2026-12-09) covered OD-004/006/012/024/032 and Runtime #245/#246. Recheck the [owner plans](../README.md#delivery-boundary) for later changes. |
 | Paperclip and Agent Teams full subject scope | 2027-02-01 or material architecture/edition change | Refresh the whole declared scope and identify untouched unknown cells |
 | Imported identity/provider and framework claims | Before their next adoption decision; first triage by 2026-12-03 | Refresh exact provider/library versions and security/edition claims that affect that decision |
-| Extension Foundation PR55 research | PR merge, replacement or closure | Preserve the original draft pin and add the actual resulting identity; do not assume main already contains it |
+| Extension Foundation plugin research | A change to the plugin contract or admission evidence | [#55 merged](research-migration.md#later-publication-disposition--observed-2026-11-25). Preserve the draft pin and use the [current reference](https://github.com/agent-teams-ai/extension-foundation/blob/main/docs/research/plugin-system-research-reference.md) for new questions. |
 | Next competitor | After a question justifies expansion | Start one named LangSmith Deployment or CrewAI AMP edition; keep library and product rows separate |
 
 The baseline cadence is weekly triage and claim-specific review windows, not weekly rescoring of every project. Security/edition changes, major releases, changed licensing/deployment restrictions and contradictory evidence can trigger immediate targeted review. Stable unchanged semantics can retain their historical source with an explicit no-change review.
@@ -166,7 +172,7 @@ The task may push coherent documentation commits and open draft PRs under the ow
 Use existing GitHub notifications, the available research assistant and ordinary repository files before adding a custom collector. Add maintained tooling only after missed updates or measured reviewer effort expose a real gap. There is no custom scraper, scoring engine or always-running service in this repository.
 
 
-The separate **Agent Teams · Architecture Research** assistant task was updated on 2026-12-03 for hourly, bounded investigations of high-impact competitor failures and costly late architectural changes. This is a research cadence, not an implementation or delivery SLA. Each run follows [critical research and late-refactor prevention](#critical-research-and-late-refactor-prevention), prioritizes one material question, checks actual owner/PR evidence, and produces source-linked proposals or an explicit no-change result. It may publish draft documentation PRs and scoped advisory review feedback under the owner's continuing request; it may not treat scores as approval or automatically adopt product decisions. Reuse the existing hourly task rather than starting duplicate polling; the historical weekly triage route remains distinct. No new scheduler, scorer or protocol capability is required.
+The recorded **Agent Teams · Architecture Research** assistant task was updated on 2026-12-03 for hourly, bounded investigations of high-impact competitor failures and costly late architectural changes. This is a research cadence, not an implementation or delivery SLA. Each run follows [critical research and late-refactor prevention](#critical-research-and-late-refactor-prevention), prioritizes one material question, checks actual owner/PR evidence, and produces source-linked proposals or an explicit no-change result. It may publish draft documentation PRs and scoped advisory review feedback under the owner's continuing request; it may not treat scores as approval or automatically adopt product decisions. Reuse the existing hourly task rather than starting duplicate polling; the historical weekly triage route remains distinct. No new scheduler, scorer or protocol capability is required.
 
 ## Corrections and retractions
 

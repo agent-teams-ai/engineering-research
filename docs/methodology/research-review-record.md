@@ -51,13 +51,17 @@ Central catalog, navigation, source/provenance and arithmetic checks are recorde
 
 ## Remaining limits
 
-The central repository and [draft PR #1](https://github.com/agent-teams-ai/engineering-research/pull/1) exist. The corpus is published at `12c40892e805944719d6fbec14d2c26874803b2c`; reciprocal routes and their checks are recorded in the [migration ledger](research-migration.md). Full-product evidence remains partial, no complete TOP ranking is claimed, and scheduled triage has been enabled through an existing assistant task without any claim of an executed future review. These publication and evidence gaps remain explicit rather than being converted into technical scores or product defects.
+The [initial corpus](https://github.com/agent-teams-ai/engineering-research/pull/1)
+merged after this review. The [migration ledger](research-migration.md)
+retains the original snapshot, reciprocal routes and their checks. Full-product
+evidence remains partial. The scheduling record alone cannot establish that a
+review ran. Neither limitation supports a product ranking or defect claim.
 
 ## Delivery follow-up
 
 Two independent reviewers checked the original Runtime identity failure and its base/head caller dependency; repository inspection also identified the retained CI trust contract. The canonical patch handoff remains unchanged historical evidence. The later [in-place identity resolution](research-migration.md#current-hosted-verification) preserves the original research commits and supersedes the replacement-PR recommendation.
 
-The completion review rechecked the exact current Runtime head `4f5811c9d41dcf4201992be689385df6e73b492d`, confirmed all eight research-document blobs are unchanged, and verified successful trusted identity, documentation, Node compatibility, `check` and PostgreSQL durability checks. After one cancelled-before-execution package job received a targeted retry, the required macOS aggregate and complete General CI run passed in attempt 2 on that same head, preserving the other successful jobs; the final exact-head observation is recorded at 2026-11-04T20:20:56Z in the migration/validation records. Independent corpus review again counted 30 criteria and 19 scored cells per subject, retained the source/target distinction and unknown capacity, and found no additional research-content blocker. Orchestrator and Platform checks remain successful. These delivery observations do not qualify a deployment or alter technical scores.
+The completion review rechecked the then-current Runtime head `4f5811c9d41dcf4201992be689385df6e73b492d`, confirmed all eight research-document blobs are unchanged, and verified successful trusted identity, documentation, Node compatibility, `check` and PostgreSQL durability checks. After one cancelled-before-execution package job received a targeted retry, the required macOS aggregate and complete General CI run passed in attempt 2 on that same head, preserving the other successful jobs; the final exact-head observation is recorded at 2026-11-04T20:20:56Z in the migration/validation records. Independent corpus review again counted 30 criteria and 19 scored cells per subject, retained the source/target distinction and unknown capacity, and found no additional research-content blocker. Orchestrator and Platform checks remain successful. These delivery observations do not qualify a deployment or alter technical scores.
 
 ## One-agent through enterprise review, 2026-11-05
 

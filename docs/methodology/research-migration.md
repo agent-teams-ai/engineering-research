@@ -8,7 +8,12 @@ summary: Provenance-preserving transfer, owner-local decisions and delivery depe
 
 # Research Migration
 
-Status: **central corpus and reciprocal product routes published and verified in draft PRs**. The source inventory contains 73 source-document records (72 Markdown and one YAML) at exact repository commits. This delivery publishes five Runtime reports as provenance-preserving imports, three reusable Orchestrator extracts, and an index of existing Extension Foundation plugin research. Other material remains with its semantic or evidence owner.
+**Published.** The [current product routes](../README.md#delivery-boundary) and
+[December disposition](#later-publication-disposition--observed-2026-12-01)
+supersede the original draft status. Dates and draft labels below identify
+the source observations at each checkpoint.
+
+**Original import scope.** The source inventory contains 73 source-document records (72 Markdown and one YAML) at exact repository commits. This delivery publishes five Runtime reports as provenance-preserving imports, three reusable Orchestrator extracts, and an index of existing Extension Foundation plugin research. Other material remains with its semantic or evidence owner.
 
 The machine-readable [migration inventory](../../data/source-inventory.json) records the original repository/path/commit, original stable ID where present, original SHA-256 and size, disposition, central destination and actual transfer status. The [source inventory guide](source-inventory.md) explains its scope. It is not a manifest of files already removed from source repositories.
 
@@ -47,13 +52,13 @@ Imports retain the original report body and lesson IDs, with explicit historical
 
 ## Why the old reports remain intact in the product PRs
 
-The central corpus is published in [draft PR #1](https://github.com/agent-teams-ai/engineering-research/pull/1), with the complete initial evidence snapshot at [`12c40892`](https://github.com/agent-teams-ai/engineering-research/tree/12c40892e805944719d6fbec14d2c26874803b2c). All 62 intended files in that snapshot were checked against the independently read GitHub tree and matched their local Git blob hashes; no extra files or truncated tree were observed. Later draft commits update publication and validation records without changing the assessed upstream identities.
+The central corpus was first published in [PR #1](https://github.com/agent-teams-ai/engineering-research/pull/1), with the complete initial evidence snapshot at [`12c40892`](https://github.com/agent-teams-ai/engineering-research/tree/12c40892e805944719d6fbec14d2c26874803b2c). All 62 intended files in that snapshot were checked against the independently read GitHub tree and matched their local Git blob hashes; no extra files or truncated tree were observed. Later draft commits update publication and validation records without changing the assessed upstream identities.
 
 The five imports are recorded as `published-central-import-draft`, the three extracts as `published-shared-extract-draft`, and source-only discovery as `indexed-owner-source` or its historical/draft equivalent. Product notices add an immutable central evidence link and a maintained draft discovery route while preserving every original historical body byte, heading anchor, relation ID and date. The original complete files remain byte-identical in the raw central snapshots. This retention avoids breaking existing readers; it is not a second independently maintained research authority.
 
 Product recommendations, accepted decisions and qualification remain local. Draft publication is separate from merging or accepting a product decision.
 
-Published draft PRs:
+The original review routes remain available for provenance.
 
 - [Runtime #248](https://github.com/agent-teams-ai/agent-runtime/pull/248): ordinary/capacity applicability and preservation of the five source reports.
 - [Orchestrator #94](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/94): owner-specific usage, coordination, authority and view follow-through.
@@ -63,7 +68,7 @@ Published draft PRs:
 
 These pinned owner documents describe proposed local follow-through. They are not accepted ADRs or qualification records.
 
-| Owner | Published document | Draft review |
+| Owner | Original document snapshot | Original review |
 | --- | --- | --- |
 | Runtime v3 | [Local research applicability](https://github.com/agent-teams-ai/agent-runtime/blob/4f5811c9d41dcf4201992be689385df6e73b492d/docs/spikes/shared-research-integration-plan.md) | [#248](https://github.com/agent-teams-ai/agent-runtime/pull/248) |
 | Orchestrator | [Local research applicability](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/310bf70db7814370ef93e17e59de2380f93a4c4c/docs/research/shared-research-integration-plan.md) | [#94](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/94) |
@@ -81,7 +86,9 @@ These pinned owner documents describe proposed local follow-through. They are no
 | Reciprocal source notices and owner-local applicability | Product draft heads in [publication status](../../data/publication-status.json) |
 | Catalog, provenance, link and hosted checks | [Validation summary](../../data/validation-summary.json) |
 
-Each coherent commit was pushed immediately after creation. The central and product PRs remain drafts as requested; no merge is part of this delivery. The default branch contains only the initial bootstrap until the central draft is reviewed and merged. Immutable evidence URLs already resolve; the draft branch is explicitly a discovery route, not an adopted default-branch document.
+At the November 4 checkpoint, the central and product PRs were drafts.
+The default branch then contained only the bootstrap. The immutable evidence
+links identify that checkpoint. For the outcome, see the December disposition above.
 
 Before any later source shortening, inventory inbound references and retain all used anchors and relation IDs. Do not delete an evidence archive or accepted decision to make the repository look centralized. A later reviewed merge should update maintained discovery links to the default branch while leaving pinned evidence URLs intact.
 
@@ -103,6 +110,9 @@ Repository classification stays `pending_classification`; managed documentation 
 Draft migration is complete only when the central draft exists, its intended content is published, reciprocal product routes resolve to verified files, provenance is intact, and changed documentation gates pass. Corpus publication, reciprocal routes, retained-body proofs and all three local documentation gates have passed. The initial central hosted check passed; exact product and central hosted observations are recorded in [publication status](../../data/publication-status.json) and [validation summary](../../data/validation-summary.json). Merge, managed admission and product qualification are separate outcomes.
 
 ## Current hosted verification
+
+This section preserves the original November 4 verification and its anchor.
+For current work, check the candidate head and the owning repository's CI.
 
 Observed at **2026-11-04T20:20:56Z**. Runtime PR248 now has head [`4f5811c9`](https://github.com/agent-teams-ai/agent-runtime/commit/4f5811c9d41dcf4201992be689385df6e73b492d), with the previous research head and current main `4e12b68b751d0b6fbb1e629235f789d01aa910b2` as its two parents. All eight research-document blobs are identical to the previous head; the current PR delta remains eight documentation/instruction files, 180 additions and no deletions. The original three coherent research commits and their authorship remain intact.
 

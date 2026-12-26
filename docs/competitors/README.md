@@ -10,6 +10,21 @@ summary: Dossiers, comparison boards, and the bounded competitor watchlist.
 
 Assess the exact edition and evidence basis before reading a score. The watchlist is a research queue, not a ranked league table.
 
+## Follow a research question
+
+Read the dated follow-ups in each dossier. The date in a filename identifies
+the original study and can predate later corrections.
+
+| Question | Relevant comparisons |
+| --- | --- |
+| Did an interrupted task resume once, with the right scope? | [Paperclip](paperclip.md), [CrewAI](crewai-capability-audit-2026-12-04.md), [OpenHands](openhands-capability-audit-2026-12-03.md) and [Dify](dify-capability-audit-2026-12-04.md) |
+| Can a result survive retries or provider refusal? | [OpenClaw](openclaw-capability-audit-2026-12-03.md), [Multica](multica-targeted-source-audit-2026-12-03.md) and [Microsoft Agent Framework](microsoft-agent-framework-capability-audit-2026-12-04.md) |
+| Which findings affect a product decision? | [Owner-plan follow-up](agent-teams.md#targeted-owner-plan-follow-up--2026-12-09), [decision register](../lessons/preimplementation-decisions.md) and [current applicability plans](../README.md#delivery-boundary) |
+
+For the next pass, check the [watchlist](competitor-watchlist.md) and
+[review queue](../methodology/research-maintenance.md#initial-review-queue).
+Keep a proposed acceptance scenario separate from an observed failure.
+
 ## Documents
 
 Grouped by research purpose.
