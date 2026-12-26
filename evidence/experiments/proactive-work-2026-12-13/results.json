@@ -1,0 +1,11 @@
+{
+  "atomic_over_admissions": 0,
+  "cap_units": 10,
+  "hold_unknown_reopen": "second request denied; replay and conflict controls passed; late charge settled once",
+  "naive_over_admissions": 30,
+  "per_request_reservation": 6,
+  "premature_release_exposure": 12,
+  "scope": "disposable SQLite, integer synthetic units; no provider, billing, Postgres, Temporal, or product test",
+  "trials_per_race_profile": 30,
+  "unbounded_actual_overrun": 11
+}
