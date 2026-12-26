@@ -179,6 +179,8 @@ checklist for Agent Teams.
 
 ## Proactive execution research follow-through — 2026-12-13
 
+**Automated AI-assisted research — advisory proposal for critical human/owner review; not an accepted ADR, proven product defect, implementation authorization, or qualification claim.**
+
 **Current checkpoint:** shared research now compares native goal/outcome loops,
 durable continuation, task assessment and optional standing responsibility as
 independent choices. This is an evidence route, not a selected implementation
@@ -222,11 +224,12 @@ Raw historical comments retain the original wording and evidence limitations;
 relative links refer to their source context. No new provider execution,
 automatic gate or accepted architecture decision follows from their import.
 
-The original executable research bundles are also preserved:
+The supplied research archives are available as
 [IV control models and results](../../evidence/experiments/proactive-work-2026-12-13/proactive-research-iv.zip)
 and [V delegation and judge models](../../evidence/experiments/proactive-work-2026-12-13/proactive-research-v.zip).
-Their Git blob identities match the original files; the provenance manifest
-records their hashes. Their historical experimental limits are unchanged.
+The manifest records the retained archive hashes. The scripts and results
+match the hashes in the dated research comments. Those checks do not
+independently establish the original ZIP packaging or reproduce the trials.
 
 ### Next research and stop criteria
 
