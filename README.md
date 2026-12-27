@@ -15,7 +15,7 @@ Start with [critical research and late-refactor prevention](docs/methodology/res
 | Question | Read |
 | --- | --- |
 | Where is everything? | [Documentation map](docs/README.md) |
-| What should Hassan do next on Task Verification? | [Current handoff](docs/studies/task-verification-handoff-2026-11-22.md) |
+| Where should I resume Task Verification work? | [Current owner route](https://github.com/agent-teams-ai/task-verification#current-milestone) · [November research checkpoint](docs/studies/task-verification-handoff-2026-11-22.md) |
 | Which structured-output and testing libraries can we reuse? | [Technology record](docs/technologies/observability-and-prompts.md#structured-output-and-evidence-testing--2026-11-23) |
 | Which engineering research relates to a specific topic? | [Studies by topic](docs/studies/README.md) |
 | What does Paperclip actually do well and where might it become expensive? | [Paperclip source dossier](docs/competitors/paperclip.md) |
