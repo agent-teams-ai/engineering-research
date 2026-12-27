@@ -33,6 +33,7 @@ Grouped by research purpose.
 
 - [Agent Teams](agent-teams.md) — Separate current evidence, conditional target design and unresolved product-owner decisions.
 - [Paperclip](paperclip.md) — Source-audited execution strengths, scaling risks, counterevidence and transferable lessons.
+- [PraisonAI and Agent Teams architecture review](praisonai-and-agent-teams-architecture-review.md) — SDK flexibility, one-agent deployment, recovery, parallel results and evaluation.
 - [AutoGPT vs Agent Teams: architecture and Python ecosystem](autogpt-vs-agent-teams-architecture-and-python-ecosystem.md) — Current Platform source, Runtime v3 target comparison, plugins, Python/memory, reproducible narrow probe and independent review.
 - [Conductor documentation audit — 2026-12-03](conductor-documentation-audit-2026-12-03.md) — Documentation-only audit of Conductor workspaces, agent execution, review and failure handling; coverage against owner decisions and routed gaps.
 - [Loom Dictator live customization 2026-12-04](loom-dictator-live-customization-2026-12-04.md) — Full pinned source comparison, integrated-versus-standalone cohort, eight conditional owner priorities and a bounded Configure TEST handoff; execution evidence remains pending.
